@@ -5249,12 +5249,12 @@ extern RealmzState *gS_ptr;
 #define gMasterVol1 (gS.gMasterVol1)
 #define gMasterVol2 (gS.gMasterVol2)
 #define gMaxTick (gS.gMaxTick)
-#define gMenu1 (gS.gMenu1)
+#define gMenu1 gSound
 #define gMenu145 (gS.gMenu145)
 #define gMenu146 (gS.gMenu146)
-#define gMenu2 (gS.gMenu2)
+#define gMenu2 gSpeed
 #define gMenu2216 (gS.gMenu2216)
-#define gMenuBar (gS.gMenuBar)
+#define gMenuBar myMenuBar
 #define gMixBuf16 (gS.gMixBuf16)
 #define gMixBuf8 (gS.gMixBuf8)
 #define gMixOutBuf (gS.gMixOutBuf)
@@ -5292,7 +5292,7 @@ extern RealmzState *gS_ptr;
 #define gScenRes (gS.gScenRes)
 #define gScenario (gS.gScenario)
 #define gShadow (gS.gShadow)
-#define gShopMenuBar (gS.gShopMenuBar)
+#define gShopMenuBar copywright
 #define gSndChan (gS.gSndChan)
 #define gSndChanDB (gS.gSndChanDB)
 #define gSndOutRef (gS.gSndOutRef)
@@ -5520,7 +5520,7 @@ extern RealmzState *gS_ptr;
 #define music_disabled (gS.music_disabled)
 #define music_off (gS.music_off)
 #define music_on (gS.music_on)
-#define musicmenu (gS.musicmenu)
+#define musicmenu gMenu145
 #define musicplaying (gS.musicplaying)
 #define musictoggle (gS.musictoggle)
 #define musictracks (gS.musictracks)

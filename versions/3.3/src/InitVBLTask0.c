@@ -17,4 +17,7 @@ void InitVBLTask0(void)
 		move.l a5, curA5
 	}
 	gVBLTask.savedA5 = curA5;
+#ifdef REALMZ_UNIFIED_BUILD
+	return 0;
+#endif
 }

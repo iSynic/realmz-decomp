@@ -306,10 +306,11 @@ extern GDHandle gMainDevice;
 extern PicHandle gMainPic;
 extern PicHandle gMainPic1;
 extern PicHandle gMainPic2;
-extern MenuHandle gMenu1;
-extern MenuHandle gMenu2;
+/* Menu bar / submenu aliases unified with MenuInit() */
+#define gMenu1 gSound
+#define gMenu2 gSpeed
 extern MenuHandle gMenu2216;
-extern Handle gMenuBar;
+#define gMenuBar myMenuBar
 extern MenuHandle gMonMenu;
 extern MenuHandle gOptions;
 extern MenuHandle gParty;
@@ -317,7 +318,7 @@ extern MenuHandle gPartyMenu;
 extern ControlHandle gRightCtrl;
 extern short gScenRes;
 extern MenuHandle gScenario;
-extern Handle gShopMenuBar;
+#define gShopMenuBar copywright
 extern MenuHandle gSound;
 extern MenuHandle gSpeed;
 extern BitMap **gbuff;
