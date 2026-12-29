@@ -1,0 +1,49 @@
+/* Realmz 1.2.2 -- updatefat.c */
+
+/****************************** updatefat (CODE 11 + 0x1A62, 388B) ***************************/
+/* Updates and draws the party fatigue bar (grey -> yellow > 70 -> red > 105) */
+void updatefat(show, num, erase)
+char show, num, erase;
+{
+	if (FrontWindow() == look) {
+		SetPort(mainwin);
+		if (erase) {
+			buttonrect.top = 300;
+			buttonrect.bottom = 321;
+			buttonrect.left = 321;
+			buttonrect.right = 640;
+			RGBBackColor(&greycolor);
+			EraseRect(&buttonrect);
+		}
+		if (incombat) return;
+		if (num < 0) {
+			buttonrect.top = 304;
+			buttonrect.bottom = 318;
+			buttonrect.left = 500;
+			buttonrect.right = 501 + fat;
+			RGBBackColor(&greycolor);
+			EraseRect(&buttonrect);
+		}
+		fat += num;
+		if (fat > 135) fat = 135;
+		if (fat < 4) fat = 4;
+		if (show) {
+			buttonrect.top = 300;
+			buttonrect.bottom = 321;
+			buttonrect.left = 321;
+			buttonrect.right = 640;
+			pict(199, buttonrect);
+		}
+		buttonrect.top = 304;
+		buttonrect.bottom = 317;
+		buttonrect.left = 500;
+		buttonrect.right = 500 + fat;
+		RGBBackColor(&greycolor);
+		if (fat > 70) BackColor(yellowColor);
+		if (fat > 105) BackColor(redColor);
+		EraseRect(&buttonrect);
+		downbutton(1);
+		RGBBackColor(&greycolor);
+		if (!num) xy(0);
+	}
+}

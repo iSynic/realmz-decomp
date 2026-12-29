@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -182,6 +183,70 @@ def ensure_base_zip(thinkc_dir: Path, work_dir: Path) -> Path:
     return base_zip
 
 
+def _collect_inc_dirs(src_path: Path, include_dirs: list[Path] | None) -> list[Path]:
+    """Build ordered include search list; auto-add sibling ../src when src_path is in harness/."""
+    inc_list: list[Path] = []
+    for d in include_dirs or []:
+        if d.exists() and d not in inc_list:
+            inc_list.append(d)
+    if src_path.parent.exists() and src_path.parent not in inc_list:
+        inc_list.append(src_path.parent)
+    if src_path.parent.name == "harness":
+        sibling_src = src_path.parent.parent / "src"
+        if sibling_src.exists() and sibling_src not in inc_list:
+            inc_list.append(sibling_src)
+    return inc_list
+
+
+_INCLUDE_C_RE = re.compile(r'^\s*#\s*include\s+"([^"]+\.c)"', re.MULTILINE)
+
+
+def _stage_includes(
+    zf: zipfile.ZipFile,
+    inc_list: list[Path],
+    source_blobs: list[bytes],
+    rsrc_bytes: bytes,
+    reserved_names: set[str],
+) -> int:
+    """Stage all *.h files and any #include "*.c" files from inc_list into THINKC/Think C/.
+
+    Returns total byte size of staged included .c files (for compile wait_ticks scaling).
+    """
+    staged: set[str] = set(reserved_names)
+    scan_queue: list[bytes] = list(source_blobs)
+
+    for inc_dir in inc_list:
+        for hdr in sorted(inc_dir.glob("*.h")):
+            if hdr.name in staged:
+                continue
+            data = to_mac_cr(hdr.read_bytes())
+            zf.writestr(f"THINKC/Think C/{hdr.name}", data)
+            zf.writestr(f"__MACOSX/THINKC/Think C/._{hdr.name}", rsrc_bytes)
+            staged.add(hdr.name)
+            scan_queue.append(data)
+
+    staged_c_bytes = 0
+    idx = 0
+    while idx < len(scan_queue):
+        txt = scan_queue[idx].decode("latin1", errors="replace").replace("\r", "\n")
+        idx += 1
+        for inc_name in _INCLUDE_C_RE.findall(txt):
+            base_name = Path(inc_name).name
+            if base_name in staged:
+                continue
+            for inc_dir in inc_list:
+                cand = inc_dir / base_name
+                if cand.is_file():
+                    data = to_mac_cr(cand.read_bytes())
+                    zf.writestr(f"THINKC/Think C/{base_name}", data)
+                    zf.writestr(f"__MACOSX/THINKC/Think C/._{base_name}", rsrc_bytes)
+                    staged.add(base_name)
+                    staged_c_bytes += len(data)
+                    scan_queue.append(data)
+                    break
+    return staged_c_bytes
+
+
 def build_application(
     src_path: Path,
     out_rsrc: Path,
@@ -241,6 +306,7 @@ def build_application(
             else b"void main(void) {}\r"
         )
 
+        inc_list = _collect_inc_dirs(src_path, include_dirs)
         with zipfile.ZipFile(work_zip, "a", compression=zipfile.ZIP_STORED) as zf:
             zf.writestr("THINKC/Think C/0Multi.pi", b"")
             zf.writestr("__MACOSX/THINKC/Think C/._0Multi.pi", proj_bytes)
@@ -252,19 +318,20 @@ def build_application(
             zf.writestr("__MACOSX/THINKC/Think C/._LearnOOPShapes.c", c_rsrc)
             zf.writestr("THINKC/Think C/windowUtils.c", seg3_src)
             zf.writestr("__MACOSX/THINKC/Think C/._windowUtils.c", c_rsrc)
-            inc_list = list(include_dirs or [])
-            if src_path.parent not in inc_list and src_path.parent.exists():
-                inc_list.append(src_path.parent)
-            for inc_dir in inc_list:
-                for hdr in sorted(inc_dir.glob("*.h")):
-                    zf.writestr(f"THINKC/Think C/{hdr.name}", to_mac_cr(hdr.read_bytes()))
-                    zf.writestr(f"__MACOSX/THINKC/Think C/._{hdr.name}", c_rsrc)
+            staged_c_bytes = _stage_includes(
+                zf,
+                inc_list,
+                [c1_src, c2_src, seg3_src],
+                c_rsrc,
+                {"LearnOOP.c", "LearnOOPShapes.c", "windowUtils.c"},
+            )
 
+        total_c_bytes = len(c1_src) + len(c2_src) + len(seg3_src) + staged_c_bytes
         steps = [
             {"op": "run_ticks", "ticks": 90},
             {"op": "key_tap", "mac_key": 36, "character": 13, "hold_ticks": 3, "wait_ticks": 120},
             # Bring Up To Date (Cmd+U) -> reloads ANSI + compiles all 3 .c files across CODE 2 & CODE 3
-            {"op": "key_chord", "modifier_key": 55, "mac_key": 32, "character": 117, "hold_ticks": 4, "wait_ticks": max(2400, compile_ticks * 3, (len(c1_src) + len(c2_src) + len(seg3_src)) // 3)},
+            {"op": "key_chord", "modifier_key": 55, "mac_key": 32, "character": 117, "hold_ticks": 4, "wait_ticks": max(2400, compile_ticks * 3, total_c_bytes // 3)},
             # Project -> Build Application... (Cmd+B) -> Out -> Return
             {"op": "key_chord", "modifier_key": 55, "mac_key": 11, "character": 98, "hold_ticks": 4, "wait_ticks": 300},
             {"op": "key_tap", "mac_key": 31, "character": 79, "hold_ticks": 2, "wait_ticks": 4},
@@ -283,6 +350,7 @@ def build_application(
         hello_c = to_mac_cr(src_path.read_bytes())
         carre_c = to_mac_cr(globals_src.read_bytes()) if globals_src else b"void dummy_carre(void) {}\r"
 
+        inc_list = _collect_inc_dirs(src_path, include_dirs)
         with zipfile.ZipFile(work_zip, "a", compression=zipfile.ZIP_STORED) as zf:
             zf.writestr("THINKC/Think C/0Hello.pi", b"")
             zf.writestr("__MACOSX/THINKC/Think C/._0Hello.pi", proj_bytes)
@@ -290,11 +358,13 @@ def build_application(
             zf.writestr("__MACOSX/THINKC/Think C/._carre.c", carre_rsrc)
             zf.writestr("THINKC/Think C/hello.c", hello_c)
             zf.writestr("__MACOSX/THINKC/Think C/._hello.c", hello_rsrc)
-
-            for inc_dir in include_dirs or []:
-                for hdr in sorted(inc_dir.glob("*.h")):
-                    zf.writestr(f"THINKC/Think C/{hdr.name}", to_mac_cr(hdr.read_bytes()))
-                    zf.writestr(f"__MACOSX/THINKC/Think C/._{hdr.name}", hello_rsrc)
+            staged_c_bytes = _stage_includes(
+                zf,
+                inc_list,
+                [hello_c, carre_c],
+                hello_rsrc,
+                {"hello.c", "carre.c"},
+            )
 
         steps = [
             {"op": "run_ticks", "ticks": 90},
@@ -305,7 +375,7 @@ def build_application(
             {"op": "key_chord", "modifier_key": 55, "mac_key": 40, "character": 107, "hold_ticks": 4, "wait_ticks": 180},
             # Select hello.c (row 3) and Compile (Cmd+K)
             {"op": "click", "x": 465, "y": 88, "hold_ticks": 3, "wait_ticks": 10},
-            {"op": "key_chord", "modifier_key": 55, "mac_key": 40, "character": 107, "hold_ticks": 4, "wait_ticks": compile_ticks},
+            {"op": "key_chord", "modifier_key": 55, "mac_key": 40, "character": 107, "hold_ticks": 4, "wait_ticks": max(compile_ticks, (len(hello_c) + staged_c_bytes) // 3)},
             # Project -> Build Application... (patched to Cmd+B) -> type "Out" -> Return
             {"op": "key_chord", "modifier_key": 55, "mac_key": 11, "character": 98, "hold_ticks": 4, "wait_ticks": 260},
             {"op": "key_tap", "mac_key": 31, "character": 79, "hold_ticks": 2, "wait_ticks": 4},

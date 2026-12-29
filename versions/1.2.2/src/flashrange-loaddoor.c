@@ -1,0 +1,72 @@
+/* Realmz 1.2.2 -- flashrange-loaddoor.c */
+
+/***************************************** flashrange (CODE 05 + 0x158E, 224B) */
+/* Compute and display range to a party member or monster in infosmall. */
+void flashrange(which, who)
+char which;
+char who;
+{
+	short range_val;
+
+	if (which < 9) checkrange(who, pos[which][0], pos[which][1]);
+	else checkrange(who, monpos[which - 10][0], monpos[which - 10][1]);
+
+	range_val = currange;
+	SetPort(look);
+	pict(156, infosmall);
+	TextSize(24);
+	ForeColor(yellowColor);
+	MoveTo(425, 440);
+	DrawString("\pRange = ");
+	ForeColor(redColor);
+	string(range_val);
+}
+
+/****************************** loaddoor (CODE 05 + 0x166E, 136B) ************/
+/* Load a 40-byte door/encounter record from :Data Files:CD or :Data Files:CL. */
+void loaddoor(long id, short index)
+{
+	FILE *fp;
+
+	if (indung) {
+		if ((fp = fopen(":Data Files:CD", "rb")) == NULL) scratch();
+	} else {
+		if ((fp = fopen(":Data Files:CL", "rb")) == NULL) scratch();
+	}
+	fseek(fp, (id * (sizeof(field) + sizeof(door) + sizeof(randlevel))) + (index * sizeof(infodoor)), SEEK_SET);
+	fread(&infodoor, sizeof(infodoor), 1, fp);
+	fclose(fp);
+}
+
+/********************************** loaddoor2 (CODE 05 + 0x16F6, 150B) *******/
+/* Load encounter macro record from Data ED3 while preserving door location fields. */
+void loaddoor2(short id)
+{
+	FILE *fp;
+	DoorRecord tempdoor;
+
+	getfilename("Data ED3");
+	if ((fp = fopen(filename, "rb")) == NULL) scratch();
+	fseek(fp, id * sizeof(infodoor), SEEK_SET);
+	fread(&tempdoor, sizeof(tempdoor), 1, fp);
+	fclose(fp);
+	tempdoor.landx = infodoor.landx;
+	tempdoor.landy = infodoor.landy;
+	tempdoor.percent = infodoor.percent;
+	tempdoor.landid = infodoor.landid;
+	tempdoor.doorid = infodoor.doorid;
+	infodoor = tempdoor;
+}
+
+/********************************** savedoor2 (CODE 05 + 0x178C, 94B) ********/
+/* Write updated infodoor record back to Data ED3. */
+void savedoor2(short id)
+{
+	FILE *fp;
+
+	getfilename("Data ED3");
+	if ((fp = fopen(filename, "r+b")) == NULL) scratch();
+	fseek(fp, id * sizeof(infodoor), SEEK_SET);
+	fwrite(&infodoor, sizeof(infodoor), 1, fp);
+	fclose(fp);
+}

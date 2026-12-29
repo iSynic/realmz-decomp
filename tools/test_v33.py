@@ -14,6 +14,7 @@ import build_thinkc5
 import match_segment
 
 SRC_DIR = Path("versions/3.3/src")
+HARNESS_DIR = Path("versions/3.3/harness")
 EXTRACTED_33 = Path("extracted_33")
 OUT_DIR = Path("build/v33")
 
@@ -25,13 +26,13 @@ def _run_unit(
     has_part2: bool = False,
     expected_reports: int | None = None,
 ) -> dict[str, dict]:
-    spec_path = SRC_DIR / f"{stem}_spec.json"
+    spec_path = HARNESS_DIR / f"{stem}_spec.json"
     specs = json.loads(spec_path.read_text(encoding="utf-8"))
-    src2 = (SRC_DIR / f"{stem}_part2.c") if has_part2 else None
+    src2 = (HARNESS_DIR / f"{stem}_part2.c") if has_part2 else None
     _, reports = match_segment.match_segment_spec(
         seg_id,
-        SRC_DIR / f"{stem}_segment.c",
-        SRC_DIR / f"{stem}_stubs.c",
+        HARNESS_DIR / f"{stem}_segment.c",
+        HARNESS_DIR / f"{stem}_stubs.c",
         specs,
         OUT_DIR / f"{stem}_out.rsrc",
         src2_path=src2,
@@ -76,9 +77,11 @@ class TestRealmz33Segments(unittest.TestCase):
             )
 
     def test_v33_all_c_sources_thinkc5_limits(self) -> None:
-        c_files = sorted(SRC_DIR.glob("*.c"))
-        self.assertGreaterEqual(len(c_files), 90)
-        for p in c_files:
+        src_c_files = sorted(SRC_DIR.glob("*.c"))
+        harness_c_files = sorted(HARNESS_DIR.glob("*.c"))
+        self.assertGreaterEqual(len(src_c_files), 250)
+        self.assertGreaterEqual(len(harness_c_files), 50)
+        for p in src_c_files + harness_c_files:
             sz = p.stat().st_size
             self.assertLess(sz, 32768, f"{p} exceeds THINK C 5.0.1 32 KB limit ({sz} B)")
             txt = p.read_text(encoding="utf-8", errors="replace")
@@ -89,7 +92,7 @@ class TestRealmz33Segments(unittest.TestCase):
                 )
 
     def test_v33_spec_inventory(self) -> None:
-        specs = sorted(SRC_DIR.glob("*_spec.json"))
+        specs = sorted(HARNESS_DIR.glob("*_spec.json"))
         self.assertEqual(len(specs), 37)
         total = sum(len(json.loads(p.read_text(encoding="utf-8"))) for p in specs)
         self.assertEqual(total, 375)

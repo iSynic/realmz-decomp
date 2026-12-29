@@ -102,28 +102,34 @@ A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeli
 
 ## Repository Structure
 
+Each version separates clean, community-facing **8.x-named C89 source files** (`src/`: `levelup.c`, `loadsavedgame.c`, `combatchoice.c`, `booty.c`, `items.c`, `newland.c`, `partyselect.c`, `wear.c`, `fade.c`, `GWorldInit.c`, `main.c`, `playerpro.c`, etc.) from the THINK C 5.0.1 segment verification drivers, stubs, and specs (`harness/`):
+
 ```text
 versions/
   1.2.2/
-    src/                      Decompiled 1.2.2 C89 sources (227/227 funcs, < 32 KB per .c file)
+    src/                      154 clean 8.x-named C89 files + realmz_globals.h (227/227 funcs)
+    harness/                  THINK C 5.0.1 segment #include drivers, stubs, and specs
     docs/                     1.2.2 architecture guide, 227/227 progress ledger & global map
   2.0.4/
-    src/                      Decompiled 2.0.4 C89 sources (241/241 funcs, < 32 KB per .c file)
+    src/                      165 clean 8.x-named C89 files + realmz_globals.h (241/241 funcs)
+    harness/                  THINK C 5.0.1 segment #include drivers, stubs, and specs
     docs/                     2.0.4 architecture & 1.2.2->2.0.4->8.x Classic diff, 241/241 ledger
   3.3/
-    src/                      Decompiled 3.3 C89 sources (377/377 funcs, < 32 KB per .c file)
+    src/                      303 clean 8.x-named C89 files + realmz_globals.h (377/377 funcs)
+    harness/                  THINK C 5.0.1 segment #include drivers, stubs, and specs
     docs/                     3.3 architecture & 1.2.2->2.0.4->3.3->8.x diff, 377/377 ledger
 tools/
   build_thinkc5.py            Headless THINK C 5.0.1 multi-segment build driver via Systemless
   match_segment.py            Per-function non-CREL/JT byte matcher (handles switch JTs & SANE pools)
+  split_to_8x_layout.py       Splits segment units into 8.x-named src/*.c + thin harness/*.c drivers
   diff_func_disasm.py         Normalized 68k instruction-level SequenceMatcher differ
   segment_diff.py             CREL- and JT-masked binary diffing utilities
   thinkc_unpack.py            Resource fork / CODE / DATA 0 RLE / DREL 0 / CREL unpacker
   thinkc_to_elf.py            Relocated 68k ELF builder for Ghidra import
   ghidra_mcp.py               Warm Ghidra 12.2 bridge for decompilation, xrefs, and symbol syncing
   test_pipeline.py            22-test Realmz 1.2.2 automated regression suite
-  test_v204.py                Realmz 2.0.4 automated regression suite (all 12 game segments)
-  test_v33.py                 Realmz 3.3 automated regression suite (all 14 game segments)
+  test_v204.py                14-test Realmz 2.0.4 automated regression suite (all 12 game segments)
+  test_v33.py                 16-test Realmz 3.3 automated regression suite (all 14 game segments)
 ```
 
 ---
@@ -143,7 +149,7 @@ To compile and diff a single 3.3 segment (for example, `CODE 9`):
 
 ```powershell
 python tools/match_segment.py --extracted-dir extracted_33 --seg 9 `
-  --src versions/3.3/src/code09_segment.c --src2 versions/3.3/src/code09_part2.c `
-  --stubs versions/3.3/src/code09_stubs.c --spec versions/3.3/src/code09_spec.json `
+  --src versions/3.3/harness/code09_segment.c --src2 versions/3.3/harness/code09_part2.c `
+  --stubs versions/3.3/harness/code09_stubs.c --spec versions/3.3/harness/code09_spec.json `
   --out build/v33/code09_out.rsrc
 ```

@@ -1,0 +1,113 @@
+/* Realmz 1.2.2 -- showstats.c */
+
+/****************************** ShowStats (CODE 10 + 0x01A2, 1286B) ****************************/
+void ShowStats(void)
+{
+	short t;
+	char conditionindex = 0;
+	char special[50], specialindex;
+
+	gCurrent = gGeneration;
+	SetPort(gGeneration);
+	TextSize(20);
+	TextFace(bold);
+	TextFont(font);
+	RGBForeColor(&cyancolor);
+	DialogNum(19, characterl.st + characterl.magst);
+	DialogNum(20, characterl.in);
+	DialogNum(21, characterl.wi);
+	DialogNum(22, characterl.de);
+	DialogNum(23, characterl.co + characterl.magco);
+	DialogNum(24, characterl.lu);
+	DialogNum(25, characterl.ch + characterl.maglu);
+	DialogNum(26, characterl.movementmax + characterl.movebonus);
+	templong = characterl.age / 365;
+	DialogNumLong(71, templong);
+
+	TextSize(14);
+	GetIndString(tempstr, 900 + characterl.caste, characterl.level);
+	DialogStr(33, tempstr);
+	TextSize(20);
+	ForeColor(yellowColor);
+	DialogNum(64, characterl.money[0]);
+	DialogNum(65, characterl.money[1]);
+	DialogNum(66, characterl.money[2]);
+
+	TextSize(16);
+	DialogNumLong(45, *(long *)characterl.pad5_44);
+	GetIndString(tempstr, 131, characterl.caste);
+	DialogStr(46, tempstr);
+	GetIndString(tempstr, 129, characterl.race);
+	DialogStr(47, tempstr);
+	GetIndString(tempstr, 130, characterl.pad3c_b);
+	DialogStr(48, tempstr);
+	if (characterl.gender == 1)
+		DialogStr(49, "\pMale");
+	else
+		DialogStr(49, "\pFemale");
+
+	TextSize(20);
+	DialogNum(50, characterl.load);
+	DialogNum(51, characterl.loadmax);
+	DialogNum(34, characterl.missile);
+	DialogNum(35, characterl.dodge);
+	DialogNum(36, characterl.pad0c);
+
+	RGBForeColor(&cyancolor);
+	DialogNum(32, characterl.level);
+	for (t = 0; t < 8; t++)
+		DialogNum(t + 37, characterl.save[t]);
+
+	CtoPstr(characterl.name);
+	DialogStr(67, (unsigned char *)characterl.name);
+	PtoCstr((unsigned char *)characterl.name);
+
+	RGBForeColor(&cyancolor);
+	DialogNum(52, characterl.damage);
+	DialogNum(53, characterl.tohit);
+
+	if (characterl.spellpointsmax) {
+		DialogNum(54, characterl.spellpoints);
+		DialogNum(55, characterl.spellpointsmax);
+	} else {
+		DialogStr(54, "\p");
+		DialogStr(55, "\p");
+	}
+	DialogNum(56, characterl.stamina);
+	DialogNum(57, characterl.staminamax);
+	DialogNum(58, characterl.ac);
+	DialogNum(59, characterl.magres);
+
+	TextSize(13);
+	ForeColor(yellowColor);
+	specialindex = 0;
+	for (t = 0; t < 4; t++)
+		DialogStr(60 + t, "\p");
+	for (t = 0; t < 12; t++) {
+		if (characterl.special[t]) {
+			if (characterl.special[t] > 0)
+				strcpy(special, "+ ");
+			else
+				strcpy(special, "");
+			NumToString(characterl.special[t], tempstr);
+			PtoCstr(tempstr);
+			strncat(special, (char *)tempstr, 3);
+			GetIndString(tempstr, 132, t + 1);
+			PtoCstr(tempstr);
+			strncat(special, (char *)tempstr, 45);
+			CtoPstr(special);
+			DialogStr(60 + specialindex++, (unsigned char *)special);
+		}
+	}
+	TextSize(14);
+	for (t = 0; t < 5; t++)
+		DialogStr(27 + t, "\p");
+	for (t = 0; t < 40; t++) {
+		if (characterl.condition[t]) {
+			GetIndString(tempstr, 133, t + 1);
+			DialogStr(27 + conditionindex++, tempstr);
+			if (conditionindex == 5)
+				return;
+		}
+	}
+}

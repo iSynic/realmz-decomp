@@ -1,0 +1,60 @@
+/* Realmz 1.2.2 -- checkforsecret.c */
+
+/****************************** checkforsecret (CODE 3 + 0x11A2, 600B) ***********************/
+/* Search the 3x3 area around the party for hidden secrets (overland) or secret doors (dungeon). */
+short checkforsecret(force)
+char force;
+{
+	short t, tt, chancesecret = 0;
+	short secretcheck = 3840;
+
+	reply = 0;
+	if (!indung) {
+		fieldx = partyx + lookx - 1;
+		fieldy = partyy + looky - 1;
+	} else {
+		fieldy = floorx - 1;
+		fieldx = floory - 1;
+	}
+
+	for (t = 0; t <= charnum; t++) {
+		if (c[t].spec[3] > chancesecret) chancesecret = c[t].spec[3];
+	}
+	if (partycondition[2]) chancesecret = 100;
+	if (partycondition[5] || force) {
+		chancesecret = 100;
+		timeclick(4, true);
+	}
+
+	for (tt = fieldy; tt < fieldy + 3; tt++) {
+		for (t = fieldx; t < fieldx + 3; t++) {
+			if (t > -1 && tt > -1 && tt < 90 && t < 90) {
+				reply++;
+				if (!indung) {
+					temp = abs(field[t][tt]);
+					BitClr(&temp, 1L);
+					if (temp > 2999) {
+						if (Rand(100) <= chancesecret) {
+							if (field[t][tt] > 0) field[t][tt] -= 1000;
+							else field[t][tt] += 1000;
+							centerpict();
+							GetIndString(tempstr, 138, reply);
+							flashmessage(tempstr, 30, 375, 5000);
+							if (t == fieldx + 1 && tt == fieldy + 1) return 1;
+						}
+					}
+				} else {
+					if (BitAnd(field[t][tt], secretcheck) && !BitTst(&field[t][tt], 9L)) {
+						if (Rand(100) <= chancesecret) {
+							BitSet(&field[t][tt], 9L);
+							GetIndString(tempstr, 139, reply);
+							flashmessage(tempstr, 30, 375, 5000);
+							return 1;
+						}
+					}
+				}
+			}
+		}
+	}
+	return 0;
+}

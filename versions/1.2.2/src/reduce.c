@@ -1,0 +1,90 @@
+/* Realmz 1.2.2 -- reduce.c */
+
+/****************************** reduce (CODE 8 + 0x1F3E, 790B) *******************************/
+/* Decrement party/character timed conditions and apply regeneration, disease, poison, drain. */
+void reduce(void)
+{
+	short i, j;
+	Boolean tag = 0;
+	Rect flamerect;
+
+	if (partycondition[0] == 1) tag = 1;
+	SetRect(&flamerect, 367, 330, 399, 362);
+	for (i = 1; i < 10; i++) {
+		if (partycondition[i] == 1 && i != 5) {
+			SetPort(mainwin);
+			EraseRect(&flamerect);
+		}
+		if (i == 5) OffsetRect(&flamerect, -156, 40);
+		OffsetRect(&flamerect, 39, 0);
+	}
+	for (i = 0; i < 10; i++) {
+		if (partycondition[i] > 0) partycondition[i]--;
+	}
+	if (partycondition[0]) partycondition[0]--;
+	if (!incombat) {
+		if (partycondition[0] / 30 != (partycondition[0] + 1) / 30) {
+			loaddark(partycondition[0] / 30 + 1);
+			centerpict(0);
+		} else if (tag) {
+			loaddark(0);
+			centerpict(0);
+			updatetorch();
+		}
+	}
+	for (i = 0; i <= charnum; i++) {
+		if (c[i].condition[10] && c[i].stamina > -10 && c[i].stamina < c[i].staminamax && !c[i].condition[25]) {
+			damage = abs(c[i].condition[10]);
+			heal(i, damage, 0);
+			regenerate = 1;
+			if (damage && incombat) showresults2(i, 0);
+			else updatecharshort(i, 0);
+			regenerate = 0;
+		}
+		if (c[i].condition[28] && c[i].stamina > 0 && c[i].condition[25] > -1) {
+			damage = abs(c[i].condition[28]);
+			c[i].stamina -= damage;
+			spellinfo[20] = 7;
+			if (c[i].stamina < 1) {
+				killbody(i);
+				flashmessage("\pDisease takes it's toll!", 30, 100, 100, 10122);
+			} else if (incombat) {
+				showresults2(i, 29);
+			} else {
+				updatecharshort(i, 0);
+			}
+		}
+		if (c[i].condition[9] && c[i].stamina > 0 && c[i].condition[25] > -1) {
+			spellinfo[20] = 7;
+			damage = abs(c[i].condition[9]);
+			c[i].stamina -= damage;
+			poisoned = 1;
+			if (c[i].stamina < 1) {
+				killbody(i);
+				flashmessage("\pPoison takes it's toll!", 30, 100, 100, 684);
+			} else if (incombat) {
+				showresults2(i, 0);
+			} else {
+				updatecharshort(i, 0);
+			}
+			poisoned = 0;
+		}
+		if (c[i].condition[34]) {
+			c[i].spellpoints -= c[i].condition[34];
+			if (c[i].spellpoints < 0) c[i].spellpoints = 0;
+			updatecharshort(i, 0);
+		}
+		if (c[i].condition[33] && c[i].spellpointsmax) {
+			c[i].spellpoints += c[i].condition[33];
+			if (c[i].spellpoints > c[i].spellpointsmax) c[i].spellpoints = c[i].spellpointsmax;
+			updatecharshort(i, 0);
+		}
+		if (c[i].condition[29] == 1) {
+			killparty--;
+			c[i].traiter = 0;
+		}
+		for (j = 0; j < 40; j++) {
+			if (c[i].condition[j] > 0) c[i].condition[j]--;
+		}
+	}
+}

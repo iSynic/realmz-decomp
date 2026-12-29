@@ -1,0 +1,26 @@
+/* Realmz 2.0.4 -- combaterrors.c */
+
+/****************************** combaterror (CODE 3 + 0x7194, 212B) **************************/
+/* Flash a combat error message in the bottom-right panel and restore the control panel. */
+void combaterror(err)
+char err;
+{
+	SetPort(mainwin);
+	TextSize(18);
+	TextMode(1);
+	MoveTo(420, 440);
+	ForeColor(yellowColor);
+	pict(156, errrect);
+	switch (err) {
+		case 1: DrawString("\pNeed To Select Target"); break;
+		case 2: DrawString("\pOut Of Range"); break;
+		case 3: DrawString("\pTarget Is Blocked"); break;
+		case 4: DrawString("\pNot A Valid Target"); break;
+		case 5: DrawString("\pToo Many Targets"); break;
+	}
+	sound(-143);
+	pict(156 + inspell_s * 18, errrect);
+	if (inspell_s) updatespell(1);
+	else helper_4a2();
+	upbutton();
+}
