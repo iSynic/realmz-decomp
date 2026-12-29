@@ -3,6 +3,7 @@ Ref/
 
 # Generated extraction, build, and Ghidra scratch artifacts
 extracted/
+extracted_*/
 build/
 .ghidra_projects/
 *.gpr

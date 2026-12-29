@@ -95,10 +95,10 @@ class TestRealmz122Pipeline(unittest.TestCase):
         self.assertEqual(res_bad["diff_clusters"], 1)
 
     def test_compiler_fingerprint_and_function_map_exist(self) -> None:
-        fp = json.loads(Path("docs/compiler_fingerprint.json").read_text(encoding="utf-8"))
+        fp = json.loads(Path("versions/1.2.2/docs/compiler_fingerprint.json").read_text(encoding="utf-8"))
         self.assertIn("68020", fp["inferred_flags"]["cpu_target"])
         self.assertTrue(fp["inferred_flags"]["far_data"])
-        fmap = json.loads(Path("docs/function_map.json").read_text(encoding="utf-8"))
+        fmap = json.loads(Path("versions/1.2.2/docs/function_map.json").read_text(encoding="utf-8"))
         self.assertEqual(len(fmap["segments"]), 14)
 
     def test_ghidra_mac68k_smoke_output(self) -> None:
@@ -113,9 +113,9 @@ class TestRealmz122Pipeline(unittest.TestCase):
             self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
         out_rsrc = Path("build/canary_out.rsrc")
         result = build_thinkc5.build_application(
-            Path("src/canary_match.c"),
+            Path("versions/1.2.2/src/canary_match.c"),
             out_rsrc,
-            globals_src=Path("src/canary_globals.c"),
+            globals_src=Path("versions/1.2.2/src/canary_globals.c"),
         )
         res = result["parsed"]
         c1 = res[(b"CODE", 1)]["data"]
@@ -199,14 +199,14 @@ class TestRealmz122Pipeline(unittest.TestCase):
             self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
         import match_segment
 
-        specs = json.loads(Path("src/code06_spec.json").read_text(encoding="utf-8"))
+        specs = json.loads(Path("versions/1.2.2/src/code06_spec.json").read_text(encoding="utf-8"))
         _, reports = match_segment.match_segment_spec(
             6,
-            Path("src/code06_segment.c"),
-            Path("src/code06_stubs.c"),
+            Path("versions/1.2.2/src/code06_segment.c"),
+            Path("versions/1.2.2/src/code06_stubs.c"),
             specs,
             Path("build/code06_out.rsrc"),
-            src2_path=Path("src/code06_part2.c"),
+            src2_path=Path("versions/1.2.2/src/code06_part2.c"),
             show_diffs=False,
         )
         self.assertEqual(len(reports), 14)
@@ -233,11 +233,11 @@ class TestRealmz122Pipeline(unittest.TestCase):
             self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
         import match_segment
 
-        specs = json.loads(Path("src/code11_spec.json").read_text(encoding="utf-8"))
+        specs = json.loads(Path("versions/1.2.2/src/code11_spec.json").read_text(encoding="utf-8"))
         _, reports = match_segment.match_segment_spec(
             11,
-            Path("src/code11_segment.c"),
-            Path("src/code11_stubs.c"),
+            Path("versions/1.2.2/src/code11_segment.c"),
+            Path("versions/1.2.2/src/code11_stubs.c"),
             specs,
             Path("build/code11_out.rsrc"),
             show_diffs=False,
@@ -263,14 +263,14 @@ class TestRealmz122Pipeline(unittest.TestCase):
             self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
         import match_segment
 
-        specs = json.loads(Path("src/code09_spec.json").read_text(encoding="utf-8"))
+        specs = json.loads(Path("versions/1.2.2/src/code09_spec.json").read_text(encoding="utf-8"))
         _, reports = match_segment.match_segment_spec(
             9,
-            Path("src/code09_segment.c"),
-            Path("src/code09_stubs.c"),
+            Path("versions/1.2.2/src/code09_segment.c"),
+            Path("versions/1.2.2/src/code09_stubs.c"),
             specs,
             Path("build/code09_out.rsrc"),
-            src2_path=Path("src/code09_part2.c"),
+            src2_path=Path("versions/1.2.2/src/code09_part2.c"),
             show_diffs=False,
         )
         self.assertEqual(len(reports), 25)
@@ -288,7 +288,7 @@ class TestRealmz122Pipeline(unittest.TestCase):
         self.assertGreaterEqual(by_name["shareware"]["match_percent"], 95.0)
 
     def test_all_c_sources_thinkc5_limits(self) -> None:
-        c_files = sorted(Path("src").glob("*.c"))
+        c_files = sorted(Path("versions/1.2.2/src").glob("*.c"))
         self.assertGreaterEqual(len(c_files), 30)
         for p in c_files:
             sz = p.stat().st_size
@@ -305,11 +305,11 @@ class TestRealmz122Pipeline(unittest.TestCase):
             self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
         import match_segment
 
-        specs_a = json.loads(Path("src/code02_a_spec.json").read_text(encoding="utf-8"))
+        specs_a = json.loads(Path("versions/1.2.2/src/code02_a_spec.json").read_text(encoding="utf-8"))
         _, rep_a = match_segment.match_segment_spec(
             2,
-            Path("src/code02_a_segment.c"),
-            Path("src/code02_a_stubs.c"),
+            Path("versions/1.2.2/src/code02_a_segment.c"),
+            Path("versions/1.2.2/src/code02_a_stubs.c"),
             specs_a,
             Path("build/code02_a_out.rsrc"),
             show_diffs=False,
@@ -321,14 +321,14 @@ class TestRealmz122Pipeline(unittest.TestCase):
         self.assertEqual(by_a["attack2"]["reb_len"], by_a["attack2"]["orig_len"])
         self.assertGreaterEqual(by_a["attack2"]["match_percent"], 99.0)
 
-        specs_b = json.loads(Path("src/code02_b_spec.json").read_text(encoding="utf-8"))
+        specs_b = json.loads(Path("versions/1.2.2/src/code02_b_spec.json").read_text(encoding="utf-8"))
         _, rep_b = match_segment.match_segment_spec(
             2,
-            Path("src/code02_b_segment.c"),
-            Path("src/code02_b_stubs.c"),
+            Path("versions/1.2.2/src/code02_b_segment.c"),
+            Path("versions/1.2.2/src/code02_b_stubs.c"),
             specs_b,
             Path("build/code02_b_out.rsrc"),
-            src2_path=Path("src/code02_b_part2.c"),
+            src2_path=Path("versions/1.2.2/src/code02_b_part2.c"),
             show_diffs=False,
         )
         self.assertEqual(len(rep_b), 8)
@@ -343,11 +343,11 @@ class TestRealmz122Pipeline(unittest.TestCase):
             self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
         import match_segment
 
-        specs_a = json.loads(Path("src/code04_a_spec.json").read_text(encoding="utf-8"))
+        specs_a = json.loads(Path("versions/1.2.2/src/code04_a_spec.json").read_text(encoding="utf-8"))
         _, rep_a = match_segment.match_segment_spec(
             4,
-            Path("src/code04_a_segment.c"),
-            Path("src/code04_a_stubs.c"),
+            Path("versions/1.2.2/src/code04_a_segment.c"),
+            Path("versions/1.2.2/src/code04_a_stubs.c"),
             specs_a,
             Path("build/code04_a_out.rsrc"),
             show_diffs=False,
@@ -355,11 +355,11 @@ class TestRealmz122Pipeline(unittest.TestCase):
         self.assertEqual(len(rep_a), 1)
         self.assertEqual(rep_a[0]["name"], "combatchoice")
 
-        specs_b = json.loads(Path("src/code04_b_spec.json").read_text(encoding="utf-8"))
+        specs_b = json.loads(Path("versions/1.2.2/src/code04_b_spec.json").read_text(encoding="utf-8"))
         _, rep_b = match_segment.match_segment_spec(
             4,
-            Path("src/code04_b_segment.c"),
-            Path("src/code04_b_stubs.c"),
+            Path("versions/1.2.2/src/code04_b_segment.c"),
+            Path("versions/1.2.2/src/code04_b_stubs.c"),
             specs_b,
             Path("build/code04_b_out.rsrc"),
             show_diffs=False,
@@ -377,14 +377,14 @@ class TestRealmz122Pipeline(unittest.TestCase):
             self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
         import match_segment
 
-        specs_a = json.loads(Path("src/code05_a_spec.json").read_text(encoding="utf-8"))
+        specs_a = json.loads(Path("versions/1.2.2/src/code05_a_spec.json").read_text(encoding="utf-8"))
         _, rep_a = match_segment.match_segment_spec(
             5,
-            Path("src/code05_a_segment.c"),
-            Path("src/code05_a_stubs.c"),
+            Path("versions/1.2.2/src/code05_a_segment.c"),
+            Path("versions/1.2.2/src/code05_a_stubs.c"),
             specs_a,
             Path("build/code05_a_out.rsrc"),
-            src2_path=Path("src/code05_a_part2.c"),
+            src2_path=Path("versions/1.2.2/src/code05_a_part2.c"),
             show_diffs=False,
         )
         self.assertEqual(len(rep_a), 18)
@@ -395,11 +395,11 @@ class TestRealmz122Pipeline(unittest.TestCase):
         ):
             self.assertTrue(by_a[nm]["exact_match"], f"CODE 5a {nm} regressed: {by_a[nm]['match_percent']}%")
 
-        specs_b = json.loads(Path("src/code05_b_spec.json").read_text(encoding="utf-8"))
+        specs_b = json.loads(Path("versions/1.2.2/src/code05_b_spec.json").read_text(encoding="utf-8"))
         _, rep_b = match_segment.match_segment_spec(
             5,
-            Path("src/code05_b_segment.c"),
-            Path("src/code05_b_stubs.c"),
+            Path("versions/1.2.2/src/code05_b_segment.c"),
+            Path("versions/1.2.2/src/code05_b_stubs.c"),
             specs_b,
             Path("build/code05_b_out.rsrc"),
             show_diffs=False,
@@ -409,11 +409,11 @@ class TestRealmz122Pipeline(unittest.TestCase):
         for nm in ("heal", "iconselect", "inwindow"):
             self.assertTrue(by_b[nm]["exact_match"], f"CODE 5b {nm} regressed: {by_b[nm]['match_percent']}%")
 
-        specs_c = json.loads(Path("src/code05_c_spec.json").read_text(encoding="utf-8"))
+        specs_c = json.loads(Path("versions/1.2.2/src/code05_c_spec.json").read_text(encoding="utf-8"))
         _, rep_c = match_segment.match_segment_spec(
             5,
-            Path("src/code05_c_segment.c"),
-            Path("src/code05_c_stubs.c"),
+            Path("versions/1.2.2/src/code05_c_segment.c"),
+            Path("versions/1.2.2/src/code05_c_stubs.c"),
             specs_c,
             Path("build/code05_c_out.rsrc"),
             show_diffs=False,
@@ -428,14 +428,14 @@ class TestRealmz122Pipeline(unittest.TestCase):
             self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
         import match_segment
 
-        specs_a = json.loads(Path("src/code07_a_spec.json").read_text(encoding="utf-8"))
+        specs_a = json.loads(Path("versions/1.2.2/src/code07_a_spec.json").read_text(encoding="utf-8"))
         _, rep_a = match_segment.match_segment_spec(
             7,
-            Path("src/code07_a_segment.c"),
-            Path("src/code07_a_stubs.c"),
+            Path("versions/1.2.2/src/code07_a_segment.c"),
+            Path("versions/1.2.2/src/code07_a_stubs.c"),
             specs_a,
             Path("build/code07_a_out.rsrc"),
-            src2_path=Path("src/code07_a_part2.c"),
+            src2_path=Path("versions/1.2.2/src/code07_a_part2.c"),
             show_diffs=False,
         )
         self.assertEqual(len(rep_a), 21)
@@ -449,14 +449,14 @@ class TestRealmz122Pipeline(unittest.TestCase):
         for nm in ("number", "picklock", "moveparty", "movemonster"):
             self.assertEqual(by_a[nm]["reb_len"], by_a[nm]["orig_len"])
 
-        specs_b = json.loads(Path("src/code07_b_spec.json").read_text(encoding="utf-8"))
+        specs_b = json.loads(Path("versions/1.2.2/src/code07_b_spec.json").read_text(encoding="utf-8"))
         _, rep_b = match_segment.match_segment_spec(
             7,
-            Path("src/code07_b_segment.c"),
-            Path("src/code07_b_stubs.c"),
+            Path("versions/1.2.2/src/code07_b_segment.c"),
+            Path("versions/1.2.2/src/code07_b_stubs.c"),
             specs_b,
             Path("build/code07_b_out.rsrc"),
-            src2_path=Path("src/code07_b_part2.c"),
+            src2_path=Path("versions/1.2.2/src/code07_b_part2.c"),
             show_diffs=False,
         )
         self.assertEqual(len(rep_b), 4)
@@ -468,14 +468,14 @@ class TestRealmz122Pipeline(unittest.TestCase):
             self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
         import match_segment
 
-        specs_a = json.loads(Path("src/code10_a_spec.json").read_text(encoding="utf-8"))
+        specs_a = json.loads(Path("versions/1.2.2/src/code10_a_spec.json").read_text(encoding="utf-8"))
         _, rep_a = match_segment.match_segment_spec(
             10,
-            Path("src/code10_a_segment.c"),
-            Path("src/code10_a_stubs.c"),
+            Path("versions/1.2.2/src/code10_a_segment.c"),
+            Path("versions/1.2.2/src/code10_a_stubs.c"),
             specs_a,
             Path("build/code10_a_out.rsrc"),
-            src2_path=Path("src/code10_a_part2.c"),
+            src2_path=Path("versions/1.2.2/src/code10_a_part2.c"),
             show_diffs=False,
         )
         self.assertEqual(len(rep_a), 10)
@@ -486,14 +486,14 @@ class TestRealmz122Pipeline(unittest.TestCase):
             self.assertEqual(by_a[nm]["reb_len"], by_a[nm]["orig_len"])
             self.assertGreaterEqual(by_a[nm]["match_percent"], 98.0)
 
-        specs_b = json.loads(Path("src/code10_b_spec.json").read_text(encoding="utf-8"))
+        specs_b = json.loads(Path("versions/1.2.2/src/code10_b_spec.json").read_text(encoding="utf-8"))
         _, rep_b = match_segment.match_segment_spec(
             10,
-            Path("src/code10_b_segment.c"),
-            Path("src/code10_b_stubs.c"),
+            Path("versions/1.2.2/src/code10_b_segment.c"),
+            Path("versions/1.2.2/src/code10_b_stubs.c"),
             specs_b,
             Path("build/code10_b_out.rsrc"),
-            src2_path=Path("src/code10_b_part2.c"),
+            src2_path=Path("versions/1.2.2/src/code10_b_part2.c"),
             show_diffs=False,
         )
         self.assertEqual(len(rep_b), 14)
@@ -508,14 +508,14 @@ class TestRealmz122Pipeline(unittest.TestCase):
             self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
         import match_segment
 
-        specs = json.loads(Path("src/code15_spec.json").read_text(encoding="utf-8"))
+        specs = json.loads(Path("versions/1.2.2/src/code15_spec.json").read_text(encoding="utf-8"))
         _, reports = match_segment.match_segment_spec(
             15,
-            Path("src/code15_segment.c"),
-            Path("src/code15_stubs.c"),
+            Path("versions/1.2.2/src/code15_segment.c"),
+            Path("versions/1.2.2/src/code15_stubs.c"),
             specs,
             Path("build/code15_out.rsrc"),
-            src2_path=Path("src/code15_part2.c"),
+            src2_path=Path("versions/1.2.2/src/code15_part2.c"),
             show_diffs=False,
         )
         self.assertEqual(len(reports), 31)
@@ -535,14 +535,14 @@ class TestRealmz122Pipeline(unittest.TestCase):
             self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
         import match_segment
 
-        specs = json.loads(Path("src/code03_spec.json").read_text(encoding="utf-8"))
+        specs = json.loads(Path("versions/1.2.2/src/code03_spec.json").read_text(encoding="utf-8"))
         _, reports = match_segment.match_segment_spec(
             3,
-            Path("src/code03_segment.c"),
-            Path("src/code03_stubs.c"),
+            Path("versions/1.2.2/src/code03_segment.c"),
+            Path("versions/1.2.2/src/code03_stubs.c"),
             specs,
             Path("build/code03_out.rsrc"),
-            src2_path=Path("src/code03_part2.c"),
+            src2_path=Path("versions/1.2.2/src/code03_part2.c"),
             show_diffs=False,
         )
         self.assertEqual(len(reports), 14)
@@ -557,14 +557,14 @@ class TestRealmz122Pipeline(unittest.TestCase):
             self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
         import match_segment
 
-        specs = json.loads(Path("src/code08_spec.json").read_text(encoding="utf-8"))
+        specs = json.loads(Path("versions/1.2.2/src/code08_spec.json").read_text(encoding="utf-8"))
         _, reports = match_segment.match_segment_spec(
             8,
-            Path("src/code08_segment.c"),
-            Path("src/code08_stubs.c"),
+            Path("versions/1.2.2/src/code08_segment.c"),
+            Path("versions/1.2.2/src/code08_stubs.c"),
             specs,
             Path("build/code08_out.rsrc"),
-            src2_path=Path("src/code08_part2.c"),
+            src2_path=Path("versions/1.2.2/src/code08_part2.c"),
             show_diffs=False,
         )
         self.assertEqual(len(reports), 18)

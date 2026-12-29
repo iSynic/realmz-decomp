@@ -82,11 +82,13 @@ def match_segment_spec(
     out_rsrc: Path,
     *,
     src2_path: Path | None = None,
+    extracted_dir: Path = Path("extracted"),
     ignore_crel: bool = True,
     ignore_jt: bool = True,
     show_diffs: bool = True,
     disasm_funcs: set[str] | None = None,
 ) -> tuple[bool, list[dict]]:
+    out_rsrc.parent.mkdir(parents=True, exist_ok=True)
     res_build = build_thinkc5.build_application(
         src_path,
         out_rsrc,
@@ -100,12 +102,12 @@ def match_segment_spec(
     c2 = res[(b"CODE", 2)]["data"]
     crel2 = res.get((b"CREL", 2), {}).get("data", b"")
 
-    orig_c1 = Path("extracted/code/CODE_01.bin").read_bytes()
+    orig_c1 = (extracted_dir / "code" / "CODE_01.bin").read_bytes()
     rep_c1 = segment_diff.diff_segments(orig_c1, c1, skip_header=16)
 
-    orig_seg = Path(f"extracted/code/CODE_{seg_id:02d}.bin").read_bytes()
+    orig_seg = (extracted_dir / "code" / f"CODE_{seg_id:02d}.bin").read_bytes()
     full_crel = (
-        segment_diff.load_crel_mask(Path(f"extracted/data/CREL_{seg_id:02d}.bin"), len(orig_seg))
+        segment_diff.load_crel_mask(extracted_dir / "data" / f"CREL_{seg_id:02d}.bin", len(orig_seg))
         if ignore_crel
         else set()
     )
@@ -174,6 +176,7 @@ def main() -> int:
     parser.add_argument("--stubs", type=Path, required=True)
     parser.add_argument("--spec", type=Path, required=True, help="JSON list of {name, orig_off, orig_len} in source order")
     parser.add_argument("--out", type=Path, default=Path("build/seg_match_out.rsrc"))
+    parser.add_argument("--extracted-dir", type=Path, default=Path("extracted"), help="Extracted segments directory (default: extracted)")
     parser.add_argument("--disasm", action="append", default=[], help="Function name to disassemble rebuilt bytes")
     args = parser.parse_args()
 
@@ -185,6 +188,7 @@ def main() -> int:
         specs,
         args.out,
         src2_path=args.src2,
+        extracted_dir=args.extracted_dir,
         disasm_funcs=set(args.disasm) if args.disasm else None,
     )
     return 0 if ok else 1
