@@ -1,0 +1,7 @@
+[
+  {"name": "updatebootymoney", "orig_off": "0x372A", "orig_len": 254},
+  {"name": "booty", "orig_off": "0x3828", "orig_len": 12952},
+  {"name": "checkpirate", "orig_off": "0x6AC0", "orig_len": 616},
+  {"name": "checkpiratename", "orig_off": "0x6D28", "orig_len": 1228},
+  {"name": "registergame", "orig_off": "0x71F4", "orig_len": 1306}
+]

@@ -1,0 +1,5 @@
+[
+  {"name": "castspell", "orig_off": "0x0004", "orig_len": 6976},
+  {"name": "showspelllist", "orig_off": "0x1b44", "orig_len": 324},
+  {"name": "drawquickslot", "orig_off": "0x1c88", "orig_len": 120}
+]

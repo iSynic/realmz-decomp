@@ -1,28 +1,50 @@
 # Realmz Decompilation (`realmz-decomp`)
 
-A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeline for Classic 68020 Macintosh **Realmz** by Tim Phillips / Fantasoft, supporting both **Realmz 1.2.2** and **Realmz 2.0.4** under `versions/`:
+A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeline for Classic 68020 Macintosh **Realmz** by Tim Phillips / Fantasoft, covering **3 complete versions** (**845 / 845 functions total**) under `versions/`:
 
-- **`versions/1.2.2/`** — **Realmz 1.2.2** (1994): all **227 / 227 (100.0%)** game functions across all 11 game `CODE` segments (`CODE 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15`) are decompiled, renamed in Ghidra, compiled cleanly with headless **THINK C 5.0.1** inside [Systemless](https://github.com/benletchford/systemless), and regression-tested.
+- **`versions/1.2.2/`** — **Realmz 1.2.2** (1994): all **227 / 227 (100.0%)** game functions across all 11 game `CODE` segments (`CODE 2..11, 15`) are decompiled, renamed in Ghidra, compiled cleanly with headless **THINK C 5.0.1** inside [Systemless](https://github.com/benletchford/systemless), and regression-tested.
 - **`versions/2.0.4/`** — **Realmz 2.0.4**: all **241 / 241 (100.0%)** game functions across all 12 game `CODE` segments (`CODE 2..12, 17`, including the new `CODE 17` offscreen `GWorld` 3D dungeon renderer) are decompiled, compiled cleanly with headless **THINK C 5.0.1**, and regression-tested.
+- **`versions/3.3/`** — **Realmz 3.3**: all **377 / 377 (100.0%)** game functions across all 14 game `CODE` segments (`CODE 2..12, 14, 15, 16`, including the PlayerPRO / MADLibrary MOD music engine in `CODE 16`, expanded 3D `GWorld` + preferences/orderform in `CODE 14`, `scrolltext` + 16.7 KB `newland` in `CODE 7`, and fog-of-war land maps) are decompiled, compiled cleanly with headless **THINK C 5.0.1**, and regression-tested.
 
 ---
 
-## Multi-Version Match Summary
+## Multi-Version Match Summary (**845 / 845 Functions**)
 
-| Metric | Realmz 1.2.2 (`versions/1.2.2/`) | Realmz 2.0.4 (`versions/2.0.4/`) |
-|---|---|---|
-| **Total Game Functions Decompiled** | **227 / 227 (100.0%)** across 11 `CODE` segments | **241 / 241 (100.0%)** across 12 `CODE` segments |
-| **Original Game Code Size** | **208,256 B** | **258,888 B** |
-| **Exact 100.00% Non-CREL/JT Byte Parity** | **131 / 227** functions (**57.7%**) + `CODE 1` | **148 / 241** functions (**61.4%**) + `CODE 1` |
-| **100% Instruction Parity (incl. PC-rel / SANE)** | **158 / 227** (**69.6%**) | **167 / 241** (**69.3%**) |
-| **Semantically Exact Compiling Matches (Opt Delta)** | **69 / 227** (**0 pending**) | **74 / 241** (**0 pending**) |
-| **Runtime Libraries Identified** | `CODE 1` (`__Startup__`), `CODE 13` (`MacTraps`), `CODE 16` (`ANSI`) | `CODE 1` (`__Startup__`), `CODE 13` (`ANSI`), `CODE 14` (`MacTraps`) |
-| **`belowA5` Globals Block** | 72,292 B (162 verified globals) | 179,248 B (in-memory item cache, 210B monsters, 3D tables) |
-| **Automated Regression Suite** | `tools/test_pipeline.py` (22 tests) | `tools/test_v204.py` (14 tests, all 12 segments + C89/32KB checks) |
+| Metric | Realmz 1.2.2 (`versions/1.2.2/`) | Realmz 2.0.4 (`versions/2.0.4/`) | Realmz 3.3 (`versions/3.3/`) |
+|---|---|---|---|
+| **Total Game Functions Decompiled** | **227 / 227 (100.0%)** (11 `CODE` segs) | **241 / 241 (100.0%)** (12 `CODE` segs) | **377 / 377 (100.0%)** (14 `CODE` segs) |
+| **Original Game Code Size** | **208,256 B** | **258,888 B** | **334,912 B** |
+| **Exact 100.00% Non-CREL/JT Byte Parity** | **131 / 227** (**57.7%**) + `CODE 1` | **148 / 241** (**61.4%**) + `CODE 1` | **139 / 377** (**36.9%**) |
+| **100% Instruction Parity (incl. PC-rel / SANE)** | **158 / 227** (**69.6%**) | **167 / 241** (**69.3%**) | **181 / 377** (**48.0%**) |
+| **Semantically Exact Compiling Matches** | **69 / 227** (**0 pending**) | **74 / 241** (**0 pending**) | **196 / 377** (**0 pending**) |
+| **Runtime Libraries Identified** | `CODE 1` (1,214 B), `CODE 13` (`MacTraps`), `CODE 16` (`ANSI`) | `CODE 1` (1,214 B), `CODE 13` (`ANSI`), `CODE 14` (`MacTraps`) | `CODE 1` (1,234 B, THINK C 6/7), `CODE 13` (`ANSI`, 26,872 B) |
+| **`belowA5` Globals Block** | 72,292 B (162 verified globals) | 179,248 B (item cache, 210B monsters, 3D tables) | 234,658 B (fog-of-war `seen`, 60 spellfields, PlayerPRO state) |
+| **Automated Regression Suite** | `tools/test_pipeline.py` (22 tests) | `tools/test_v204.py` (14 tests) | `tools/test_v33.py` (all 14 segments + C89/32KB checks) |
 
 ---
 
-## Realmz 2.0.4 Per-Segment Breakdown
+## Realmz 3.3 Per-Segment Breakdown (**377 / 377**)
+
+| Segment | Size (B) | Functions | Exact 100% | PC-rel Exact | Semantic / Opt-Delta | Source Files |
+|---|---:|---:|---:|---:|---:|---|
+| **CODE 1** (`__Startup__`) | 1,234 | Runtime | THINK C 6/7 | — | — | 1,234 B vs THINK C 5.0.1 1,214 B |
+| **CODE 13** (`ANSI`) | 26,872 | Runtime | Library exact | — | — | THINK C 6/7 ANSI library (0 CRELs) |
+| **CODE 2** (`actionpicker`, `attack*`, `booty`, `checkpirate*`, `registergame`) | 30,478 | **10 / 10** | 4 | 0 | 6 | `versions/3.3/src/code02_{a,b}_*` |
+| **CODE 3** (`castspell`, `center*`, `check*`, `shopchoice`, `chooseclass`) | 24,868 | **19 / 19** | 5 | 1 | 13 | `versions/3.3/src/code03_{a1,a2,b,c}_*` |
+| **CODE 4** (`combat`, `combatinfo`, `combatchoice`, `Display`, `drawbody`) | 30,492 | **9 / 9** | 5 | 1 | 3 | `versions/3.3/src/code04_{a,b,c}_*` |
+| **CODE 5** (`combatmap`, `fileprep`, `getchoice`, `getup`, `HandleMenuChoice`) | 29,384 | **23 / 23** | 16 | 1 | 6 | `versions/3.3/src/code05_{a,b,c,d}_*` |
+| **CODE 6** (`items`, `killbody`, `levelup`, `loadsavedgame`, `makescroll`, `showmap`) | 24,384 | **15 / 15** | 10 | 0 | 5 | `versions/3.3/src/code06_{a,b}_*` |
+| **CODE 7** (`modify`, `itemcost`, `moveicon`, `moveparty`, `scrolltext`, `newland`) | 24,286 | **7 / 7** | 6 | 0 | 1 | `versions/3.3/src/code07_{a,b}_*` |
+| **CODE 8** (`movemonster`, `newcharacter`, `partyselect`, `pick*`, `resolvespell`) | 27,252 | **25 / 25** | 15 | 3 | 7 | `versions/3.3/src/code08_{a,b,c}_*` |
+| **CODE 9** (`savegame`, `saveland`, `shoploop`, `initscenario`, `shareware`, `iteminfo`) | 16,624 | **28 / 28** | 13 | 1 | 14 | `versions/3.3/src/code09_{segment,part2}.c` |
+| **CODE 10** (`showresults`, `ShowStats`, `Spellselect`, `swap`, `temple`, `threed`) | 30,266 | **25 / 25** | 11 | 4 | 10 | `versions/3.3/src/code10_{a,b}_*` |
+| **CODE 11** (`MenuInit`, `movecalc`, `scrollitems`, `viewcharacter`, `wear`, HUD) | 22,728 | **53 / 53** | 25 | 17 | 11 | `versions/3.3/src/code11_{a,b,c}_*` |
+| **CODE 12** (`ToolBoxInit`, `realmz_main`, `MainLoop`, `sound`, `selectmusic`, `music`) | 11,548 | **18 / 18** | 6 | 4 | 8 | `versions/3.3/src/code12_{segment,part2}.c` |
+| **CODE 14** (`beast`, `GWorldInit`, `HideMenuBar`, `Render`, `preferences`, `orderform`) | 18,548 | **19 / 19** | 10 | 1 | 8 | `versions/3.3/src/code14_{a,b}_*` |
+| **CODE 15** (`bodycount`, `updatenpcmenu`, `checkcomputer`, `combatsetup`, `destroymonster`, MacTraps) | 16,906 | **35 / 35** | 4 | 0 | 31 | `versions/3.3/src/code15_{a,b,c}_*` |
+| **CODE 16** (`thiefenc`, `encounter*`, `fade_gamma`, `show_splash`, PlayerPRO / MADLibrary) | 27,148 | **91 / 91** | 9 | 9 | 73 | `versions/3.3/src/code16_{a,b,c,d,e}_*` |
+
+## Realmz 2.0.4 Per-Segment Breakdown (**241 / 241**)
 
 | Segment | Size (B) | Functions | Exact 100% | PC-rel / SANE Exact | Opt-Delta / Semantic | Source Files |
 |---|---:|---:|---:|---:|---:|---|
@@ -40,7 +62,7 @@ A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeli
 | **CODE 12** (`ToolBoxInit`, `realmz_main`, `MainLoop`, `HandleEvent`, `sound`) | 10,194 | **26 / 26** | 17 | 2 | 7 | `versions/2.0.4/src/code12_{segment,part2}.c` |
 | **CODE 17** (`GWorldInit`, `Render`, `SetViewVariables`, `UpdateWindow`, `updatecompass`) | 7,286 | **5 / 5** | 4 | 0 | 1 | `versions/2.0.4/src/code17_segment.c` |
 
-## Realmz 1.2.2 Per-Segment Breakdown
+## Realmz 1.2.2 Per-Segment Breakdown (**227 / 227**)
 
 | Segment | Size (B) | Functions | Exact 100% | PC-rel Exact | Opt-Delta / Semantic | Source Files |
 |---|---:|---:|---:|---:|---:|---|
@@ -61,13 +83,18 @@ A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeli
 
 ## Documentation
 
+### Realmz 3.3
+- **[`versions/3.3/docs/diff_33_vs_204.md`](versions/3.3/docs/diff_33_vs_204.md)** — Complete Realmz 3.3 architecture (17 `CODE` resources, 234,658-byte `belowA5` globals, PlayerPRO / MADLibrary MOD music engine, expanded `CODE 14` 3D `GWorld` + preferences/orderform, `scrolltext` + 16.7 KB `newland`) and **1.2.2 → 2.0.4 → 3.3 → 8.x (Classic) → `realmz-main`** evolution.
+- **[`versions/3.3/docs/match_progress.md`](versions/3.3/docs/match_progress.md)** & **[`versions/3.3/docs/match_progress.json`](versions/3.3/docs/match_progress.json)** — Full 377/377 per-segment and per-function byte-matching ledger.
+- **[`versions/3.3/docs/function_map.md`](versions/3.3/docs/function_map.md)** & **[`versions/3.3/docs/match_204_hints.json`](versions/3.3/docs/match_204_hints.json)** — Clean verified 377/377 function map and 2.0.4-to-3.3 similarity hints.
+
 ### Realmz 2.0.4
 - **[`versions/2.0.4/docs/diff_204_vs_122_modern.md`](versions/2.0.4/docs/diff_204_vs_122_modern.md)** — Complete Realmz 2.0.4 architecture (16 `CODE` resources, 179,248-byte `belowA5` globals, `CODE 17` 3D `GWorld` renderer) and **1.2.2 → 2.0.4 → 8.x (Classic)** structural & gameplay comparison.
 - **[`versions/2.0.4/docs/match_progress.md`](versions/2.0.4/docs/match_progress.md)** & **[`versions/2.0.4/docs/match_progress.json`](versions/2.0.4/docs/match_progress.json)** — Full 241/241 per-segment and per-function byte-matching ledger.
 - **[`versions/2.0.4/docs/match_122_hints.json`](versions/2.0.4/docs/match_122_hints.json)** & **[`versions/2.0.4/docs/function_map.md`](versions/2.0.4/docs/function_map.md)** — 1.2.2-to-2.0.4 function similarity map and binary boundaries.
 
 ### Realmz 1.2.2
-- **[`versions/1.2.2/docs/diff_122_vs_modern.md`](versions/1.2.2/docs/diff_122_vs_modern.md)** — Complete Realmz 1.2.2 architecture (`CODE` map, 72,292-byte `belowA5` globals layout, HFS file formats, Toolbox resource IDs) and diff against later versions (2.0.4 / 8.x Classic / `realmz-main`).
+- **[`versions/1.2.2/docs/diff_122_vs_modern.md`](versions/1.2.2/docs/diff_122_vs_modern.md)** — Complete Realmz 1.2.2 architecture (`CODE` map, 72,292-byte `belowA5` globals layout, HFS file formats, Toolbox resource IDs) and diff against later versions (2.0.4 / 3.3 / 8.x Classic / `realmz-main`).
 - **[`versions/1.2.2/docs/match_progress.md`](versions/1.2.2/docs/match_progress.md)** & **[`versions/1.2.2/docs/match_progress.json`](versions/1.2.2/docs/match_progress.json)** — Full 227/227 per-segment and per-function byte-matching ledger.
 - **[`versions/1.2.2/docs/globals_map.json`](versions/1.2.2/docs/globals_map.json)**, **[`versions/1.2.2/docs/function_map.md`](versions/1.2.2/docs/function_map.md)**, & **[`versions/1.2.2/docs/compiler_fingerprint.json`](versions/1.2.2/docs/compiler_fingerprint.json)**.
 
@@ -83,6 +110,9 @@ versions/
   2.0.4/
     src/                      Decompiled 2.0.4 C89 sources (241/241 funcs, < 32 KB per .c file)
     docs/                     2.0.4 architecture & 1.2.2->2.0.4->8.x Classic diff, 241/241 ledger
+  3.3/
+    src/                      Decompiled 3.3 C89 sources (377/377 funcs, < 32 KB per .c file)
+    docs/                     3.3 architecture & 1.2.2->2.0.4->3.3->8.x diff, 377/377 ledger
 tools/
   build_thinkc5.py            Headless THINK C 5.0.1 multi-segment build driver via Systemless
   match_segment.py            Per-function non-CREL/JT byte matcher (handles switch JTs & SANE pools)
@@ -93,6 +123,7 @@ tools/
   ghidra_mcp.py               Warm Ghidra 12.2 bridge for decompilation, xrefs, and symbol syncing
   test_pipeline.py            22-test Realmz 1.2.2 automated regression suite
   test_v204.py                Realmz 2.0.4 automated regression suite (all 12 game segments)
+  test_v33.py                 Realmz 3.3 automated regression suite (all 14 game segments)
 ```
 
 ---
@@ -101,18 +132,18 @@ tools/
 
 > **Note:** No copyrighted game binaries, data files, or THINK C binaries are included in this repository (`Ref/`, `extracted/`, `extracted_*/`, and `build/` are gitignored).
 
-To run the full verification pipeline locally, place the Realmz 1.2.2 / 2.0.4 resource forks, THINK C 5.0.1 (`Ref/THINKC/`), and the Systemless CLI oracle in their configured paths, unpack the reference segments, and run:
+To run the full verification pipeline locally, place the Realmz 1.2.2 / 2.0.4 / 3.3 resource forks, THINK C 5.0.1 (`Ref/THINKC/`), and the Systemless CLI oracle in their configured paths, unpack the reference segments, and run:
 
 ```powershell
 python tools/thinkc_unpack.py
 python -m unittest discover -s tools -p "test_*.py" -v
 ```
 
-To compile and diff a single 2.0.4 segment (for example, `CODE 9`):
+To compile and diff a single 3.3 segment (for example, `CODE 9`):
 
 ```powershell
-python tools/match_segment.py --extracted-dir extracted_204 --seg 9 `
-  --src versions/2.0.4/src/code09_segment.c --src2 versions/2.0.4/src/code09_part2.c `
-  --stubs versions/2.0.4/src/code09_stubs.c --spec versions/2.0.4/src/code09_spec.json `
-  --out build/v204/code09_out.rsrc
+python tools/match_segment.py --extracted-dir extracted_33 --seg 9 `
+  --src versions/3.3/src/code09_segment.c --src2 versions/3.3/src/code09_part2.c `
+  --stubs versions/3.3/src/code09_stubs.c --spec versions/3.3/src/code09_spec.json `
+  --out build/v33/code09_out.rsrc
 ```

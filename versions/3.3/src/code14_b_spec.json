@@ -1,0 +1,12 @@
+[
+  {"name": "Copy_Part_Of_String", "orig_off": "0x28D8", "orig_len": 60},
+  {"name": "printstat", "orig_off": "0x2914", "orig_len": 176},
+  {"name": "orderform", "orig_off": "0x29C4", "orig_len": 2712},
+  {"name": "getappname", "orig_off": "0x345C", "orig_len": 34},
+  {"name": "savepref", "orig_off": "0x347E", "orig_len": 608},
+  {"name": "getpref", "orig_off": "0x36DE", "orig_len": 638},
+  {"name": "checkserial", "orig_off": "0x395C", "orig_len": 274},
+  {"name": "createpref", "orig_off": "0x3A6E", "orig_len": 194},
+  {"name": "openpref", "orig_off": "0x3B30", "orig_len": 448},
+  {"name": "preferences", "orig_off": "0x3CF0", "orig_len": 2948}
+]

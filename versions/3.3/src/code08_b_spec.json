@@ -1,0 +1,17 @@
+[
+  {"name": "number", "orig_off": "0x16ee", "orig_len": 86},
+  {"name": "partyloss", "orig_off": "0x2dd8", "orig_len": 600},
+  {"name": "placemonster", "orig_off": "0x3030", "orig_len": 302},
+  {"name": "ploticon", "orig_off": "0x315e", "orig_len": 86},
+  {"name": "ploticon3", "orig_off": "0x31b4", "orig_len": 56},
+  {"name": "plotitem", "orig_off": "0x31ec", "orig_len": 476},
+  {"name": "plotportrait", "orig_off": "0x33c8", "orig_len": 326},
+  {"name": "updateport", "orig_off": "0x350e", "orig_len": 296},
+  {"name": "addcharlist", "orig_off": "0x3636", "orig_len": 206},
+  {"name": "deletechar", "orig_off": "0x3704", "orig_len": 304},
+  {"name": "poolmoney", "orig_off": "0x3834", "orig_len": 222},
+  {"name": "pickportrait", "orig_off": "0x3912", "orig_len": 1656},
+  {"name": "picklock", "orig_off": "0x3f8a", "orig_len": 846},
+  {"name": "yesno", "orig_off": "0x42d8", "orig_len": 488},
+  {"name": "choice2", "orig_off": "0x44c0", "orig_len": 624}
+]

@@ -1,0 +1,5 @@
+[
+  {"name": "combatmap", "orig_off": "0x0004", "orig_len": 3514},
+  {"name": "combatupdate", "orig_off": "0x0DBE", "orig_len": 290},
+  {"name": "combatupdate2", "orig_off": "0x0EE0", "orig_len": 2276}
+]

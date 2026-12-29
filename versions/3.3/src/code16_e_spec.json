@@ -1,0 +1,19 @@
+[
+  {"name": "CreateSndChannel", "orig_off": "0x57b2", "orig_len": 38},
+  {"name": "CloseSndChannel", "orig_off": "0x57d8", "orig_len": 58},
+  {"name": "OpenSndChannel", "orig_off": "0x5812", "orig_len": 54},
+  {"name": "GetSoundHeaderLen", "orig_off": "0x5848", "orig_len": 34},
+  {"name": "StartDoubleBuffer", "orig_off": "0x586a", "orig_len": 266},
+  {"name": "StopDoubleBuffer", "orig_off": "0x5974", "orig_len": 60},
+  {"name": "RestartDoubleBuffer", "orig_off": "0x59b0", "orig_len": 54},
+  {"name": "NoteTickUpdate", "orig_off": "0x59e6", "orig_len": 336},
+  {"name": "Interpolate8Mono", "orig_off": "0x5b36", "orig_len": 54},
+  {"name": "Interpolate8Stereo", "orig_off": "0x5b6c", "orig_len": 54},
+  {"name": "Interpolate16Stereo", "orig_off": "0x5ba2", "orig_len": 48},
+  {"name": "MyDoubleBackProc", "orig_off": "0x5bd2", "orig_len": 1230},
+  {"name": "FindNoteFromPeriod", "orig_off": "0x60a0", "orig_len": 50},
+  {"name": "LoadMODFile", "orig_off": "0x60d2", "orig_len": 106},
+  {"name": "GetMODCommandPtr", "orig_off": "0x613c", "orig_len": 68},
+  {"name": "ConvertMODToMAD", "orig_off": "0x6180", "orig_len": 1260},
+  {"name": "ConvertMADToMOD", "orig_off": "0x666c", "orig_len": 928}
+]
