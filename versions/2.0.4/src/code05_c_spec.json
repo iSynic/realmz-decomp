@@ -1,0 +1,8 @@
+[
+  {"name": "getword", "orig_off": "0x328C", "orig_len": 224},
+  {"name": "Gender", "orig_off": "0x336C", "orig_len": 652},
+  {"name": "HandleMenuChoice", "orig_off": "0x35F8", "orig_len": 5622},
+  {"name": "heal", "orig_off": "0x4BEE", "orig_len": 372},
+  {"name": "iconselect", "orig_off": "0x4D62", "orig_len": 1636},
+  {"name": "inwindow", "orig_off": "0x53C6", "orig_len": 130}
+]

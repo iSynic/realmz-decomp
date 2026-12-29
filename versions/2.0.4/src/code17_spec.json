@@ -1,0 +1,7 @@
+[
+  {"name": "updatecompass", "orig_off": "0x0004", "orig_len": 202},
+  {"name": "UpdateWindow", "orig_off": "0x00ce", "orig_len": 522},
+  {"name": "Render", "orig_off": "0x02d8", "orig_len": 1406},
+  {"name": "SetViewVariables", "orig_off": "0x0856", "orig_len": 3398},
+  {"name": "GWorldInit", "orig_off": "0x159c", "orig_len": 1754}
+]

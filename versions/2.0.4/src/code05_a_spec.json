@@ -1,0 +1,15 @@
+[
+  {"name": "fastplot", "orig_off": "0x0004", "orig_len": 216},
+  {"name": "fileprep", "orig_off": "0x00DC", "orig_len": 1996},
+  {"name": "flashrange", "orig_off": "0x08A8", "orig_len": 224},
+  {"name": "loaddoor", "orig_off": "0x0988", "orig_len": 150},
+  {"name": "loaddoor2", "orig_off": "0x0A1E", "orig_len": 158},
+  {"name": "savedoor2", "orig_off": "0x0ABC", "orig_len": 102},
+  {"name": "flashmessage", "orig_off": "0x0B22", "orig_len": 484},
+  {"name": "getbattleorder", "orig_off": "0x0D06", "orig_len": 752},
+  {"name": "getchoice", "orig_off": "0x0FF6", "orig_len": 992},
+  {"name": "getnumspells", "orig_off": "0x13D6", "orig_len": 744},
+  {"name": "getrange", "orig_off": "0x16BE", "orig_len": 804},
+  {"name": "getscroll", "orig_off": "0x19E2", "orig_len": 2198},
+  {"name": "getselection", "orig_off": "0x2278", "orig_len": 28}
+]

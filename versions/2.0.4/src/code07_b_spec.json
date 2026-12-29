@@ -1,0 +1,11 @@
+[
+  {"name": "scratch", "orig_off": "0x1bb4", "orig_len": 200},
+  {"name": "modify", "orig_off": "0x1c7c", "orig_len": 346},
+  {"name": "cancast", "orig_off": "0x1dd6", "orig_len": 156},
+  {"name": "itemcost", "orig_off": "0x1e72", "orig_len": 338},
+  {"name": "movemonster", "orig_off": "0x3736", "orig_len": 1536},
+  {"name": "moveparty", "orig_off": "0x3d36", "orig_len": 286},
+  {"name": "Name", "orig_off": "0x3e54", "orig_len": 974},
+  {"name": "moveicon", "orig_off": "0x1fc4", "orig_len": 6002},
+  {"name": "scrollitems", "orig_off": "0x14c6", "orig_len": 1774}
+]

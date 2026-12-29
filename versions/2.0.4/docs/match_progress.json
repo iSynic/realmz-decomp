@@ -1,0 +1,2296 @@
+{
+  "runtime_verified": {
+    "CODE_01": {
+      "size": 1214,
+      "library": "THINK C 5.0.x startup loader",
+      "status": "verified_exact"
+    },
+    "CODE_13": {
+      "size": 25206,
+      "library": "THINK C 5.0.x ANSI.rsrc",
+      "status": "library_exact"
+    },
+    "CODE_14": {
+      "size": 370,
+      "library": "THINK C 5.0.x MacTraps.rsrc",
+      "status": "library_exact"
+    }
+  },
+  "segments": [
+    {
+      "segment": 2,
+      "vaddr": "0xA0020000",
+      "size": 27072,
+      "crel_count": 1428,
+      "functions": [
+        {
+          "address": "0xa0020004",
+          "offset": "0x0004",
+          "size": 922,
+          "name": "actionpicker",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code02_a_segment.c + versions/2.0.4/src/code02_a_part2.c",
+          "notes": "1.2.2 high_sim_85 (87.9%): CODE 02 actionpicker (0xa0020004)"
+        },
+        {
+          "address": "0xa002039e",
+          "offset": "0x039E",
+          "size": 2520,
+          "name": "attack",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code02_a_segment.c + versions/2.0.4/src/code02_a_part2.c",
+          "notes": "1.2.2 high_sim_85 (86.0%): CODE 02 attack (0xa002036a)"
+        },
+        {
+          "address": "0xa0020d76",
+          "offset": "0x0D76",
+          "size": 6996,
+          "name": "attack2",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code02_a_segment.c + versions/2.0.4/src/code02_a_part2.c",
+          "notes": "1.2.2 high_sim_85 (91.5%): CODE 02 attack2 (0xa0020c92)"
+        },
+        {
+          "address": "0xa00228ca",
+          "offset": "0x28CA",
+          "size": 2036,
+          "name": "beast",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code02_a_segment.c + versions/2.0.4/src/code02_a_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00230be",
+          "offset": "0x30BE",
+          "size": 256,
+          "name": "bodyfield",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code02_a_segment.c + versions/2.0.4/src/code02_a_part2.c",
+          "notes": "1.2.2 near_exact_95 (99.2%): CODE 02 bodyfield (0xa0022df4)"
+        },
+        {
+          "address": "0xa00231be",
+          "offset": "0x31BE",
+          "size": 344,
+          "name": "bodyground",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code02_a_segment.c + versions/2.0.4/src/code02_a_part2.c",
+          "notes": "1.2.2 near_exact_95 (98.8%): CODE 02 bodyground (0xa0022ef4)"
+        },
+        {
+          "address": "0xa0023316",
+          "offset": "0x3316",
+          "size": 8488,
+          "name": "booty",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code02_b_segment.c + versions/2.0.4/src/code02_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa002543e",
+          "offset": "0x543E",
+          "size": 254,
+          "name": "updatebootymoney",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code02_b_segment.c + versions/2.0.4/src/code02_b_part2.c",
+          "notes": "1.2.2 high_sim_85 (92.7%): CODE 02 updatebootymoney (0xa0024d9c)"
+        },
+        {
+          "address": "0xa002553c",
+          "offset": "0x553C",
+          "size": 4622,
+          "name": "buttonchoice",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code02_b_segment.c + versions/2.0.4/src/code02_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa002674a",
+          "offset": "0x674A",
+          "size": 630,
+          "name": "cansee",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code02_b_segment.c + versions/2.0.4/src/code02_b_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 02 cansee (0xa0025dda)"
+        }
+      ]
+    },
+    {
+      "segment": 3,
+      "vaddr": "0xA0030000",
+      "size": 32302,
+      "crel_count": 2395,
+      "functions": [
+        {
+          "address": "0xa0030004",
+          "offset": "0x0004",
+          "size": 5022,
+          "name": "castspell",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code03_a_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00313a2",
+          "offset": "0x13A2",
+          "size": 322,
+          "name": "showspelllist",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code03_a_segment.c",
+          "notes": "1.2.2 near_exact_95 (98.1%): CODE 02 showspelllist (0xa002708e)"
+        },
+        {
+          "address": "0xa00314e4",
+          "offset": "0x14E4",
+          "size": 2468,
+          "name": "centerpict",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code03_a_segment.c",
+          "notes": "1.2.2 near_exact_95 (98.6%): CODE 02 centerpict (0xa002744a)"
+        },
+        {
+          "address": "0xa0031e88",
+          "offset": "0x1E88",
+          "size": 658,
+          "name": "centerfield",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code03_a_segment.c",
+          "notes": "1.2.2 high_sim_85 (94.4%): CODE 02 centerfield (0xa00271d0)"
+        },
+        {
+          "address": "0xa003211a",
+          "offset": "0x211A",
+          "size": 1718,
+          "name": "centerpict",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code03_b_segment.c",
+          "notes": "1.2.2 near_exact_95 (96.1%): CODE 03 centerpict (0xa0030004)"
+        },
+        {
+          "address": "0xa00327d0",
+          "offset": "0x27D0",
+          "size": 286,
+          "name": "nexttarget",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code03_b_segment.c",
+          "notes": "1.2.2 high_sim_85 (87.8%): CODE 03 nexttarget (0xa0030666)"
+        },
+        {
+          "address": "0xa00328ee",
+          "offset": "0x28EE",
+          "size": 1082,
+          "name": "change",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code03_b_segment.c",
+          "notes": "1.2.2 high_sim_85 (85.5%): CODE 03 change (0xa0030794)"
+        },
+        {
+          "address": "0xa0032d28",
+          "offset": "0x2D28",
+          "size": 1670,
+          "name": "checkforenemy",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code03_b_segment.c",
+          "notes": "1.2.2 high_sim_85 (93.3%): CODE 03 checkforenemy (0xa0030b3a)"
+        },
+        {
+          "address": "0xa00333ae",
+          "offset": "0x33AE",
+          "size": 610,
+          "name": "checkforsecret",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code03_b_segment.c",
+          "notes": "1.2.2 high_sim_85 (93.9%): CODE 03 checkforsecret (0xa00311a2)"
+        },
+        {
+          "address": "0xa0033610",
+          "offset": "0x3610",
+          "size": 128,
+          "name": "checkfortype",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code03_b_segment.c",
+          "notes": "1.2.2 near_exact_95 (98.4%): CODE 03 checkfortype (0xa00313fa)"
+        },
+        {
+          "address": "0xa0033690",
+          "offset": "0x3690",
+          "size": 972,
+          "name": "checkkeypad",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code03_b_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0033a5c",
+          "offset": "0x3A5C",
+          "size": 78,
+          "name": "checkmoney",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code03_b_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 03 checkmoney (0xa003161c)"
+        },
+        {
+          "address": "0xa0033aaa",
+          "offset": "0x3AAA",
+          "size": 356,
+          "name": "checkrange",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code03_b_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 03 checkrange (0xa003166a)"
+        },
+        {
+          "address": "0xa0033c0e",
+          "offset": "0x3C0E",
+          "size": 280,
+          "name": "checkforitem",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code03_b_segment.c",
+          "notes": "1.2.2 near_exact_95 (95.3%): CODE 03 checkforitem (0xa00317ce)"
+        },
+        {
+          "address": "0xa0033d26",
+          "offset": "0x3D26",
+          "size": 4056,
+          "name": "shopchoice",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code03_c_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0034cfe",
+          "offset": "0x4CFE",
+          "size": 594,
+          "name": "chooseclass",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code03_c_segment.c",
+          "notes": "1.2.2 high_sim_85 (87.7%): CODE 03 chooseclass (0xa00318e4)"
+        },
+        {
+          "address": "0xa0034f50",
+          "offset": "0x4F50",
+          "size": 476,
+          "name": "collide",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code03_c_segment.c",
+          "notes": "1.2.2 high_sim_85 (90.1%): CODE 03 collide (0xa0031b74)"
+        },
+        {
+          "address": "0xa003512c",
+          "offset": "0x512C",
+          "size": 8296,
+          "name": "combat",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code03_d_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0037194",
+          "offset": "0x7194",
+          "size": 212,
+          "name": "combaterror",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code03_c_segment.c",
+          "notes": "1.2.2 near_exact_95 (96.3%): CODE 03 combaterror (0xa0033548)"
+        },
+        {
+          "address": "0xa0037268",
+          "offset": "0x7268",
+          "size": 3014,
+          "name": "combatmap",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code03_c_segment.c",
+          "notes": "1.2.2 high_sim_85 (91.3%): CODE 04 combatmap (0xa00438a0)"
+        }
+      ]
+    },
+    {
+      "segment": 4,
+      "vaddr": "0xA0040000",
+      "size": 31150,
+      "crel_count": 2327,
+      "functions": [
+        {
+          "address": "0xa0040004",
+          "offset": "0x0004",
+          "size": 328,
+          "name": "combatinfo",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code04_b_segment.c + versions/2.0.4/src/code04_b_part2.c",
+          "notes": "1.2.2 near_exact_95 (97.6%): CODE 04 combatinfo (0xa0040004)"
+        },
+        {
+          "address": "0xa004014c",
+          "offset": "0x014C",
+          "size": 56,
+          "name": "checkdelay",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code04_b_segment.c + versions/2.0.4/src/code04_b_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 04 checkdelay (0xa004014c)"
+        },
+        {
+          "address": "0xa0040184",
+          "offset": "0x0184",
+          "size": 17108,
+          "name": "combatchoice",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code04_a_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0044458",
+          "offset": "0x4458",
+          "size": 3972,
+          "name": "combatsetup",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code04_b_segment.c + versions/2.0.4/src/code04_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00453dc",
+          "offset": "0x53DC",
+          "size": 198,
+          "name": "combatupdate",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code04_b_segment.c + versions/2.0.4/src/code04_b_part2.c",
+          "notes": "1.2.2 near_exact_95 (95.3%): CODE 04 combatupdate (0xa0045232)"
+        },
+        {
+          "address": "0xa00454a2",
+          "offset": "0x54A2",
+          "size": 2092,
+          "name": "combatupdate2",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code04_b_segment.c + versions/2.0.4/src/code04_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0045cce",
+          "offset": "0x5CCE",
+          "size": 306,
+          "name": "compactitems",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code04_b_segment.c + versions/2.0.4/src/code04_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0045e00",
+          "offset": "0x5E00",
+          "size": 48,
+          "name": "delay",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code04_b_segment.c + versions/2.0.4/src/code04_b_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 04 delay (0xa0045b04)"
+        },
+        {
+          "address": "0xa0045e30",
+          "offset": "0x5E30",
+          "size": 518,
+          "name": "Display",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code04_b_segment.c + versions/2.0.4/src/code04_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0046036",
+          "offset": "0x6036",
+          "size": 618,
+          "name": "drawbody",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code04_b_segment.c + versions/2.0.4/src/code04_b_part2.c",
+          "notes": "1.2.2 near_exact_95 (99.4%): CODE 04 drawbody (0xa0045e8e)"
+        },
+        {
+          "address": "0xa00462a0",
+          "offset": "0x62A0",
+          "size": 234,
+          "name": "dropitem",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code04_b_segment.c + versions/2.0.4/src/code04_b_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 04 dropitem (0xa00460f8)"
+        },
+        {
+          "address": "0xa004638a",
+          "offset": "0x638A",
+          "size": 2458,
+          "name": "thiefenc",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code04_b_segment.c + versions/2.0.4/src/code04_b_part2.c",
+          "notes": "1.2.2 high_sim_85 (88.8%): CODE 05 thiefenc (0xa0050004)"
+        },
+        {
+          "address": "0xa0046d24",
+          "offset": "0x6D24",
+          "size": 614,
+          "name": "encounter",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code04_b_segment.c + versions/2.0.4/src/code04_b_part2.c",
+          "notes": "1.2.2 high_sim_85 (90.0%): CODE 05 encounter (0xa00508b4)"
+        },
+        {
+          "address": "0xa0046f8a",
+          "offset": "0x6F8A",
+          "size": 2596,
+          "name": "encounter2",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code04_b_segment.c + versions/2.0.4/src/code04_b_part2.c",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "segment": 5,
+      "vaddr": "0xA0050000",
+      "size": 21576,
+      "crel_count": 1646,
+      "functions": [
+        {
+          "address": "0xa0050004",
+          "offset": "0x0004",
+          "size": 216,
+          "name": "fastplot",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 05 fastplot (0xa0051140)"
+        },
+        {
+          "address": "0xa00500dc",
+          "offset": "0x00DC",
+          "size": 1996,
+          "name": "fileprep",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_a_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00508a8",
+          "offset": "0x08A8",
+          "size": 224,
+          "name": "flashrange",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 05 flashrange (0xa005158e)"
+        },
+        {
+          "address": "0xa0050988",
+          "offset": "0x0988",
+          "size": 150,
+          "name": "loaddoor",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_a_segment.c",
+          "notes": "1.2.2 high_sim_85 (89.5%): CODE 05 loaddoor (0xa005166e)"
+        },
+        {
+          "address": "0xa0050a1e",
+          "offset": "0x0A1E",
+          "size": 158,
+          "name": "loaddoor2",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_a_segment.c",
+          "notes": "1.2.2 near_exact_95 (96.1%): CODE 05 loaddoor2 (0xa00516f6)"
+        },
+        {
+          "address": "0xa0050abc",
+          "offset": "0x0ABC",
+          "size": 102,
+          "name": "savedoor2",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_a_segment.c",
+          "notes": "1.2.2 high_sim_85 (93.9%): CODE 05 savedoor2 (0xa005178c)"
+        },
+        {
+          "address": "0xa0050b22",
+          "offset": "0x0B22",
+          "size": 484,
+          "name": "flashmessage",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_a_segment.c",
+          "notes": "1.2.2 high_sim_85 (93.0%): CODE 05 flashmessage (0xa00517ea)"
+        },
+        {
+          "address": "0xa0050d06",
+          "offset": "0x0D06",
+          "size": 752,
+          "name": "getbattleorder",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_a_segment.c",
+          "notes": "1.2.2 high_sim_85 (94.0%): CODE 05 getbattleorder (0xa005199a)"
+        },
+        {
+          "address": "0xa0050ff6",
+          "offset": "0x0FF6",
+          "size": 992,
+          "name": "getchoice",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_a_segment.c",
+          "notes": "1.2.2 near_exact_95 (99.4%): CODE 05 getchoice (0xa0051c9a)"
+        },
+        {
+          "address": "0xa00513d6",
+          "offset": "0x13D6",
+          "size": 744,
+          "name": "getnumspells",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code05_a_segment.c",
+          "notes": "1.2.2 near_exact_95 (97.9%): CODE 05 getnumspells (0xa005207a)"
+        },
+        {
+          "address": "0xa00516be",
+          "offset": "0x16BE",
+          "size": 804,
+          "name": "getrange",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code05_a_segment.c",
+          "notes": "1.2.2 near_exact_95 (98.5%): CODE 05 getrange (0xa0052362)"
+        },
+        {
+          "address": "0xa00519e2",
+          "offset": "0x19E2",
+          "size": 2198,
+          "name": "getscroll",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_a_segment.c",
+          "notes": "1.2.2 high_sim_85 (87.4%): CODE 05 getscroll (0xa005268a)"
+        },
+        {
+          "address": "0xa0052278",
+          "offset": "0x2278",
+          "size": 28,
+          "name": "getselection",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 05 getselection (0xa0052e96)"
+        },
+        {
+          "address": "0xa0052294",
+          "offset": "0x2294",
+          "size": 4088,
+          "name": "getup",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code05_b_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa005328c",
+          "offset": "0x328C",
+          "size": 224,
+          "name": "getword",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_c_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa005336c",
+          "offset": "0x336C",
+          "size": 652,
+          "name": "Gender",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_c_segment.c",
+          "notes": "1.2.2 near_exact_95 (95.9%): CODE 05 Gender (0xa0052f44)"
+        },
+        {
+          "address": "0xa00535f8",
+          "offset": "0x35F8",
+          "size": 5622,
+          "name": "HandleMenuChoice",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code05_c_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0054bee",
+          "offset": "0x4BEE",
+          "size": 372,
+          "name": "heal",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_c_segment.c",
+          "notes": "1.2.2 near_exact_95 (98.4%): CODE 05 heal (0xa0053e52)"
+        },
+        {
+          "address": "0xa0054d62",
+          "offset": "0x4D62",
+          "size": 1636,
+          "name": "iconselect",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_c_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00553c6",
+          "offset": "0x53C6",
+          "size": 130,
+          "name": "inwindow",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code05_c_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 05 inwindow (0xa00541d2)"
+        }
+      ]
+    },
+    {
+      "segment": 6,
+      "vaddr": "0xA0060000",
+      "size": 23842,
+      "crel_count": 1585,
+      "functions": [
+        {
+          "address": "0xa0060004",
+          "offset": "0x0004",
+          "size": 10412,
+          "name": "items",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code06_a_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00628b0",
+          "offset": "0x28B0",
+          "size": 1006,
+          "name": "iteminfo",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code06_b_segment.c + versions/2.0.4/src/code06_b_part2.c",
+          "notes": "1.2.2 high_sim_85 (88.2%): CODE 05 iteminfo (0xa00574fa)"
+        },
+        {
+          "address": "0xa0062c9e",
+          "offset": "0x2C9E",
+          "size": 1110,
+          "name": "killbody",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code06_b_segment.c + versions/2.0.4/src/code06_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00630f4",
+          "offset": "0x30F4",
+          "size": 1984,
+          "name": "levelup",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code06_b_segment.c + versions/2.0.4/src/code06_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00638b4",
+          "offset": "0x38B4",
+          "size": 3788,
+          "name": "loadsavedgame",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code06_b_segment.c + versions/2.0.4/src/code06_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0064780",
+          "offset": "0x4780",
+          "size": 156,
+          "name": "loadlog",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code06_b_segment.c + versions/2.0.4/src/code06_b_part2.c",
+          "notes": "1.2.2 near_exact_95 (96.0%): CODE 06 loadlog (0xa0060c72)"
+        },
+        {
+          "address": "0xa006481c",
+          "offset": "0x481C",
+          "size": 300,
+          "name": "savelog",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code06_b_segment.c + versions/2.0.4/src/code06_b_part2.c",
+          "notes": "1.2.2 high_sim_85 (89.9%): CODE 06 savelog (0xa0060b60)"
+        },
+        {
+          "address": "0xa0064948",
+          "offset": "0x4948",
+          "size": 252,
+          "name": "loaditem",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code06_b_segment.c + versions/2.0.4/src/code06_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0064a44",
+          "offset": "0x4A44",
+          "size": 226,
+          "name": "loadland",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code06_b_segment.c + versions/2.0.4/src/code06_b_part2.c",
+          "notes": "1.2.2 high_sim_85 (93.2%): CODE 06 loadland (0xa0061784)"
+        },
+        {
+          "address": "0xa0064b26",
+          "offset": "0x4B26",
+          "size": 316,
+          "name": "loadpixmap",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code06_b_segment.c + versions/2.0.4/src/code06_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0064c62",
+          "offset": "0x4C62",
+          "size": 210,
+          "name": "loadspell2",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code06_b_segment.c + versions/2.0.4/src/code06_b_part2.c",
+          "notes": "1.2.2 near_exact_95 (97.1%): CODE 06 loadspell2 (0xa0061972)"
+        },
+        {
+          "address": "0xa0064d34",
+          "offset": "0x4D34",
+          "size": 130,
+          "name": "loadspell",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code06_b_segment.c + versions/2.0.4/src/code06_b_part2.c",
+          "notes": "1.2.2 near_exact_95 (95.2%): CODE 06 loadspell (0xa0061a3c)"
+        },
+        {
+          "address": "0xa0064db6",
+          "offset": "0x4DB6",
+          "size": 2106,
+          "name": "makescroll",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code06_b_segment.c + versions/2.0.4/src/code06_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00655f0",
+          "offset": "0x55F0",
+          "size": 278,
+          "name": "fastplotmap",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code06_b_segment.c + versions/2.0.4/src/code06_b_part2.c",
+          "notes": "1.2.2 near_exact_95 (99.3%): CODE 06 fastplotmap (0xa00622a2)"
+        },
+        {
+          "address": "0xa0065706",
+          "offset": "0x5706",
+          "size": 268,
+          "name": "setspellsmenu",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code06_b_segment.c + versions/2.0.4/src/code06_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0065812",
+          "offset": "0x5812",
+          "size": 1296,
+          "name": "showmap",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code06_b_segment.c + versions/2.0.4/src/code06_b_part2.c",
+          "notes": "1.2.2 high_sim_85 (86.4%): CODE 06 showmap (0xa00623b4)"
+        }
+      ]
+    },
+    {
+      "segment": 7,
+      "vaddr": "0xA0070000",
+      "size": 30720,
+      "crel_count": 2204,
+      "functions": [
+        {
+          "address": "0xa0070004",
+          "offset": "0x0004",
+          "size": 116,
+          "name": "getexp",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": "1.2.2 high_sim_85 (93.0%): CODE 07 getexp (0xa00705d8)"
+        },
+        {
+          "address": "0xa0070078",
+          "offset": "0x0078",
+          "size": 68,
+          "name": "cleartarget",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 07 cleartarget (0xa0070648)"
+        },
+        {
+          "address": "0xa00700bc",
+          "offset": "0x00BC",
+          "size": 30,
+          "name": "pict",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 07 pict (0xa007068c)"
+        },
+        {
+          "address": "0xa00700da",
+          "offset": "0x00DA",
+          "size": 32,
+          "name": "string",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 07 string (0xa00706aa)"
+        },
+        {
+          "address": "0xa00700fa",
+          "offset": "0x00FA",
+          "size": 102,
+          "name": "loadextracode",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": "1.2.2 high_sim_85 (91.8%): CODE 07 loadextracode (0xa00706ca)"
+        },
+        {
+          "address": "0xa0070160",
+          "offset": "0x0160",
+          "size": 30,
+          "name": "tween",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 07 tween (0xa0070728)"
+        },
+        {
+          "address": "0xa007017e",
+          "offset": "0x017E",
+          "size": 48,
+          "name": "twixt",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": "1.2.2 high_sim_85 (85.7%): CODE 07 twixt (0xa0070746)"
+        },
+        {
+          "address": "0xa00701ae",
+          "offset": "0x01AE",
+          "size": 30,
+          "name": "randrange",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 07 randrange (0xa0070778)"
+        },
+        {
+          "address": "0xa00701cc",
+          "offset": "0x01CC",
+          "size": 236,
+          "name": "updateprep",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": "1.2.2 exact_pcrel match: CODE 07 updateprep (0xa0070796)"
+        },
+        {
+          "address": "0xa00702b8",
+          "offset": "0x02B8",
+          "size": 752,
+          "name": "movecalc",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": "1.2.2 near_exact_95 (96.7%): CODE 07 movecalc (0xa0070882)"
+        },
+        {
+          "address": "0xa00705a8",
+          "offset": "0x05A8",
+          "size": 308,
+          "name": "strength",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": "1.2.2 near_exact_95 (97.0%): CODE 07 strength (0xa0070b68)"
+        },
+        {
+          "address": "0xa00706dc",
+          "offset": "0x06DC",
+          "size": 210,
+          "name": "getcharrange",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00707ae",
+          "offset": "0x07AE",
+          "size": 74,
+          "name": "GetDialogNum",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 07 GetDialogNum (0xa0070d6c)"
+        },
+        {
+          "address": "0xa00707f8",
+          "offset": "0x07F8",
+          "size": 334,
+          "name": "xy",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": "1.2.2 near_exact_95 (97.5%): CODE 07 xy (0xa0070db6)"
+        },
+        {
+          "address": "0xa0070946",
+          "offset": "0x0946",
+          "size": 2118,
+          "name": "preferences",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa007118c",
+          "offset": "0x118C",
+          "size": 414,
+          "name": "savechar",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa007132a",
+          "offset": "0x132A",
+          "size": 82,
+          "name": "setfiletype",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 15 setfiletype (0xa00f1ba0)"
+        },
+        {
+          "address": "0xa007137c",
+          "offset": "0x137C",
+          "size": 184,
+          "name": "setfilekind",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": "1.2.2 high_sim_85 (94.9%): CODE 15 setfilekind (0xa00f1bf2)"
+        },
+        {
+          "address": "0xa0071434",
+          "offset": "0x1434",
+          "size": 146,
+          "name": "calcw",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code07_a_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00714c6",
+          "offset": "0x14C6",
+          "size": 1774,
+          "name": "scrollitems",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_b_segment.c + versions/2.0.4/src/code07_b_part2.c",
+          "notes": "1.2.2 high_sim_85 (85.4%): CODE 15 scrollitems (0xa00f1f28)"
+        },
+        {
+          "address": "0xa0071bb4",
+          "offset": "0x1BB4",
+          "size": 200,
+          "name": "scratch",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_b_segment.c + versions/2.0.4/src/code07_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0071c7c",
+          "offset": "0x1C7C",
+          "size": 346,
+          "name": "modify",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_b_segment.c + versions/2.0.4/src/code07_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0071dd6",
+          "offset": "0x1DD6",
+          "size": 156,
+          "name": "cancast",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_b_segment.c + versions/2.0.4/src/code07_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0071e72",
+          "offset": "0x1E72",
+          "size": 338,
+          "name": "itemcost",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_b_segment.c + versions/2.0.4/src/code07_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0071fc4",
+          "offset": "0x1FC4",
+          "size": 6002,
+          "name": "moveicon",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code07_b_segment.c + versions/2.0.4/src/code07_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0073736",
+          "offset": "0x3736",
+          "size": 1536,
+          "name": "movemonster",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_b_segment.c + versions/2.0.4/src/code07_b_part2.c",
+          "notes": "1.2.2 near_exact_95 (98.3%): CODE 07 movemonster (0xa00722b0)"
+        },
+        {
+          "address": "0xa0073d36",
+          "offset": "0x3D36",
+          "size": 286,
+          "name": "moveparty",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code07_b_segment.c + versions/2.0.4/src/code07_b_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 07 moveparty (0xa00728b0)"
+        },
+        {
+          "address": "0xa0073e54",
+          "offset": "0x3E54",
+          "size": 974,
+          "name": "Name",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code07_b_segment.c + versions/2.0.4/src/code07_b_part2.c",
+          "notes": "1.2.2 high_sim_85 (88.1%): CODE 07 Name (0xa00729ce)"
+        },
+        {
+          "address": "0xa0074222",
+          "offset": "0x4222",
+          "size": 3082,
+          "name": "newcharacter",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code07_c_segment.c + versions/2.0.4/src/code07_c_part2.c",
+          "notes": "1.2.2 high_sim_85 (91.3%): CODE 07 newcharacter (0xa0072d1c)"
+        },
+        {
+          "address": "0xa0074e2c",
+          "offset": "0x4E2C",
+          "size": 10708,
+          "name": "newland",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code07_c_segment.c + versions/2.0.4/src/code07_c_part2.c",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "segment": 8,
+      "vaddr": "0xA0080000",
+      "size": 19158,
+      "crel_count": 1359,
+      "functions": [
+        {
+          "address": "0xa0080004",
+          "offset": "0x0004",
+          "size": 86,
+          "name": "number",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": "1.2.2 high_sim_85 (93.0%): CODE 07 number (0xa0075a26)"
+        },
+        {
+          "address": "0xa008005a",
+          "offset": "0x005A",
+          "size": 5212,
+          "name": "partyselect",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00814b6",
+          "offset": "0x14B6",
+          "size": 560,
+          "name": "partyloss",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00816e6",
+          "offset": "0x16E6",
+          "size": 302,
+          "name": "placemonster",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": "1.2.2 near_exact_95 (97.4%): CODE 08 placemonster (0xa00813e8)"
+        },
+        {
+          "address": "0xa0081814",
+          "offset": "0x1814",
+          "size": 86,
+          "name": "ploticon",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 08 ploticon (0xa0083758)"
+        },
+        {
+          "address": "0xa008186a",
+          "offset": "0x186A",
+          "size": 56,
+          "name": "ploticon3",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 08 ploticon3 (0xa00837ae)"
+        },
+        {
+          "address": "0xa00818a2",
+          "offset": "0x18A2",
+          "size": 396,
+          "name": "plotitem",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": "1.2.2 high_sim_85 (87.8%): CODE 08 plotitem (0xa00837e6)"
+        },
+        {
+          "address": "0xa0081a2e",
+          "offset": "0x1A2E",
+          "size": 326,
+          "name": "plotportrait",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0081b74",
+          "offset": "0x1B74",
+          "size": 280,
+          "name": "updateport",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0081c8c",
+          "offset": "0x1C8C",
+          "size": 204,
+          "name": "addcharlist",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": "1.2.2 near_exact_95 (97.5%): CODE 08 addcharlist (0xa0081516)"
+        },
+        {
+          "address": "0xa0081d58",
+          "offset": "0x1D58",
+          "size": 296,
+          "name": "deletechar",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": "1.2.2 near_exact_95 (98.3%): CODE 08 deletechar (0xa00815dc)"
+        },
+        {
+          "address": "0xa0081e80",
+          "offset": "0x1E80",
+          "size": 222,
+          "name": "poolmoney",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": "1.2.2 high_sim_85 (88.8%): CODE 08 poolmoney (0xa00816fe)"
+        },
+        {
+          "address": "0xa0081f5e",
+          "offset": "0x1F5E",
+          "size": 1636,
+          "name": "pickportrait",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00825c2",
+          "offset": "0x25C2",
+          "size": 826,
+          "name": "picklock",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": "1.2.2 high_sim_85 (93.4%): CODE 07 picklock (0xa0070294)"
+        },
+        {
+          "address": "0xa00828fc",
+          "offset": "0x28FC",
+          "size": 468,
+          "name": "yesno",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0082ad0",
+          "offset": "0x2AD0",
+          "size": 570,
+          "name": "choice2",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0082d0a",
+          "offset": "0x2D0A",
+          "size": 736,
+          "name": "pickrace",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": "1.2.2 near_exact_95 (96.4%): CODE 08 pickrace (0xa0081c86)"
+        },
+        {
+          "address": "0xa0082fea",
+          "offset": "0x2FEA",
+          "size": 906,
+          "name": "reduce",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0083374",
+          "offset": "0x3374",
+          "size": 722,
+          "name": "pickclass",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": "1.2.2 near_exact_95 (96.3%): CODE 08 pickclass (0xa0082254)"
+        },
+        {
+          "address": "0xa0083646",
+          "offset": "0x3646",
+          "size": 886,
+          "name": "removeitem",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": "1.2.2 high_sim_85 (85.9%): CODE 08 removeitem (0xa00824fe)"
+        },
+        {
+          "address": "0xa00839bc",
+          "offset": "0x39BC",
+          "size": 954,
+          "name": "resist",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0083d76",
+          "offset": "0x3D76",
+          "size": 3424,
+          "name": "resolvespell",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code08_segment.c + versions/2.0.4/src/code08_part2.c",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "segment": 9,
+      "vaddr": "0xA0090000",
+      "size": 15048,
+      "crel_count": 901,
+      "functions": [
+        {
+          "address": "0xa0090004",
+          "offset": "0x0004",
+          "size": 2718,
+          "name": "savegame",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0090aa2",
+          "offset": "0x0AA2",
+          "size": 182,
+          "name": "saveland",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": "1.2.2 high_sim_85 (88.6%): CODE 09 saveland (0xa00907f0)"
+        },
+        {
+          "address": "0xa0090b58",
+          "offset": "0x0B58",
+          "size": 488,
+          "name": "direction",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0090d40",
+          "offset": "0x0D40",
+          "size": 200,
+          "name": "order",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 09 order (0xa0090a70)"
+        },
+        {
+          "address": "0xa0090e08",
+          "offset": "0x0E08",
+          "size": 188,
+          "name": "save_0b38",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": "1.2.2 high_sim_85 (91.7%): CODE 09 save_0b38 (0xa0090b38)"
+        },
+        {
+          "address": "0xa0090ec4",
+          "offset": "0x0EC4",
+          "size": 674,
+          "name": "shoploop",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0091166",
+          "offset": "0x1166",
+          "size": 2492,
+          "name": "initscenario",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0091b22",
+          "offset": "0x1B22",
+          "size": 288,
+          "name": "dividemoney",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 09 dividemoney (0xa0091386)"
+        },
+        {
+          "address": "0xa0091c42",
+          "offset": "0x1C42",
+          "size": 56,
+          "name": "Rand",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 09 Rand (0xa00914a6)"
+        },
+        {
+          "address": "0xa0091c7a",
+          "offset": "0x1C7A",
+          "size": 78,
+          "name": "DialogNumLong",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 09 DialogNumLong (0xa00914de)"
+        },
+        {
+          "address": "0xa0091cc8",
+          "offset": "0x1CC8",
+          "size": 80,
+          "name": "DialogNum",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 09 DialogNum (0xa009152c)"
+        },
+        {
+          "address": "0xa0091d18",
+          "offset": "0x1D18",
+          "size": 50,
+          "name": "DialogStr",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 09 DialogStr (0xa009157c)"
+        },
+        {
+          "address": "0xa0091d4a",
+          "offset": "0x1D4A",
+          "size": 192,
+          "name": "seg09_15ae",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": "1.2.2 high_sim_85 (91.9%): CODE 09 seg09_15ae (0xa00915ae)"
+        },
+        {
+          "address": "0xa0091e0a",
+          "offset": "0x1E0A",
+          "size": 410,
+          "name": "scatter",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": "1.2.2 exact_pcrel match: CODE 09 scatter (0xa0091690)"
+        },
+        {
+          "address": "0xa0091fa4",
+          "offset": "0x1FA4",
+          "size": 122,
+          "name": "checkdemo",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa009201e",
+          "offset": "0x201E",
+          "size": 1872,
+          "name": "shareware",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa009276e",
+          "offset": "0x276E",
+          "size": 140,
+          "name": "showcharge",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00927fa",
+          "offset": "0x27FA",
+          "size": 56,
+          "name": "showcharge2",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0092832",
+          "offset": "0x2832",
+          "size": 956,
+          "name": "showpartyinfo",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0092bee",
+          "offset": "0x2BEE",
+          "size": 466,
+          "name": "showmoninfo",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0092dc0",
+          "offset": "0x2DC0",
+          "size": 434,
+          "name": "showresult",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": "1.2.2 near_exact_95 (98.1%): CODE 09 showresult (0xa00921e4)"
+        },
+        {
+          "address": "0xa0092f72",
+          "offset": "0x2F72",
+          "size": 106,
+          "name": "seg09_2396",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": "1.2.2 high_sim_85 (94.1%): CODE 09 seg09_2396 (0xa0092396)"
+        },
+        {
+          "address": "0xa0092fdc",
+          "offset": "0x2FDC",
+          "size": 924,
+          "name": "openshop",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0093378",
+          "offset": "0x3378",
+          "size": 268,
+          "name": "showspecial",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": "1.2.2 high_sim_85 (89.6%): CODE 09 showspecial (0xa0092714)"
+        },
+        {
+          "address": "0xa0093484",
+          "offset": "0x3484",
+          "size": 388,
+          "name": "drawspellfields",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": "1.2.2 near_exact_95 (97.9%): CODE 09 drawspellfields (0xa00927fc)"
+        },
+        {
+          "address": "0xa0093608",
+          "offset": "0x3608",
+          "size": 590,
+          "name": "showtargets",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": "1.2.2 near_exact_95 (96.6%): CODE 09 showtargets (0xa0092978)"
+        },
+        {
+          "address": "0xa0093856",
+          "offset": "0x3856",
+          "size": 626,
+          "name": "warn",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code09_segment.c + versions/2.0.4/src/code09_part2.c",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "segment": 10,
+      "vaddr": "0xA00A0000",
+      "size": 27500,
+      "crel_count": 1783,
+      "functions": [
+        {
+          "address": "0xa00a0004",
+          "offset": "0x0004",
+          "size": 2548,
+          "name": "showresults",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code10_a_segment.c + versions/2.0.4/src/code10_a_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a09f8",
+          "offset": "0x09F8",
+          "size": 520,
+          "name": "showspellinfo",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code10_a_segment.c + versions/2.0.4/src/code10_a_part2.c",
+          "notes": "1.2.2 high_sim_85 (86.0%): CODE 10 showspellinfo (0xa00a0004)"
+        },
+        {
+          "address": "0xa00a0c00",
+          "offset": "0x0C00",
+          "size": 834,
+          "name": "spellinfoupdate",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code10_a_segment.c + versions/2.0.4/src/code10_a_part2.c",
+          "notes": "1.2.2 high_sim_85 (91.9%): CODE 10 spellinfoupdate (0xa00a1128)"
+        },
+        {
+          "address": "0xa00a0f42",
+          "offset": "0x0F42",
+          "size": 1322,
+          "name": "ShowStats",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code10_a_segment.c + versions/2.0.4/src/code10_a_part2.c",
+          "notes": "1.2.2 near_exact_95 (96.5%): CODE 10 ShowStats (0xa00a01a2)"
+        },
+        {
+          "address": "0xa00a146c",
+          "offset": "0x146C",
+          "size": 442,
+          "name": "showtargets_10",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code10_a_segment.c + versions/2.0.4/src/code10_a_part2.c",
+          "notes": "1.2.2 near_exact_95 (99.6%): CODE 10 showtargets_10 (0xa00a06a8)"
+        },
+        {
+          "address": "0xa00a1626",
+          "offset": "0x1626",
+          "size": 1772,
+          "name": "spelllist",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code10_a_segment.c + versions/2.0.4/src/code10_a_part2.c",
+          "notes": "1.2.2 high_sim_85 (92.9%): CODE 10 spelllist (0xa00a0862)"
+        },
+        {
+          "address": "0xa00a1d12",
+          "offset": "0x1D12",
+          "size": 604,
+          "name": "spelleffect",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code10_a_segment.c + versions/2.0.4/src/code10_a_part2.c",
+          "notes": "1.2.2 high_sim_85 (93.5%): CODE 10 spelleffect (0xa00a0efc)"
+        },
+        {
+          "address": "0xa00a1f6e",
+          "offset": "0x1F6E",
+          "size": 4832,
+          "name": "Spellselect",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code10_a_segment.c + versions/2.0.4/src/code10_a_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a324e",
+          "offset": "0x324E",
+          "size": 1402,
+          "name": "spelltargets",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code10_a_segment.c + versions/2.0.4/src/code10_a_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a37c8",
+          "offset": "0x37C8",
+          "size": 2540,
+          "name": "swap",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code10_a_segment.c + versions/2.0.4/src/code10_a_part2.c",
+          "notes": "1.2.2 high_sim_85 (92.7%): CODE 10 swap (0xa00a2342)"
+        },
+        {
+          "address": "0xa00a41b4",
+          "offset": "0x41B4",
+          "size": 226,
+          "name": "takegold",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code10_a_segment.c + versions/2.0.4/src/code10_a_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a4296",
+          "offset": "0x4296",
+          "size": 2450,
+          "name": "temple",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code10_b_segment.c + versions/2.0.4/src/code10_b_part2.c",
+          "notes": "1.2.2 high_sim_85 (94.5%): CODE 10 temple (0xa00a2d8e)"
+        },
+        {
+          "address": "0xa00a4c28",
+          "offset": "0x4C28",
+          "size": 646,
+          "name": "textbox",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code10_b_segment.c + versions/2.0.4/src/code10_b_part2.c",
+          "notes": "1.2.2 high_sim_85 (85.8%): CODE 10 textbox (0xa00a369a)"
+        },
+        {
+          "address": "0xa00a4eae",
+          "offset": "0x4EAE",
+          "size": 1914,
+          "name": "timeclick",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code10_b_segment.c + versions/2.0.4/src/code10_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a5628",
+          "offset": "0x5628",
+          "size": 512,
+          "name": "updatewalls",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code10_b_segment.c + versions/2.0.4/src/code10_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a5828",
+          "offset": "0x5828",
+          "size": 120,
+          "name": "plotwall",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code10_b_segment.c + versions/2.0.4/src/code10_b_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 10 plotwall (0xa00a476a)"
+        },
+        {
+          "address": "0xa00a58a0",
+          "offset": "0x58A0",
+          "size": 3036,
+          "name": "threed",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code10_b_segment.c + versions/2.0.4/src/code10_b_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a647c",
+          "offset": "0x647C",
+          "size": 298,
+          "name": "tickcheck",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code10_b_segment.c + versions/2.0.4/src/code10_b_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 10 tickcheck (0xa00a47e2)"
+        },
+        {
+          "address": "0xa00a65a6",
+          "offset": "0x65A6",
+          "size": 288,
+          "name": "updatetorch",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code10_b_segment.c + versions/2.0.4/src/code10_b_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 10 updatetorch (0xa00a490c)"
+        },
+        {
+          "address": "0xa00a66c6",
+          "offset": "0x66C6",
+          "size": 120,
+          "name": "downbutton",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code10_b_segment.c + versions/2.0.4/src/code10_b_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 10 downbutton (0xa00a4a2c)"
+        },
+        {
+          "address": "0xa00a673e",
+          "offset": "0x673E",
+          "size": 134,
+          "name": "upbutton",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code10_b_segment.c + versions/2.0.4/src/code10_b_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 10 upbutton (0xa00a4aa4)"
+        },
+        {
+          "address": "0xa00a67c4",
+          "offset": "0x67C4",
+          "size": 274,
+          "name": "finddxdy",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code10_b_segment.c + versions/2.0.4/src/code10_b_part2.c",
+          "notes": "1.2.2 exact_pcrel match: CODE 10 finddxdy (0xa00a4b2a)"
+        },
+        {
+          "address": "0xa00a68d6",
+          "offset": "0x68D6",
+          "size": 250,
+          "name": "toweap",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code10_b_segment.c + versions/2.0.4/src/code10_b_part2.c",
+          "notes": "1.2.2 high_sim_85 (89.3%): CODE 10 toweap (0xa00a4c3c)"
+        },
+        {
+          "address": "0xa00a69d0",
+          "offset": "0x69D0",
+          "size": 118,
+          "name": "tomissle",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code10_b_segment.c + versions/2.0.4/src/code10_b_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 10 tomissle (0xa00a4d2a)"
+        },
+        {
+          "address": "0xa00a6a46",
+          "offset": "0x6A46",
+          "size": 294,
+          "name": "missileset",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code10_b_segment.c + versions/2.0.4/src/code10_b_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 10 missileset (0xa00a4da0)"
+        }
+      ]
+    },
+    {
+      "segment": 11,
+      "vaddr": "0xA00B0000",
+      "size": 13040,
+      "crel_count": 865,
+      "functions": [
+        {
+          "address": "0xa00b0004",
+          "offset": "0x0004",
+          "size": 80,
+          "name": "SetupFade",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 11 SetupFade (0xa00b061e)"
+        },
+        {
+          "address": "0xa00b0054",
+          "offset": "0x0054",
+          "size": 114,
+          "name": "CalcFadeStep",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 11 CalcFadeStep (0xa00b066e)"
+        },
+        {
+          "address": "0xa00b00c6",
+          "offset": "0x00C6",
+          "size": 184,
+          "name": "FadeOut",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 11 FadeOut (0xa00b06e0)"
+        },
+        {
+          "address": "0xa00b017e",
+          "offset": "0x017E",
+          "size": 216,
+          "name": "FadeIn",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 11 FadeIn (0xa00b0798)"
+        },
+        {
+          "address": "0xa00b0256",
+          "offset": "0x0256",
+          "size": 82,
+          "name": "FadeBlack",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 11 FadeBlack (0xa00b0870)"
+        },
+        {
+          "address": "0xa00b02a8",
+          "offset": "0x02A8",
+          "size": 130,
+          "name": "CleanupFade",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 11 CleanupFade (0xa00b08c2)"
+        },
+        {
+          "address": "0xa00b032a",
+          "offset": "0x032A",
+          "size": 128,
+          "name": "FadeScreen",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 11 FadeScreen (0xa00b0944)"
+        },
+        {
+          "address": "0xa00b03aa",
+          "offset": "0x03AA",
+          "size": 68,
+          "name": "getversion",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_a_segment.c",
+          "notes": "1.2.2 high_sim_85 (94.1%): CODE 11 getversion (0xa00b09c4)"
+        },
+        {
+          "address": "0xa00b03ee",
+          "offset": "0x03EE",
+          "size": 510,
+          "name": "MenuInit",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_a_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00b05ec",
+          "offset": "0x05EC",
+          "size": 938,
+          "name": "updatemonstermenu",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_a_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00b0996",
+          "offset": "0x0996",
+          "size": 238,
+          "name": "updatemoney",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 11 updatemoney (0xa00b0a08)"
+        },
+        {
+          "address": "0xa00b0a84",
+          "offset": "0x0A84",
+          "size": 274,
+          "name": "updatearrow",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_a_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 11 updatearrow (0xa00b0af6)"
+        },
+        {
+          "address": "0xa00b0b96",
+          "offset": "0x0B96",
+          "size": 322,
+          "name": "updatebooty",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_a_segment.c",
+          "notes": "1.2.2 near_exact_95 (95.2%): CODE 11 updatebooty (0xa00b0c08)"
+        },
+        {
+          "address": "0xa00b0cd8",
+          "offset": "0x0CD8",
+          "size": 1120,
+          "name": "updatechar",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code11_b_segment.c",
+          "notes": "1.2.2 near_exact_95 (97.4%): CODE 11 updatechar (0xa00b0d34)"
+        },
+        {
+          "address": "0xa00b1138",
+          "offset": "0x1138",
+          "size": 924,
+          "name": "updatecharinfo",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_b_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 11 updatecharinfo (0xa00b116a)"
+        },
+        {
+          "address": "0xa00b14d4",
+          "offset": "0x14D4",
+          "size": 550,
+          "name": "updatecharshort",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code11_b_segment.c",
+          "notes": "1.2.2 high_sim_85 (89.8%): CODE 11 updatecharshort (0xa00b1506)"
+        },
+        {
+          "address": "0xa00b16fa",
+          "offset": "0x16FA",
+          "size": 872,
+          "name": "updatecontrols",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_b_segment.c",
+          "notes": "1.2.2 high_sim_85 (88.4%): CODE 11 updatecontrols (0xa00b1700)"
+        },
+        {
+          "address": "0xa00b1a62",
+          "offset": "0x1A62",
+          "size": 402,
+          "name": "updatefat",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_b_segment.c",
+          "notes": "1.2.2 near_exact_95 (97.7%): CODE 11 updatefat (0xa00b1a62)"
+        },
+        {
+          "address": "0xa00b1bf4",
+          "offset": "0x1BF4",
+          "size": 422,
+          "name": "updateitems",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code11_b_segment.c",
+          "notes": "1.2.2 high_sim_85 (87.3%): CODE 11 updateitems (0xa00b1be6)"
+        },
+        {
+          "address": "0xa00b1d9a",
+          "offset": "0x1D9A",
+          "size": 142,
+          "name": "updatelight",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_b_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 11 updatelight (0xa00b1d62)"
+        },
+        {
+          "address": "0xa00b1e28",
+          "offset": "0x1E28",
+          "size": 338,
+          "name": "updatepictbox",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_b_segment.c",
+          "notes": "1.2.2 high_sim_85 (92.3%): CODE 11 updatepictbox (0xa00b1df0)"
+        },
+        {
+          "address": "0xa00b1f7a",
+          "offset": "0x1F7A",
+          "size": 626,
+          "name": "updatespec",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code11_b_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 11 updatespec (0xa00b1f24)"
+        },
+        {
+          "address": "0xa00b21ec",
+          "offset": "0x21EC",
+          "size": 304,
+          "name": "updatespell",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_b_segment.c",
+          "notes": "1.2.2 exact_masked match: CODE 11 updatespell (0xa00b2196)"
+        },
+        {
+          "address": "0xa00b231c",
+          "offset": "0x231C",
+          "size": 1688,
+          "name": "viewcharacter",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_b_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00b29b4",
+          "offset": "0x29B4",
+          "size": 1954,
+          "name": "wear",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code11_b_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00b3156",
+          "offset": "0x3156",
+          "size": 410,
+          "name": "setfree",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code11_b_segment.c",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "segment": 12,
+      "vaddr": "0xA00C0000",
+      "size": 10194,
+      "crel_count": 760,
+      "functions": [
+        {
+          "address": "0xa00c0004",
+          "offset": "0x0004",
+          "size": 2908,
+          "name": "ToolBoxInit",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00c0b60",
+          "offset": "0x0B60",
+          "size": 190,
+          "name": "realmz_main",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00c0c1e",
+          "offset": "0x0C1E",
+          "size": 52,
+          "name": "MainLoop",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": "1.2.2 near_exact_95 (98.0%): CODE 15 MainLoop (0xa00f08a0)"
+        },
+        {
+          "address": "0xa00c0c52",
+          "offset": "0x0C52",
+          "size": 506,
+          "name": "HandleEvent",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00c0e4c",
+          "offset": "0x0E4C",
+          "size": 170,
+          "name": "showgold",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00c0ef6",
+          "offset": "0x0EF6",
+          "size": 402,
+          "name": "selectportrait",
+          "status": "pcrel_exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": "1.2.2 high_sim_85 (92.3%): CODE 15 selectportrait (0xa00f0a8c)"
+        },
+        {
+          "address": "0xa00c1088",
+          "offset": "0x1088",
+          "size": 382,
+          "name": "newcharacter",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": "1.2.2 high_sim_85 (89.8%): CODE 15 newcharacter (0xa00f0bec)"
+        },
+        {
+          "address": "0xa00c1206",
+          "offset": "0x1206",
+          "size": 762,
+          "name": "openmain",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": "1.2.2 high_sim_85 (86.0%): CODE 15 openmain (0xa00f0d6c)"
+        },
+        {
+          "address": "0xa00c1500",
+          "offset": "0x1500",
+          "size": 1098,
+          "name": "mainloop2",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00c194a",
+          "offset": "0x194A",
+          "size": 202,
+          "name": "updatemain",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": "1.2.2 near_exact_95 (96.0%): CODE 15 updatemain (0xa00f1264)"
+        },
+        {
+          "address": "0xa00c1a14",
+          "offset": "0x1A14",
+          "size": 308,
+          "name": "allocbuffers",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": "1.2.2 exact_pcrel match: CODE 15 allocbuffers (0xa00f1326)"
+        },
+        {
+          "address": "0xa00c1b48",
+          "offset": "0x1B48",
+          "size": 72,
+          "name": "drawparty",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 15 drawparty (0xa00f151e)"
+        },
+        {
+          "address": "0xa00c1b90",
+          "offset": "0x1B90",
+          "size": 104,
+          "name": "updatepartyselect",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 15 updatepartyselect (0xa00f1566)"
+        },
+        {
+          "address": "0xa00c1bf8",
+          "offset": "0x1BF8",
+          "size": 222,
+          "name": "centeronwho",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 15 centeronwho (0xa00f15ce)"
+        },
+        {
+          "address": "0xa00c1cd6",
+          "offset": "0x1CD6",
+          "size": 50,
+          "name": "memout",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00c1d08",
+          "offset": "0x1D08",
+          "size": 258,
+          "name": "checksave",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00c1e0a",
+          "offset": "0x1E0A",
+          "size": 240,
+          "name": "checkstat",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00c1efa",
+          "offset": "0x1EFA",
+          "size": 700,
+          "name": "initbuffers",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": "1.2.2 near_exact_95 (96.5%): CODE 15 initbuffers (0xa00f17b8)"
+        },
+        {
+          "address": "0xa00c21b6",
+          "offset": "0x21B6",
+          "size": 146,
+          "name": "drawline",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 15 drawline (0xa00f1caa)"
+        },
+        {
+          "address": "0xa00c2248",
+          "offset": "0x2248",
+          "size": 324,
+          "name": "quitgame",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00c238c",
+          "offset": "0x238C",
+          "size": 38,
+          "name": "makepath",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": "1.2.2 exact_masked match: CODE 15 makepath (0xa00f1f02)"
+        },
+        {
+          "address": "0xa00c23b2",
+          "offset": "0x23B2",
+          "size": 106,
+          "name": "saveback",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": "1.2.2 near_exact_95 (96.1%): CODE 15 saveback (0xa00f145a)"
+        },
+        {
+          "address": "0xa00c241c",
+          "offset": "0x241C",
+          "size": 106,
+          "name": "restoreback",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": "1.2.2 near_exact_95 (96.1%): CODE 15 restoreback (0xa00f14bc)"
+        },
+        {
+          "address": "0xa00c2486",
+          "offset": "0x2486",
+          "size": 496,
+          "name": "openscenario",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00c2676",
+          "offset": "0x2676",
+          "size": 74,
+          "name": "quiet",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa00c26c0",
+          "offset": "0x26C0",
+          "size": 274,
+          "name": "sound",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code12_segment.c + versions/2.0.4/src/code12_part2.c",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "segment": 17,
+      "vaddr": "0xA0110000",
+      "size": 7286,
+      "crel_count": 511,
+      "functions": [
+        {
+          "address": "0xa0110004",
+          "offset": "0x0004",
+          "size": 202,
+          "name": "updatecompass",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code17_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa01100ce",
+          "offset": "0x00CE",
+          "size": 522,
+          "name": "UpdateWindow",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code17_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa01102d8",
+          "offset": "0x02D8",
+          "size": 1406,
+          "name": "Render",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code17_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa0110856",
+          "offset": "0x0856",
+          "size": 3398,
+          "name": "SetViewVariables",
+          "status": "semantic_exact",
+          "source": "versions/2.0.4/src/code17_segment.c",
+          "notes": ""
+        },
+        {
+          "address": "0xa011159c",
+          "offset": "0x159C",
+          "size": 1754,
+          "name": "GWorldInit",
+          "status": "exact",
+          "source": "versions/2.0.4/src/code17_segment.c",
+          "notes": ""
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_functions": 241,
+    "total_bytes": 258888,
+    "exact_100": 148,
+    "exact_100_bytes": 72034,
+    "pcrel_exact": 19,
+    "pcrel_exact_bytes": 52116,
+    "semantic_exact": 74,
+    "unmatched": 0
+  }
+}

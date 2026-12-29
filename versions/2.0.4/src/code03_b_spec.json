@@ -1,0 +1,12 @@
+[
+  {"name": "centerpict", "orig_off": "0x211a", "orig_len": 1718},
+  {"name": "nexttarget", "orig_off": "0x27d0", "orig_len": 286},
+  {"name": "change", "orig_off": "0x28ee", "orig_len": 1082},
+  {"name": "checkforenemy", "orig_off": "0x2d28", "orig_len": 1670},
+  {"name": "checkforsecret", "orig_off": "0x33ae", "orig_len": 610},
+  {"name": "checkfortype", "orig_off": "0x3610", "orig_len": 128},
+  {"name": "checkkeypad", "orig_off": "0x3690", "orig_len": 972},
+  {"name": "checkmoney", "orig_off": "0x3a5c", "orig_len": 78},
+  {"name": "checkrange", "orig_off": "0x3aaa", "orig_len": 356},
+  {"name": "checkforitem", "orig_off": "0x3c0e", "orig_len": 280}
+]

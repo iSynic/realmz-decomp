@@ -1,0 +1,6 @@
+[
+  {"name": "booty", "orig_off": "0x3316", "orig_len": 8488},
+  {"name": "updatebootymoney", "orig_off": "0x543E", "orig_len": 254},
+  {"name": "buttonchoice", "orig_off": "0x553C", "orig_len": 4622},
+  {"name": "cansee", "orig_off": "0x674A", "orig_len": 630}
+]

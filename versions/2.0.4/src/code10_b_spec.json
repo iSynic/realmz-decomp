@@ -1,0 +1,16 @@
+[
+  {"name": "temple", "orig_off": "0x4296", "orig_len": 2450},
+  {"name": "textbox", "orig_off": "0x4c28", "orig_len": 646},
+  {"name": "timeclick", "orig_off": "0x4eae", "orig_len": 1914},
+  {"name": "updatewalls", "orig_off": "0x5628", "orig_len": 512},
+  {"name": "plotwall", "orig_off": "0x5828", "orig_len": 120},
+  {"name": "threed", "orig_off": "0x58a0", "orig_len": 3036},
+  {"name": "tickcheck", "orig_off": "0x647c", "orig_len": 298},
+  {"name": "updatetorch", "orig_off": "0x65a6", "orig_len": 288},
+  {"name": "downbutton", "orig_off": "0x66c6", "orig_len": 120},
+  {"name": "upbutton", "orig_off": "0x673e", "orig_len": 134},
+  {"name": "finddxdy", "orig_off": "0x67c4", "orig_len": 274},
+  {"name": "toweap", "orig_off": "0x68d6", "orig_len": 250},
+  {"name": "tomissle", "orig_off": "0x69d0", "orig_len": 118},
+  {"name": "missileset", "orig_off": "0x6a46", "orig_len": 294}
+]

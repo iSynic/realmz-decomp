@@ -1,0 +1,17 @@
+[
+  {"name": "iteminfo", "orig_off": "0x28b0", "orig_len": 1006},
+  {"name": "killbody", "orig_off": "0x2c9e", "orig_len": 1110},
+  {"name": "levelup", "orig_off": "0x30f4", "orig_len": 1984},
+  {"name": "loadsavedgame", "orig_off": "0x38b4", "orig_len": 3788},
+  {"name": "loadlog", "orig_off": "0x4780", "orig_len": 156},
+  {"name": "savelog", "orig_off": "0x481c", "orig_len": 300},
+  {"name": "loaditem", "orig_off": "0x4948", "orig_len": 252},
+  {"name": "loadland", "orig_off": "0x4a44", "orig_len": 226},
+  {"name": "loadpixmap", "orig_off": "0x4b26", "orig_len": 316},
+  {"name": "loadspell2", "orig_off": "0x4c62", "orig_len": 210},
+  {"name": "loadspell", "orig_off": "0x4d34", "orig_len": 130},
+  {"name": "makescroll", "orig_off": "0x4db6", "orig_len": 2106},
+  {"name": "fastplotmap", "orig_off": "0x55f0", "orig_len": 278},
+  {"name": "setspellsmenu", "orig_off": "0x5706", "orig_len": 268},
+  {"name": "showmap", "orig_off": "0x5812", "orig_len": 1296}
+]
