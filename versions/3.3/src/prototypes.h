@@ -636,7 +636,7 @@ extern void ansi_gama_dispose(void);
 #define NGetTrapAddress realmz_NGetTrapAddress
 #define GetPtrSize realmz_GetPtrSize
 #define Gestalt realmz_Gestalt
-#define FindFolder FindFolder_glue
+#define FindFolder(v, t, c, fv, fd) FindFolder_glue((short)(v), (OSType)(t), (Boolean)(c), (fv), (fd))
 #endif
 
 #endif /* REALMZ_PROTOTYPES_H */
