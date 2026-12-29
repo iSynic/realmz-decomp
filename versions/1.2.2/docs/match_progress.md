@@ -8,7 +8,7 @@ Final verified summary of the THINK C 5.0.1 decompilation & byte-matching pipeli
 - **Verified Exact 100.00% Non-CREL/JT Byte Parity**: **131 / 227** game functions (**46,980 B**) + **`CODE 1`** (`1,198 B`)
 - **100.00% Instruction Parity (PC-rel `jsr`/`bsr` displacement only)**: **27** additional functions (**29,884 B**) -> **158 / 227 functions (69.6%, 76,864 B) at 100% instruction parity**
 - **Semantically Exact Compiling Matches (THINK C 5.0.1 optimizer/regalloc deltas)**: **69 / 227** functions (all compiling cleanly with `CODE 1=OK` and pure C89 `< 31 KB` per `.c` file)
-- **Verified `belowA5` Globals**: **162** globals synced across `src/realmz_globals.h`, `docs/globals_map.json`, and `build/ghidra_projects/Realmz122.gpr`
+- **Verified `belowA5` Globals**: **162** globals synced across `versions/1.2.2/src/realmz_globals.h`, `versions/1.2.2/docs/globals_map.json`, and `build/ghidra_projects/Realmz122.gpr`
 - **Runtime Thunks Renamed**: **50** `CODE 16` (`ANSI`) & `CODE 13` (`MacTraps`) jump-table thunks renamed in `Realmz122.gpr`, plus all 227 game functions named in Ghidra
 - **Automated Regression Suite**: `tools/test_pipeline.py` covers all 11 game segments (227/227 functions) + `CODE 1`
 
@@ -41,4 +41,4 @@ A recurring, well-characterized point-release optimizer difference accounts for 
 - In loops like `for (t = 0; t <= charnum; t++)`, the original Realmz 1.2.2 build hoists the loop bound (`charnum`) into `d6` and emits `muls.w d7, d0` without folding `t = 0` (`loadsavedgame` 703/707 insns, `killbody`, `showpartyinfo`, `updatespec`, `updateitems`, `order`, `takegold`, `ShowStats`).
 - THINK C 5.0.1 (`CNFG[13] |= 0x80`) folds `t = 0` into `movea.l #&c, a4` and re-reads `charnum` in the loop footer, and occasionally chooses different `a2..a4`/`d3..d7` register coloring or local frame slot ordering in large multi-branch routines (`combatchoice`, `newland`, `booty`, `items`, `shopchoice`).
 
-See `docs/diff_122_vs_modern.md` for the full architectural and gameplay comparison against `realmz-orig` / `realmz-main`.
+See `versions/1.2.2/docs/diff_122_vs_modern.md` for the full architectural and gameplay comparison against later Realmz versions (2.0.4, 8.x Classic, and `realmz-main`).

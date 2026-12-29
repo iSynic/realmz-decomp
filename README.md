@@ -18,7 +18,7 @@ A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeli
 | **Semantically Exact Compiling Matches (Opt Delta)** | **69 / 227** (**0 pending**) | **74 / 241** (**0 pending**) |
 | **Runtime Libraries Identified** | `CODE 1` (`__Startup__`), `CODE 13` (`MacTraps`), `CODE 16` (`ANSI`) | `CODE 1` (`__Startup__`), `CODE 13` (`ANSI`), `CODE 14` (`MacTraps`) |
 | **`belowA5` Globals Block** | 72,292 B (162 verified globals) | 179,248 B (in-memory item cache, 210B monsters, 3D tables) |
-| **Automated Regression Suite** | `tools/test_pipeline.py` (22 tests) | `tools/test_v204.py` (all 12 segments + C89/32KB checks) |
+| **Automated Regression Suite** | `tools/test_pipeline.py` (22 tests) | `tools/test_v204.py` (14 tests, all 12 segments + C89/32KB checks) |
 
 ---
 
@@ -62,12 +62,12 @@ A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeli
 ## Documentation
 
 ### Realmz 2.0.4
-- **[`versions/2.0.4/docs/diff_204_vs_122_modern.md`](versions/2.0.4/docs/diff_204_vs_122_modern.md)** — Complete Realmz 2.0.4 architecture (16 `CODE` resources, 179,248-byte `belowA5` globals, `CODE 17` 3D `GWorld` renderer) and **1.2.2 → 2.0.4 → Modern (8.x)** structural & gameplay comparison.
+- **[`versions/2.0.4/docs/diff_204_vs_122_modern.md`](versions/2.0.4/docs/diff_204_vs_122_modern.md)** — Complete Realmz 2.0.4 architecture (16 `CODE` resources, 179,248-byte `belowA5` globals, `CODE 17` 3D `GWorld` renderer) and **1.2.2 → 2.0.4 → 8.x (Classic)** structural & gameplay comparison.
 - **[`versions/2.0.4/docs/match_progress.md`](versions/2.0.4/docs/match_progress.md)** & **[`versions/2.0.4/docs/match_progress.json`](versions/2.0.4/docs/match_progress.json)** — Full 241/241 per-segment and per-function byte-matching ledger.
 - **[`versions/2.0.4/docs/match_122_hints.json`](versions/2.0.4/docs/match_122_hints.json)** & **[`versions/2.0.4/docs/function_map.md`](versions/2.0.4/docs/function_map.md)** — 1.2.2-to-2.0.4 function similarity map and binary boundaries.
 
 ### Realmz 1.2.2
-- **[`versions/1.2.2/docs/diff_122_vs_modern.md`](versions/1.2.2/docs/diff_122_vs_modern.md)** — Complete Realmz 1.2.2 architecture (`CODE` map, 72,292-byte `belowA5` globals layout, HFS file formats, Toolbox resource IDs) and diff against modern Realmz.
+- **[`versions/1.2.2/docs/diff_122_vs_modern.md`](versions/1.2.2/docs/diff_122_vs_modern.md)** — Complete Realmz 1.2.2 architecture (`CODE` map, 72,292-byte `belowA5` globals layout, HFS file formats, Toolbox resource IDs) and diff against later versions (2.0.4 / 8.x Classic / `realmz-main`).
 - **[`versions/1.2.2/docs/match_progress.md`](versions/1.2.2/docs/match_progress.md)** & **[`versions/1.2.2/docs/match_progress.json`](versions/1.2.2/docs/match_progress.json)** — Full 227/227 per-segment and per-function byte-matching ledger.
 - **[`versions/1.2.2/docs/globals_map.json`](versions/1.2.2/docs/globals_map.json)**, **[`versions/1.2.2/docs/function_map.md`](versions/1.2.2/docs/function_map.md)**, & **[`versions/1.2.2/docs/compiler_fingerprint.json`](versions/1.2.2/docs/compiler_fingerprint.json)**.
 
@@ -82,7 +82,7 @@ versions/
     docs/                     1.2.2 architecture guide, 227/227 progress ledger & global map
   2.0.4/
     src/                      Decompiled 2.0.4 C89 sources (241/241 funcs, < 32 KB per .c file)
-    docs/                     2.0.4 architecture & 1.2.2->2.0.4->Modern diff, 241/241 ledger
+    docs/                     2.0.4 architecture & 1.2.2->2.0.4->8.x Classic diff, 241/241 ledger
 tools/
   build_thinkc5.py            Headless THINK C 5.0.1 multi-segment build driver via Systemless
   match_segment.py            Per-function non-CREL/JT byte matcher (handles switch JTs & SANE pools)

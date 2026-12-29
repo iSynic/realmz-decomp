@@ -1,6 +1,6 @@
-# Realmz 2.0.4 Architecture & Diff: 1.2.2 → 2.0.4 → Modern (8.x)
+# Realmz 2.0.4 Architecture & Diff: 1.2.2 → 2.0.4 → 8.x (Classic)
 
-This document summarizes the complete **Realmz 2.0.4** Classic 68020 Macintosh architecture uncovered during the **241 / 241 (100%)** THINK C 5.0.1 decompilation, and traces how the codebase evolved from **Realmz 1.2.2 (1994)** through **Realmz 2.0.4** toward the later **Modern (8.x / `realmz-orig`)** PowerPC/Carbon era.
+This document summarizes the complete **Realmz 2.0.4** Classic 68020 Macintosh architecture uncovered during the **241 / 241 (100%)** THINK C 5.0.1 decompilation, and traces how Tim Phillips's Classic codebase evolved from **Realmz 1.2.2 (1994)** through **Realmz 2.0.4** toward **8.x (Classic)** and the modern **`realmz-main`** port.
 
 ---
 
@@ -67,7 +67,7 @@ This document summarizes the complete **Realmz 2.0.4** Classic 68020 Macintosh a
 
 ## 3. Gameplay, Scripting & File Format Diffs (1.2.2 → 2.0.4 → Modern)
 
-| Feature | Realmz 1.2.2 | Realmz 2.0.4 | Modern (8.x / `realmz-orig`) |
+| Feature | Realmz 1.2.2 | Realmz 2.0.4 | 8.x (Classic) |
 |---|---|---|---|
 | **Save Slots** | 5 slots (`Game A:` .. `Game E:`) | **10 slots** (`Game A:` .. `Game J:`, menu items `4..13`) | 10 slots (`A..J`) + `lowHD` free-space check |
 | **Saved Files** | `D1`, `C1`, `H1`, `F1`, `G1`, `I1`, `B1`, `A1`, `E1` | Adds **`Data TD3`** (timed encounters, 40B records), **`Journal`** (256B pages), **`+10B` extra state** in `Data I1`, and `note_buf` `0x104` → `0x10C`; adds `CountResources('RLMZ')` anti-tamper check | Adds `site`, `holdover`, `definespells`, `bank`, `storage`, `testlocation` anti-hack, and PC/Mac byte-swapping |

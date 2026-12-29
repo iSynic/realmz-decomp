@@ -1,6 +1,6 @@
-# Realmz 1.2.2 — Codebase Architecture & Diff vs. Modern Source (`realmz-orig` / `realmz-main`)
+# Realmz 1.2.2 — Codebase Architecture & Diff vs. Later Versions (2.0.4 / 8.x Classic / `realmz-main`)
 
-This document is the architectural reference for **Realmz 1.2.2** (`Ref/Realmz 1.2.2/Realmz 1.2.2.rsrc`) and records the concrete compiler, data-structure, Mac Toolbox, file-format, and gameplay differences discovered while byte-matching it against the later Classic/Carbon/SDL source trees (`Ref/realmz-orig-47b4d099/src/realmz_orig/` and `Ref/realmz-main/`).
+This document is the architectural reference for **Realmz 1.2.2** (`Ref/Realmz 1.2.2/Realmz 1.2.2.rsrc`) and records the concrete compiler, data-structure, Mac Toolbox, file-format, and gameplay differences discovered while byte-matching it against Tim Phillips's later **8.x Classic** codebase and the modern **`realmz-main`** port.
 
 ---
 
@@ -32,7 +32,7 @@ Realmz 1.2.2 is a Classic 68020 Macintosh multi-segment application built with *
 
 All global variables and string/data constants live in a single **72,292-byte `belowA5` block** (`0x7FFEE59C..0x7FFFFFFF` in Ghidra), initialized at launch by `CODE 1` from the RLE-compressed `DATA 0` resource and patched via `DREL 0` / per-segment `CREL` relocation tables.
 
-- **162 `belowA5` globals** are verified and synced across `src/realmz_globals.h`, `docs/globals_map.json`, and `build/ghidra_projects/Realmz122.gpr`.
+- **162 `belowA5` globals** are verified and synced across `versions/1.2.2/src/realmz_globals.h`, `versions/1.2.2/docs/globals_map.json`, and `build/ghidra_projects/Realmz122.gpr`.
 - **Primary global state groups**:
   - **Party & Character Roster**: `CharRecord c[6]` (`0xC30` = 3,120 B, `0x208` B each), scratch `CharRecord characterl` & `characterr`, `charnum`, `charselectnew`, `charselectold`, `charup`, `pos[6][2]`, `select[6]`, `long moneypool[3]`.
   - **Combat & Monsters**: `MonsterRecord monster[10]` (`0xAA` = 170 B each), `monpos[10][2]`, `nummon`, `incombat`, `undead`, `SpellField spellfield[20]` (`0x12` B each), `q[]`, `lightthresh`.
@@ -82,11 +82,11 @@ Realmz 1.2.2 uses Classic Mac colon-delimited relative HFS paths with Finder cre
 
 ---
 
-## Part II — Structural & Behavioral Diff: Realmz 1.2.2 vs. Modern Source
+## Part II — Structural & Behavioral Diff: Realmz 1.2.2 vs. Later Versions (8.x Classic / `realmz-main`)
 
 ### 1. Compiler, ABI & Build Architecture
 
-| Aspect | Realmz 1.2.2 | Modern (`realmz-orig` / `realmz-main`) |
+| Aspect | Realmz 1.2.2 | Later Versions (8.x Classic / `realmz-main`) |
 |---|---|---|
 | **Compiler** | **THINK C 5.0.x** (68020 ON, 68881 OFF / SANE `_FP68K`, Far DATA + `CREL`, Global Optimizer ON) | CodeWarrior (PPC/Carbon, later Windows/SDL port) |
 | **Function Definitions** | Mixed K&R (`void foo(a, b) char a, b;`) and ANSI prototypes; K&R `char`/`Boolean` params sit at odd stack offsets (`9(a6)`, `0xB(a6)`) | Pure ANSI C prototypes |
@@ -95,7 +95,7 @@ Realmz 1.2.2 uses Classic Mac colon-delimited relative HFS paths with Finder cre
 | **Globals & Source Limits** | Single 72,292-byte `belowA5` block (`DATA 0` + `DREL 0`); THINK C enforces **32 KB max per `.c` source file** and **32 KB max per-file global data** | Standard BSS/DATA sections, no 32 KB limits |
 | **Optimizer Nuance** | Minor point-release delta vs. THINK C 5.0.1 in a few `t=0` loop bound hoists (`loadsavedgame`, `killbody`, `showpartyinfo`, `updateitems`, `updatespec`, `order`) | Modern optimizing compilers |
 
-### 2. Core Data Structure Evolution (`src/realmz_globals.h`)
+### 2. Core Data Structure Evolution (`versions/1.2.2/src/realmz_globals.h`)
 
 1. **Party Size (`CharRecord c[6]`)**:
    - Verified `0x208` (520 bytes) per `CharRecord`, `fread(c, 0xC30, 1, fp)` in `loadsavedgame` / `fwrite(c, 0xC30, 1, op)` in `savegame` (`6 * 520 = 3,120 = 0xC30` bytes).
