@@ -9,7 +9,7 @@ Boolean mode;
 {
 	FILE *fp = NULL;
 
-	if (id > 10) stub_seg11_175(8);
+	if (id > 10) scratch2(8);
 	if (indung) {
 		if ((fp = fopen(":Data Files:CD", "rb")) == NULL) scratch(106);
 		fseek(fp, id * (sizeof(door) + sizeof(field) + sizeof(randlevel)), SEEK_SET);

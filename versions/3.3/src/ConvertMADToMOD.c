@@ -96,7 +96,7 @@ Ptr ConvertMADToMOD(MADMusic *src)
 	for (i = 0; i < src->header->numPat; i++) {
 		for (j = 0; j < 64; j++) {
 			for (k = 0; k < src->header->numChn; k++) {
-				Cmd *c = GetMADCommand(j, k, src->partition[i]);
+				Cmd *c = (Cmd *)GetMADCommand(j, k, src->partition[i]);
 				MODCmd *mc = GetMODCommandPtr(j, k, i, src->header->numChn, (Ptr)mod + 0x43C);
 				short per;
 

@@ -225,14 +225,14 @@ void save_0b38(short id, short mode) { (void)id; (void)mode; }
 void delay(short ticks) { (void)ticks; }
 
 extern void moveicon(void);
-extern void newcharacter(short level);
+extern void rollstats(short level);
 extern short newland(long px, long py, short mode, short flag);
 extern void movecalc();
 
 void main(void)
 {
 	moveicon();
-	newcharacter(1);
+	rollstats(1);
 	newland(0L, 0L, 0, 0);
 	movecalc(0);
 }

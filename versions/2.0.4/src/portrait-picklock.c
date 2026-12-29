@@ -2,7 +2,12 @@
 
 /****************************** pickportrait (CODE 8 + 0x1F5E, 1636B) ************************/
 /* Full character portrait gallery dialog (DLOG 170) with party member switcher. */
+#ifdef REALMZ_UNIFIED_BUILD
+void pickportrait(mode)
+short mode;
+#else
 void pickportrait(short mode)
+#endif
 {
 	DialogPtr portrait;
 	short id, lastclick;

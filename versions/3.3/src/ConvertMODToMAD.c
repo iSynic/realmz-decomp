@@ -128,7 +128,7 @@ short ConvertMODToMAD(Ptr modPtr, long modSize, MADMusic *dst)
 		for (j = 0; j < 64; j++) {
 			for (k = 0; k < dst->header->numChn; k++) {
 				short period;
-				cmdOut = GetMADCommand(j, k, dst->partition[i]);
+				cmdOut = (Cmd *)GetMADCommand(j, k, dst->partition[i]);
 				if ((Ptr)cmdOut + 4 > patEnd)
 					DebugStr("\pConversion ERROR");
 				mc = GetMODCommandPtr(j, k, i, dst->header->numChn, patBase);

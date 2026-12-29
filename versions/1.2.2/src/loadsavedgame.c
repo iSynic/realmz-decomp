@@ -40,8 +40,8 @@ void loadlog(short id)
 	fclose(fp);
 	if (!id) logloaded = 1;
 	if (look && !id) {
-		stub_seg11_017();
-		stub_seg15_030(30005);
+		updatecontrols();
+		sound(30005);
 	}
 }
 
@@ -118,8 +118,8 @@ short loadsavedgame(void)
 		if (c[t].stamina < 1 || c[t].condition[25]) killparty++;
 	}
 
-	if (partycondition[0]) stub_seg09_175(partycondition[0] / 30 + 1);
-	else stub_seg09_175(0);
+	if (partycondition[0]) seg09_2396(partycondition[0] / 30 + 1);
+	else seg09_2396(0);
 
 	strcpy(fname, hold);
 	strcat(fname, "Data H1");
@@ -222,7 +222,7 @@ short loadsavedgame(void)
 	if (indung) loadland(dunglevel, 1);
 	else loadland(landlevel, 1);
 	if (logloaded) loadlog(0);
-	stub_seg15_048(currentscenario);
+	loadmonstermenu(currentscenario);
 	setspellsmenu();
 	BackColor(blackColor);
 	ForeColor(yellowColor);

@@ -2,7 +2,12 @@
 
 /****************************** openshop (CODE 9 + 0x2FDC, 924B) *****************************/
 /* Opens and lays out the shop/camp exchange window (WIND 129) and its scrollbar controls */
+#ifdef REALMZ_UNIFIED_BUILD
+void openshop(mode)
+short mode;
+#else
 void openshop(short mode)
+#endif
 {
 	inshop = 1;
 	SetMenuBar(gShopMenuBar);
@@ -11,8 +16,8 @@ void openshop(short mode)
 	for (t = 0; t <= numhandles_a49b; t++) dispose_handle_idx(t);
 	templong = MaxMem(&templong);
 	if (!mode) {
-		stub_2b2(cl);
-		stub_2b2(cr);
+		compactitems(cl);
+		compactitems(cr);
 		gshop = GetNewCWindow(129, 0L, (WindowPtr)-1L);
 		SetPort(gshop);
 		TextFace(0);
@@ -71,11 +76,11 @@ void openshop(short mode)
 	if (!mode) var_20ee = 0;
 	if (mode == 2) {
 		gCurCtrl = ctrl_217e;
-		stub_222(2L);
+		change(2L);
 	} else {
 		gCurCtrl = ctrl_217a;
-		stub_222(0L);
+		change(0L);
 		gCurCtrl = ctrl_217e;
-		stub_222(0L);
+		change(0L);
 	}
 }

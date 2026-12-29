@@ -91,19 +91,19 @@ pascal void stub_GetIndString(Str255 theString, short strListID, short index);
 pascal void stub_GetIndString(Str255 theString, short strListID, short index) { (void)theString; (void)strListID; (void)index; }
 void centerfield(short x, short y) { (void)x; (void)y; }
 void sound(short id) { (void)id; }
-void helper_2c2(short who, short a, short b) { (void)who; (void)a; (void)b; }
-void helper_2aa(short who) { (void)who; }
-void helper_15a(void) {}
+void drawbody(short who, short a, short b) { (void)who; (void)a; (void)b; }
+void combatupdate2(short who) { (void)who; }
+void saveback(void) {}
 short confirm(short id) { (void)id; return 0; }
 void swapmoney(void) {}
-void helper_152(long mask) { (void)mask; }
+void updatemain(long mask) { (void)mask; }
 void loaditem(short id) { (void)id; }
 void removeitem(short who, short id, short slot, short mode) { (void)who; (void)id; (void)slot; (void)mode; }
 void pict(short id, Rect r) { (void)id; (void)r; }
 void updatewalls(long x, long y) { (void)x; (void)y; }
-void helper_220_seg17(short a) { (void)a; }
-void helper_114_seg08(short a, short b) { (void)a; (void)b; }
-void helper_113_seg08(short portrait, Rect r, short caste) { (void)portrait; (void)r; (void)caste; }
+void UpdateWindow(short a) { (void)a; }
+void updateport(short a, short b) { (void)a; (void)b; }
+void plotportrait(short portrait, Rect r, short caste) { (void)portrait; (void)r; (void)caste; }
 void xy(short mode) { (void)mode; }
 void fastplot(short id, Rect r, short mode, short buf) { (void)id; (void)r; (void)mode; (void)buf; }
 void ploticon3(short id, Rect r) { (void)id; (void)r; }

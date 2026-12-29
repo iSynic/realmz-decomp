@@ -39,7 +39,12 @@ void modify(short mode)
 
 /****************************** cancast (0xA0071DD6, 156B) *****************************/
 /* Returns TRUE if party member who is able to cast spells right now. */
+#ifdef REALMZ_UNIFIED_BUILD
+short cancast(who)
+short who;
+#else
 short cancast(short who)
+#endif
 {
 	char ok = TRUE;
 

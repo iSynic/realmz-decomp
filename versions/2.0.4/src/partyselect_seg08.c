@@ -2,7 +2,12 @@
 
 /****************************** partyselect (CODE 8 + 0x005A, 5212B) *************************/
 /* Party selection and difficulty dialog (DLOG 145): add/drop/import/inspect characters. */
+#ifdef REALMZ_UNIFIED_BUILD
+void partyselect(mode)
+short mode;
+#else
 void partyselect(short mode)
+#endif
 {
 	register Boolean danger = FALSE;
 	register short filepick, index, newcharpick, i;

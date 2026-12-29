@@ -31,7 +31,13 @@ void DialogNum(register short item, register short val)
 
 /****************************** DialogStr (CODE 9 + 0x1D18, 50B) *****************************/
 /* Writes a Pascal string into a dialog text item in gCurrent */
+#ifdef REALMZ_UNIFIED_BUILD
+void DialogStr(item, str)
+short item;
+Str255 str;
+#else
 void DialogStr(short item, Str255 str)
+#endif
 {
 	GetDItem(gCurrent, item, &itemType, &itemHandle, &itemRect);
 	SetIText(itemHandle, str);

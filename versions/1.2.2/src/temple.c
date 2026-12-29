@@ -1,6 +1,6 @@
 /* Realmz 1.2.2 -- temple.c */
 
-
+#ifndef REALMZ_UNIFIED_BUILD
 extern pascal void stub_GetIndString(Str255 theString, short strListID, short index);
 #define GetIndString stub_GetIndString
 extern unsigned char *stub_CtoPstr(char *s);
@@ -36,6 +36,7 @@ extern void ShowStats(void);
 extern void spelllist(short who, short special);
 extern void swap(void);
 void temple(void);
+#endif
 
 /****************************** temple (CODE 10 + 0x2D8E, 2294B) ****************************/
 /* Modal temple dialog for healing, curing conditions, and resurrection */

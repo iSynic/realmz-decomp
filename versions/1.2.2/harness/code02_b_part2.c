@@ -56,7 +56,7 @@ short cansee();
 short castspell(void);
 void showspelllist(void);
 void centerfield();
-void centerpict();
+void animatespell();
 
 #include "cansee.c"
 #include "castspell.c"

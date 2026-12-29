@@ -1,7 +1,12 @@
 /* Realmz 1.2.2 -- threed.c */
 /****************************** updatewalls (CODE 10 + 0x460A, 352B) ****************************/
 /* Renders the 20x20 2D dungeon wall grid into gbuff2 and blits to look window */
+#ifdef REALMZ_UNIFIED_BUILD
+void updatewalls(x, y)
+long x, y;
+#else
 void updatewalls(long x, long y)
+#endif
 {
 	long t, tt;
 

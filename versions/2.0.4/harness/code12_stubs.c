@@ -143,7 +143,7 @@ pascal OSErr stub_DIBadMount(Point where, long evtMessage) { (void)where; (void)
 
 /* ---- Cross-segment game stubs ---- */
 void string(short val);
-void helper_44a(void);
+void updateprep(void);
 void updatechar(short who, short mode);
 void updatecharshort(short who, short mode);
 void warn(short id);
@@ -158,27 +158,27 @@ void DoMenu(void);
 void centerpict_2(short mode);
 void updatefat(short a, short b, short c);
 void updatetorch(void);
-void stub_187_seg11(short who);
-void stub_164_seg10(long v);
+void updatecontrols(short who);
+void timeclick(long v);
 void downbutton(short mode);
 void upbutton(short mode);
 void ploticon3(short id, Rect r);
 void deletechar(char *name, short mode);
 void addcharlist(char *name, short race);
-short stub_089_seg07(short mode);
+short Name(short mode);
 void Gender(void);
-void stub_030_seg03(void);
+void chooseclass(void);
 void pickrace(void);
 void pickclass(void);
-void stub_064_seg05(void);
-void stub_118_seg08(void);
-void stub_090_seg07(void);
-void stub_159_seg10(void);
+void iconselect(void);
+void pickportrait(void);
+void rollstats(void);
+void spelllist(void);
 void ShowStats(void);
-short stub_120_seg08(short mode);
+short yesno(short mode);
 void DialogStr(short item, char *s);
 void flashmessage(char *s, short x, short y, short a, short b);
-void stub_140_seg09(void);
+void shareware(void);
 void scratch(short id);
 void setfiletype(char *name, char *type);
 void FadeScreen(short a, short b);
@@ -189,10 +189,10 @@ void threed(long a, long b, long c);
 void updatearrow(short mode);
 void checkkeypad(void);
 char buttonchoice(char mode);
-void stub_197_seg11(long v);
+void setfree(long v);
 
 void string(short val) { (void)val; }
-void helper_44a(void) {}
+void updateprep(void) {}
 void updatechar(short who, short mode) { (void)who; (void)mode; }
 void updatecharshort(short who, short mode) { (void)who; (void)mode; }
 void warn(short id) { (void)id; }
@@ -207,27 +207,27 @@ void DoMenu(void) {}
 void centerpict_2(short mode) { (void)mode; }
 void updatefat(short a, short b, short c) { (void)a; (void)b; (void)c; }
 void updatetorch(void) {}
-void stub_187_seg11(short who) { (void)who; }
-void stub_164_seg10(long v) { (void)v; }
+void updatecontrols(short who) { (void)who; }
+void timeclick(long v) { (void)v; }
 void downbutton(short mode) { (void)mode; }
 void upbutton(short mode) { (void)mode; }
 void ploticon3(short id, Rect r) { (void)id; (void)r; }
 void deletechar(char *name, short mode) { (void)name; (void)mode; }
 void addcharlist(char *name, short race) { (void)name; (void)race; }
-short stub_089_seg07(short mode) { (void)mode; return 0; }
+short Name(short mode) { (void)mode; return 0; }
 void Gender(void) {}
-void stub_030_seg03(void) {}
+void chooseclass(void) {}
 void pickrace(void) {}
 void pickclass(void) {}
-void stub_064_seg05(void) {}
-void stub_118_seg08(void) {}
-void stub_090_seg07(void) {}
-void stub_159_seg10(void) {}
+void iconselect(void) {}
+void pickportrait(void) {}
+void rollstats(void) {}
+void spelllist(void) {}
 void ShowStats(void) {}
-short stub_120_seg08(short mode) { (void)mode; return 0; }
+short yesno(short mode) { (void)mode; return 0; }
 void DialogStr(short item, char *s) { (void)item; (void)s; }
 void flashmessage(char *s, short x, short y, short a, short b) { (void)s; (void)x; (void)y; (void)a; (void)b; }
-void stub_140_seg09(void) {}
+void shareware(void) {}
 void scratch(short id) { (void)id; }
 void setfiletype(char *name, char *type) { (void)name; (void)type; }
 void FadeScreen(short a, short b) { (void)a; (void)b; }
@@ -238,7 +238,7 @@ void threed(long a, long b, long c) { (void)a; (void)b; (void)c; }
 void updatearrow(short mode) { (void)mode; }
 void checkkeypad(void) {}
 char buttonchoice(char mode) { (void)mode; return 0; }
-void stub_197_seg11(long v) { (void)v; }
+void setfree(long v) { (void)v; }
 
 /* ---- CODE 12 entry points ---- */
 extern void ToolBoxInit(void);

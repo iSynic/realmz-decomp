@@ -21,6 +21,6 @@ char err;
 	sound(-143);
 	pict(156 + inspell * 18, errrect); /* restore combat or spell panel */
 	if (inspell) updatespell(1);
-	else helper_4a2();
+	else number();
 	upbutton();
 }

@@ -1,13 +1,25 @@
 /* Realmz 3.3 -- showtargets_seg10.c */
 
 /****************************** showtargets_10 (CODE 10 + 0x146C, 442B) ****************************/
+#ifdef REALMZ_UNIFIED_BUILD
+short showtargets_10(where)
+#else
 void showtargets_10(where)
+#endif
 char where;
 {
 	if (spellinfo[23] > 1)
+#ifdef REALMZ_UNIFIED_BUILD
+		return 0;
+#else
 		return;
+#endif
 	if (!targetnum)
+#ifdef REALMZ_UNIFIED_BUILD
+		return 0;
+#else
 		return;
+#endif
 	SetPort(look);
 
 	for (t = 0; t < targetnum; t++) {

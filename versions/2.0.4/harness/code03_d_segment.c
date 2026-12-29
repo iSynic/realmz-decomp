@@ -98,7 +98,7 @@ extern short checkforenemy(short code);
 extern void loaditem(short id);
 extern void loadspell2(short id);
 extern short randrange(short lo, short hi);
-extern void helper_2aa(short who);
+extern void combatupdate2(short who);
 extern void showspellinfo(void);
 extern void resolvespell(void);
 extern void cleartarget(void);

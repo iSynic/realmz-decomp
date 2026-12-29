@@ -80,14 +80,14 @@ typedef struct {
 	char pad4f;
 } Channel;
 
-MADMusic gMusic;
+MADMusic gMadMusic;
 MADSpec *gCurMusic;
 Channel gChan[32];
 short gDriverMode;
 short gPL;
 short gPat;
 short gPartitionReader;
-short gSpeed;
+short gMadSpeed;
 short gTempo;
 short gTempoDiv;
 short gNumTracks;

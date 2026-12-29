@@ -2,7 +2,12 @@
 
 /****************************** ploticon (CODE 8 + 0x1814, 86B) ******************************/
 /* Draw 32x32 cicn `id` at global `icon` rect (top, left). */
+#ifdef REALMZ_UNIFIED_BUILD
+void ploticon(id)
+short id;
+#else
 void ploticon(short id)
+#endif
 {
 	icon.right = icon.left + 32;
 	icon.bottom = icon.top + 32;

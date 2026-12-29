@@ -18,7 +18,12 @@ void err_38(void)
 
 /****************************** checksave (CODE 15 + 0x16CE, 234B) ***************************/
 /* Rolls a d100 saving throw (kind 0..5, or 6 = average of all 6 for monsters) */
+#ifdef REALMZ_UNIFIED_BUILD
+short checksave(kind, who)
+short kind, who;
+#else
 short checksave(short kind, short who)
+#endif
 {
 	short avg = 0;
 	short mod;

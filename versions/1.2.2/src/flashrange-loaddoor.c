@@ -24,7 +24,13 @@ char who;
 
 /****************************** loaddoor (CODE 05 + 0x166E, 136B) ************/
 /* Load a 40-byte door/encounter record from :Data Files:CD or :Data Files:CL. */
+#ifdef REALMZ_UNIFIED_BUILD
+void loaddoor(id, index)
+long id;
+short index;
+#else
 void loaddoor(long id, short index)
+#endif
 {
 	FILE *fp;
 
@@ -40,7 +46,12 @@ void loaddoor(long id, short index)
 
 /********************************** loaddoor2 (CODE 05 + 0x16F6, 150B) *******/
 /* Load encounter macro record from Data ED3 while preserving door location fields. */
+#ifdef REALMZ_UNIFIED_BUILD
+void loaddoor2(id)
+short id;
+#else
 void loaddoor2(short id)
+#endif
 {
 	FILE *fp;
 	DoorRecord tempdoor;

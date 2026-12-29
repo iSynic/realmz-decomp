@@ -184,7 +184,7 @@ char *stub_PtoCstr(unsigned char *s) { return (char *)s; }
 void delay(short ticks);
 void updatemain(short a, short b);
 void saveback(void);
-void reg_helper_seg07(short mode);
+void Name(short mode);
 void scratch(short code);
 short check_43a(short who, short a, short b);
 void string(short val);
@@ -198,15 +198,14 @@ void ploticon3(short id, Rect r);
 void loaditem(short id);
 short getitemstr(short id);
 void fastplot(short tile, Rect r, short a, short b);
-void stub_seg04_084(short who, short a, short b);
-void stub_2b2(short who);
+void drawbody(short who, short a, short b);
+void compactitems(short who);
 void pict(short id, Rect r);
-void stub_222(long v);
+void change(short play, short mode);
 short removeitem(short who, short slot, short a, short b);
 short wear(short who, short slot, short mode);
 void updatecharshort(short who, short mode);
-void stub_2aa(short who);
-void stub_0aa(short who);
+void combatupdate2(short who);
 void savelog(short mode, char *s);
 short fileprep(short mode);
 void centerpict(short mode);
@@ -215,32 +214,32 @@ void setfiletype(char *name, char *type);
 void loadland(long lvl, short mode);
 void loadpixmap(void);
 void getfilename(char *name);
-void stub_seg15_048(short v);
+void updatemonstermenu(short v);
 void dispose_handle_idx(short idx);
 short shop_choice(short key);
 void stub_badmount(Point pt, long msg);
-void stub_seg05_061(void);
+void getword(void);
 void stub_seg11_197(long val);
 short getselection(short id);
 void textbox(short a, short b, short c, short d, Rect r);
 void ploticon2(short id);
-void stub_seg11_175(short code);
+void scratch2(short code);
 short checkscenario_file(char *name, short mode);
-void stub_seg12_219(void);
-void stub_seg15_286(short vref, char *volname, short *vref2, long *freebytes);
+void showitemstats(void);
+void GetVInfo_glue(short vref, char *volname, short *vref2, long *freebytes);
 void loadspell(short id);
 short item_icon_lookup(short iconid, short ident);
-void stub_seg14_262(void);
-void stub_seg14_263(void);
-void stub_seg14_264(void);
-short stub_seg14_265(short mode);
-void stub_seg14_266(void);
-void stub_seg02_015(long val);
+void orderform(void);
+void getappname(void);
+void savepref(void);
+short openpref(short mode);
+void getpref(void);
+void checkpirate(long val);
 
 void delay(short ticks) { (void)ticks; }
 void updatemain(short a, short b) { (void)a; (void)b; }
 void saveback(void) {}
-void reg_helper_seg07(short mode) { (void)mode; }
+void Name(short mode) { (void)mode; }
 void scratch(short code) { (void)code; }
 short check_43a(short who, short a, short b) { (void)who; (void)a; (void)b; return 0; }
 void string(short val) { (void)val; }
@@ -254,15 +253,14 @@ void ploticon3(short id, Rect r) { (void)id; (void)r; }
 void loaditem(short id) { (void)id; }
 short getitemstr(short id) { return id; }
 void fastplot(short tile, Rect r, short a, short b) { (void)tile; (void)r; (void)a; (void)b; }
-void stub_seg04_084(short who, short a, short b) { (void)who; (void)a; (void)b; }
-void stub_2b2(short who) { (void)who; }
+void drawbody(short who, short a, short b) { (void)who; (void)a; (void)b; }
+void compactitems(short who) { (void)who; }
 void pict(short id, Rect r) { (void)id; (void)r; }
-void stub_222(long v) { (void)v; }
+void change(short play, short mode) { (void)play; (void)mode; }
 short removeitem(short who, short slot, short a, short b) { (void)who; (void)slot; (void)a; (void)b; return 0; }
 short wear(short who, short slot, short mode) { (void)who; (void)slot; (void)mode; return 0; }
 void updatecharshort(short who, short mode) { (void)who; (void)mode; }
-void stub_2aa(short who) { (void)who; }
-void stub_0aa(short who) { (void)who; }
+void combatupdate2(short who) { (void)who; }
 void savelog(short mode, char *s) { (void)mode; (void)s; }
 short fileprep(short mode) { return mode; }
 void centerpict(short mode) { (void)mode; }
@@ -271,27 +269,27 @@ void setfiletype(char *name, char *type) { (void)name; (void)type; }
 void loadland(long lvl, short mode) { (void)lvl; (void)mode; }
 void loadpixmap(void) {}
 void getfilename(char *name) { (void)name; }
-void stub_seg15_048(short v) { (void)v; }
+void updatemonstermenu(short v) { (void)v; }
 void dispose_handle_idx(short idx) { (void)idx; }
 short shop_choice(short key) { (void)key; return 0; }
 void stub_badmount(Point pt, long msg) { (void)pt; (void)msg; }
-void stub_seg05_061(void) {}
+void getword(void) {}
 void stub_seg11_197(long val) { (void)val; }
 short getselection(short id) { return id; }
 void textbox(short a, short b, short c, short d, Rect r) { (void)a; (void)b; (void)c; (void)d; (void)r; }
 void ploticon2(short id) { (void)id; }
-void stub_seg11_175(short code) { (void)code; }
+void scratch2(short code) { (void)code; }
 short checkscenario_file(char *name, short mode) { (void)name; (void)mode; return 0; }
-void stub_seg12_219(void) {}
-void stub_seg15_286(short vref, char *volname, short *vref2, long *freebytes) { (void)vref; (void)volname; (void)vref2; (void)freebytes; }
+void showitemstats(void) {}
+void GetVInfo_glue(short vref, char *volname, short *vref2, long *freebytes) { (void)vref; (void)volname; (void)vref2; (void)freebytes; }
 void loadspell(short id) { (void)id; }
 short item_icon_lookup(short iconid, short ident) { (void)iconid; (void)ident; return 0; }
-void stub_seg14_262(void) {}
-void stub_seg14_263(void) {}
-void stub_seg14_264(void) {}
-short stub_seg14_265(short mode) { (void)mode; return 0; }
-void stub_seg14_266(void) {}
-void stub_seg02_015(long val) { (void)val; }
+void orderform(void) {}
+void getappname(void) {}
+void savepref(void) {}
+short openpref(short mode) { (void)mode; return 0; }
+void getpref(void) {}
+void checkpirate(long val) { (void)val; }
 
 extern void savegame(short mode);
 extern short saveland(long num);

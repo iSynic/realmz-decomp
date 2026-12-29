@@ -59,7 +59,7 @@ void ToolBoxInit(void)
 		fread(regname33, 40, 1, fp);
 		fclose(fp);
 		BitSet(&serial33, 8);
-		stub_015_seg02(appnum33, &appnum33);
+		checkpirate(appnum33, &appnum33);
 		savepref();
 		remove(":Data Files:Data D");
 		checkpref_path();

@@ -32,7 +32,7 @@ extern void delay(short ticks);
 extern void flashmessage(char *msg, short x, short y, short a, short b);
 extern void updatemain(short a, short b);
 extern void saveback(void);
-extern void reg_helper_seg07(short mode);
+extern void Name(short mode);
 extern short openscenario(char *name, short mode);
 extern void pict(short id, Rect r);
 extern void centeronwho(short who);

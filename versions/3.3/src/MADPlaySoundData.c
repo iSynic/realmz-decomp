@@ -67,13 +67,13 @@ void MADReadNote(Channel *ch, Cmd *cmd)
 			ins = &gCurMusic->fid[insIdx];
 			ch->ampBits = ins->bits;
 			if (cmd->cmd != 3 && cmd->cmd != 5) {
-				ch->begPtr = gMusic.sample[insIdx];
+				ch->begPtr = gMadMusic.sample[insIdx];
 				ch->curPtr = ch->begPtr;
 				ch->maxPtr = ch->begPtr + ins->size;
 				if (ins->loopSize > 2) {
 					ch->loopBeg = ins->loopBeg;
 					ch->loopSize = ins->loopSize;
-					ch->maxPtr = gMusic.sample[insIdx] + ins->loopBeg + ins->loopSize;
+					ch->maxPtr = gMadMusic.sample[insIdx] + ins->loopBeg + ins->loopSize;
 				} else {
 					ch->loopBeg = 0;
 					ch->loopSize = 0;

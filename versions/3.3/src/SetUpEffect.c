@@ -62,7 +62,7 @@ void SetUpEffect(Channel *ch)
 		break;
 
 	case 9:
-		ch->curPtr = SamplePtr[ch->ins];
+		ch->curPtr = (void *)SamplePtr[ch->ins];
 		ch->curPtr += (long)(*(short *)((char *)CurHeader + 0x4C + ch->ins * 0x34)) * (long)ch->arg * 256L;
 		break;
 
@@ -104,7 +104,7 @@ void SetUpEffect(Channel *ch)
 
 	case 15:
 		if (ch->arg < 32) {
-			if (ch->arg != 0) gSpeed = ch->arg;
+			if (ch->arg != 0) gMadSpeed = ch->arg;
 		} else {
 			gTempo = ch->arg;
 		}

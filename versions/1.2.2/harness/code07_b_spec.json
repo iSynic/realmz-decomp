@@ -1,6 +1,6 @@
 [
   {"name": "moveicon", "orig_off": "0x1180", "orig_len": 4400},
-  {"name": "newcharacter", "orig_off": "0x2d1c", "orig_len": 3014},
+  {"name": "rollstats", "orig_off": "0x2d1c", "orig_len": 3014},
   {"name": "newland", "orig_off": "0x3908", "orig_len": 8324},
   {"name": "movecalc", "orig_off": "0x0882", "orig_len": 742}
 ]

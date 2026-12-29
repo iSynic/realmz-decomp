@@ -103,8 +103,8 @@ char mode;
 		sound(607);
 	}
 	if (incombat && changed) {
-		stub_2aa(start);
-		stub_0aa(start);
+		combatupdate2(start);
+		updatecontrols(start);
 	}
 	return count - 2;
 }

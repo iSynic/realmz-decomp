@@ -1,7 +1,7 @@
 /* Realmz 1.2.2 -- combatupdate-2.c */
 
 /************************* combatupdate ***********************/
-void combatupdate(short body)
+short combatupdate(short body)
 {
 	char temp, tempmax;
 

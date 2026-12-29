@@ -205,21 +205,21 @@ void updatetorch(void);
 void drawparty(short mode);
 void restoreback(void);
 void updatepartyselect(void);
-void stub_187_seg11(short who);
-void stub_164_seg10(long v);
+void updatecontrols(short who);
+void timeclick(long v);
 void downbutton(short mode);
 void upbutton(short mode);
 void ploticon3(short id, Rect r);
 void deletechar(char *name, short mode);
 void addcharlist(char *name, short race);
-short stub_083_seg08(short mode);
+short Name(short mode);
 void Gender(void);
 void chooseclass(void);
 void pickrace(void);
 void pickclass(void);
-void stub_058_seg05(void);
+void iconselect(void);
 void pickportrait(void);
-void stub_084_seg08(void);
+void newcharacter(void);
 void spelllist(void);
 void ShowStats(void);
 short yesno(short mode);
@@ -245,7 +245,7 @@ void savepref(void);
 void loadpref_aux(void);
 void checkpref_path(void);
 short checkpref_flag(short mode);
-void stub_015_seg02(long a, long *b);
+void checkpirate(long a, long *b);
 void showlogo(short id);
 void fadeinout(short steps, short dir);
 void MADStop(void);
@@ -271,21 +271,21 @@ void updatetorch(void) {}
 void drawparty(short mode) { (void)mode; }
 void restoreback(void) {}
 void updatepartyselect(void) {}
-void stub_187_seg11(short who) { (void)who; }
-void stub_164_seg10(long v) { (void)v; }
+void updatecontrols(short who) { (void)who; }
+void timeclick(long v) { (void)v; }
 void downbutton(short mode) { (void)mode; }
 void upbutton(short mode) { (void)mode; }
 void ploticon3(short id, Rect r) { (void)id; (void)r; }
 void deletechar(char *name, short mode) { (void)name; (void)mode; }
 void addcharlist(char *name, short race) { (void)name; (void)race; }
-short stub_083_seg08(short mode) { (void)mode; return 0; }
+short Name(short mode) { (void)mode; return 0; }
 void Gender(void) {}
 void chooseclass(void) {}
 void pickrace(void) {}
 void pickclass(void) {}
-void stub_058_seg05(void) {}
+void iconselect(void) {}
 void pickportrait(void) {}
-void stub_084_seg08(void) {}
+void newcharacter(void) {}
 void spelllist(void) {}
 void ShowStats(void) {}
 short yesno(short mode) { (void)mode; return 0; }
@@ -311,7 +311,7 @@ void savepref(void) {}
 void loadpref_aux(void) {}
 void checkpref_path(void) {}
 short checkpref_flag(short mode) { (void)mode; return 0; }
-void stub_015_seg02(long a, long *b) { (void)a; (void)b; }
+void checkpirate(long a, long *b) { (void)a; (void)b; }
 void showlogo(short id) { (void)id; }
 void fadeinout(short steps, short dir) { (void)steps; (void)dir; }
 void MADStop(void) {}
@@ -331,7 +331,7 @@ extern void realmz_main(void);
 extern void MainLoop(void);
 extern void HandleEvent(void);
 extern short selectportrait(void);
-extern short newcharacter(void);
+extern short CharacterGen(void);
 extern void openmain(short mode);
 extern void mainloop2();
 extern void updatemain();
@@ -352,7 +352,7 @@ void main(void)
 	MainLoop();
 	HandleEvent();
 	selectportrait();
-	newcharacter();
+	CharacterGen();
 	openmain(0);
 	mainloop2(0);
 	updatemain(0, 0);

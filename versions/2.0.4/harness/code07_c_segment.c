@@ -1,5 +1,5 @@
 /*
- * Realmz 2.0.4 -- CODE 7 Part C1 (newcharacter @ 0xA0074222).
+ * Realmz 2.0.4 -- CODE 7 Part C1 (rollstats @ 0xA0074222).
  */
 
 #include "realmz_globals.h"
@@ -24,6 +24,6 @@ extern void pict(short id, Rect r);
 extern void plotportrait(short id, Rect r, short caste);
 extern void movecalc();
 
-void newcharacter(register short level);
+void rollstats(register short level);
 
 #include "newcharacter.c"

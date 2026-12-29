@@ -100,10 +100,10 @@ extern void ploticon3(short id, Rect r);
 extern void loaditem(short id);
 extern short getitemstr(short id);
 extern void fastplot(short tile, Rect r, short a, short b);
-extern void stub_seg04_084(short who, short a, short b);
-extern void stub_2b2(short who);
+extern void drawbody(short who, short a, short b);
+extern void compactitems(short who);
 extern void pict(short id, Rect r);
-extern void stub_222(long v);
+extern void change(long v);
 extern void savelog(short mode, char *s);
 extern short fileprep(short mode);
 extern void centerpict(short mode);
@@ -112,7 +112,8 @@ extern void setfiletype(char *name, char *type);
 extern void loadland(long lvl, short mode);
 extern void dispose_handle_idx(short idx);
 extern short shop_choice(short key);
-extern void stub_badmount(Point pt, long msg);
+extern void stub_DIBadMount(Point pt, long msg);
+#define DIBadMount stub_DIBadMount
 extern void warn(short str);
 
 void savegame(short mode);

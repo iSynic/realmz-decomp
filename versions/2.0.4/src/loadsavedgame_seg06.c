@@ -103,7 +103,7 @@ short loadsavedgame(void)
 		currentscenario = 5;
 		warn(69);
 		if (background) return 0;
-		stub_seg13_227(0);
+		exit(0);
 	}
 
 	if ((CountResources('RLMZ') - 1 != currentscenario) && (CountResources('RLMZ') != 1)) {
@@ -122,7 +122,7 @@ short loadsavedgame(void)
 			SetPort(splash);
 			DrawPicture(picturehandle, &itemRect);
 			GetIndString(tempstr, 1, 3);
-			stub_seg11_179((char *)tempstr, 2);
+			getversion((char *)tempstr, 2);
 			TextFace(bold);
 			ForeColor(redColor);
 			MoveTo(60, 15);
@@ -136,8 +136,8 @@ short loadsavedgame(void)
 		if (c[t].stamina < 1 || c[t].condition[25]) killparty++;
 	}
 
-	if (partycondition[0]) stub_seg09_145(partycondition[0] / 30 + 1);
-	else stub_seg09_145(0);
+	if (partycondition[0]) seg09_2396(partycondition[0] / 30 + 1);
+	else seg09_2396(0);
 
 	strcpy(fname, hold);
 	strcat(fname, "Journal");
@@ -261,7 +261,7 @@ short loadsavedgame(void)
 	if (indung) loadland(dunglevel, 1);
 	else loadland(landlevel, 1);
 	if (logloaded) loadlog(0);
-	stub_seg11_181(currentscenario);
+	updatemonstermenu(currentscenario);
 	setspellsmenu();
 
 	if (look == 0L) {

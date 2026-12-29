@@ -240,7 +240,13 @@ extern long x;
 extern char tyme[18];
 extern char treasure_buf[0x76];
 extern char enc_buf[0x6A];
+#ifdef REALMZ_UNIFIED_BUILD
+typedef char StrBuf9[9][256];
+extern StrBuf9 *str_buf_ptr;
+#define str_buf (*str_buf_ptr)
+#else
 extern char str_buf[9][256];
+#endif
 extern char enc2_buf[0xA0];
 extern char note_buf[0x104];
 extern MenuHandle gGame;
@@ -263,11 +269,21 @@ extern char demodata[40];
 extern DialogPtr scroll;
 extern DialogPtr spellwindow;
 extern DialogPtr templewindow;
+#ifdef REALMZ_UNIFIED_BUILD
+extern MapRecord *themap_ptr;
+#define themap (*themap_ptr)
+#else
 extern MapRecord themap;
+#endif
 extern Rect buttonrect;
 extern char mapstats[0x2C];
 extern WindowPtr itemswindow;
+#ifdef REALMZ_UNIFIED_BUILD
+extern RandLevelRecord *randlevel_ptr;
+#define randlevel (*randlevel_ptr)
+#else
 extern RandLevelRecord randlevel;
+#endif
 extern BitMap **gbuff2;
 extern RGBColor greycolor;
 extern RGBColor cyancolor;
@@ -306,7 +322,13 @@ extern char killmon;
 extern char spellinfo[30];
 extern char monpos[40][2];
 extern char pos[10][2];
+#ifdef REALMZ_UNIFIED_BUILD
+typedef MonsterRecord MonArr20[20];
+extern MonArr20 *monster_ptr;
+#define monster (*monster_ptr)
+#else
 extern MonsterRecord monster[];
+#endif
 extern short delayspeed;
 extern char q[60];
 extern char lightthresh;
@@ -350,8 +372,17 @@ extern CharRecord c[];
 extern ItemRecord item;
 extern unsigned char nummon;
 extern Str255 tempstr;
+#ifdef REALMZ_UNIFIED_BUILD
+typedef short FieldGrid90[90][90];
+typedef char LogDataBuf[3002];
+extern FieldGrid90 *field_ptr;
+extern LogDataBuf *logdata_ptr;
+#define field (*field_ptr)
+#define logdata (*logdata_ptr)
+#else
 extern short field[90][90];
-extern char door[4000];
 extern char logdata[3002];
+#endif
+extern char door[4000];
 
 #endif

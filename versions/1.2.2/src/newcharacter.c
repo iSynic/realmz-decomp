@@ -1,8 +1,8 @@
-/* Realmz 1.2.2 -- newcharacter.c */
+/* Realmz 1.2.2 -- rollstats.c */
 
-/****************************** newcharacter (0xA0072D1C, 3014B) ***********************/
+/****************************** rollstats (0xA0072D1C, 3014B) ***********************/
 /* Interactive character stat roller dialog (race/caste tables, saves, levelup). */
-void newcharacter(short level)
+void rollstats(short level)
 {
 	char racebonus[9][7] = {
 		{0,0,0,0,0,0,0},{0,0,0,0,0,0,0},{0,0,0,0,0,0,0},

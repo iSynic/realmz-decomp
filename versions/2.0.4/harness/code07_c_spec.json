@@ -1,4 +1,4 @@
 [
-  {"name": "newcharacter", "orig_off": "0x4222", "orig_len": 3082},
+  {"name": "rollstats", "orig_off": "0x4222", "orig_len": 3082},
   {"name": "newland", "orig_off": "0x4e2c", "orig_len": 10708}
 ]

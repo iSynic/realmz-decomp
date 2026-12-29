@@ -90,7 +90,7 @@ short checkforenemy(short code) { (void)code; return 0; }
 void loaditem(short id) { (void)id; }
 void loadspell2(short id) { (void)id; }
 short randrange(short lo, short hi) { (void)lo; (void)hi; return 0; }
-void helper_2aa(short who) { (void)who; }
+void combatupdate2(short who) { (void)who; }
 void showspellinfo(void) {}
 void resolvespell(void) {}
 void cleartarget(void) {}

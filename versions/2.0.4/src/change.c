@@ -2,7 +2,13 @@
 
 /****************************** change (CODE 3 + 0x28EE, 1082B) ******************************/
 /* Switch left/right character portraits and item scroll lists in the shop/trade window. */
+#ifdef REALMZ_UNIFIED_BUILD
+void change(play, mode)
+short play;
+short mode;
+#else
 void change(short play, short mode)
+#endif
 {
 	Rect shade;
 
@@ -10,7 +16,7 @@ void change(short play, short mode)
 	chr.top = 402;
 	chr.bottom = chr.top + 32;
 	SetPort(gshop);
-	helper_114_seg08(cl, cr);
+	updateport(cl, cr);
 	characterl = c[cl];
 	characterr = c[cr];
 	RGBBackColor(&greycolor);
@@ -46,7 +52,7 @@ void change(short play, short mode)
 			shop = 0;
 			shade = (**rightcharacter).contrlRect;
 			pict(0, shade);
-			helper_113_seg08(characterr.portrait, chr, characterr.caste);
+			plotportrait(characterr.portrait, chr, characterr.caste);
 			if (characterr.stamina < 1) ploticon3(2019, shade);
 			if (characterr.stamina < -9) ploticon3(2015, chr);
 			if (characterr.numitems > 9) SetCtlMax(shopitemsvert, characterr.numitems - 9);
@@ -56,7 +62,7 @@ void change(short play, short mode)
 		chr.right = chr.left + 32;
 		shade = (**leftcharacter).contrlRect;
 		pict(0, shade);
-		helper_113_seg08(characterl.portrait, chr, characterl.caste);
+		plotportrait(characterl.portrait, chr, characterl.caste);
 		if (characterl.stamina < 1) ploticon3(2019, shade);
 		if (characterl.stamina < -9) ploticon3(2015, chr);
 		if (!mode) {

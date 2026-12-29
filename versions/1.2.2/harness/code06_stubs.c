@@ -100,8 +100,8 @@ char spellinfo[30];
 void getfilename(char *name);
 void scratch(void);
 void setftype(char *fname, char *ftype);
-void stub_seg11_017(void);
-void stub_seg15_030(short val);
+void updatecontrols(void);
+void sound(short val);
 void fastplot(short tile, Rect r, short a, short b);
 void ploticon3(short id, Rect r);
 void in_func(void);
@@ -116,10 +116,8 @@ void updatelight(short mon, short flag);
 void showresults(short mon, short code);
 void bodyground(short mon, short flag);
 void bodyfield(short mon);
-void sound(short id);
 void updatecharshort(short mon, short flag);
 void delay(short t);
-void updatecontrols(void);
 void partyloss(void);
 void spelleffect(short mon);
 
@@ -137,8 +135,8 @@ extern void setspellsmenu(void);
 void getfilename(char *name) { (void)name; }
 void scratch(void) {}
 void setftype(char *fname, char *ftype) { (void)fname; (void)ftype; }
-void stub_seg11_017(void) {}
-void stub_seg15_030(short val) { (void)val; }
+void updatecontrols(void) {}
+void sound(short val) { (void)val; }
 void fastplot(short tile, Rect r, short a, short b) { (void)tile; (void)r; (void)a; (void)b; }
 void ploticon3(short id, Rect r) { (void)id; (void)r; }
 void in_func(void) {}
@@ -153,14 +151,12 @@ void updatelight(short mon, short flag) { (void)mon; (void)flag; }
 void showresults(short mon, short code) { (void)mon; (void)code; }
 void bodyground(short mon, short flag) { (void)mon; (void)flag; }
 void bodyfield(short mon) { (void)mon; }
-void sound(short id) { (void)id; }
 void updatecharshort(short mon, short flag) { (void)mon; (void)flag; }
 void delay(short t) { (void)t; }
-void updatecontrols(void) {}
 void partyloss(void) {}
 void spelleffect(short mon) { (void)mon; }
 short Rand(short n) { return n; }
-short stub_seg07_132(short a, short b) { (void)a; (void)b; return 0; }
+short randrange(short a, short b) { (void)a; (void)b; return 0; }
 void addspells(short caste, short level) { (void)caste; (void)level; }
 void DialogStr(short item, char *str) { (void)item; (void)str; }
 void DialogNum(short item, short val) { (void)item; (void)val; }
@@ -172,8 +168,8 @@ void dropitem(short who, short id, short slot, short mode) { (void)who; (void)id
 short fileprep(short mode) { return mode; }
 short checkdemo(void) { return 1; }
 short checksave(char *s, short mode) { (void)s; (void)mode; return 1; }
-void stub_seg09_175(short v) { (void)v; }
-void stub_seg15_048(short v) { (void)v; }
+void seg09_2396(short v) { (void)v; }
+void loadmonstermenu(short v) { (void)v; }
 unsigned char *stub_CtoPstr(char *s);
 unsigned char *stub_CtoPstr(char *s) { return (unsigned char *)s; }
 char *stub_PtoCstr(unsigned char *s);

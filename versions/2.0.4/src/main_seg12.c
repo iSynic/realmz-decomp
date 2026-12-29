@@ -8,6 +8,6 @@ char mode;
 	short m;
 
 	partyflag = 0;
-	helper_44a();
+	updateprep();
 	for (t = 0, m = mode; t <= charnum; t++) updatechar(t, m);
 }

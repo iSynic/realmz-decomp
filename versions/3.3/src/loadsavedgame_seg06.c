@@ -58,7 +58,7 @@ short loadsavedgame(void)
 		DialogStr(2, (char *)"\pLoading......Please wait.");
 	} else {
 		if (!incombat_w) centerpict();
-		else stub_seg03_021(5, 5);
+		else centerfield(5, 5);
 		flashmessage("Reverting to a previously saved game, please wait...", 25, 350, -1, 0);
 		showing = 1;
 		partyloss(1);
@@ -97,16 +97,16 @@ short loadsavedgame(void)
 			if (showing) flashmessage("", 25, 350, -1, 0);
 			showing = 0;
 			warn(125);
-			if (!stub_seg02_017(1)) stub_seg11_174(0);
+			if (!registergame(1)) quitgame(0);
 		} else {
 			strcpy(reg_name_cur, reg_name_buf);
-			stub_seg02_016();
+			checkpiratename();
 		}
 	}
 	if (reg_override) reg_serial = serial;
 	if (serial != reg_serial && reg_flag == 'B') {
 		warn(110);
-		stub_seg11_174(0);
+		quitgame(0);
 	}
 	fclose(fp);
 
@@ -136,7 +136,7 @@ short loadsavedgame(void)
 		if (showing) flashmessage("", 10, 10, -1, 0);
 		warn(69);
 		if (background) return 0;
-		stub_seg11_174(0);
+		quitgame(0);
 	}
 
 	if ((CountResources('RLMZ') - 1 != currentscenario) && (CountResources('RLMZ') != 1)) {
@@ -155,7 +155,7 @@ short loadsavedgame(void)
 		SetPort(splash);
 		DrawPicture(picturehandle, &itemRect);
 		GetIndString(tempstr, 1, 3);
-		stub_seg11_207(2);
+		getversion(2);
 		TextSize(18);
 		TextFace(bold);
 		ForeColor(redColor);
@@ -169,8 +169,8 @@ short loadsavedgame(void)
 		if (c[t].stamina < 1 || c[t].condition[25]) killparty++;
 	}
 
-	if (partycondition[0]) stub_seg09_2396(partycondition[0] / 30 + 1);
-	else stub_seg09_2396(0);
+	if (partycondition[0]) seg09_2396(partycondition[0] / 30 + 1);
+	else seg09_2396(0);
 
 	strcpy(fname, hold);
 	strcat(fname, "Data H1");
@@ -291,9 +291,9 @@ short loadsavedgame(void)
 	if (indung) loadland(dunglevel, 1);
 	else loadland(landlevel, 1);
 	if (logloaded) loadlog(0);
-	stub_seg11_160(currentscenario);
+	updatemonstermenu(currentscenario);
 	setspellsmenu();
-	stub_seg15_303();
+	updatenpcmenu();
 
 	if (look == 0L) {
 		SetPort(background);

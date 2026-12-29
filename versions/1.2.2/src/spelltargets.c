@@ -1,7 +1,12 @@
 /* Realmz 1.2.2 -- spelltargets.c */
 
 /****************************** spelltargets (CODE 10 + 0x1F08, 1082B) ****************************/
+#ifdef REALMZ_UNIFIED_BUILD
+short spelltargets(tnum, who)
+short tnum, who;
+#else
 void spelltargets(short tnum, short who)
+#endif
 {
 	FILE *fp;
 	register short starty, t, tt;

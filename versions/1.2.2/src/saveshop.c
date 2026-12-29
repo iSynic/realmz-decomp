@@ -9,8 +9,8 @@ char mode;
 	SetMenuBar(gShopMenuBar);
 	DrawMenuBar();
 	if (!mode) {
-		stub_2b2(cl);
-		stub_2b2(cr);
+		compactitems(cl);
+		compactitems(cr);
 		gshop = GetNewCWindow(129, 0L, (WindowPtr)-1L);
 		SetPort(gshop);
 		TextFace(0);
@@ -67,7 +67,7 @@ char mode;
 	if (characterl.numitems - 6) SetCtlMax(ctrl_2146, characterl.numitems - 6);
 	if (!mode) var_20ee = 0;
 	gCurCtrl = ctrl_217a;
-	stub_222(0L);
+	change(0L);
 	gCurCtrl = ctrl_217e;
-	stub_222(0L);
+	change(0L);
 }

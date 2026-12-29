@@ -66,7 +66,7 @@ short shopchoice(short key)
 				itemRect.top = 402;
 				itemRect.left = 17;
 				itemRect.bottom = 434;
-				helper_113_seg08(characterl.portrait, itemRect, characterl.caste);
+				plotportrait(characterl.portrait, itemRect, characterl.caste);
 			}
 			if (gCurCtrl == weapons)
 			{

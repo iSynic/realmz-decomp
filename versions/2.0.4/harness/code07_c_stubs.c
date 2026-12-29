@@ -1,6 +1,6 @@
 /*
  * Cross-segment stubs, globals, and entry point for Realmz 2.0.4 CODE 7 Part C
- * (newcharacter, newland).
+ * (rollstats, newland).
  */
 
 #include "realmz_globals.h"
@@ -227,11 +227,11 @@ void update_cond2(short who, short cond, short mode) { (void)who; (void)cond; (v
 short check_52_4(short val, short who) { (void)val; (void)who; return 0; }
 short check_52_5(short val, short who) { (void)val; (void)who; return 0; }
 
-extern void newcharacter(register short level);
+extern void rollstats(register short level);
 extern short newland(long px, long py, short mode, short flag);
 
 void main(void)
 {
-	newcharacter(1);
+	rollstats(1);
 	newland(0L, 0L, 0, 0);
 }

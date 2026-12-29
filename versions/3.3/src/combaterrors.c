@@ -21,6 +21,6 @@ char err;
 	sound(-143);
 	pict(156 + inspell_s * 18, errrect);
 	if (inspell_s) updatespell(1);
-	else helper_4a2();
+	else number();
 	upbutton();
 }

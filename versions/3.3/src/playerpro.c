@@ -27,7 +27,7 @@ short RInitMusic(short mode, short tracks, Boolean useSysHeap)
 
 	gMasterVol1 = 80;
 	gMasterVol2 = 80;
-	gSpeed = 6;
+	gMadSpeed = 6;
 	gTempo = 125;
 	gCurTick = 0;
 	gMaxTick = 0;

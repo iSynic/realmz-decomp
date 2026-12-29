@@ -119,7 +119,7 @@ pascal void stub_SetSoundVol(short level);
 pascal void stub_SetSoundVol(short level) { (void)level; }
 
 void string(short val);
-void helper_44a(void);
+void updateprep(void);
 void updatechar(short who, short mode);
 void updatecharshort(short who, short mode);
 void warn(short id);
@@ -130,35 +130,35 @@ void drawtext(char *s, short a, short b, char *buf);
 void delay(short ticks);
 short checkdemo(void);
 void savechar(short who);
-void stub_65a(void);
+void tickcheck(void);
 void DoMenu(short mode);
-void stub_28a(short mode);
+void centerpict(short mode);
 void updatechar3(short a, short b, short c);
-void stub_662(void);
-void stub_0aa(short who);
-void stub_642(long v);
+void updatetorch(void);
+void updatecontrols(short who);
+void timeclick(long v);
 void downbutton(short mode);
 void upbutton(short mode);
 void ploticon3(short id, Rect r);
 void deletechar(char *name, short mode);
 void addcharlist(char *name, short race);
-short stub_48a(short mode);
-void stub_332(void);
-void stub_252(void);
-void stub_4fa(void);
-void stub_502(void);
-void stub_4e2(void);
-void stub_34a(void);
-void stub_492(short v);
-void stub_602(short v);
-void stub_6a2(void);
-short stub_4ea(short v);
+short Name(short mode);
+void Gender(void);
+void chooseclass(void);
+void pickrace(void);
+void pickclass(void);
+void pickportrait(void);
+void iconselect(void);
+void rollstats(short v);
+void spelllist(short v);
+void ShowStats(void);
+short yesno(short v);
 void loaditem(short id);
 void dropitem(short who, short id, short slot, short mode);
 void DialogStr(short item, char *s);
-void stub_582(void);
+void shareware(void);
 void string(short val) { (void)val; }
-void helper_44a(void) {}
+void updateprep(void) {}
 void updatechar(short who, short mode) { (void)who; (void)mode; }
 void updatecharshort(short who, short mode) { (void)who; (void)mode; }
 void warn(short id) { (void)id; }
@@ -169,33 +169,33 @@ void drawtext(char *s, short a, short b, char *buf) { (void)s; (void)a; (void)b;
 void delay(short ticks) { (void)ticks; }
 short checkdemo(void) { return 0; }
 void savechar(short who) { (void)who; }
-void stub_65a(void) {}
+void tickcheck(void) {}
 void DoMenu(short mode) { (void)mode; }
-void stub_28a(short mode) { (void)mode; }
+void centerpict(short mode) { (void)mode; }
 void updatechar3(short a, short b, short c) { (void)a; (void)b; (void)c; }
-void stub_662(void) {}
-void stub_0aa(short who) { (void)who; }
-void stub_642(long v) { (void)v; }
+void updatetorch(void) {}
+void updatecontrols(short who) { (void)who; }
+void timeclick(long v) { (void)v; }
 void downbutton(short mode) { (void)mode; }
 void upbutton(short mode) { (void)mode; }
 void ploticon3(short id, Rect r) { (void)id; (void)r; }
 void deletechar(char *name, short mode) { (void)name; (void)mode; }
 void addcharlist(char *name, short race) { (void)name; (void)race; }
-short stub_48a(short mode) { return mode; }
-void stub_332(void) {}
-void stub_252(void) {}
-void stub_4fa(void) {}
-void stub_502(void) {}
-void stub_4e2(void) {}
-void stub_34a(void) {}
-void stub_492(short v) { (void)v; }
-void stub_602(short v) { (void)v; }
-void stub_6a2(void) {}
-short stub_4ea(short v) { return v; }
+short Name(short mode) { return mode; }
+void Gender(void) {}
+void chooseclass(void) {}
+void pickrace(void) {}
+void pickclass(void) {}
+void pickportrait(void) {}
+void iconselect(void) {}
+void rollstats(short v) { (void)v; }
+void spelllist(short v) { (void)v; }
+void ShowStats(void) {}
+short yesno(short v) { return v; }
 void loaditem(short id) { (void)id; }
 void dropitem(short who, short id, short slot, short mode) { (void)who; (void)id; (void)slot; (void)mode; }
 void DialogStr(short item, char *s) { (void)item; (void)s; }
-void stub_582(void) {}
+void shareware(void) {}
 void fadeinout(short a, short b) { (void)a; (void)b; }
 void GetVersStr(char *s) { (void)s; }
 short doreg(void) { return 0; }

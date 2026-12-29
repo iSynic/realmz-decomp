@@ -48,7 +48,7 @@ extern Handle sndhandle;
 extern char basepath[64];
 extern char quitbuf[16];
 
-extern void helper_44a(void);
+extern void updateprep(void);
 extern void updatechar(short who, short mode);
 extern void updatecharshort(short who, short mode);
 extern void warn(short id);
@@ -60,7 +60,7 @@ extern short checkdemo(void);
 extern void savechar(short who, short mode);
 extern void flashmessage(char *s, short x, short y, short a, short b);
 extern void DialogStr(short item, char *s);
-extern void stub_140_seg09(void);
+extern void shareware(void);
 extern void scratch(short id);
 
 short allocbuffers(void);

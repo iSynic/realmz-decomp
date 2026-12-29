@@ -26,7 +26,7 @@ short castspell(void)
 
 	/* Changed in 3.3: 110 combatant track slots (was 60) */
 	for (t = 0; t < 110; t++) track[t] = 0;
-	for (t = 0; t <= cast_count_a49b; t++) helper_218_seg12(t);
+	for (t = 0; t <= cast_count_a49b; t++) quiet(t);
 	MaxMem(&templong);
 	templong = cast_count_a49b;
 	in_func(templong);
@@ -69,7 +69,7 @@ redraw_all:
 	}
 
 	GetDItem(spellwindow, 49, &itemType, &itemHandle, &itemRect);
-	helper_113_seg08(c[charselectnew].portrait, itemRect, c[charselectnew].caste);
+	plotportrait(c[charselectnew].portrait, itemRect, c[charselectnew].caste);
 	ForeColor(yellowColor);
 
 	light.top = -50;
@@ -261,7 +261,7 @@ do_cancel:
 		GetDItem(spellwindow, 55, &itemType, &itemHandle, &itemRect);
 		pict(154, itemRect);
 		GetDItem(spellwindow, 49, &itemType, &itemHandle, &itemRect);
-		helper_113_seg08(c[charselectnew].portrait, itemRect, c[charselectnew].caste);
+		plotportrait(c[charselectnew].portrait, itemRect, c[charselectnew].caste);
 		ForeColor(yellowColor);
 		CtoPstr(c[charselectnew].name);
 		DialogStr(43, (StringPtr)c[charselectnew].name);

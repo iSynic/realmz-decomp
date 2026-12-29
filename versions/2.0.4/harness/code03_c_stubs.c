@@ -104,7 +104,7 @@ pascal void stub_GetIndString(Str255 theString, short strListID, short index);
 pascal void stub_GetIndString(Str255 theString, short strListID, short index) { (void)theString; (void)strListID; (void)index; }
 void sound(short id) { (void)id; }
 void ploticon3(short id, Rect r) { (void)id; (void)r; }
-void helper_113_seg08(short portrait, Rect r, short caste) { (void)portrait; (void)r; (void)caste; }
+void plotportrait(short portrait, Rect r, short caste) { (void)portrait; (void)r; (void)caste; }
 void saveshop(short mode, char *name) { (void)mode; (void)name; }
 short question(short id) { (void)id; return 0; }
 void swap_money(void) {}
@@ -134,7 +134,7 @@ void spelltargets(short a, short who, short b) { (void)a; (void)who; (void)b; }
 void updatecontrols(void) {}
 void pict(short id, Rect r) { (void)id; (void)r; }
 void updatespell(short force) { (void)force; }
-void helper_4a2(void) {}
+void number(void) {}
 void upbutton(void) {}
 short twixt(short val, short lo, short hi) { (void)val; (void)lo; (void)hi; return 0; }
 short randrange(short lo, short hi) { (void)lo; (void)hi; return 0; }

@@ -2,7 +2,11 @@
 
 /****************************** threed (CODE 10 + 0x3E40, 1946B) ****************************/
 /* Main 2D dungeon exploration event loop handling movement, walls, and controls */
+#ifdef REALMZ_UNIFIED_BUILD
+short threed(id, gox, goy, dir)
+#else
 void threed(id, gox, goy, dir)
+#endif
 long id;
 short gox, goy;
 char dir;

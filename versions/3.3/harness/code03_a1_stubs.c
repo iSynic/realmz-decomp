@@ -54,8 +54,8 @@ void pict(short id, Rect r) { (void)id; (void)r; }
 void sound(short id) { (void)id; }
 void in_func(long n) { (void)n; }
 void out_func(void) {}
-void helper_218_seg12(short idx) { (void)idx; }
-void helper_113_seg08(short portrait, Rect r, short caste) { (void)portrait; (void)r; (void)caste; }
+void quiet(short idx) { (void)idx; }
+void plotportrait(short portrait, Rect r, short caste) { (void)portrait; (void)r; (void)caste; }
 short cancast(short who) { (void)who; return 1; }
 void warn(short id) { (void)id; }
 void spellinfoupdate(void) {}

@@ -73,7 +73,7 @@ unsigned char *SamplePtr[10];
 short PeriodTable[84][16];
 Channel chan[32];
 short gMode;
-short gSpeed;
+short gMadSpeed;
 short gTempo;
 short gPatPos;
 short gPatIdx;

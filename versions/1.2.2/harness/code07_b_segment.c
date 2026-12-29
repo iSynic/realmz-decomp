@@ -1,5 +1,5 @@
 /*
- * Realmz 1.2.2 -- CODE 7 Part B1 (moveicon @ 0xA0071180, newcharacter @ 0xA0072D1C).
+ * Realmz 1.2.2 -- CODE 7 Part B1 (moveicon @ 0xA0071180, rollstats @ 0xA0072D1C).
  */
 
 #include "realmz_globals.h"
@@ -58,7 +58,7 @@ extern void showspecial(void);
 extern void DialogStr(short item, Str255 str);
 
 void moveicon(void);
-void newcharacter(short level);
+void rollstats(short level);
 
 #include "moveicon.c"
 #include "newcharacter.c"

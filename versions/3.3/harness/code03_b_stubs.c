@@ -114,19 +114,19 @@ pascal void stub_GetIndString(Str255 theString, short strListID, short index);
 pascal void stub_GetIndString(Str255 theString, short strListID, short index) { (void)theString; (void)strListID; (void)index; }
 void centerfield(short x, short y) { (void)x; (void)y; }
 void sound(short id) { (void)id; }
-void helper_2c2(short who, short a, short b) { (void)who; (void)a; (void)b; }
-void helper_2aa(short who) { (void)who; }
-void helper_15a(void) {}
+void drawbody(short who, short a, short b) { (void)who; (void)a; (void)b; }
+void combatupdate2(short who) { (void)who; }
+void saveback(void) {}
 short confirm(short id) { (void)id; return 0; }
 void swapmoney(void) {}
-void helper_152(long mask) { (void)mask; }
+void updatemain(long mask) { (void)mask; }
 void loaditem(short id) { (void)id; }
 void removeitem(short who, short id, short slot, short mode) { (void)who; (void)id; (void)slot; (void)mode; }
 void pict(short id, Rect r) { (void)id; (void)r; }
 void updatewalls(long x, long y) { (void)x; (void)y; }
-void helper_220_seg17(short a) { (void)a; }
-void helper_114_seg08(short a, short b) { (void)a; (void)b; }
-void helper_113_seg08(short portrait, Rect r, short caste) { (void)portrait; (void)r; (void)caste; }
+void UpdateWindow(short a) { (void)a; }
+void updateport(short a, short b) { (void)a; (void)b; }
+void plotportrait(short portrait, Rect r, short caste) { (void)portrait; (void)r; (void)caste; }
 void xy(short mode) { (void)mode; }
 void fastplot(short id, Rect r, short mode, short buf, short extra) { (void)id; (void)r; (void)mode; (void)buf; (void)extra; }
 void ploticon3(short id, Rect r) { (void)id; (void)r; }
@@ -136,11 +136,11 @@ short attack2(short who, short tar, short loop) { (void)who; (void)tar; (void)lo
 short Rand(short max) { (void)max; return 1; }
 void timeclick(short ticks, short flag) { (void)ticks; (void)flag; }
 void flashmessage(Str255 msg, short x, short y, short delay) { (void)msg; (void)x; (void)y; (void)delay; }
-void helper_217_seg12(void) {}
-void helper_273_seg15(long x, long y) { (void)x; (void)y; }
+void selectmusic(void) {}
+void cansee2(long x, long y) { (void)x; (void)y; }
 void show_shop_name_pos(short mode, short flag) { (void)mode; (void)flag; }
 void loadspell(short id) { (void)id; }
-void helper_147_seg10(short a, short b) { (void)a; (void)b; }
+void textbox(short a, short b) { (void)a; (void)b; }
 
 extern void centerpict(void);
 extern short nexttarget();

@@ -27,7 +27,7 @@ void chooseclass(void)
 		ModalDialog(0L, &itemHit);
 		if (itemHit != 18 && itemHit != 1) {
 			GetDItem(gGeneration, itemHit + 17, &itemType, &itemHandle, &buttonrect);
-			helper_672(0);
+			downbutton(0);
 			sound(130);
 			GetDItem(gGeneration, oldhit + 8, &itemType, &itemHandle, &itemRect);
 			DrawPicture(picLightYellow, &itemRect);
@@ -35,7 +35,7 @@ void chooseclass(void)
 			GetDItem(gGeneration, itemHit + 8, &itemType, &itemHandle, &itemRect);
 			DrawPicture(picLightGreen, &itemRect);
 			oldhit = itemHit;
-			helper_66a(0);
+			upbutton(0);
 		}
 		if (itemHit == 18 || itemHit == 1) {
 			if (characterl.caste) {

@@ -1,7 +1,11 @@
 /* Realmz 3.3 -- InitVBLTask0.c */
 
 /* [50a] 0x4A38 (34B) */
+#ifdef REALMZ_UNIFIED_BUILD
+short InitVBLTask0(void)
+#else
 void InitVBLTask0(void)
+#endif
 {
 	long curA5;
 

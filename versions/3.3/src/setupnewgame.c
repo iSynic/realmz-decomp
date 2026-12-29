@@ -21,7 +21,7 @@ void initscenario(void)
 		for (tt = 0; tt < 90; tt++) seen[t][tt] = 0;
 	}
 	flag_3c71 = 0;
-	stub_seg15_286(0, (char *)tempstr, &temp, &templong);
+	GetVInfo_glue(0, (char *)tempstr, &temp, &templong);
 	if (templong < 512000L) flag_3c71 = 1;
 	flag_3343 = 0;
 	nummon = 0;
@@ -35,7 +35,7 @@ void initscenario(void)
 	seg09_2396(0);
 	loadpixmap();
 
-	if ((fp1 = fopen(":Current:DN", "w+b")) == NULL) stub_seg11_175(156);
+	if ((fp1 = fopen(":Current:DN", "w+b")) == NULL) scratch2(156);
 	fclose(fp1);
 	if ((fp1 = fopen(":Current:WN", "w+b")) == NULL) scratch(157);
 	fclose(fp1);
@@ -157,7 +157,7 @@ void initscenario(void)
 		else quest[t] = -1;
 	}
 	quest[0] = -1;
-	stub_seg15_048(currentscenario);
+	updatemonstermenu(currentscenario);
 	fat = 4;
 	flag_07cc = 1;
 	flag_07c1 = 1;

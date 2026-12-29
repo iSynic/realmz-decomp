@@ -2,12 +2,12 @@
 
 /****************************** newcharacter (CODE 12 + 0x166E, 350B) ************************/
 /* Changed in 3.3: starts character-creation music(5) and always calls selectportrait() */
-short newcharacter(void)
+short CharacterGen(void)
 {
 	register short race;
 
 	HiliteMenu(0);
-	if (!stub_083_seg08(0))
+	if (!Name(0))
 	{
 		SetPort(background);
 		BackColor(blackColor);
@@ -24,10 +24,10 @@ short newcharacter(void)
 	flag_50e9 = 0;
 	characterl.iconid = 9000;
 	if (characterl.caste > 5) characterl.iconid = 9050;
-	stub_058_seg05();
+	iconselect();
 	characterl.portrait = 257;
 	pickportrait();
-	stub_084_seg08();
+	newcharacter();
 	if (characterl.spellpoints && characterl.caste != 3 && characterl.caste != 7)
 	{
 		for (t = 0; t < 7; t++)

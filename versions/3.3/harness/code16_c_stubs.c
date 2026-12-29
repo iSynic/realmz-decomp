@@ -87,7 +87,7 @@ typedef struct {
 	long savedA5;
 } MyVBLTask;
 
-MADMusic gMusic;
+MADMusic gMadMusic;
 MADSpec *gCurMusic;
 Channel gChan[32];
 short gDriverMode;
@@ -96,7 +96,7 @@ short gPL;
 short gPat;
 short gPartitionReader;
 short gChanVol[32];
-short gSpeed;
+short gMadSpeed;
 short gTempo;
 short gInsVol[64];
 short gTempoDiv;
@@ -216,7 +216,7 @@ int main(void)
 	ASCSoundEnable();
 	ASCSoundWait();
 	ASCSoundClear();
-	MADAttachDriver(gMusic);
+	MADAttachDriver(gMadMusic);
 	DecompressMAD1(0L);
 	CompressMAD1(0L);
 	MACEExpand(0L, 0L);

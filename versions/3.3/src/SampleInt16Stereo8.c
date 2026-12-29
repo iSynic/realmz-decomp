@@ -11,8 +11,8 @@ void SampleInt16Stereo8(Channel *ch, short *buf)
 	unsigned char v;
 
 	pan = gTrackPan[ch->ID];
-	cur = ch->curPtr;
-	maxp = ch->maxPtr;
+	cur = (unsigned char *)ch->curPtr;
+	maxp = (unsigned char *)ch->maxPtr;
 	if (cur < maxp || ch->loopSize != 0) {
 		ntab = *NoteTable[ch->periodOld];
 		vtabL = (char *)(gVolTable + (((long)(short)gTrackVol[ch->ID] * (long)ch->vol * (long)pan) / 8000L) * 256L);
@@ -27,7 +27,7 @@ void SampleInt16Stereo8(Channel *ch, short *buf)
 				ntab++;
 				i--;
 			}
-			ch->curPtr = cur + *ntab * 2;
+			ch->curPtr = (void *)(cur + *ntab * 2);
 		} else if (ch->loopSize <= 0) {
 			i = (short)(((long)(maxp - cur) * (long)ch->periodOld) / gSampleRateDiv) / 2;
 			while (--i > 0) {
@@ -41,14 +41,14 @@ void SampleInt16Stereo8(Channel *ch, short *buf)
 		} else {
 			i = (short)gBufSize;
 			while (i > 0) {
-				if (cur + *ntab * 2 >= ch->maxPtr) cur -= ch->loopSize;
+				if (cur + *ntab * 2 >= (unsigned char *)ch->maxPtr) cur -= ch->loopSize;
 				v = cur[*ntab * 2];
 				*buf++ += vtabL[v];
 				*buf++ += vtabR[v];
 				ntab++;
 				i--;
 			}
-			ch->curPtr = cur + *ntab * 2;
+			ch->curPtr = (void *)(cur + *ntab * 2);
 		}
 	}
 }

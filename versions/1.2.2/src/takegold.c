@@ -1,7 +1,12 @@
 /* Realmz 1.2.2 -- takegold.c */
 
 /****************************** takegold (CODE 10 + 0x2CC4, 202B) ****************************/
+#ifdef REALMZ_UNIFIED_BUILD
+short takegold(gold)
+unsigned short gold;
+#else
 short takegold(unsigned short gold)
+#endif
 {
 	char charindex = 0;
 	unsigned short maxgold = 0;

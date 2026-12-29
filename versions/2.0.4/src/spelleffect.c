@@ -1,7 +1,12 @@
 /* Realmz 2.0.4 -- spelleffect.c */
 
 /****************************** spelleffect (CODE 10 + 0x1D12, 604B) ****************************/
+#ifdef REALMZ_UNIFIED_BUILD
+void spelleffect(t)
+short t;
+#else
 void spelleffect(short t)
+#endif
 {
 	short start, tt, end;
 	Rect store, temprect;

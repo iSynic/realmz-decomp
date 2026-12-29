@@ -24,11 +24,15 @@ void ToolBoxInit(void)
 		fread(&templong, 4, 1, fp);
 		BitSet(&templong, 8);
 		fclose(fp);
-		stub_197_seg11(templong);
+		setfree(templong);
 	}
 
 	GetPort(&savedPort);
+#ifdef REALMZ_UNIFIED_BUILD
+	oldmcinfo = GetMCInfo();
+#else
 	oldmcinfo = (MCEntryPtr)GetMCInfo();
+#endif
 	HLock((Handle)oldmcinfo);
 	charnum = -1;
 
@@ -219,7 +223,11 @@ void ToolBoxInit(void)
 	(**gbuff3pm).pmTable = gColorTable;
 
 	MenuInit();
+#ifdef REALMZ_UNIFIED_BUILD
+	newmcinfo = GetMCInfo();
+#else
 	newmcinfo = (MCEntryPtr)GetMCInfo();
+#endif
 	SetMenuBar(gMenuBar);
 	InsertMenu(gMenu1, -1);
 	InsertMenu(gMenu2, -1);

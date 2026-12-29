@@ -196,8 +196,8 @@ char dir;
 		centermap(monpos[target - 10][0] - (spellx - 5) * inspell, monpos[target - 10][1] - (spelly - 5) * inspell);
 	}
 	if (dir) sound(147);
-	helper_2c2(target, 1, 0);
+	drawbody(target, 1, 0);
 	flashflag = 1; /* flash selection reticle on target */
-	helper_2aa(target);
+	combatupdate2(target);
 	flashflag = 0;
 }

@@ -34,7 +34,7 @@ short items(void)
 	templong = MaxMem(&grow);
 	initems = TRUE;
 
-	if (!incombat_w) stub_seg12_212(-2, 6);
+	if (!incombat_w) music(-2, 6);
 	for (loop = 1; loop < 8; loop++) track[loop] = 0;
 
 	itemswindow = GetNewCWindow(129, 0L, (WindowPtr)-1L);
@@ -714,10 +714,17 @@ backup:
 			moveon:
 				updateitems(itemselectnew, itemselectnew);
 				if (theControl != describe) goto backup;
+#ifdef REALMZ_UNIFIED_BUILD
+				showiteminfo(c[charselectnew].items[itemselectnew + incr_w].id,
+				             c[charselectnew].items[itemselectnew + incr_w].ident,
+				             c[charselectnew].items[itemselectnew + incr_w].charge,
+				             c[charselectnew].items[itemselectnew + incr_w].equip);
+#else
 				iteminfo(c[charselectnew].items[itemselectnew + incr_w].id,
 				         c[charselectnew].items[itemselectnew + incr_w].ident,
 				         c[charselectnew].items[itemselectnew + incr_w].charge,
 				         c[charselectnew].items[itemselectnew + incr_w].equip);
+#endif
 				BackPixPat(gBackPat);
 				DrawDialog(charstat);
 				goto backup;
@@ -869,7 +876,7 @@ backup:
 				if (!incombat_w && indung) {
 					updatemain(TRUE, -1);
 					threed(-1L, 0, 0);
-					stub_seg12_217(-1);
+					mainloop2(-1);
 				}
 				return (-3);
 			}

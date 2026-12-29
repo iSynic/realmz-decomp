@@ -95,8 +95,8 @@ void killbody(short mon)
 			monster204[t].traiter = 0;
 			monster204[t].stamina = 1;
 		}
-		stub_seg02_017(2);
-		stub_seg05_060(0);
+		booty(2);
+		getup(0);
 	}
 
 	for (t = 0; t <= charnum; t++) if (c[t].target == mon) c[t].target = -1;

@@ -57,7 +57,7 @@ void shareware(void)
 		if (IsDialogEvent(&gTheEvent)) {
 			if (DialogSelect(&gTheEvent, &gCurrent, &itemHit)) {
 				if (itemHit == 11) {
-					reg_helper_seg07(1);
+					Name(1);
 					GetDItem(dlg, 16, &itemType, &itemHandle, &itemRect);
 					GetIText(itemHandle, tempstr);
 					StringToNum(tempstr, &num);

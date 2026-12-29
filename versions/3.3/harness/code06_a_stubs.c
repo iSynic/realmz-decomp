@@ -179,8 +179,8 @@ short incr_w;
 long exp_dummy;
 PixPatHandle gBackPat;
 GrafPtr thePort;
-void stub_seg12_212(short a, short b) { (void)a; (void)b; }
-void stub_seg12_217(short a) { (void)a; }
+void music(short a, short b) { (void)a; (void)b; }
+void mainloop2(short a) { (void)a; }
 
 pascal void stub_GetIndString(Str255 theString, short strListID, short index);
 pascal void stub_GetIndString(Str255 theString, short strListID, short index)

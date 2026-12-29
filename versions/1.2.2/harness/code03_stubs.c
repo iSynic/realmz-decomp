@@ -78,18 +78,18 @@ pascal void stub_GetIndString(Str255 theString, short strListID, short index);
 pascal void stub_GetIndString(Str255 theString, short strListID, short index) { (void)theString; (void)strListID; (void)index; }
 void centermap(short x, short y) { (void)x; (void)y; }
 void sound(short id) { (void)id; }
-void helper_2c2(short who, short a, short b) { (void)who; (void)a; (void)b; }
-void helper_2aa(short who) { (void)who; }
-void helper_15a(void) {}
+void drawbody(short who, short a, short b) { (void)who; (void)a; (void)b; }
+void combatupdate2(short who) { (void)who; }
+void saveback(void) {}
 short confirm(short id) { (void)id; return 0; }
 void swapmoney(void) {}
-void helper_152(long mask) { (void)mask; }
+void updatemain() {}
 void loaditem(short id) { (void)id; }
 void removeitem(short who, short id, short slot, short mode) { (void)who; (void)id; (void)slot; (void)mode; }
 void pict(short id, Rect r) { (void)id; (void)r; }
 void updatespell(short force) { (void)force; }
-void helper_4a2(void) {}
-void upbutton(void) {}
+void number(void) {}
+void upbutton() {}
 void upbutton1(short mode) { (void)mode; }
 void flashmessage5(char *msg, short x, short y, short flag, short delay) { (void)msg; (void)x; (void)y; (void)flag; (void)delay; }
 void updatewalls(long x, long y) { (void)x; (void)y; }
@@ -102,8 +102,7 @@ short attack2(short who, short tar, short loop) { (void)who; (void)tar; (void)lo
 short Rand(short max) { (void)max; return 1; }
 void timeclick(short ticks, short flag) { (void)ticks; (void)flag; }
 void flashmessage(Str255 msg, short x, short y, short delay) { (void)msg; (void)x; (void)y; (void)delay; }
-void helper_672(short mode) { (void)mode; }
-void helper_66a(short mode) { (void)mode; }
+void downbutton() {}
 void loadspell2(short id) { (void)id; }
 void cleartarget(void) {}
 void spelltargets(short mode, short who) { (void)mode; (void)who; }
@@ -130,8 +129,6 @@ short movemonster(void) { return 0; }
 void combatinfo(short who) { (void)who; }
 void getup(short flag) { (void)flag; }
 void warn(short id) { (void)id; }
-void updatemain(short a, short b) { (void)a; (void)b; }
-void downbutton(short mode) { (void)mode; }
 void viewcharacter(short who) { (void)who; }
 void HandleMenuChoice(short mode) { (void)mode; }
 void combataction(void) {}

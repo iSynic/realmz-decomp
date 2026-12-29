@@ -257,7 +257,12 @@ over:
 }
 
 /**************** encounter2 (CODE 04 + 0x6F8A, 2596B) **********************/
+#ifdef REALMZ_UNIFIED_BUILD
+short encounter2(mode)
+short mode;
+#else
 short encounter2(short mode)
+#endif
 {
 	FILE *fp = NULL;
 	DialogPtr win;

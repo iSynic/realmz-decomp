@@ -2,7 +2,12 @@
 
 /****************************** change (CODE 3 + 0x0794, 934B) *******************************/
 /* Switch left/right character portraits and item scroll lists in the shop/trade window. */
+#ifdef REALMZ_UNIFIED_BUILD
+void change(play, mode)
+short play, mode;
+#else
 void change(short play, short mode)
+#endif
 {
 	Rect shade;
 

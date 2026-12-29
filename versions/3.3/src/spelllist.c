@@ -1,7 +1,11 @@
 /* Realmz 3.3 -- spelllist.c */
 
 /****************************** spelllist (CODE 10 + 0x1626, 1772B) ****************************/
+#ifdef REALMZ_UNIFIED_BUILD
+short spelllist(lockflag)
+#else
 void spelllist(lockflag)
+#endif
 Boolean lockflag;
 {
 	short spelllevel, oldlevel;

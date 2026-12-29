@@ -2,7 +2,11 @@
 
 /****************************** spelllist (CODE 10 + 0x0862, 1690B) ****************************/
 /* Spell selection dialog (1.2.2 spellselect.c) */
+#ifdef REALMZ_UNIFIED_BUILD
+short spelllist(lockflag)
+#else
 void spelllist(lockflag)
+#endif
 Boolean lockflag;
 {
 	short spelllevel, oldlevel;

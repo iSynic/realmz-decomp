@@ -2,7 +2,11 @@
 
 /****************************** partyloss (CODE 8 + 0x2DD8, 600B) ****************************/
 /* Reset game state, close windows, disable adventure menus, and optionally return to MainLoop. */
+#ifdef REALMZ_UNIFIED_BUILD
+short partyloss(short mode)
+#else
 void partyloss(short mode)
+#endif
 {
 	WindowPtr tempwindow;
 	long grow;

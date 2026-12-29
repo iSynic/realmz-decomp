@@ -20,17 +20,17 @@ char b;
 		updatepartyselect();
 	}
 	if (!incombat) {
-		if (!a) stub_28a(0);
+		if (!a) centerpict(0);
 		updatechar3(1, 0, 0);
 		r.top = 321;
 		r.left = 0;
 		r.bottom = 460;
 		r.right = 640;
 		DrawPicture(gMainPic, &r);
-		stub_662();
-		stub_65a();
-		stub_0aa(charselectnew);
-		stub_642(0L);
+		updatetorch();
+		tickcheck();
+		updatecontrols(charselectnew);
+		timeclick(0L);
 	}
 	SetPort(mainwin);
 }

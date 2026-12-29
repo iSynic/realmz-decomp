@@ -1,6 +1,13 @@
 /* Realmz 2.0.4 -- showresults_seg10.c */
 /****************************** showresults (CODE 10 + 0x0004, 2548B) **************************/
+#ifdef REALMZ_UNIFIED_BUILD
+void showresults(tar, special, from)
+short tar;
+short special;
+short from;
+#else
 void showresults(short tar, short special, short from)
+#endif
 {
 	short t = 0;
 	short type = 0;

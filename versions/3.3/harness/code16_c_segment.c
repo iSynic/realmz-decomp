@@ -108,7 +108,7 @@ extern pascal OSErr stub_SetFPos(short refNum, short posMode, long posOff);
 #define SetFPos stub_SetFPos
 
 /* MADDriver globals */
-extern MADMusic gMusic;
+extern MADMusic gMadMusic;
 extern MADSpec *gCurMusic;
 extern Channel gChan[32];
 extern short gDriverMode;
@@ -117,7 +117,7 @@ extern short gPL;
 extern short gPat;
 extern short gPartitionReader;
 extern short gChanVol[32];
-extern short gSpeed;
+extern short gMadSpeed;
 extern short gTempo;
 extern short gInsVol[64];
 extern short gTempoDiv;

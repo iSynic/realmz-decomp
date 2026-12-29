@@ -73,7 +73,7 @@ extern short vibtab[64];
 extern MADSpec *CurHeader;
 extern unsigned char *SamplePtr[10];
 extern short PeriodTable[84][16];
-extern short gSpeed;
+extern short gMadSpeed;
 extern short gTempo;
 extern short gPatPos;
 extern short gPatIdx;
@@ -92,7 +92,7 @@ extern void hide_menubar(void);
 extern void show_menubar(void);
 extern void CleanDriver(void);
 
-void delay(short timedelay);
+void delay_seg16(short timedelay);
 
 #include "fade.c"
 #include "show_splash.c"

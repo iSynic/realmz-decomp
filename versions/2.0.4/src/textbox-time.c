@@ -2,7 +2,16 @@
 
 /****************************** textbox (CODE 10 + 0x4C28, 646B) ****************************/
 /* Displays a string resource or Data SD2 entry in a TextEdit box with optional click wait */
+#ifdef REALMZ_UNIFIED_BUILD
+void textbox(cls, index, click, different, newrect)
+short cls;
+short index;
+short click;
+short different;
+Rect newrect;
+#else
 void textbox(short cls, short index, short click, short different, Rect newrect)
+#endif
 {
 	FILE *fp = NULL;
 	GrafPtr oldport;

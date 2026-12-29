@@ -2,7 +2,16 @@
 
 /************ flashmessage (CODE 05 + 0x0B22, 484B) **************************/
 /* Display timed, toggleable (-duration), or click-to-dismiss (0) message banner. */
+#ifdef REALMZ_UNIFIED_BUILD
+void flashmessage(strc, x, y, duration, toplay)
+Str255 strc;
+short x;
+short y;
+short duration;
+short toplay;
+#else
 void flashmessage(Str255 strc, short x, short y, short duration, short toplay)
+#endif
 {
 	long oldtick;
 	char pad[20];

@@ -11,13 +11,13 @@ void quitgame(void)
 	DisposeGWorld(gw3);
 	DisposeGWorld(gw4);
 	DisposeGWorld(gw5);
-	stub_264_seg14();
+	savepref();
 	if (music_active == 1 && !music_disabled)
 	{
-		stub_310_seg16();
-		stub_316_seg16();
-		stub_314_seg16();
-		stub_311_seg16();
+		MADStopDriver();
+		CleanDriver();
+		MADDisposeMusic();
+		MADDisposeDriver();
 	}
 	sound(26260);
 	if (!fastquit) delay(90);
@@ -44,7 +44,7 @@ void quitgame(void)
 	{
 		if (FrontWindow()) DisposeWindow(FrontWindow());
 	}
-	if (!no_gamma) stub_304_seg16(2, 1);
+	if (!no_gamma) fade_gamma(2, 1);
 	if (ansi_gama_setup()) ansi_gama_dispose();
 	ExitToShell();
 }

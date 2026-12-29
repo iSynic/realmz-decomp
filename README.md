@@ -5,6 +5,9 @@ A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeli
 - **`versions/1.2.2/`** — **Realmz 1.2.2** (1994): all **227 / 227 (100.0%)** game functions across all 11 game `CODE` segments (`CODE 2..11, 15`) are decompiled, renamed in Ghidra, compiled cleanly with headless **THINK C 5.0.1** inside [Systemless](https://github.com/benletchford/systemless), and regression-tested.
 - **`versions/2.0.4/`** — **Realmz 2.0.4**: all **241 / 241 (100.0%)** game functions across all 12 game `CODE` segments (`CODE 2..12, 17`, including the new `CODE 17` offscreen `GWorld` 3D dungeon renderer) are decompiled, compiled cleanly with headless **THINK C 5.0.1**, and regression-tested.
 - **`versions/3.3/`** — **Realmz 3.3**: all **377 / 377 (100.0%)** game functions across all 14 game `CODE` segments (`CODE 2..12, 14, 15, 16`, including the PlayerPRO / MADLibrary MOD music engine in `CODE 16`, expanded 3D `GWorld` + preferences/orderform in `CODE 14`, `scrolltext` + 16.7 KB `newland` in `CODE 7`, and fog-of-war land maps) are decompiled, compiled cleanly with headless **THINK C 5.0.1**, and regression-tested.
+- **`libs/playerpro4/`** — **Standalone 68k PlayerPRO 4 / MADLibrary**: isolated, zero-dependency C89 reconstruction of Antoine Rosset's lost 68k tracker music engine (**94 functions**, 8 modular `.c` files + `include/PlayerPRO4.h`), preserved for **THINK C**, **CodeWarrior 68k**, and **Retro68K**.
+
+> **Want to build or verify from source?** See **[`BUILD.md`](BUILD.md)** for the <1-second host C89 pre-checker, headless THINK C 5.0.1 unified application builder, Systemless boot-tester, manual Classic Mac IDE instructions, and the 52-test regression suite.
 
 ---
 
@@ -19,7 +22,7 @@ A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeli
 | **Semantically Exact Compiling Matches** | **69 / 227** (**0 pending**) | **74 / 241** (**0 pending**) | **196 / 377** (**0 pending**) |
 | **Runtime Libraries Identified** | `CODE 1` (1,214 B), `CODE 13` (`MacTraps`), `CODE 16` (`ANSI`) | `CODE 1` (1,214 B), `CODE 13` (`ANSI`), `CODE 14` (`MacTraps`) | `CODE 1` (1,234 B, THINK C 6/7), `CODE 13` (`ANSI`, 26,872 B) |
 | **`belowA5` Globals Block** | 72,292 B (162 verified globals) | 179,248 B (item cache, 210B monsters, 3D tables) | 234,658 B (fog-of-war `seen`, 60 spellfields, PlayerPRO state) |
-| **Automated Regression Suite** | `tools/test_pipeline.py` (22 tests) | `tools/test_v204.py` (14 tests) | `tools/test_v33.py` (all 14 segments + C89/32KB checks) |
+| **Automated Regression Suite** | `tools/test_pipeline.py` (22 tests) | `tools/test_v204.py` (14 tests) | `tools/test_v33.py` (16 tests, all 14 segs) |
 
 ---
 
@@ -83,6 +86,9 @@ A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeli
 
 ## Documentation
 
+- **[`BUILD.md`](BUILD.md)** — Complete build & verification guide: <1s host C89 pre-check (`check_c89_host.py`), headless THINK C 5.0.1 unified app builds (`build_unified_app.py`), Systemless boot-testing (`boot_realmz.py`), manual Classic Mac IDE builds (THINK C 5/6/7, CodeWarrior Pro, Retro68K), and the 52-test byte-matching suite.
+- **[`libs/playerpro4/README.md`](libs/playerpro4/README.md)** — Standalone 68k **PlayerPRO 4 / MADLibrary** C89 library (94 functions, 8 modular `.c` files + `include/PlayerPRO4.h`, zero Realmz dependencies) for THINK C, CodeWarrior 68k, and Retro68K.
+
 ### Realmz 3.3
 - **[`versions/3.3/docs/diff_33_vs_204.md`](versions/3.3/docs/diff_33_vs_204.md)** — Complete Realmz 3.3 architecture (17 `CODE` resources, 234,658-byte `belowA5` globals, PlayerPRO / MADLibrary MOD music engine, expanded `CODE 14` 3D `GWorld` + preferences/orderform, `scrolltext` + 16.7 KB `newland`) and **1.2.2 → 2.0.4 → 3.3 → 8.x (Classic) → `realmz-main`** evolution.
 - **[`versions/3.3/docs/match_progress.md`](versions/3.3/docs/match_progress.md)** & **[`versions/3.3/docs/match_progress.json`](versions/3.3/docs/match_progress.json)** — Full 377/377 per-segment and per-function byte-matching ledger.
@@ -105,23 +111,33 @@ A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeli
 Each version separates clean, community-facing **8.x-named C89 source files** (`src/`: `levelup.c`, `loadsavedgame.c`, `combatchoice.c`, `booty.c`, `items.c`, `newland.c`, `partyselect.c`, `wear.c`, `fade.c`, `GWorldInit.c`, `main.c`, `playerpro.c`, etc.) from the THINK C 5.0.1 segment verification drivers, stubs, and specs (`harness/`):
 
 ```text
+BUILD.md                      Community build, boot-test, IDE, and verification guide
+libs/
+  playerpro4/                 Standalone 68k PlayerPRO 4 / MADLibrary (94 funcs, 8 .c files + PlayerPRO4.h)
 versions/
   1.2.2/
-    src/                      154 clean 8.x-named C89 files + realmz_globals.h (227/227 funcs)
-    resources/                Build-ready Classic Mac UI/art/audio .rsrc (1,321 resources) + manifest.json
+    src/                      Clean 8.x-named C89 files + variables.h, prototypes.h, globals_1..3.c, mactraps_glue.c (227/227 funcs)
+    project/                  Unified multi-segment seg*.c wrappers + segments.json (< 28 KB per segment)
+    resources/                Build-ready Classic Mac UI/art/audio .rsrc (1,321 resources, CC BY-NC-SA 4.0) + manifest.json
     harness/                  THINK C 5.0.1 segment #include drivers, stubs, and specs
     docs/                     1.2.2 architecture guide, 227/227 progress ledger & global map
   2.0.4/
-    src/                      165 clean 8.x-named C89 files + realmz_globals.h (241/241 funcs)
-    resources/                Build-ready Classic Mac UI/art/audio .rsrc (1,552 resources) + manifest.json
+    src/                      Clean 8.x-named C89 files + variables.h, prototypes.h, globals_1..3.c, mactraps_glue.c (241/241 funcs)
+    project/                  Unified multi-segment seg*.c wrappers + segments.json
+    resources/                Build-ready Classic Mac UI/art/audio .rsrc (1,552 resources, CC BY-NC-SA 4.0) + manifest.json
     harness/                  THINK C 5.0.1 segment #include drivers, stubs, and specs
-    docs/                     2.0.4 architecture & 1.2.2->2.0.4->8.x Classic diff, 241/241 ledger
+    docs/                     2.0.4 architecture & 1.2.2->2.0.4->8.x (Classic) diff, 241/241 ledger
   3.3/
-    src/                      303 clean 8.x-named C89 files + realmz_globals.h (377/377 funcs)
-    resources/                Build-ready Classic Mac UI/art/audio .rsrc (1,750 resources) + manifest.json
+    src/                      Clean 8.x-named C89 files + variables.h, prototypes.h, globals_1..3.c (377/377 funcs)
+    project/                  Unified multi-segment seg*.c wrappers + segments.json
+    resources/                Build-ready Classic Mac UI/art/audio .rsrc (1,750 resources, CC BY-NC-SA 4.0) + manifest.json
     harness/                  THINK C 5.0.1 segment #include drivers, stubs, and specs
-    docs/                     3.3 architecture & 1.2.2->2.0.4->3.3->8.x diff, 377/377 ledger
+    docs/                     3.3 architecture & 1.2.2->2.0.4->3.3->8.x (Classic)->realmz-main diff, 377/377 ledger
 tools/
+  check_c89_host.py           Fast (<1s) host C89 syntax, type & cross-TU symbol pre-checker (MSVC/clang/gcc)
+  build_unified_app.py        Headless unified 11-segment Classic Mac app builder (THINK C 5.0.1 + Systemless)
+  boot_realmz.py              Headless Systemless boot-tester & PNG screenshot capture for built .rsrc apps
+  mac_stubs/                  Lightweight Classic Mac Toolbox headers for host C89 pre-checking
   build_thinkc5.py            Headless THINK C 5.0.1 multi-segment build driver via Systemless
   match_segment.py            Per-function non-CREL/JT byte matcher (handles switch JTs & SANE pools)
   split_to_8x_layout.py       Splits segment units into 8.x-named src/*.c + thin harness/*.c drivers
@@ -146,20 +162,30 @@ This repository (including the reconstructed C89 source code and Classic Mac non
 
 ---
 
-## Running Verification
+## Quick Start: Building & Verification
 
-To run the full verification pipeline locally, place the Realmz 1.2.2 / 2.0.4 / 3.3 reference binaries, THINK C 5.0.1 (`Ref/THINKC/`), and the Systemless CLI oracle in their configured paths, unpack the reference segments, and run:
+See **[`BUILD.md`](BUILD.md)** for full instructions, including manual Classic Mac IDE setup (THINK C 5.0.1/6/7, CodeWarrior Pro on Mac OS 9, and Retro68K) and the standalone `libs/playerpro4/` music engine.
 
-```powershell
+```bash
+# 1. Fast (<1s) host C89 syntax & cross-TU symbol pre-check (Windows/macOS/Linux, no THINK C needed)
+python tools/check_c89_host.py --all
+
+# 2. Build a unified, bootable Classic Mac 68k app headlessly (THINK C 5.0.1 + Systemless)
+python tools/build_unified_app.py 1.2.2
+
+# 3. Boot-test the rebuilt .rsrc headlessly in Systemless & capture a PNG screenshot
+python tools/boot_realmz.py build/Realmz_1.2.2_rebuilt.rsrc --data-dir "Ref/Realmz 1.2.2"
+
+# 4. Run the full 52-test byte-matching regression suite (requires reference binaries + THINK C 5.0.1)
 python tools/thinkc_unpack.py
 python -m unittest discover -s tools -p "test_*.py" -v
 ```
 
 To compile and diff a single 3.3 segment (for example, `CODE 9`):
 
-```powershell
-python tools/match_segment.py --extracted-dir extracted_33 --seg 9 `
-  --src versions/3.3/harness/code09_segment.c --src2 versions/3.3/harness/code09_part2.c `
-  --stubs versions/3.3/harness/code09_stubs.c --spec versions/3.3/harness/code09_spec.json `
+```bash
+python tools/match_segment.py --extracted-dir extracted_33 --seg 9 \
+  --src versions/3.3/harness/code09_segment.c --src2 versions/3.3/harness/code09_part2.c \
+  --stubs versions/3.3/harness/code09_stubs.c --spec versions/3.3/harness/code09_spec.json \
   --out build/v33/code09_out.rsrc
 ```

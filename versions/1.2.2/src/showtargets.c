@@ -8,10 +8,10 @@ void showtargets(void)
 	char sz;
 
 	for (t = 0; t < nummon; t++) {
-		if (monster[t].stamina > 0) stub_seg04_084(t + 10, 1, 0);
+		if (monster[t].stamina > 0) drawbody(t + 10, 1, 0);
 	}
 	for (t = 0; t <= charnum; t++) {
-		if (c[t].inbattle) stub_seg04_084(t, 1, 0);
+		if (c[t].inbattle) drawbody(t, 1, 0);
 	}
 	sx = pos[charup][0] * 32 + 16;
 	sy = pos[charup][1] * 32 + 16;

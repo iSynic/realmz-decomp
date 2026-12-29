@@ -1,7 +1,12 @@
 /* Realmz 2.0.4 -- scratch.c */
 /****************************** scratch (0xA0071BB4, 200B) *****************************/
 /* Displays fatal error dialog with error code, offers emergency save, and exits. */
+#ifdef REALMZ_UNIFIED_BUILD
+void scratch(location)
+short location;
+#else
 void scratch(short location)
+#endif
 {
 	DialogPtr dlg;
 	char loc[256];

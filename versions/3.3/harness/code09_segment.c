@@ -97,10 +97,10 @@ extern char var_5196[0x1e], var_51ba[4], var_07d8[0x28], var_3560[6], var_081c[4
 extern long regserial;
 extern char spellmask[2][7][7];
 extern PixPatHandle backpat, whitepat;
-extern void stub_seg11_175(short code);
+extern void scratch2(short code);
 extern short checkscenario_file(char *name, short mode);
-extern void stub_seg12_219(void);
-extern void stub_seg15_286(short vref, char *volname, short *vref2, long *freebytes);
+extern void showitemstats(void);
+extern void GetVInfo_glue(short vref, char *volname, short *vref2, long *freebytes);
 extern short getselection(short id);
 
 extern void scratch(short code);
@@ -116,10 +116,10 @@ extern void ploticon3(short id, Rect r);
 extern void loaditem(short id);
 extern short getitemstr(short id);
 extern void fastplot(short tile, Rect r, short a, short b);
-extern void stub_seg04_084(short who, short a, short b);
-extern void stub_2b2(short who);
+extern void drawbody(short who, short a, short b);
+extern void compactitems(short who);
 extern void pict(short id, Rect r);
-extern void stub_222(long v);
+extern void change(short play, short mode);
 extern void savelog(short mode, char *s);
 extern short fileprep(short mode);
 extern void centerpict(short mode);
@@ -129,6 +129,7 @@ extern void loadland(long lvl, short mode);
 extern void dispose_handle_idx(short idx);
 extern short shop_choice(short key);
 extern void stub_badmount(Point pt, long msg);
+#define DIBadMount stub_badmount
 extern void warn(short str);
 
 void savegame(short mode);

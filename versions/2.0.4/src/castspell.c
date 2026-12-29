@@ -17,7 +17,7 @@ short castspell(void)
 	tries = 0;
 	oldred = 0;
 	for (t = 0; t < 60; t++) track[t] = 0;
-	for (t = 0; t <= cast_count_a49b; t++) helper_217_seg12(t);
+	for (t = 0; t <= cast_count_a49b; t++) quiet(t);
 	MaxMem(&templong);
 	templong = cast_count_a49b;
 	in_func(templong);
@@ -57,7 +57,7 @@ selectagain:
 	}
 
 	GetDItem(spellwindow, 49, &itemType, &itemHandle, &itemRect);
-	helper_113_seg08(c[charselectnew].portrait, itemRect, c[charselectnew].caste);
+	plotportrait(c[charselectnew].portrait, itemRect, c[charselectnew].caste);
 	ForeColor(yellowColor);
 
 	light.top = -50;
@@ -204,7 +204,7 @@ back:
 		GetDItem(spellwindow, 55, &itemType, &itemHandle, &itemRect);
 		pict(154, itemRect);
 		GetDItem(spellwindow, 49, &itemType, &itemHandle, &itemRect);
-		helper_113_seg08(c[charselectnew].portrait, itemRect, c[charselectnew].caste);
+		plotportrait(c[charselectnew].portrait, itemRect, c[charselectnew].caste);
 		ForeColor(yellowColor);
 		CtoPstr(c[charselectnew].name);
 		DialogStr(43, (StringPtr)c[charselectnew].name);

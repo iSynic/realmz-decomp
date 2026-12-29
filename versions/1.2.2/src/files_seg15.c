@@ -2,7 +2,12 @@
 
 /****************************** setfiletype (CODE 15 + 0x1BA0, 82B) **************************/
 /* Sets a file's Mac Finder type and 'RLMZ' creator code */
+#ifdef REALMZ_UNIFIED_BUILD
+void setfiletype(name, type)
+char *name, *type;
+#else
 void setfiletype(char *name, char *type)
+#endif
 {
 	CtoPstr(name);
 	GetFInfo((unsigned char *)name, 0, &gFInfo);

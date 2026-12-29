@@ -132,7 +132,7 @@ good:
 						if (monster[monsterup].traiter == monster[t].traiter && monster[t].stamina > 0) track[t + 10] = 1;
 					}
 					inspell_s = true;
-					helper_2aa(monsterup + 10);
+					combatupdate2(monsterup + 10);
 					showspellinfo();
 					monster[monsterup].pad4_a = 0;
 					*(short *)(monster[monsterup].pad2b + 6 + spellpick * 2) = 0;
@@ -145,7 +145,7 @@ good:
 						if (monster[monsterup].traiter != monster[t].traiter && monster[t].stamina > 0) track[t + 10] = 1;
 					}
 					inspell_s = true;
-					helper_2aa(monsterup + 10);
+					combatupdate2(monsterup + 10);
 					showspellinfo();
 					monster[monsterup].pad4_a = 0;
 					*(short *)(monster[monsterup].pad2b + 6 + spellpick * 2) = 0;
@@ -223,7 +223,7 @@ nexttar:
 					monster[monsterup].movement = 0;
 					monster[monsterup].pad64[0] -= spellinfo[10] * powerlevel;
 					inspell_s = true;
-					helper_2aa(monsterup + 10);
+					combatupdate2(monsterup + 10);
 					if (spellinfo[27] == 9) {
 						tomissle(monsterup + 10, target[0][0]);
 						powerlevel = 1;
@@ -292,7 +292,7 @@ endmonturn:
 								sound(20003);
 								suspended = 0;
 								updatemain(0, 1);
-								helper_2aa(charup);
+								combatupdate2(charup);
 								centerfield(pos[charup][0], pos[charup][1]);
 								updatecontrols();
 								FlushEvents(everyEvent, 0);

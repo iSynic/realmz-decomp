@@ -181,6 +181,6 @@ char mode;
 	}
 
 	c[character] = characterl;
-	if (!mode) stub_seg07_104(character, 0);
+	if (!mode) savechar(character, 0);
 	return alive;
 }

@@ -13,7 +13,7 @@ void centerpict(void)
 
 	/* Added in 3.3: init 32x32 rect and pre-draw hook */
 	SetRect(&tile32, 0, 0, 32, 32);
-	helper_217_seg12();
+	selectmusic();
 	tile_flag_s = 0;
 	lookrect.left = 0;
 
@@ -24,7 +24,7 @@ void centerpict(void)
 			updatewalls(templong, tempy);
 			editon = 0;
 		} else if (dung_flag_95d4 == 1 && dung_flag_98c8) {
-			helper_220_seg17(0);
+			UpdateWindow(0);
 		} else {
 			updatewalls(floorx - 10, floory - 10);
 		}
@@ -62,7 +62,7 @@ void centerpict(void)
 	else if (lookx < 0) lookx = 0;
 
 	/* Added in 3.3: update fog-of-war visibility around party */
-	helper_273_seg15(lookx, looky);
+	cansee2(lookx, looky);
 	xy(0);
 	SetPort(look);
 	ForeColor(blackColor);
@@ -223,9 +223,9 @@ char dir;
 		centerfield(monpos[target - 10][0] - (spellx - 5) * inspell_s, monpos[target - 10][1] - (spelly - 5) * inspell_s);
 	}
 	if (dir) sound(147);
-	helper_2c2(target, 1, 0);
+	drawbody(target, 1, 0);
 	flashflag = 1;
-	helper_2aa(target);
+	combatupdate2(target);
 	flashflag = 0;
 	return 0;
 }

@@ -1,7 +1,12 @@
 /* Realmz 1.2.2 -- partyselect_seg08.c */
 /****************************** partyselect (CODE 8 + 0x0004, 4640B) *************************/
 /* Party selection and difficulty dialog (DLOG 145): add/drop/import/inspect characters. */
+#ifdef REALMZ_UNIFIED_BUILD
+void partyselect(mode)
+short mode;
+#else
 void partyselect(short mode)
+#endif
 {
 	short filepick, oldcharpick, newcharpick, i, index, level, totallevel;
 	float total, required;

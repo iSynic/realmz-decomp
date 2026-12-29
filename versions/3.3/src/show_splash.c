@@ -31,7 +31,7 @@ void show_splash(short ticks)
 		}
 		FlushEvents(everyEvent, 0);
 	} else if (ticks && !nodelay) {
-		delay(ticks);
+		delay_seg16(ticks);
 	}
 
 	if (!nofade) fade_gamma(0, 2);

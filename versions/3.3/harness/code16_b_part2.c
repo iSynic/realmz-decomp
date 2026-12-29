@@ -74,7 +74,7 @@ pascal OSErr SndOpenOutput(long sig, short id, long *ref, SndOutParams *params)
 extern short **NoteTable[10];
 extern Channel chan[32];
 extern short gMode;
-extern short gSpeed;
+extern short gMadSpeed;
 extern short gTempo;
 extern unsigned char gTrackVol[32];
 extern short gTrackPan[32];

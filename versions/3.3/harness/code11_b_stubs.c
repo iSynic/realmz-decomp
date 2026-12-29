@@ -61,7 +61,7 @@ pascal void stub_SetSoundVol(short level);
 pascal void stub_SetSoundVol(short level) { (void)level; }
 
 void string(short val);
-void helper_44a(void);
+void updateprep(void);
 void updatechar(short who, short mode);
 void updatecharshort(short who, short mode);
 void warn(short id);
@@ -73,18 +73,18 @@ void sound(short id);
 void savechar(short who);
 short checkdemo(void);
 void DialogStr(short item, char *s);
-void stub_118_seg09(void);
-void stub_264_seg14(void);
-void stub_310_seg16(void);
-void stub_316_seg16(void);
-void stub_314_seg16(void);
-void stub_311_seg16(void);
-void stub_304_seg16(short a, short b);
+void shareware(void);
+void savepref(void);
+void MADStopDriver(void);
+void CleanDriver(void);
+void MADDisposeMusic(void);
+void MADDisposeDriver(void);
+void fade_gamma(short a, short b);
 short ansi_gama_setup(void);
 void ansi_gama_dispose(void);
 
 void string(short val) { (void)val; }
-void helper_44a(void) {}
+void updateprep(void) {}
 void updatechar(short who, short mode) { (void)who; (void)mode; }
 void updatecharshort(short who, short mode) { (void)who; (void)mode; }
 void warn(short id) { (void)id; }
@@ -96,13 +96,13 @@ void sound(short id) { (void)id; }
 void savechar(short who) { (void)who; }
 short checkdemo(void) { return 1; }
 void DialogStr(short item, char *s) { (void)item; (void)s; }
-void stub_118_seg09(void) {}
-void stub_264_seg14(void) {}
-void stub_310_seg16(void) {}
-void stub_316_seg16(void) {}
-void stub_314_seg16(void) {}
-void stub_311_seg16(void) {}
-void stub_304_seg16(short a, short b) { (void)a; (void)b; }
+void shareware(void) {}
+void savepref(void) {}
+void MADStopDriver(void) {}
+void CleanDriver(void) {}
+void MADDisposeMusic(void) {}
+void MADDisposeDriver(void) {}
+void fade_gamma(short a, short b) { (void)a; (void)b; }
 short ansi_gama_setup(void) { return 0; }
 void ansi_gama_dispose(void) {}
 

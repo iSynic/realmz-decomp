@@ -148,7 +148,7 @@ short MADReset(void)
 	gPL = 0;
 	gPartitionReader = 0;
 	gPat = gCurMusic->oPointers[gPL];
-	gSpeed = 6;
+	gMadSpeed = 6;
 	gTempo = 125;
 	return 0;
 }
@@ -163,21 +163,21 @@ short MADDisposeMusic(void)
 	if (!gCurMusic)
 		return 0;
 	for (i = 0; i < gCurMusic->numPat; i++) {
-		if (gMusic.partition[i])
-			DisposePtr((Ptr)gMusic.partition[i]);
-		gMusic.partition[i] = 0L;
+		if (gMadMusic.partition[i])
+			DisposePtr((Ptr)gMadMusic.partition[i]);
+		gMadMusic.partition[i] = 0L;
 	}
 	for (i = gCurMusic->numPat; i < 200; i++) {
-		if (gMusic.partition[i])
+		if (gMadMusic.partition[i])
 			DebugStr("\pVBLStereo Pattern !");
 	}
-	if (gMusic.header)
-		DisposePtr((Ptr)gMusic.header);
-	gMusic.header = 0L;
+	if (gMadMusic.header)
+		DisposePtr((Ptr)gMadMusic.header);
+	gMadMusic.header = 0L;
 	for (i = 0; i < 64; i++) {
-		if (gMusic.sample[i])
-			DisposePtr(gMusic.sample[i]);
-		gMusic.sample[i] = 0L;
+		if (gMadMusic.sample[i])
+			DisposePtr(gMadMusic.sample[i]);
+		gMadMusic.sample[i] = 0L;
 	}
 	gCurMusic = 0L;
 	return 0;

@@ -2,7 +2,13 @@
 
 /****************************** checksave (CODE 12 + 0x1D08, 258B) ***************************/
 /* Rolls a d100 saving throw (kind 0..5, or 7 = average of all 6; undead immunity in 2.0.4) */
+#ifdef REALMZ_UNIFIED_BUILD
+short checksave(kind, who)
+short kind;
+short who;
+#else
 short checksave(short kind, short who)
+#endif
 {
 	short avg = 0;
 	short mod = 0;

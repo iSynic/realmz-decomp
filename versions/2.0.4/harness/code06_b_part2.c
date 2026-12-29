@@ -25,7 +25,7 @@ extern short inspell_w;
 extern void getfilename(char *name);
 extern void scratch(short err);
 extern void setftype(char *fname, char *ftype);
-extern void stub_seg11_187(void);
+extern void updatecontrols(void);
 extern void sound(short id);
 extern void fastplot(short tile, Rect r, short a, short b);
 extern void ploticon3(short id, Rect r);

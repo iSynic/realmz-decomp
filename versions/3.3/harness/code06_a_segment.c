@@ -41,8 +41,8 @@ extern short incr_w;
 extern long exp_dummy;
 extern PixPatHandle gBackPat;
 extern GrafPtr thePort;
-extern void stub_seg12_212(short a, short b);
-extern void stub_seg12_217(short a);
+extern void music(short a, short b);
+extern void mainloop2(short a);
 
 extern void quiet(short ch);
 extern void sound(short id);

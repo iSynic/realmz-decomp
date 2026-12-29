@@ -12,7 +12,7 @@ void loadlog(short id)
 	fclose(fp);
 	if (!id) logloaded = 1;
 	if (look && !id) {
-		stub_seg11_187();
+		updatecontrols();
 		sound(30005);
 	}
 }

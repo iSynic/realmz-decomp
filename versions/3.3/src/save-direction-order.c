@@ -15,7 +15,7 @@ void savegame(short mode)
 		scratch(-501);
 	}
 	flag_3c71 = 0;
-	stub_seg15_286(0, (char *)tempstr, &temp, &templong);
+	GetVInfo_glue(0, (char *)tempstr, &temp, &templong);
 	if (templong < 512000L) flag_3c71 = 1;
 	if (!indung) saveland(landlevel);
 	else saveland(dunglevel);
@@ -188,7 +188,7 @@ short saveland(long num)
 {
 	FILE *fp = NULL;
 
-	if (num > 10) stub_seg11_175(8);
+	if (num > 10) scratch2(8);
 	if (indung) {
 		if ((fp = fopen(":Current:CD", "r+b")) == NULL) scratch(152);
 	} else {
@@ -226,7 +226,11 @@ float dy;
 /****************************** order (CODE 9 + 0x0E4E, 270B) ********************************/
 /* Prompts player to reorder party marching slots and redraws the party roster */
 /* Changed in 3.3: zeroes each character's 10 cached UI rects while reordering. */
+#ifdef REALMZ_UNIFIED_BUILD
+short order(void)
+#else
 void order(void)
+#endif
 {
 	CharRecord tempc[6];
 	short i, j;

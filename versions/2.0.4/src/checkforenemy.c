@@ -76,7 +76,7 @@ newenemy:
 		if (enemy[ttt] < 9) {
 			if ((c[enemy[ttt]].pad1b || code == 2) && !c[enemy[ttt]].condition[1]) {
 				tag = 1;
-				helper_2aa(enemy[ttt]);
+				combatupdate2(enemy[ttt]);
 				c[enemy[ttt]].pad1b = 0;
 				if (attack(enemy[ttt], q[lightthresh])) {
 					num = tag = 0;
@@ -86,7 +86,7 @@ newenemy:
 		} else {
 			if ((monster[enemy[ttt] - 10].pad4_a || code == 2) && !monster[enemy[ttt] - 10].condition[1]) {
 				tag = 1;
-				helper_2aa(enemy[ttt]);
+				combatupdate2(enemy[ttt]);
 				monster[enemy[ttt] - 10].pad4_a = 0;
 				attackloop = 0;
 				if (attack2(enemy[ttt], q[lightthresh], 0)) {
@@ -96,7 +96,7 @@ newenemy:
 			}
 		}
 	}
-	if (tag) helper_2aa(q[lightthresh]);
+	if (tag) combatupdate2(q[lightthresh]);
 
 	/********** active monster executes its melee attacks **********/
 	if (num && q[lightthresh] > 9 && code != 2) {

@@ -66,7 +66,7 @@ void setspellsmenu(void)
 
 /****************************** showmap (CODE 06 + 0x59E6, 1370B) ****************************/
 /* Render overview map dialog for `mapnumber` using Data MD2 metadata. */
-/* Changed in 3.3: negative themap.show delegates to stub_seg07_079; BackPixPat + EraseRect on DLOG 169. */
+/* Changed in 3.3: negative themap.show delegates to scrolltext; BackPixPat + EraseRect on DLOG 169. */
 void showmap(short mapnumber)
 {
 	FILE *fp = NULL;
@@ -93,7 +93,7 @@ void showmap(short mapnumber)
 	viewtype = -1;
 
 	if (themap.show < 0) {
-		stub_seg07_079(themap.show, 129, 0);
+		scrolltext(themap.show, 129, 0);
 	} else {
 		if (themap.pictid) {
 			picture = GetPicture(themap.pictid);

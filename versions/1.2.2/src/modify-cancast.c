@@ -2,7 +2,12 @@
 
 /****************************** modify (0xA0070EF4, 302B) ******************************/
 /* Loads selected party member's character file, updates portrait or icon, and saves. */
+#ifdef REALMZ_UNIFIED_BUILD
+short modify(mode)
+short mode;
+#else
 void modify(short mode)
+#endif
 {
 	FILE *fp;
 	char name[256];
@@ -37,7 +42,12 @@ void modify(short mode)
 
 /****************************** cancast (0xA0071022, 134B) *****************************/
 /* Returns TRUE if party member who is able to cast spells right now. */
+#ifdef REALMZ_UNIFIED_BUILD
+short cancast(who)
+short who;
+#else
 short cancast(short who)
+#endif
 {
 	Boolean ok = TRUE;
 

@@ -67,7 +67,7 @@ short shoploop(short mode)
 					if (HiWord(gTheEvent.message) != noErr) {
 						SysBeep(0);
 						SetPt(&point, 30, 40);
-						stub_badmount(point, gTheEvent.message);
+						DIBadMount(point, gTheEvent.message);
 					}
 					break;
 				case keyDown:

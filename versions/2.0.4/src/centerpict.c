@@ -1,8 +1,8 @@
 /* Realmz 2.0.4 -- centerpict.c */
 
-/**************************** centerpict (CODE 3 + 0x14E4, 2468B) ***************************/
+/**************************** animatespell (CODE 3 + 0x14E4, 2468B) ***************************/
 /* Animates spell projectile travel across the combat field and resolves hits */
-void centerpict(tnum, who)
+void animatespell(tnum, who)
 char tnum;
 unsigned char who;
 {

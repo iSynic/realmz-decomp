@@ -11,8 +11,8 @@ short MADAttachDriver(MADMusic music)
 	gBufCounter = 0;
 	gTickCounter = 0;
 	gSpeedCounter = 0;
-	gMusic = music;
-	gCurMusic = gMusic.header;
+	gMadMusic = music;
+	gCurMusic = gMadMusic.header;
 	MADReset();
 	gReading = oldReading;
 	return 0;

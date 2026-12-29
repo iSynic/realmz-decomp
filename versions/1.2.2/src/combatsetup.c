@@ -1,7 +1,12 @@
 /* Realmz 1.2.2 -- combatsetup.c */
 
 /*************************** combatsetup **************************/
+#ifdef REALMZ_UNIFIED_BUILD
+short combatsetup(mode, suprise, combatmode)
+short mode, suprise, combatmode;
+#else
 short combatsetup(short mode, short suprise, short combatmode)
+#endif
 {
 	FILE *fp;
 	Boolean swi = FALSE;

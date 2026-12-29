@@ -25,7 +25,7 @@ void SampleInt16Stereo16(Channel *ch, long *buf)
 				ntab++;
 				i--;
 			}
-			ch->curPtr = (unsigned char *)(cur + *ntab);
+			ch->curPtr = (void *)(cur + *ntab);
 		} else if (ch->loopSize <= 0) {
 			i = (short)(((long)((unsigned char *)maxp - (unsigned char *)cur) * (long)ch->periodOld) / gSampleRateDiv) / 2;
 			while (--i > 0) {
@@ -46,7 +46,7 @@ void SampleInt16Stereo16(Channel *ch, long *buf)
 				ntab++;
 				i--;
 			}
-			ch->curPtr = (unsigned char *)(cur + *ntab);
+			ch->curPtr = (void *)(cur + *ntab);
 		}
 	}
 }

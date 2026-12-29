@@ -2,7 +2,12 @@
 
 /****************************** yesno (CODE 8 + 0x19A2, 372B) ********************************/
 /* Modal Yes/No dialog (DLOG 137, STR# 135) with 'y'/'n' keyboard shortcuts. Returns 0=No, 1=Yes. */
+#ifdef REALMZ_UNIFIED_BUILD
+short yesno(id)
+short id;
+#else
 short yesno(short id)
+#endif
 {
 	GrafPtr oldport;
 	DialogPtr dlg;
@@ -11,7 +16,7 @@ short yesno(short id)
 	GetPort(&oldport);
 	SetCCursor(mouse);
 	sound(20005);
-	if (FrontWindow() == look) stub_15a();
+	if (FrontWindow() == look) saveback();
 	dlg = GetNewDialog(137, 0L, (WindowPtr)-1L);
 	SetPort(dlg);
 	ForeColor(yellowColor);
@@ -40,7 +45,7 @@ done:
 	ploticon3(134, buttonrect);
 	DisposDialog(dlg);
 	SetPort(oldport);
-	if (FrontWindow() == look) stub_16a();
+	if (FrontWindow() == look) restoreback();
 	return itemHit - 2;
 }
 

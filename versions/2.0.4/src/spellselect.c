@@ -1,6 +1,12 @@
 /* Realmz 2.0.4 -- spellselect.c */
 /****************************** Spellselect (CODE 10 + 0x1F6E, 4832B) ****************************/
+#ifdef REALMZ_UNIFIED_BUILD
+short Spellselect(who, special)
+short who;
+short special;
+#else
 short Spellselect(short who, short special)
+#endif
 {
 	FILE *fp = NULL;
 	short t, loop1, loop2, temploop;

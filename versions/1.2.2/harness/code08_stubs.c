@@ -84,8 +84,8 @@ void movecalc(short who);
 void sound(short id);
 void loaditem(short id);
 short getitemstr(short id);
-void stub_15a(void);
-void stub_16a(void);
+void saveback(void);
+void restoreback(void);
 void delay(short t);
 void getfilename(char *name);
 void downbutton(short mode);
@@ -130,8 +130,8 @@ void movecalc(short who) { (void)who; }
 void sound(short id) { (void)id; }
 void loaditem(short id) { (void)id; }
 short getitemstr(short id) { return id; }
-void stub_15a(void) {}
-void stub_16a(void) {}
+void saveback(void) {}
+void restoreback(void) {}
 void delay(short t) { (void)t; }
 void getfilename(char *name) { (void)name; }
 void downbutton(short mode) { (void)mode; }

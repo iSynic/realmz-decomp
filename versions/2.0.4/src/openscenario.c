@@ -20,7 +20,7 @@ char mode;
 			DialogStr(2, "");
 			DialogStr(3, "");
 		}
-		stub_140_seg09();
+		shareware();
 		return 0;
 	}
 	if ((fp = fopen(":Data Files:Data D", "rb")) == 0L)

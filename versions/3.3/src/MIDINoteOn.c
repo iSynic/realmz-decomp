@@ -1,11 +1,11 @@
 /* Realmz 3.3 -- MIDINoteOn.c */
 
 /* [31a] 0x3AD6 (64B) */
-void MIDINoteOn(Channel *chan, short ch, short note)
+void MIDINoteOn(Channel *chanp, short ch, short note)
 {
 	unsigned char pkt[256];
 
-	(void)chan;
+	(void)chanp;
 	(void)ch;
 	pkt[0] = 0x80;
 	pkt[1] = 0x09;

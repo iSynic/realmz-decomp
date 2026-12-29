@@ -1,7 +1,7 @@
 /* Realmz 3.3 -- delay_seg16.c */
 
 /******************* delay (CODE 16 + 0x216C, 58 B) **************************/
-void delay(short timedelay)
+void delay_seg16(short timedelay)
 {
 	unsigned long oldtick;
 

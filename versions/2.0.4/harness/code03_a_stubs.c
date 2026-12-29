@@ -102,21 +102,21 @@ void resolvespell(void) {}
 void spelltargets(short lp, short m) { (void)lp; (void)m; }
 void in_func(long n) { (void)n; }
 void out_func(void) {}
-void helper_217_seg12(short idx) { (void)idx; }
-void helper_113_seg08(short portrait, Rect r, short caste) { (void)portrait; (void)r; (void)caste; }
+void quiet(short idx) { (void)idx; }
+void plotportrait(short portrait, Rect r, short caste) { (void)portrait; (void)r; (void)caste; }
 short cancast(short who) { (void)who; return 1; }
 void warn(short id) { (void)id; }
 void spellinfoupdate(void) {}
 
 extern short castspell(void);
 extern void showspelllist(void);
-extern void centerpict();
+extern void animatespell();
 extern void centerfield();
 
 void main(void)
 {
 	castspell();
 	showspelllist();
-	centerpict(1, 0);
+	animatespell(1, 0);
 	centerfield(5, 5);
 }

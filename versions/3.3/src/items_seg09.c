@@ -3,7 +3,11 @@
 /***************************** iteminfo (CODE 9 + 0x35C2, 1290B) ****************************/
 /* Show item properties, bonuses, and class/race restrictions in DLOG 149. */
 /* Changed in 3.3: moved from CODE 6; adds BackPixPat, spell/special-ability display, icon lookup. */
+#ifdef REALMZ_UNIFIED_BUILD
+void showiteminfo(short id, short ident, short charge, short flag)
+#else
 void iteminfo(short id, short ident, short charge, short flag)
+#endif
 {
 	DialogPtr info;
 	char buf[256];

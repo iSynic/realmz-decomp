@@ -128,7 +128,6 @@ char spellinfo[30];
 void getfilename(char *name);
 void scratch(short err);
 void setftype(char *fname, char *ftype);
-void stub_seg11_187(void);
 void sound(short id);
 void fastplot(short tile, Rect r, short a, short b);
 void ploticon3(short id, Rect r);
@@ -161,20 +160,19 @@ void delay(short t);
 void updatecontrols(void);
 void partyloss(short flag);
 void spelleffect(short mon);
-void stub_seg02_017(short a);
-void stub_seg05_060(short a);
+void booty(short a);
+void getup(short a);
 short Rand(short n);
 short randrange(short a, short b);
 void addspells(short caste, short level);
 void updatespec(short caste, short mode);
-void stub_seg07_104(short who, short flag);
+void savechar(short who, short flag);
 short fileprep(short mode);
 short checkdemo(void);
 short checksave(char *s, short mode);
-void stub_seg13_227(short v);
-void stub_seg11_179(char *s, short mode);
-void stub_seg09_145(short v);
-void stub_seg11_181(short v);
+void getversion(char *s, short mode);
+void seg09_2396(short v);
+void updatemonstermenu(short v);
 
 extern void iteminfo(short id, short ident, short charge, short flag);
 extern void killbody(short mon);
@@ -195,7 +193,6 @@ extern void showmap(short mapnumber);
 void getfilename(char *name) { (void)name; }
 void scratch(short err) { (void)err; }
 void setftype(char *fname, char *ftype) { (void)fname; (void)ftype; }
-void stub_seg11_187(void) {}
 void sound(short id) { (void)id; }
 void fastplot(short tile, Rect r, short a, short b) { (void)tile; (void)r; (void)a; (void)b; }
 void ploticon3(short id, Rect r) { (void)id; (void)r; }
@@ -228,20 +225,19 @@ void delay(short t) { (void)t; }
 void updatecontrols(void) {}
 void partyloss(short flag) { (void)flag; }
 void spelleffect(short mon) { (void)mon; }
-void stub_seg02_017(short a) { (void)a; }
-void stub_seg05_060(short a) { (void)a; }
+void booty(short a) { (void)a; }
+void getup(short a) { (void)a; }
 short Rand(short n) { return n; }
 short randrange(short a, short b) { (void)a; (void)b; return 0; }
 void addspells(short caste, short level) { (void)caste; (void)level; }
 void updatespec(short caste, short mode) { (void)caste; (void)mode; }
-void stub_seg07_104(short who, short flag) { (void)who; (void)flag; }
+void savechar(short who, short flag) { (void)who; (void)flag; }
 short fileprep(short mode) { return mode; }
 short checkdemo(void) { return 1; }
 short checksave(char *s, short mode) { (void)s; (void)mode; return 1; }
-void stub_seg13_227(short v) { (void)v; }
-void stub_seg11_179(char *s, short mode) { (void)s; (void)mode; }
-void stub_seg09_145(short v) { (void)v; }
-void stub_seg11_181(short v) { (void)v; }
+void getversion(char *s, short mode) { (void)s; (void)mode; }
+void seg09_2396(short v) { (void)v; }
+void updatemonstermenu(short v) { (void)v; }
 
 unsigned char *stub_CtoPstr(char *s);
 unsigned char *stub_CtoPstr(char *s) { return (unsigned char *)s; }

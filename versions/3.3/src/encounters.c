@@ -286,7 +286,11 @@ tryagain:
 			fclose(fp);
 			numnpc++;
 			temp_mon.stamina = temp_mon.staminamax = temp_mon.hd * 6 + temp_mon.bonus;
+#ifdef REALMZ_UNIFIED_BUILD
+			temp_mon.maxspellpoints = temp_mon.spellpoints;
+#else
 			temp_mon.f_a8 = temp_mon.pad64[0];
+#endif
 			temp_mon.traiter = 0;
 			npc[numnpc - 1] = temp_mon;
 			updatenpcs();

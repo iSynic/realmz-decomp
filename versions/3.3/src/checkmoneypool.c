@@ -13,10 +13,10 @@ short checkmoney(void)
 			moneypool[0] = moneypool[1] = moneypool[2] = 0;
 			inbank = 0;
 		} else {
-			helper_15a();
+			saveback();
 			if (confirm(6)) swapmoney();
 			moneypool[0] = moneypool[1] = moneypool[2] = 0;
-			helper_152(0xFFFFL);
+			updatemain(0xFFFFL);
 		}
 	}
 	return 0;

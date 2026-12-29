@@ -1,7 +1,12 @@
 /* Realmz 1.2.2 -- spellselect.c */
 /****************************** Spellselect (CODE 10 + 0x1406, 2818B) ****************************/
 /* Special spell effect handler (1.2.2 spelllist.c) */
+#ifdef REALMZ_UNIFIED_BUILD
+short Spellselect(who, special)
+short who, special;
+#else
 short Spellselect(short who, short special)
+#endif
 {
 	FILE *fp;
 	short t, loop1, loop2;

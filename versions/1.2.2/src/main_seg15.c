@@ -37,7 +37,7 @@ void HandleEvent(void)
 	WindowPtr whichWindow;
 
 	WaitNextEvent(everyEvent, &gTheEvent, 0L, 0L);
-	stub_65a();
+	tickcheck();
 	if (BitAnd(gTheEvent.modifiers, alphaLock)) warn(21);
 	switch (gTheEvent.what) {
 		case 15: /* osEvt: MultiFinder suspend/resume notification */

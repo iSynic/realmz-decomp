@@ -71,7 +71,7 @@ void DoEffect(Channel *ch, short tick)
 		break;
 
 	case 11:
-		if (tick == gSpeed - 1) {
+		if (tick == gMadSpeed - 1) {
 			gOrderPos = ch->arg;
 			gPatIdx = CurHeader->oPointers[gOrderPos];
 			if (ch->arg >= CurHeader->numPointers) {
@@ -88,7 +88,7 @@ void DoEffect(Channel *ch, short tick)
 		break;
 
 	case 13:
-		if (tick == gSpeed - 1) {
+		if (tick == gMadSpeed - 1) {
 			if (gPatPos != 0) {
 				gOrderPos++;
 				gPatIdx = CurHeader->oPointers[gOrderPos];
@@ -111,7 +111,7 @@ void DoEffect(Channel *ch, short tick)
 		return;
 	}
 
-	if (tick == gSpeed - 1) {
+	if (tick == gMadSpeed - 1) {
 		ch->arg = 0;
 		ch->cmd = 0;
 	}

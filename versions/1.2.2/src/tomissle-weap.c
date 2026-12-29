@@ -37,7 +37,11 @@ char from, to;
 
 /****************************** toweap (CODE 10 + 0x4C3C, 238B) ****************************/
 /* Switches character to melee weapon, equipping one from inventory if unarmed */
+#ifdef REALMZ_UNIFIED_BUILD
+short toweap(who)
+#else
 void toweap(who)
+#endif
 char who;
 {
 	*(char *)&c[who].pad6a2 = 0;

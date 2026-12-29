@@ -2,7 +2,12 @@
 
 /****************************** iconselect (CODE 05 + 0x4D62, 1636B) *********/
 /* Character combat icon picker dialog (DLOG 170, CIcon IDs 9000..9064). */
+#ifdef REALMZ_UNIFIED_BUILD
+void iconselect(mode)
+short mode;
+#else
 void iconselect(short mode)
+#endif
 {
 	GrafPtr oldport;
 	DialogPtr win;

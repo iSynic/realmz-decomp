@@ -65,18 +65,18 @@ extern char rotate;
 
 extern void centermap(short x, short y);
 extern void sound(short id);
-extern void helper_2c2(short who, short a, short b);
-extern void helper_2aa(short who);
-extern void helper_15a(void);
+extern void drawbody(short who, short a, short b);
+extern void combatupdate2(short who);
+extern void saveback(void);
 extern short confirm(short id);
 extern void swapmoney(void);
-extern void helper_152(long mask);
+extern void updatemain();
 extern void loaditem(short id);
 extern void removeitem(short who, short id, short slot, short mode);
 extern void pict(short id, Rect r);
 extern void updatespell(short force);
-extern void helper_4a2(void);
-extern void upbutton(void);
+extern void number(void);
+extern void upbutton();
 extern void updatewalls(long x, long y);
 extern void xy(short mode);
 extern void fastplot(short id, Rect r, short mode, short buf);
@@ -87,8 +87,7 @@ extern short attack2(short who, short tar, short loop);
 extern short Rand(short max);
 extern void timeclick(short ticks, short flag);
 extern void flashmessage(Str255 msg, short x, short y, short delay);
-extern void helper_672(short mode);
-extern void helper_66a(short mode);
+extern void downbutton();
 extern void loadspell2(short id);
 extern void cleartarget(void);
 extern void spelltargets(short mode, short who);
@@ -106,7 +105,6 @@ Boolean checkrange();
 Boolean checkforitem();
 void chooseclass(void);
 void collide();
-void combaterror();
 
 #include "checkkeypad.c"
 #include "centerpict_seg03.c"
@@ -118,4 +116,3 @@ void combaterror();
 #include "checkrange-checkforitem.c"
 #include "class.c"
 #include "collide.c"
-#include "combaterrors.c"

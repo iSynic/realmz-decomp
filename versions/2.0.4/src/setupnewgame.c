@@ -147,7 +147,7 @@ void initscenario(void)
 		else quest[t] = -1;
 	}
 	quest[0] = -1;
-	stub_seg15_048(currentscenario);
+	updatemonstermenu(currentscenario);
 	fat = 4;
 	campavail = 1;
 	indung = 0;

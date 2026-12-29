@@ -96,7 +96,7 @@ char checkkeypad(short opt_mode)
 			SetPort(mainwin);
 			BackPixPat(gBackPixPat);
 			flag_5105 = 1;
-			helper_147_seg10(1, 0);
+			textbox(1, 0);
 			flag_5105 = 0;
 			TextMode(srcOr);
 			TextSize(18);

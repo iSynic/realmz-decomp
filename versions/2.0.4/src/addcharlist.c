@@ -2,7 +2,13 @@
 
 /****************************** addcharlist (CODE 8 + 0x1C8C, 204B) **************************/
 /* Append (name[30], race) into the first empty 32-byte slot of :Data Files:Data CD (max 500). */
+#ifdef REALMZ_UNIFIED_BUILD
+void addcharlist(name, race)
+char *name;
+short race;
+#else
 void addcharlist(char *name, short race)
+#endif
 {
 	FILE *fp;
 	short t;

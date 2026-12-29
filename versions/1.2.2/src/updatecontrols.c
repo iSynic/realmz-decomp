@@ -2,7 +2,11 @@
 
 /****************************** updatecontrols (CODE 11 + 0x1700, 866B) **********************/
 /* Redraws active character marker and context-sensitive action buttons (cast/shop/camp/turn) */
+#ifdef REALMZ_UNIFIED_BUILD
+void updatecontrols()
+#else
 void updatecontrols(void)
+#endif
 {
 	Rect controlrect;
 	Boolean tag;

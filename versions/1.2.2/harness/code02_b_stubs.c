@@ -253,7 +253,7 @@ short cansee(char fromx, char fromy, char tox, char toy);
 short castspell(void);
 void showspelllist(void);
 void centerfield(char x, char y);
-void centerpict(short a, short b);
+void animatespell(short a, short b);
 
 int main(void)
 {
@@ -265,6 +265,6 @@ int main(void)
 	castspell();
 	showspelllist();
 	centerfield(0, 0);
-	centerpict(0, 0);
+	animatespell(0, 0);
 	return 0;
 }

@@ -123,14 +123,14 @@ extern pascal void stub_NumToString(long theNum, Str255 theString);
 #define NumToString stub_NumToString
 
 /* Globals */
-extern MADMusic gMusic;
+extern MADMusic gMadMusic;
 extern MADSpec *gCurMusic;
 extern Channel gChan[32];
 extern short gDriverMode;
 extern short gPL;
 extern short gPat;
 extern short gPartitionReader;
-extern short gSpeed;
+extern short gMadSpeed;
 extern short gTempo;
 extern short gTempoDiv;
 extern short gNumTracks;

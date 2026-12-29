@@ -24,29 +24,29 @@ short MADLoadMusic(short refNum, short mode, Handle rsrcH, Ptr memPtr)
 	isMADF = false;
 	inOutCount = sizeof(MADSpec);
 	if (gSysHeap)
-		gMusic.header = (MADSpec *)NewPtrSys(inOutCount);
+		gMadMusic.header = (MADSpec *)NewPtrSys(inOutCount);
 	else
-		gMusic.header = (MADSpec *)NewPtr(inOutCount);
-	if (!gMusic.header)
+		gMadMusic.header = (MADSpec *)NewPtr(inOutCount);
+	if (!gMadMusic.header)
 		DebugStr("\pMemory Prob3");
 
 	switch (mode) {
 	case 2:
 		offset = 0;
-		ReadPartialResourceTrap(rsrcH, 0, (Ptr)gMusic.header, inOutCount);
+		ReadPartialResourceTrap(rsrcH, 0, (Ptr)gMadMusic.header, inOutCount);
 		offset += inOutCount;
 		break;
 	case 3:
 		offset = 0;
-		BlockMove(memPtr, (Ptr)gMusic.header, inOutCount);
+		BlockMove(memPtr, (Ptr)gMadMusic.header, inOutCount);
 		offset += inOutCount;
 		break;
 	case 1:
-		sig = FSRead(refNum, &inOutCount, (Ptr)gMusic.header);
+		sig = FSRead(refNum, &inOutCount, (Ptr)gMadMusic.header);
 		break;
 	}
 
-	gCurMusic = gMusic.header;
+	gCurMusic = gMadMusic.header;
 	sig = gCurMusic->MAD;
 	if (sig == 'MADF')
 		isMADF = true;
@@ -56,7 +56,7 @@ short MADLoadMusic(short refNum, short mode, Handle rsrcH, Ptr memPtr)
 		return -3;
 
 	for (i = gCurMusic->numPat; i < 200; i++)
-		gMusic.partition[i] = 0L;
+		gMadMusic.partition[i] = 0L;
 
 	for (i = 0; i < gCurMusic->numPat; i++) {
 		if (!isMADF) {
@@ -82,41 +82,41 @@ short MADLoadMusic(short refNum, short mode, Handle rsrcH, Ptr memPtr)
 			inOutCount = (long)gCurMusic->numChn * tmpPat.size * 4L + sizeof(PatHeader);
 
 		if (gSysHeap)
-			gMusic.partition[i] = (PatHeader *)NewPtrSys(inOutCount);
+			gMadMusic.partition[i] = (PatHeader *)NewPtrSys(inOutCount);
 		else
-			gMusic.partition[i] = (PatHeader *)NewPtr(inOutCount);
-		if (!gMusic.partition[i])
+			gMadMusic.partition[i] = (PatHeader *)NewPtr(inOutCount);
+		if (!gMadMusic.partition[i])
 			DebugStr("\pMemory Prob1");
 
 		if (isMADF) {
-			gMusic.partition[i] = (PatHeader *)((char *)gMusic.partition[i] + sizeof(PatHeader));
+			gMadMusic.partition[i] = (PatHeader *)((char *)gMadMusic.partition[i] + sizeof(PatHeader));
 			inOutCount -= sizeof(PatHeader);
 		}
 		switch (mode) {
 		case 2:
-			ReadPartialResourceTrap(rsrcH, offset, (Ptr)gMusic.partition[i], inOutCount);
+			ReadPartialResourceTrap(rsrcH, offset, (Ptr)gMadMusic.partition[i], inOutCount);
 			offset += inOutCount;
 			break;
 		case 3:
-			BlockMove(memPtr + offset, (Ptr)gMusic.partition[i], inOutCount);
+			BlockMove(memPtr + offset, (Ptr)gMadMusic.partition[i], inOutCount);
 			offset += inOutCount;
 			break;
 		case 1:
-			sig = FSRead(refNum, &inOutCount, (Ptr)gMusic.partition[i]);
+			sig = FSRead(refNum, &inOutCount, (Ptr)gMadMusic.partition[i]);
 			break;
 		}
 		if (isMADF) {
-			gMusic.partition[i] = (PatHeader *)((char *)gMusic.partition[i] - sizeof(PatHeader));
-			gMusic.partition[i]->size = 64;
-			gMusic.partition[i]->compMode = 'NONE';
+			gMadMusic.partition[i] = (PatHeader *)((char *)gMadMusic.partition[i] - sizeof(PatHeader));
+			gMadMusic.partition[i]->size = 64;
+			gMadMusic.partition[i]->compMode = 'NONE';
 			for (j = 0; j < 20; j++)
-				gMusic.partition[i]->name[j] = 0;
-			gMusic.partition[i]->unused2 = 0;
+				gMadMusic.partition[i]->name[j] = 0;
+			gMadMusic.partition[i]->unused2 = 0;
 		}
-		if (gMusic.partition[i]->compMode == 'MAD1') {
-			unpacked = DecompressMAD1(gMusic.partition[i]);
-			DisposePtr((Ptr)gMusic.partition[i]);
-			gMusic.partition[i] = unpacked;
+		if (gMadMusic.partition[i]->compMode == 'MAD1') {
+			unpacked = DecompressMAD1(gMadMusic.partition[i]);
+			DisposePtr((Ptr)gMadMusic.partition[i]);
+			gMadMusic.partition[i] = unpacked;
 		}
 	}
 
@@ -125,28 +125,28 @@ short MADLoadMusic(short refNum, short mode, Handle rsrcH, Ptr memPtr)
 		if (sSize > 0) {
 			inOutCount = sSize;
 			if (gSysHeap)
-				gMusic.sample[i] = NewPtrSys(inOutCount);
+				gMadMusic.sample[i] = NewPtrSys(inOutCount);
 			else
-				gMusic.sample[i] = NewPtr(inOutCount);
-			if (!gMusic.sample[i])
+				gMadMusic.sample[i] = NewPtr(inOutCount);
+			if (!gMadMusic.sample[i])
 				DebugStr("\pMemory Prob1");
 			switch (mode) {
 			case 2:
-				ReadPartialResourceTrap(rsrcH, offset, gMusic.sample[i], inOutCount);
+				ReadPartialResourceTrap(rsrcH, offset, gMadMusic.sample[i], inOutCount);
 				offset += inOutCount;
 				break;
 			case 3:
-				BlockMove(memPtr + offset, gMusic.sample[i], inOutCount);
+				BlockMove(memPtr + offset, gMadMusic.sample[i], inOutCount);
 				offset += inOutCount;
 				break;
 			case 1:
-				sig = FSRead(refNum, &inOutCount, gMusic.sample[i]);
+				sig = FSRead(refNum, &inOutCount, gMadMusic.sample[i]);
 				break;
 			}
 			if (gCurMusic->fid[i].amp != 0) {
 			}
 		} else {
-			gMusic.sample[i] = 0L;
+			gMadMusic.sample[i] = 0L;
 		}
 	}
 	gCurMusic->MAD = 'MADG';

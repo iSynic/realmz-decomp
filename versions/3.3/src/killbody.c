@@ -94,14 +94,14 @@ void killbody(short mon, short defer_idx)
 				bodyground(mon, 0);
 				bodyfield(mon);
 				deathq_mon = mon - 10;
-				stub_seg07_080(0, 0, 0, 0, -1, monster33[mon - 10].deathevent, mon);
+				newland(0, 0, 0, 0, -1, monster33[mon - 10].deathevent, mon);
 				deathq_mon = 0;
 			} else {
 				loaddoor2(deathq[defer_idx - 1].eventid);
-				stub_seg07_080(0, 0, 0, 0, -1, deathq[defer_idx - 1].eventid, -defer_idx);
+				newland(0, 0, 0, 0, -1, deathq[defer_idx - 1].eventid, -defer_idx);
 			}
 			monster33[mon - 10].traiter = 0;
-			if (q[q_idx] != -1) stub_seg05_044(q[q_idx]);
+			if (q[q_idx] != -1) combatupdate2(q[q_idx]);
 			for (t = 0; t < 8; t++) {
 				saved_a[t] = save_a[t];
 				saved_b[t] = save_b[t];
@@ -133,7 +133,7 @@ void killbody(short mon, short defer_idx)
 			if (escape > charnum) {
 				killmon = numenemy;
 				party_fled = 1;
-				stub_seg05_061(0);
+				getup(0);
 			}
 		}
 		for (escape = 0; escape <= charnum; escape++) if (c[escape].target == mon) c[escape].target = -1;

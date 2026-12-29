@@ -337,8 +337,8 @@ class TestRealmz122Pipeline(unittest.TestCase):
         by_b = {r["name"]: r for r in rep_b}
         for nm in ("updatebootymoney", "cansee", "showspelllist"):
             self.assertTrue(by_b[nm]["exact_match"], f"CODE 2b {nm} regressed: {by_b[nm]['match_percent']}%")
-        self.assertEqual(by_b["centerpict"]["reb_len"], by_b["centerpict"]["orig_len"])
-        self.assertGreaterEqual(by_b["centerpict"]["match_percent"], 99.0)
+        self.assertEqual(by_b["animatespell"]["reb_len"], by_b["animatespell"]["orig_len"])
+        self.assertGreaterEqual(by_b["animatespell"]["match_percent"], 99.0)
 
     def test_thinkc5_multisegment_code04_match(self) -> None:
         if not build_thinkc5.DEFAULT_ORACLE.exists():

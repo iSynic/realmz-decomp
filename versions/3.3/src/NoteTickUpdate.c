@@ -7,15 +7,15 @@ void NoteTickUpdate(void)
 
 	while (gBufCounter + gBufSize / 2 > gTickCounter) {
 		gSpeedCounter++;
-		if (gSpeedCounter >= gSpeed) {
+		if (gSpeedCounter >= gMadSpeed) {
 			gSpeedCounter = 0;
 			if (gReading) {
 				for (i = 0; i < gCurMusic->numChn; i++) {
-					MADReadNote(&gChan[i], GetMADCommand(gPartitionReader, i, gMusic.partition[gPat]));
+					MADReadNote(&gChan[i], GetMADCommand(gPartitionReader, i, gMadMusic.partition[gPat]));
 					MADSetPeriod(&gChan[i], true);
 				}
 				gPartitionReader++;
-				if (gPartitionReader >= gMusic.partition[gPat]->size) {
+				if (gPartitionReader >= gMadMusic.partition[gPat]->size) {
 					gPartitionReader = 0;
 					if (gPlayMode) {
 						gPL++;

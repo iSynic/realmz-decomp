@@ -20,7 +20,7 @@ char mode;
 			DialogStr(2, "");
 			DialogStr(3, "");
 		}
-		stub_118_seg09();
+		shareware();
 		return 0;
 	}
 	if (!checkdemo() && currentscenario > 5)

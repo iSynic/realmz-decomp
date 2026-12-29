@@ -83,10 +83,10 @@ void shareware(void)
 
 		if (num == 911) {
 			flashmessage((char *)"\pEnter the SERIAL NUMBER, (Not registration code) of your old copy.", 40, 23, -1, 0);
-			stub_seg05_061();
+			getword();
 			flashmessage("", 40, 23, -1, 0);
 			StringToNum((StringPtr)demodata, &templong);
-			stub_seg11_197(templong);
+			setfree(templong);
 			if (!BitTst(&templong, 8)) {
 				warn(77);
 				DisposDialog(about_dlg);
@@ -104,7 +104,7 @@ void shareware(void)
 			continue;
 		}
 
-		reg_helper_seg07(1);
+		Name(1);
 		if ((fp = fopen(":Data Files:Data D", "rb")) == NULL) scratch(192);
 		fread(&templong, 4, 1, fp);
 		fclose(fp);

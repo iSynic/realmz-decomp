@@ -81,7 +81,7 @@ extern void flashmessage(char *s, short x, short y, short a, short b);
 extern void DialogStr(short item, char *s);
 extern void threed(long a, long b, long c);
 extern void checkcursor(short mode);
-extern void stub_65a(void);
+extern void tickcheck(void);
 extern void checkcaps(short v);
 extern void DoMenu(short mode);
 extern void buttonchoice(void);

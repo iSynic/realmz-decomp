@@ -11,8 +11,8 @@ void shareware(void)
 		sound(10107);
 		GetPort(&oldport);
 		if (look) saveback();
-		stub_seg14_264();
-		stub_seg14_266();
+		savepref();
+		getpref();
 		NumToString(regserial, tempstr);
 		if (BitTst(&regnum, 8)) {
 			ParamText(tempstr, "\pUnregistered Copy", versionstr, "\p");
@@ -53,7 +53,7 @@ void shareware(void)
 				}
 				t = DialogSelect(&gTheEvent, &dummy_dlg, &itemHit);
 				if (itemHit == 13) {
-					stub_seg14_262();
+					orderform();
 					itemHit = 0;
 					DisposDialog(about_dlg);
 					about_dlg = 0L;
@@ -71,10 +71,10 @@ void shareware(void)
 
 		if (num == 911) {
 			flashmessage((char *)"\pEnter the SERIAL NUMBER, (Not registration code) of your old copy.", 40, 30, -1, 0);
-			stub_seg05_061();
+			getword();
 			flashmessage("", 40, 30, -1, 0);
 			StringToNum((StringPtr)demodata, &templong);
-			stub_seg02_015(templong);
+			checkpirate(templong);
 			if (!BitTst(&templong, 8)) {
 				warn(77);
 				DisposDialog(about_dlg);
@@ -86,40 +86,40 @@ void shareware(void)
 			regnum = templong;
 			BitSet(&regnum, 8);
 			regserial = templong;
-			stub_seg14_263();
+			getappname();
 			if ((reg_fp = fopen((char *)tempstr, "w+b")) != NULL) {
 				fwrite(&regserial, 4, 1, reg_fp);
 				fclose(reg_fp);
 			}
-			stub_seg14_264();
-			stub_seg14_266();
+			savepref();
+			getpref();
 			flashmessage((char *)"\pResetting this copy to the old serial number.  You may now register with your old registration code.", 40, 30, 0, 0);
 			flashmessage((char *)"\pYou will now have to run Realmz again.", 40, 30, 0, 0);
 			exit(0);
 		} else if (num == 123) {
 			flashmessage((char *)"\pEnter the code you got from Fantasoft.", 40, 30, -1, 0);
-			stub_seg05_061();
+			getword();
 			flashmessage("", 40, 30, -1, 0);
 			StringToNum((StringPtr)demodata, &templong);
 			if (regserial / 666 == templong) {
-				stub_seg14_265(5);
+				openpref(5);
 				flashmessage((char *)"\pStay Honest.", 40, 30, 60, 0);
 			}
 			exit(0);
 		}
 
-		reg_helper_seg07(1);
+		Name(1);
 		templong = (regserial / 24 + 24) * 15 - 256;
 		if (num == templong) {
 			FlushEvents(everyEvent, 0);
 			GetNextEvent(everyEvent, &gTheEvent);
-			if (stub_seg14_265(1)) {
-				if (BitAnd(gTheEvent.modifiers, alphaLock)) stub_seg14_265(2);
-				else stub_seg11_175(6);
+			if (openpref(1)) {
+				if (BitAnd(gTheEvent.modifiers, alphaLock)) openpref(2);
+				else scratch2(6);
 			}
 			BitClr(&regnum, 8);
 			checkscenarios();
-			stub_seg14_264();
+			savepref();
 			rename(":Data Files:CU", ":Data Files:CL");
 			flashmessage((char *)"\pCopy down your Serial Number and Registration Code.  You will need them to re-register future versions.", 150, 50, 0, 1101);
 			flashmessage((char *)"\pWe are really serious. You will NEED those codes. Copy them down and put them under your pillow.", 150, 50, 0, 10141);

@@ -26,7 +26,12 @@ Boolean mode;
 
 /****************************** loadpixmap (CODE 06 + 0x4B26, 316B) **************************/
 /* Load 200KB tile atlas (:Data Files:Data P0..P3) into gthePixels and metadata from Data P BD. */
+#ifdef REALMZ_UNIFIED_BUILD
+void loadpixmap(id)
+short id;
+#else
 void loadpixmap(short id)
+#endif
 {
 	FILE *fp = NULL;
 

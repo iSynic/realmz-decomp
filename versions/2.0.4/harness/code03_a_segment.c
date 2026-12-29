@@ -90,15 +90,15 @@ extern void resolvespell(void);
 extern void spelltargets(short lp, short m);
 extern void in_func(long n);
 extern void out_func(void);
-extern void helper_217_seg12(short idx);
-extern void helper_113_seg08(short portrait, Rect r, short caste);
+extern void quiet(short idx);
+extern void plotportrait(short portrait, Rect r, short caste);
 extern short cancast(short who);
 extern void warn(short id);
 extern void spellinfoupdate(void);
 
 short castspell(void);
 void showspelllist(void);
-void centerpict();
+void animatespell();
 void centerfield();
 
 #include "castspell.c"

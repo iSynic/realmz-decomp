@@ -30,7 +30,7 @@ char mode;
 			tohit = 5;
 			characterl.missile += Rand(4);
 			characterl.dodge++;
-			characterl.spec[2] += stub_seg07_132(0, 1);
+			characterl.spec[2] += randrange(0, 1);
 			switch (characterl.level) {
 				case 5: characterl.normattacks = 3; break;
 				case 10: characterl.normattacks = 4; break;
@@ -43,7 +43,7 @@ char mode;
 			characterl.missile += Rand(3);
 			characterl.f1ef += 2;
 			characterl.dodge++;
-			characterl.spec[2] += stub_seg07_132(0, 2);
+			characterl.spec[2] += randrange(0, 2);
 			switch (characterl.level) {
 				case 4: characterl.normattacks = 3; break;
 				case 5: characterl.condition[15]--; break;
@@ -61,7 +61,7 @@ char mode;
 		case 3: /* Crusader */
 			tohit = 5;
 			characterl.dodge++;
-			characterl.spec[2] += stub_seg07_132(0, 1);
+			characterl.spec[2] += randrange(0, 1);
 			if (characterl.level > 6) spellpoints = characterl.level + Rand(characterl.wi + 3);
 			addspells(3, characterl.level - 6);
 			switch (characterl.level) {
@@ -73,7 +73,7 @@ char mode;
 			break;
 		case 4: /* Archer */
 			tohit = 5;
-			characterl.spec[2] += stub_seg07_132(0, 1);
+			characterl.spec[2] += randrange(0, 1);
 			characterl.dodge++;
 			characterl.missile += Rand(6) + 1;
 			switch (characterl.level) {

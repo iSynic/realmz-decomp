@@ -96,7 +96,7 @@ char mode;
 		}
 
 		WaitNextEvent(everyEvent, &gTheEvent, 0L, 0L);
-		stub_65a();
+		tickcheck();
 		if (BitAnd(gTheEvent.modifiers, alphaLock))
 			checkcaps(21);
 

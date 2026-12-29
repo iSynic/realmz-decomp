@@ -306,7 +306,13 @@ extern char killmon;
 extern char spellinfo[30];
 extern char monpos[40][2];
 extern char pos[10][2];
+#ifdef REALMZ_UNIFIED_BUILD
+typedef MonsterRecord MonArr40[40];
+extern MonArr40 *monster_ptr;
+#define monster (*monster_ptr)
+#else
 extern MonsterRecord monster[];
+#endif
 extern short delayspeed;
 extern char q[60];
 extern char lightthresh;
@@ -350,8 +356,17 @@ extern CharRecord c[];
 extern ItemRecord item;
 extern unsigned char nummon;
 extern Str255 tempstr;
+#ifdef REALMZ_UNIFIED_BUILD
+typedef short FieldGrid90[90][90];
+typedef char LogDataBuf[3002];
+extern FieldGrid90 *field_ptr;
+extern LogDataBuf *logdata_ptr;
+#define field (*field_ptr)
+#define logdata (*logdata_ptr)
+#else
 extern short field[90][90];
-extern char door[4000];
 extern char logdata[3002];
+#endif
+extern char door[4000];
 
 #endif

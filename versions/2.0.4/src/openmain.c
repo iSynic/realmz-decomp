@@ -302,8 +302,8 @@ char b;
 		DrawPicture(gMainPic, &r);
 		updatetorch();
 		tickcheck();
-		stub_187_seg11(charselectnew);
-		stub_164_seg10(0L);
+		updatecontrols(charselectnew);
+		timeclick(0L);
 		if (revertgame) return;
 	}
 	SetPort(mainwin);

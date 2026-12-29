@@ -1,7 +1,12 @@
 /* Realmz 2.0.4 -- getup.c */
 /**************** getup (CODE 05 + 0x2294, 4088B) ****************************/
 /* Advance combat initiative queue, tick round conditions, and activate next unit. */
+#ifdef REALMZ_UNIFIED_BUILD
+void getup(skip)
+short skip;
+#else
 void getup(short skip)
+#endif
 {
 	float top, bottom, loc_percent = 0;
 	short loc_t, loc_tt;

@@ -58,7 +58,7 @@ extern char shop_flag_a9f0;
 
 extern void sound(short id);
 extern void ploticon3(short id, Rect r);
-extern void helper_113_seg08(short portrait, Rect r, short caste);
+extern void plotportrait(short portrait, Rect r, short caste);
 extern void saveshop(short mode, char *name);
 extern short question(short id);
 extern void swap_money(void);
@@ -86,7 +86,7 @@ extern void spelltargets(short a, short who, short b, short c);
 extern void updatecontrols(void);
 extern void pict(short id, Rect r);
 extern void updatespell(short force);
-extern void helper_4a2(void);
+extern void number(void);
 extern void upbutton(void);
 extern void show_shop_name_pos(short mode);
 extern void CtoPstr_s(char *s);

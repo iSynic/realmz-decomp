@@ -56,7 +56,7 @@ extern short checkforenemy();
 extern void loaditem(short id);
 extern void loadspell2(short id);
 extern short randrange(short lo, short hi);
-extern void helper_2aa(short who);
+extern void combatupdate2(short who);
 extern void showspellinfo(void);
 extern void resolvespell(void);
 extern void cleartarget(void);
@@ -73,6 +73,11 @@ extern void centermap(short x, short y);
 extern void updatecontrols(void);
 extern void downbutton(short mode);
 extern void upbutton1(short mode);
+extern void upbutton(void);
+extern void updatespell(short force);
+extern void number(void);
+extern void pict(short id, Rect r);
+extern Rect errrect;
 extern void viewcharacter(short who);
 extern void HandleMenuChoice(short mode);
 extern void combataction(void);
@@ -82,6 +87,8 @@ extern void nexttarget();
 extern void getchoice(short a, short b, short c);
 extern void showrange(void);
 
+void combaterror();
 void combat(short suprise, short mode);
 
+#include "combaterrors.c"
 #include "combat.c"

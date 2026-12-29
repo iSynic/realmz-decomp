@@ -166,9 +166,8 @@ char spellinfo[30];
 void getfilename(char *name) { (void)name; }
 void scratch(short err) { (void)err; }
 void setftype(char *fname, char *ftype) { (void)fname; (void)ftype; }
-void stub_seg11_187(void) {}
-void stub_seg11_175(short v) { (void)v; }
-void stub_seg07_079(short a, short b, short c) { (void)a; (void)b; (void)c; }
+void scratch2(short v) { (void)v; }
+void scrolltext(short a, short b, short c) { (void)a; (void)b; (void)c; }
 void sound(short id) { (void)id; }
 void fastplot(short tile, Rect r, short a, long b) { (void)tile; (void)r; (void)a; (void)b; }
 void ploticon3(short id, Rect r) { (void)id; (void)r; }
@@ -176,7 +175,7 @@ void in_func(void) {}
 void saveland(long lvl) { (void)lvl; }
 void xy(short mode) { (void)mode; }
 void centerpict(void) {}
-void stub_seg03_021(short a, short b) { (void)a; (void)b; }
+void centerfield(short a, short b) { (void)a; (void)b; }
 void flashmessage(char *msg, short x, short y, short a, short b) { (void)msg; (void)x; (void)y; (void)a; (void)b; }
 void updatemain(short a, short b) { (void)a; (void)b; }
 void DialogStr(short item, char *str) { (void)item; (void)str; }
@@ -199,9 +198,9 @@ void delay(short t) { (void)t; }
 void updatecontrols(void) {}
 void partyloss(short flag) { (void)flag; }
 void loaddoor2(short id) { (void)id; }
-void stub_seg07_080(short a, short b, short c, short d, short e, short f, short g) { (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g; }
-void stub_seg05_044(short who) { (void)who; }
-void stub_seg05_061(short a) { (void)a; }
+void newland(short a, short b, short c, short d, short e, short f, short g) { (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g; }
+void combatupdate2(short who) { (void)who; }
+void getup(short a) { (void)a; }
 short Rand(short n) { return n; }
 short randrange(short a, short b) { (void)a; (void)b; return 0; }
 void addspells(short caste, short level) { (void)caste; (void)level; }
@@ -209,13 +208,13 @@ void updatespec(short caste, short mode) { (void)caste; (void)mode; }
 short fileprep(short mode) { return mode; }
 short checkdemo(void) { return 1; }
 short checksave(char *s, short mode) { (void)s; (void)mode; return 1; }
-void stub_seg11_174(short v) { (void)v; }
-void stub_seg11_207(short v) { (void)v; }
-void stub_seg09_2396(short v) { (void)v; }
-void stub_seg11_160(short v) { (void)v; }
-void stub_seg15_303(void) {}
-short stub_seg02_017(short a) { return a; }
-void stub_seg02_016(void) {}
+void quitgame(short v) { (void)v; }
+void getversion(short v) { (void)v; }
+void seg09_2396(short v) { (void)v; }
+void updatemonstermenu(short v) { (void)v; }
+void updatenpcmenu(void) {}
+short registergame(short a) { return a; }
+void checkpiratename(void) {}
 
 unsigned char *stub_CtoPstr(char *s);
 unsigned char *stub_CtoPstr(char *s) { return (unsigned char *)s; }

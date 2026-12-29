@@ -2,7 +2,13 @@
 
 /****************************** updatewalls (CODE 10 + 0x5628, 512B) ****************************/
 /* Renders the 20x20 2D dungeon wall grid or 3D raycast view into look window */
+#ifdef REALMZ_UNIFIED_BUILD
+void updatewalls(x, y)
+long x;
+long y;
+#else
 void updatewalls(long x, long y)
+#endif
 {
 	long t, tt;
 	Rect srcr, dstr;
