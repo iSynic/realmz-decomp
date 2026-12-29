@@ -1,0 +1,10 @@
+[
+  {"name": "booty", "orig_off": "0x304c", "orig_len": 7462},
+  {"name": "updatebootymoney", "orig_off": "0x4d9c", "orig_len": 242},
+  {"name": "buttonchoice", "orig_off": "0x4e8e", "orig_len": 3916},
+  {"name": "cansee", "orig_off": "0x5dda", "orig_len": 630},
+  {"name": "castspell", "orig_off": "0x6050", "orig_len": 4158},
+  {"name": "showspelllist", "orig_off": "0x708e", "orig_len": 322},
+  {"name": "centerfield", "orig_off": "0x71d0", "orig_len": 634},
+  {"name": "centerpict", "orig_off": "0x744a", "orig_len": 2458}
+]

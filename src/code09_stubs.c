@@ -74,6 +74,33 @@ unsigned char f712_a, f712_b, f714_a, f714_b, f716_a, f716_b, f718_a, f718_b, f7
 char f721_off;
 char flag_e74c, flag_e74d;
 char *buf_ed1c;
+Str255 versionstr;
+char demodata[40];
+CIconHandle iconhand;
+Rect infosmall, spellrect;
+char size, targettype, spelllook2, behind, poisoned, regenerate, attackloop;
+short damage, specdamage;
+char q[60];
+char lightthresh;
+
+pascal void stub_StringToNum(Str255 theString, long *theNum);
+pascal void stub_StringToNum(Str255 theString, long *theNum) { (void)theString; (void)theNum; }
+void delay(short ticks);
+void updatemain(short a, short b);
+void saveback(void);
+void reg_helper_seg07(short mode);
+short openscenario(char *name, short mode);
+void centeronwho(short who);
+void bodyground(short who, short mode);
+void drawbody(short who, short a, short b);
+void delay(short ticks) { (void)ticks; }
+void updatemain(short a, short b) { (void)a; (void)b; }
+void saveback(void) {}
+void reg_helper_seg07(short mode) { (void)mode; }
+short openscenario(char *name, short mode) { (void)name; (void)mode; return 0; }
+void centeronwho(short who) { (void)who; }
+void bodyground(short who, short mode) { (void)who; (void)mode; }
+void drawbody(short who, short a, short b) { (void)who; (void)a; (void)b; }
 
 pascal void stub_NumToString(long theNum, Str255 theString);
 pascal void stub_NumToString(long theNum, Str255 theString) { (void)theNum; (void)theString; }
@@ -170,6 +197,8 @@ extern void openshop();
 extern void showspecial(void);
 extern void drawspellfields(void);
 extern void showtargets(void);
+extern void shareware(void);
+extern void showresults();
 
 void main(void)
 {
@@ -196,4 +225,6 @@ void main(void)
 	showspecial();
 	drawspellfields();
 	showtargets();
+	shareware();
+	showresults(0, 0, 0);
 }

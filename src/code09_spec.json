@@ -21,5 +21,7 @@
   {"name": "openshop", "orig_off": "0x23f8", "orig_len": 796},
   {"name": "showspecial", "orig_off": "0x2714", "orig_len": 232},
   {"name": "drawspellfields", "orig_off": "0x27fc", "orig_len": 380},
-  {"name": "showtargets", "orig_off": "0x2978", "orig_len": 594}
+  {"name": "showtargets", "orig_off": "0x2978", "orig_len": 594},
+  {"name": "shareware", "orig_off": "0x182a", "orig_len": 1240},
+  {"name": "showresults", "orig_off": "0x2bca", "orig_len": 1938}
 ]

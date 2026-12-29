@@ -48,6 +48,24 @@ def split_code_functions(code: bytes) -> list[tuple[int, int]]:
                         starts.append(scan)
                         off = scan
                         continue
+                # Also handle trailing SANE float constant pools (e.g. CODE 8 partyselect)
+                # between rts (4e75) and the next function's link.w a6 / movem.l prologue.
+                if off >= 6 and struct.unpack_from(">H", code, off - 2)[0] == 0x4E5E:
+                    fscan = nxt + 2
+                    flim = min(n - 4, nxt + 64)
+                    found_pool = False
+                    while fscan <= flim:
+                        fw, fw2 = struct.unpack_from(">Hh", code, fscan)
+                        if (fw == 0x4E56 and fw2 <= 0 and (fw2 & 1) == 0) or (
+                            fw == 0x48E7 and fw2 != 0 and (fw2 & 0x0003) == 0
+                        ):
+                            starts.append(fscan)
+                            off = fscan
+                            found_pool = True
+                            break
+                        fscan += 2
+                    if found_pool:
+                        continue
         off += 2
     spans = []
     for i, s in enumerate(starts):
@@ -75,6 +93,7 @@ def match_segment_spec(
         src2_path=src2_path,
         stubs_src=stubs_path,
         multi_segment=True,
+        work_dir=Path(f"build/_thinkc_work_{out_rsrc.stem}"),
     )
     res = res_build["parsed"]
     c1 = res[(b"CODE", 1)]["data"]

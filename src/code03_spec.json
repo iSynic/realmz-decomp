@@ -1,7 +1,16 @@
 [
+  {"name": "checkkeypad", "orig_off": "0x147a", "orig_len": 418},
+  {"name": "centerpict", "orig_off": "0x0004", "orig_len": 1634},
   {"name": "nexttarget", "orig_off": "0x0666", "orig_len": 302},
+  {"name": "change", "orig_off": "0x0794", "orig_len": 934},
+  {"name": "checkforenemy", "orig_off": "0x0b3a", "orig_len": 1640},
+  {"name": "checkforsecret", "orig_off": "0x11a2", "orig_len": 600},
   {"name": "checkfortype", "orig_off": "0x13fa", "orig_len": 128},
   {"name": "checkmoney", "orig_off": "0x161c", "orig_len": 78},
+  {"name": "checkrange", "orig_off": "0x166a", "orig_len": 356},
   {"name": "checkforitem", "orig_off": "0x17ce", "orig_len": 278},
-  {"name": "combaterror", "orig_off": "0x3548", "orig_len": 216}
+  {"name": "chooseclass", "orig_off": "0x18e4", "orig_len": 656},
+  {"name": "collide", "orig_off": "0x1b74", "orig_len": 470},
+  {"name": "combaterror", "orig_off": "0x3548", "orig_len": 216},
+  {"name": "combat", "orig_off": "0x1d4a", "orig_len": 6110}
 ]

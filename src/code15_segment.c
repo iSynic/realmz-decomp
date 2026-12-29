@@ -22,6 +22,8 @@ extern pascal void stub_GetIndString(Str255 s, short id, short idx);
 #define GetIndString stub_GetIndString
 extern pascal void stub_SetSoundVol(short level);
 #define SetSoundVol stub_SetSoundVol
+extern pascal OSErr stub_HandToHand(Handle *theHndl);
+#define HandToHand stub_HandToHand
 
 extern RGBColor shopcolor;
 extern Rect backrect;
@@ -91,6 +93,34 @@ extern void dropitem(short who, short id, short slot, short mode);
 extern void DialogStr(short item, char *s);
 extern void stub_582(void);
 
+extern void ToolBoxInit(void);
+extern void flashmessage(char *s, short x, short y, short a, short b);
+extern char showreg;
+extern MenuHandle gBeast;
+extern PicHandle gMainPic1, gMainPic2;
+extern ControlHandle rest, search, movelook, swapbut, campbut;
+extern ControlHandle itemsbut, tradebut, barbut, shopbut;
+extern ControlHandle viewspellsbut, castspellsbut, overviewbut, charmainbut;
+extern ControlHandle attacks, monsterbut, combatitem, showitems;
+extern ControlHandle condition, showitembut, torch, turn;
+extern ControlHandle showconditionbut, melee;
+extern char indung, lastdir;
+extern Point point;
+extern CCrsrHandle sword;
+extern ControlHandle gCurCtrl;
+extern short lastkey;
+extern GDHandle gMainDevice;
+extern CTabHandle gColorTable;
+extern void threed(long a, long b, long c);
+extern void checkcursor(short mode);
+extern void checkcaps(short v);
+extern void buttonchoice(void);
+extern void checkkeypad(void);
+
+void realmz_main(void);
+void openmain(void);
+void mainloop2();
+void initbuffers(void);
 void MainLoop(void);
 void HandleEvent(void);
 void showgold(void);
@@ -115,6 +145,25 @@ void quitgame(void);
 void makepath(char *sub);
 short openscenario();
 void sound(short id);
+
+/****************************** main (CODE 15 + 0x0836, 106B) ********************************/
+/* Program entry point: initializes Toolbox, volume, registration flash, and enters MainLoop */
+void realmz_main(void)
+{
+	ToolBoxInit();
+	SetSoundVol(soundvol);
+	BackColor(blackColor);
+	if (showreg)
+	{
+		flashmessage("", 15, 60, -1, 0);
+		showreg = FALSE;
+	}
+	DialogStr(2, "");
+	DialogStr(3, "");
+	ForeColor(blackColor);
+	BackColor(whiteColor);
+	MainLoop();
+}
 
 /****************************** MainLoop (CODE 15 + 0x08A0, 50B) *****************************/
 /* Installs the main menu bar and runs the top-level event dispatch loop forever */
@@ -681,4 +730,229 @@ void sound(short id)
 		if (id > 0) SndPlay(sndchan[curchan], h, true);
 		else SndPlay(sndchan[curchan], h, false);
 	}
+}
+
+/**************************** openmain (CODE 15 + 0x0D6C, 656B) ******************************/
+/* Opens the main gameplay screen, loads all 23 action/combat controls, and starts mainloop2 */
+void openmain(void)
+{
+	EnableItem(gBeast, 0);
+	mainwin = GetNewCWindow(128, 0L, 0L);
+	SetPort(mainwin);
+	TextMode(1);
+	TextFace(bold);
+	TextSize(18);
+	TextFont(font);
+	gMainPic1 = GetPicture(160);
+	gMainPic2 = GetPicture(176);
+
+	rest = GetNewControl(160, mainwin);
+	search = GetNewControl(142, mainwin);
+	movelook = GetNewControl(1000, mainwin);
+	swapbut = GetNewControl(157, mainwin);
+	campbut = GetNewControl(154, mainwin);
+	itemsbut = GetNewControl(155, mainwin);
+	tradebut = GetNewControl(156, mainwin);
+	barbut = GetNewControl(172, mainwin);
+	shopbut = GetNewControl(158, mainwin);
+	viewspellsbut = GetNewControl(451, mainwin);
+	castspellsbut = GetNewControl(450, mainwin);
+	overviewbut = GetNewControl(159, mainwin);
+	charmainbut = GetNewControl(500, mainwin);
+	attacks = GetNewControl(166, mainwin);
+	monsterbut = GetNewControl(167, mainwin);
+	combatitem = GetNewControl(149, mainwin);
+	showitems = GetNewControl(164, mainwin);
+	condition = GetNewControl(165, mainwin);
+	showitembut = GetNewControl(168, mainwin);
+	torch = GetNewControl(175, mainwin);
+	turn = GetNewControl(147, mainwin);
+	showconditionbut = GetNewControl(169, mainwin);
+	melee = GetNewControl(177, mainwin);
+
+	look = GetNewCWindow(131, 0L, 0L);
+	SetPort(look);
+	ForeColor(blackColor);
+	BackColor(whiteColor);
+	PenMode(2);
+	PenSize(2, 2);
+	TextFace(bold);
+	TextSize(12);
+	BringToFront(mainwin);
+	BringToFront(look);
+	DisposDialog(background);
+	background = 0L;
+	DrawMenuBar();
+	mainloop2(FALSE);
+}
+
+/**************************** mainloop2 (CODE 15 + 0x0FFC, 616B) *****************************/
+/* Active gameplay event loop: cursor tracking, menu commands, control clicks, and key input */
+void mainloop2(mode)
+char mode;
+{
+	WindowPtr whichWindow;
+	long ch;
+
+	SetMenuBar(gMenuBar);
+	InsertMenu(gMenu1, -1);
+	InsertMenu(gMenu2, -1);
+	DrawMenuBar();
+
+	if (indung)
+	{
+		updatemain(TRUE, FALSE);
+		SetPort(look);
+		ForeColor(blackColor);
+		BackColor(whiteColor);
+		threed(-1L, 0L, 0L);
+		saveback();
+		mode = -1;
+	}
+
+	updatemain(FALSE, mode);
+	FlushEvents(everyEvent, 0);
+
+	for (;;)
+	{
+		if (!suspended)
+		{
+			GetMouse(&point);
+			if (!PtInRect(point, &backrect))
+			{
+				SetCCursor(sword);
+				lastdir = 20;
+			}
+			else
+				checkcursor(1);
+		}
+
+		WaitNextEvent(everyEvent, &gTheEvent, 0L, 0L);
+		stub_65a();
+		if (BitAnd(gTheEvent.modifiers, alphaLock))
+			checkcaps(21);
+
+		lastkey = 0;
+		switch (gTheEvent.what)
+		{
+		case osEvt:
+			if ((gTheEvent.message >> 24) == 1)
+			{
+				if (suspended)
+				{
+					sound(20003);
+					suspended = FALSE;
+					updatemain(FALSE, FALSE);
+					FlushEvents(everyEvent, 0);
+				}
+				else
+					suspended = TRUE;
+			}
+			break;
+
+		case mouseDown:
+			thePart = FindWindow(gTheEvent.where, &whichWindow);
+			switch (thePart)
+			{
+			case inMenuBar:
+				menuChoice = MenuSelect(gTheEvent.where);
+				DoMenu(0);
+				break;
+			case inContent:
+				point = gTheEvent.where;
+				GlobalToLocal(&point);
+				thePart = FindControl(point, mainwin, &gCurCtrl);
+				FlushEvents(everyEvent, 0);
+				buttonchoice();
+				break;
+			}
+			break;
+
+		case keyDown:
+			if (BitAnd(gTheEvent.modifiers, cmdKey))
+			{
+				ch = BitAnd(gTheEvent.message, charCodeMask);
+				menuChoice = MenuKey((char)ch);
+				DoMenu(0);
+			}
+		case autoKey:
+			lastkey = (short)gTheEvent.message;
+			gCurCtrl = 0L;
+			checkkeypad();
+			buttonchoice();
+			break;
+		}
+	}
+}
+
+/*************************** initbuffers (CODE 15 + 0x17B8, 652B) ****************************/
+/* Allocates the three 8-bit offscreen PixMaps and clones the main device's color table      */
+void initbuffers(void)
+{
+	long unused;
+	Rect r;
+	register short err;
+
+	r.top = 0;
+	r.left = 0;
+	r.right = 640;
+	r.bottom = 320;
+	gMainDevice = GetMainDevice();
+	gthePixels = NewPixMap();
+	gbuff2pm = NewPixMap();
+	gbuff3pm = NewPixMap();
+	(**gthePixels).bounds = r;
+	(**gthePixels).pixelSize = 8;
+
+	r.top = 0;
+	r.left = 0;
+	r.right = 320;
+	r.bottom = 320;
+	(**gbuff2pm).bounds = r;
+	(**gbuff2pm).pixelSize = 8;
+	(**gbuff3pm).bounds = r;
+	(**gbuff3pm).pixelSize = 8;
+
+	allocbuffers();
+
+	gColorTable = (**(**gMainDevice).gdPMap).pmTable;
+	err = HandToHand((Handle *)&gColorTable);
+	if (err == noErr)
+	{
+		(**gColorTable).ctFlags = 0;
+		for (err = 0; err <= (**gColorTable).ctSize; err++)
+			(**gColorTable).ctTable[err].value = err;
+		DisposHandle((Handle)(**gthePixels).pmTable);
+		(**gthePixels).pmTable = gColorTable;
+		DisposHandle((Handle)(**gbuff2pm).pmTable);
+		(**gbuff2pm).pmTable = gColorTable;
+		DisposHandle((Handle)(**gbuff3pm).pmTable);
+		(**gbuff3pm).pmTable = gColorTable;
+	}
+	else
+		err_38();
+
+	(**gthePixels).pixelType = 0;
+	(**gthePixels).cmpCount = 1;
+	(**gthePixels).cmpSize = 8;
+	(**gthePixels).packType = 0;
+	(**gthePixels).packSize = 0;
+	(**gthePixels).planeBytes = 0;
+	(**gthePixels).pmVersion = 0;
+
+	(**gbuff2pm).pixelType = 0;
+	(**gbuff2pm).cmpCount = 1;
+	(**gbuff2pm).cmpSize = 8;
+	(**gbuff2pm).packType = 0;
+	(**gbuff2pm).packSize = 0;
+	(**gbuff2pm).planeBytes = 0;
+	(**gbuff2pm).pmVersion = 0;
+
+	(**gbuff3pm).pixelType = 0;
+	(**gbuff3pm).cmpCount = 1;
+	(**gbuff3pm).cmpSize = 8;
+	(**gbuff3pm).packType = 0;
+	(**gbuff3pm).packSize = 0;
+	(**gbuff3pm).planeBytes = 0;
+	(**gbuff3pm).pmVersion = 0;
 }

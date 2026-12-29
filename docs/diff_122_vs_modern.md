@@ -14,18 +14,18 @@ Realmz 1.2.2 is a Classic 68020 Macintosh multi-segment application built with *
 |---|---|---:|---:|---|---|
 | **`CODE 0`** | `A5+0x0020` | 2,008 | JT | Segment Loader Jump Table (`belowA5` = 72,292 B) | Mapped & parsed |
 | **`CODE 1`** | `0xA0010000` | 1,214 | Runtime | THINK C 5.0.x `__Startup__`, `DATA 0` RLE + `DREL 0` relocator | **1,198/1,198 B (100%)** |
-| **`CODE 2`** | `0xA0020000` | 32,228 | 14 | Large core gameplay / event / map / camp routines | Pending |
-| **`CODE 3`** | `0xA0030000` | 13,856 | 14 | Combat helpers (`nexttarget`, `checkfortype`, `checkmoney`, `checkforitem`, `combaterror`) | **5 / 14** (`src/code03_segment.c`) |
-| **`CODE 4`** | `0xA0040000` | 25,058 | 12 | Main action / combat engine + `delay` | **1 / 12** (`canary_match.c`) |
-| **`CODE 5`** | `0xA0050000` | 30,882 | 25 | Combat/spell resolution + `getselection` | **1 / 25** (`canary_match.c`) |
-| **`CODE 6`** | `0xA0060000` | 10,342 | 14 | `levelup`, `makescroll`, `loadsavedgame`, `killbody`, `showmap`, data/map/spell loaders | **14 / 14** (`code06_segment.c` + `code06_part2.c`) |
-| **`CODE 7`** | `0xA0070000` | 23,164 | 25 | Gameplay/UI/dialog subsystems | Pending |
-| **`CODE 8`** | `0xA0080000` | 14,638 | 18 | Character roster (`addcharlist`, `deletechar`, `poolmoney`), dialogs (`pickportrait`, `yesno`, `choice2`), icon/item plotting (`ploticon*`, `plotitem`, `placemonster`) | **10 / 18** (`src/code08_segment.c`) |
-| **`CODE 9`** | `0xA0090000` | 13,258 | 25 | `savegame`, `saveland`, `initscenario`, `openshop`, `direction`, `scatter`, `Dialog*`, `showpartyinfo`, `showmoninfo`, `showresult`, `drawspellfields`, `showtargets` | **23 / 25** (`src/code09_segment.c`) |
-| **`CODE 10`** | `0xA00A0000` | 20,166 | 24 | Gameplay/UI/spell subsystems | Pending |
+| **`CODE 2`** | `0xA0020000` | 32,228 | 14 | `actionpicker`, `attack`, `attack2`, `beast`, `bodyfield`, `bodyground`, `booty`, `updatebootymoney`, `buttonchoice`, `cansee`, `castspell`, `showspelllist`, `centerfield`, `cast` | **14 / 14** (`src/code02_a_segment.c`, `src/code02_b_segment.c` + `part2.c`) |
+| **`CODE 3`** | `0xA0030000` | 13,856 | 14 | `centerpict`, `nexttarget`, `change`, `checkforenemy`, `checkforsecret`, `checkfortype`, `checkkeypad`, `checkmoney`, `checkrange`, `checkforitem`, `chooseclass`, `collide`, `combat`, `combaterror` | **14 / 14** (`src/code03_segment.c` + `part2.c`) |
+| **`CODE 4`** | `0xA0040000` | 25,058 | 12 | `combatinfo`, `checkdelay`, `combatchoice`, `combatmap`, `combatsetup`, `combatupdate`, `combatupdate2`, `compactitems`, `delay`, `Display`, `drawbody`, `dropitem` | **12 / 12** (`src/code04_a_segment.c`, `src/code04_b_segment.c`) |
+| **`CODE 5`** | `0xA0050000` | 30,882 | 25 | `thiefenc`, `encounter`, `encounter2`, `fastplot`, `fileprep`, `flashrange`, `loaddoor*`, `savedoor2`, `flashmessage`, `getbattleorder`, `getchoice`, `getnumspells`, `getrange`, `getscroll`, `getselection`, `getword`, `Gender`, `HandleMenuChoice`, `heal`, `iconselect`, `inwindow`, `getup`, `items`, `iteminfo` | **25 / 25** (`src/code05_a_*`, `code05_b_*`, `code05_c_*`) |
+| **`CODE 6`** | `0xA0060000` | 10,342 | 14 | `levelup`, `makescroll`, `loadsavedgame`, `killbody`, `showmap`, data/map/spell loaders | **14 / 14** (`src/code06_segment.c` + `part2.c`) |
+| **`CODE 7`** | `0xA0070000` | 23,164 | 25 | `MenuInit`, `picklock`, `getexp`, `cleartarget`, `pict`, `string`, `loadextracode`, `tween`, `twixt`, `randrange`, `updateprep`, `movecalc`, `strength`, `GetDialogNum`, `xy`, `modify`, `cancast`, `itemcost`, `moveicon`, `movemonster`, `moveparty`, `Name`, `newcharacter`, `newland`, `number` | **25 / 25** (`src/code07_a_*`, `code07_b_*`) |
+| **`CODE 8`** | `0xA0080000` | 14,638 | 18 | `partyselect`, `partyloss`, `placemonster`, `addcharlist`, `deletechar`, `poolmoney`, `pickportrait`, `yesno`, `choice2`, `pickrace`, `reduce`, `pickclass`, `removeitem`, `resist`, `resolvespell`, `ploticon*`, `plotitem` | **18 / 18** (`src/code08_segment.c` + `part2.c`) |
+| **`CODE 9`** | `0xA0090000` | 13,258 | 25 | `savegame`, `saveland`, `initscenario`, `openshop`, `shareware`, `showresults`, `direction`, `scatter`, `Dialog*`, `showpartyinfo`, `showmoninfo`, `showresult`, `drawspellfields`, `showtargets` | **25 / 25** (`src/code09_segment.c` + `part2.c`) |
+| **`CODE 10`** | `0xA00A0000` | 20,166 | 24 | `showspellinfo`, `ShowStats`, `showtargets_10`, `spelllist`, `spelleffect`, `spellinfoupdate`, `Spellselect`, `spelltargets`, `swap`, `takegold`, `temple`, `textbox`, `timeclick`, `threed`, `updatewalls`, `plotwall`, `tickcheck`, `updatetorch`, `downbutton`, `upbutton`, `finddxdy`, `toweap`, `tomissle`, `missileset` | **24 / 24** (`src/code10_a_*`, `code10_b_*`) |
 | **`CODE 11`** | `0xA00B0000` | 10,298 | 25 | `wear`, 8-bit CLUT `FadeScreen` suite, HUD/party/item/spell/fatigue updaters, `viewcharacter`, `checkdemo`, `warn` | **25 / 25** (`src/code11_segment.c`) |
 | **`CODE 13`** | `0xA00D0000` | 334 | Lib | THINK C 5.0.1 `MacTraps` library stubs | **Library exact** (renamed in Ghidra) |
-| **`CODE 15`** | `0xA00F0000` | 14,366 | 31 | `MainLoop`, `HandleEvent`, `newcharacter`, `selectportrait`, `updatemain`, `allocbuffers`, `checksave`, `savechar`, `setfiletype`, `openscenario`, `quitgame`, `sound` | **24 / 31** (`src/code15_segment.c`) |
+| **`CODE 15`** | `0xA00F0000` | 14,366 | 31 | `ToolBoxInit`, `MainLoop`, `HandleEvent`, `openmain`, `mainloop2`, `initbuffers`, `scrollitems`, `shopchoice`, `newcharacter`, `selectportrait`, `updatemain`, `allocbuffers`, `checksave`, `savechar`, `setfiletype`, `openscenario`, `quitgame`, `sound` | **31 / 31** (`src/code15_segment.c` + `part2.c`) |
 | **`CODE 16`** | `0xA0100000` | 25,206 | Lib | THINK C 5.0.1 `ANSI` C library (`stdio`, `string`, `stdlib`, `CtoPstr`/`PtoCstr`) | **Library exact** (50 thunks renamed) |
 
 ### 2. Memory & `belowA5` Globals Architecture
@@ -78,7 +78,7 @@ Realmz 1.2.2 uses Classic Mac colon-delimited relative HFS paths with Finder cre
 - **`tools/match_segment.py`**: Splits compiled segments on `unlk a6; rts` boundaries (handling switch jump tables & trailing SANE constant pools up to 512 B) and reports per-function byte & instruction parity.
 - **`tools/diff_func_disasm.py`**: Normalized 68k instruction-level `SequenceMatcher` differ for pinpointing single-instruction or register-allocation deltas.
 - **`tools/ghidra_mcp.py`**: Warm Ghidra 12.2 bridge (`127.0.0.1:18422`) over `Realmz122.gpr` for decompilation, xrefs, and persisting symbol/global renames.
-- **`tools/test_pipeline.py`**: Automated regression suite (**16 / 16 tests passing**) verifying `CODE 1`, `CODE 3`, `CODE 4/5`, `CODE 6`, `CODE 8`, `CODE 9`, `CODE 11`, and `CODE 15`.
+- **`tools/test_pipeline.py`**: Automated regression suite covering all **11 game segments (227 / 227 functions)** + `CODE 1` + source C89/32 KB guardrails.
 
 ---
 
@@ -130,20 +130,56 @@ Realmz 1.2.2 uses Classic Mac colon-delimited relative HFS paths with Finder cre
 - **`checkdemo`** (`0xA00B25B0`): Directly reads 4-byte flags + 40-byte `demodata` from `:Data Files:Data D` without the later `doreg()`/`doreg3()` split.
 - **`updatespec`** (`0xA00B1F24`): Embeds the full `cbase[14][8]`, `cgain[14][8]`, `rbase[14][9]`, `demodif[14][9]`, and `stmodif[14][10]` skill tables directly on the stack (8 castes, 9 races) rather than loading external race/caste files.
 
-#### `CODE 9` — Save/Init, Shop & Tactical Overlays (23 / 25 functions)
+#### `CODE 9` — Save/Init, Shop, Shareware & Tactical Overlays (25 / 25 functions)
 - **`savegame`** (`0xA0090004`, 2,028 B — 100% matched): Mirrors `loadsavedgame` with 5 slots (`A–E`), raw bulk `fwrite` of `belowA5` blocks to `Data I1`, and copies `:Current:*` files verbatim with Finder type `"save"`.
 - **`initscenario`** (`0xA0090BE6`, 1,952 B): Merges three separate scenario map files per realm (`Data DD + LD + RD -> :Current:CL`, `Data DDD + DL + RDD -> :Current:CD`), initializes `quest[128]` (`quest[0] = -1`), and resets fatigue to `fat = 4`.
 - **`direction`** (`0xA0090888`, 488 B — 100% matched): Takes K&R `float dx, dy` (promoted through SANE `_FP68K` extended math) and tests all 8 octants with independent `if` statements rather than `else if`.
 - **`showpartyinfo`** (`0xA0091D9C`, 680 B): Holding `Cmd` (`cmdKey`) inspects the entire party (`0..charnum`) in a single `PopUpMenuSelect` (`MENU 131`) with character portrait icons; clicking an item in single-character mode toggles `wear()` / `removeitem()` directly.
+- **`shareware` & `showresults`** (`src/code09_part2.c`): `shareware` (`0xA009182A`, 1,240 B) implements the `DLOG 166` registration-key entry and `:Data Files:Data D` write-out directly; `showresults` (`0xA0092BCA`, 1,938 B) renders combat/spell hit banners (`infosmall`) and chains `showresult()` overlays for poison, regeneration, and backstab/special damage.
 
-#### `CODE 15` — Event Loop, Character Creation, Offscreen Buffers & Audio (24 / 31 functions)
+#### `CODE 15` — Event Loop, Toolbox Init, Shop Loop & Audio (31 / 31 functions)
+- **`ToolBoxInit`** (`0xA00F0004`, 2,098 B): Initializes Classic Mac managers (`InitGraf`..`TEInit`), checks Color QuickDraw / 8-bit depth, loads cursors (`sword`, `mouse`, directional `crsr`), and builds initial windows/menus without Carbon/SDL wrappers.
 - **`HandleEvent`** (`0xA00F08D4`, 318 B): Checks `alphaLock` (`0x400`) on **every** `WaitNextEvent` call (`warn(21)` for Caps Lock!), handles `osEvt` (`15`) MultiFinder suspend/resume with `sound(20003)`, and is driven by `MainLoop`'s tight `for (;;) HandleEvent();`.
+- **`shopchoice` & `scrollitems`** (`0xA00F25A8`, 4,206 B; `0xA00F1F28`, 1,664 B — 100% matched): Handle live shop/trade window clicks, scrollbar tracking, item identification/equipment toggles, and character switching (`cl`/`cr`) directly via `FindControl`/`TrackControl`.
 - **`newcharacter`** (`0xA00F0BEC`, 384 B): Demo/unregistered builds (`!checkdemo()`) skip `selectportrait()` and lock new characters to race `0` (Human).
 - **`savechar`** (`0xA00F1A44`, 348 B): Strips scenario-specific items (`item.type == 25`) before writing `:Character Files:<name>`, and maps caste `1..8` to Finder file types (`SAVE`..`SPEL`) via `setfilekind()`.
 - **`openscenario`** (`0xA00F3616`, 384 B): Checks `BitTst(&templong, 8)` on `:Data Files:Data D` to enforce registration before opening `:Scenarios:<name>:Scenario` via `OpenResFile`.
 - **`sound`** (`0xA00F3796`, 136 B): Round-robins `'snd '` resources across `sndchan[0..maxchan]`, using sign of `id` to select async (`id > 0`) vs. sync (`id < 0`) `SndPlay`.
 
-#### `CODE 8` — Roster Files, Portraits & Dialog Helpers (10 / 18 functions)
+#### `CODE 8` — Roster Files, Party Selection & Spell Resolution (18 / 18 functions)
+- **`partyselect`** (`0xA0080004`, 4,640 B): Full party assembly/management dialog with `:Data Files:Data CD` browsing, `:Character Files:` loading, and a 26-byte trailing SANE float pool.
+- **`resolvespell` & `resist`** (`0xA0082BA6`, 2,994 B; `0xA008280C`, 922 B): Apply all spell damage, healing, condition, summon, and saving-throw formulas directly against 1.2.2's `char` `condition[40]` / `save[8]` fields.
 - **`addcharlist` / `deletechar`**: Operate on fixed 32-byte records (`30`-byte name + `2`-byte race) in `:Data Files:Data CD` (up to 500 entries) and individual files under `:Character Files:`.
 - **`plotitem`** (`0xA00837E6`, 328 B — 100% matched): Renders unidentified items in QuickDraw `TextFace(outline)` (`8`) and skips charge display.
 - **`pickportrait` / `yesno` / `choice2`**: Direct `GetNewDialog` + `ModalDialog` loops with custom `downbutton`/`upbutton` bevel rendering and `ploticon3` button press feedback.
+
+#### `CODE 2` — Core Combat, Booty, Line-of-Sight & Spell Casting (14 / 14 functions)
+- **`attack` & `attack2`** (`0xA002036A`, 2,344 B — 100% matched; `0xA0020C92`, 6,680 B — 99.92%): Split melee/missile attack resolution from monster special-attack/condition handling, using 1.2.2's 1-byte `char` stats and hardcoded caste/weapon checks.
+- **`booty` & `buttonchoice`** (`0xA002304C`, 7,462 B; `0xA0024E8E`, 3,916 B): Handle post-combat treasure distribution (`bootywindow`) and main-screen control dispatch (`rest`, `camp`, `shop`, `items`, `swap`, `spells`, `overview`) with direct Classic Control Manager calls.
+- **`cansee`, `castspell`, `cast`** (`0xA0025DDA`, 630 B — 100% matched; `0xA0026050`, 4,158 B; `0xA002744A`, 2,458 B — 99.70%): Raycast visibility on the 90×90 `field` grid and execute tactical spell targeting/casting without later Carbon/PC abstractions.
+
+#### `CODE 3` — Main Combat Loop & Battlefield Helpers (14 / 14 functions)
+- **`combat`** (`0xA0031D4A`, 6,110 B): Orchestrates the turn-based combat round loop, initiative queue `q[]`, monster AI turns, spell-field ticks, and victory/flee/TPK transitions.
+- **`centerpict` & `checkkeypad`** (`0xA0030004`, 1,634 B — 100% matched; `0xA003147A`, 418 B — 99.33%): Redraw the 320×320 overland/dungeon viewport and map Mac extended-keyboard numpad keycodes to 8-way movement deltas.
+- **`checkforenemy`, `checkforsecret`, `checkforitem`, `chooseclass`, `collide`**: Implement monster proximity/retreat checks, secret-door/trap detection, inventory scans, 8-caste selection (`chooseclass`, 100% matched), and spell-field collision damage.
+
+#### `CODE 4` — Tactical Input, Combat Setup & Sprite Rendering (12 / 12 functions)
+- **`combatchoice`** (`0xA0040184`, 14,094 B): The largest single function in Realmz 1.2.2; handles all player combat-turn mouse/keyboard actions (melee, missile, move, guard, flee, cast, item use, inspect, wait) in a single event loop.
+- **`combatsetup` & `combatmap`** (`0xA00443C2`, 3,692 B; `0xA00438A0`, 2,850 B): Load monster groups (`Data M`), place party/monsters onto the tactical `field[90][90]`, and render the battlefield tiles.
+- **`Display`, `drawbody`, `dropitem`, `delay`** (`delay` 48 B, `drawbody` 618 B, `dropitem` 234 B — all 100% matched): Manage tactical combat overlays, multi-tile (`size 0..3`) monster sprite drawing, item removal, and `TickCount()` pacing.
+
+#### `CODE 5` — Menus, Inventory, Encounters & Item Inspector (25 / 25 functions)
+- **`items` & `iteminfo`** (`0xA00550F4`, 9,222 B; `0xA00574FA`, 936 B — 97.73%): Full character inventory window (`split`, `join`, `use` door/spell/scrollcase, `identify`, `trade`, `drop`, `wear`/`removeitem`, `ScrollRect` up/down) and item stat popup.
+- **`HandleMenuChoice`** (`0xA00531A8`, 3,206 B): Dispatches Apple, File, Game (scenarios 5..19), Bestiary, Speed, Volume, Party, and Maps/Notes (`DLOG 164`, `:Current:DN`/`:Current:WN`) menu commands.
+- **`thiefenc`, `encounter`, `encounter2`, `getup`, `getscroll`, `Gender`**: Implement lock/trap encounters, multi-choice encounter dialogs (`CE`/`CE2`), unconscious recovery, scroll reading, and character gender selection (13/25 functions 100% exact).
+
+#### `CODE 7` — Initialization, Lock-Picking, Drag-Drop Shop, Character Gen & Encounter VM (25 / 25 functions)
+- **`newland`** (`0xA0073908`, 8,324 B): The overland/dungeon encounter scripting VM (`53` opcodes + `-14`/`-23`), reading `doorlist[100]`, `extracode[5]` (`Data EDCD`), `:Current:CE`/`CE2`, and dispatching text, combat, teleports, dungeon 3D entry, quests, and shop/treasure triggers.
+- **`moveicon`** (`0xA0071180`, 4,400 B): Implements live `CopyBits` icon drag-and-drop between `characterl`, `characterr`, and shop inventory lists (`shop_items`/`shop_counts`) with `optionKey` inspect and `shiftKey` quick-transfer.
+- **`newcharacter`** (`0xA0072D1C`, 3,014 B): Embeds 1.2.2's hardcoded 9-race × 8-caste stat bonus/minimum/save tables directly on the stack (before modern external race/caste profiles).
+- **`MenuInit`, `picklock`, `movecalc`, `strength`, `Name`, `movemonster`, `moveparty`**: 17/25 functions in `CODE 7` hit 100.00% exact non-CREL/JT byte parity.
+
+#### `CODE 10` — Spell Selection, Swap, Temple, 3D Dungeon & Time/Torch (24 / 24 functions)
+- **`Spellselect` & `spelllist`** (`0xA00A1406`, 2,818 B; `0xA00A0862`, 1,690 B — 98.67%): Note that in 1.2.2 the two function roles are swapped relative to the later `spellselect.c`/`spelllist.c` filenames.
+- **`swap` & `temple`** (`0xA00A2342`, 2,434 B — 99.60%; `0xA00A2D8E`, 2,294 B — 96.43%): Handle party-member roster swapping (`gswap`) and temple healing/resurrection/curse-removal services.
+- **`threed`, `updatewalls`, `plotwall`, `timeclick`, `tickcheck`, `updatetorch`**: Implement the first-person 3D dungeon renderer (`plotwall`, `tickcheck` 100% matched), torch light-radius decay, and game-clock progression (`tyme[18]`).

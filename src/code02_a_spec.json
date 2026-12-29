@@ -1,0 +1,8 @@
+[
+  {"name": "actionpicker", "orig_off": "0x0004", "orig_len": 870},
+  {"name": "attack", "orig_off": "0x036A", "orig_len": 2344},
+  {"name": "attack2", "orig_off": "0x0C92", "orig_len": 6744},
+  {"name": "beast", "orig_off": "0x26EA", "orig_len": 1802},
+  {"name": "bodyfield", "orig_off": "0x2DF4", "orig_len": 256},
+  {"name": "bodyground", "orig_off": "0x2EF4", "orig_len": 344}
+]

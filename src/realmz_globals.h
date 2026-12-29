@@ -112,16 +112,17 @@ typedef struct {
 	char size;             /* +0x09 */
 	char pad1;             /* +0x0A */
 	char type1;            /* +0x0B */
-	char pad2a[34];        /* +0x0C .. +0x2D */
+	char pad2a_0[10];      /* +0x0C .. +0x15 */
+	char attacks[6][4];    /* +0x16 .. +0x2D */
 	char save[6];          /* +0x2E .. +0x33 */
 	char immune[6];        /* +0x34 .. +0x39 */
 	char pad2b[26];        /* +0x3A .. +0x53 */
 	short items[6];        /* +0x54 .. +0x5F */
-	short pad60;           /* +0x60 .. +0x61 */
-	short f62;             /* +0x62 .. +0x63 */
+	short weapon;          /* +0x60 .. +0x61 */
+	short f62;             /* +0x62 .. +0x63 (iconid) */
 	short pad64[2];        /* +0x64 .. +0x67 */
 	short stamina;         /* +0x68 */
-	short pad3;            /* +0x6A */
+	short staminamax;      /* +0x6A */
 	short f6c;             /* +0x6C */
 	short f6e;             /* +0x6E */
 	short f70;             /* +0x70 */
@@ -133,7 +134,9 @@ typedef struct {
 	char movement;         /* +0x78 */
 	char pad5;             /* +0x79 */
 	char condition[40];    /* +0x7A .. +0xA1 */
-	char pad6[8];          /* +0xA2 .. +0xA9 (total 0xAA = 170) */
+	char lr;               /* +0xA2 */
+	char pad6_odd;         /* +0xA3 */
+	char pad6[6];          /* +0xA4 .. +0xA9 (total 0xAA = 170) */
 } MonsterRecord;
 
 /* 340-byte (0x154) map metadata record (themap @ 0x7FFEEB28) */

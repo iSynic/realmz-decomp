@@ -1,0 +1,13 @@
+[
+  {"name": "combatinfo", "orig_off": "0x0004", "orig_len": 328},
+  {"name": "checkdelay", "orig_off": "0x014c", "orig_len": 56},
+  {"name": "combatmap", "orig_off": "0x38a0", "orig_len": 2850},
+  {"name": "combatupdate", "orig_off": "0x5232", "orig_len": 184},
+  {"name": "combatupdate2", "orig_off": "0x52ea", "orig_len": 1834},
+  {"name": "compactitems", "orig_off": "0x5a14", "orig_len": 240},
+  {"name": "delay", "orig_off": "0x5b04", "orig_len": 48},
+  {"name": "Display", "orig_off": "0x5b34", "orig_len": 858},
+  {"name": "drawbody", "orig_off": "0x5e8e", "orig_len": 618},
+  {"name": "dropitem", "orig_off": "0x60f8", "orig_len": 234},
+  {"name": "combatsetup", "orig_off": "0x43c2", "orig_len": 3692}
+]

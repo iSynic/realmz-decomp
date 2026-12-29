@@ -1,0 +1,23 @@
+[
+  {"name": "number", "orig_off": "0x5a26", "orig_len": 86},
+  {"name": "MenuInit", "orig_off": "0x0004", "orig_len": 656},
+  {"name": "picklock", "orig_off": "0x0294", "orig_len": 836},
+  {"name": "getexp", "orig_off": "0x05d8", "orig_len": 112},
+  {"name": "cleartarget", "orig_off": "0x0648", "orig_len": 68},
+  {"name": "pict", "orig_off": "0x068c", "orig_len": 30},
+  {"name": "string", "orig_off": "0x06aa", "orig_len": 32},
+  {"name": "loadextracode", "orig_off": "0x06ca", "orig_len": 94},
+  {"name": "tween", "orig_off": "0x0728", "orig_len": 30},
+  {"name": "twixt", "orig_off": "0x0746", "orig_len": 50},
+  {"name": "randrange", "orig_off": "0x0778", "orig_len": 30},
+  {"name": "updateprep", "orig_off": "0x0796", "orig_len": 236},
+  {"name": "strength", "orig_off": "0x0b68", "orig_len": 308},
+  {"name": "GetDialogNum", "orig_off": "0x0d6c", "orig_len": 74},
+  {"name": "xy", "orig_off": "0x0db6", "orig_len": 318},
+  {"name": "modify", "orig_off": "0x0ef4", "orig_len": 302},
+  {"name": "cancast", "orig_off": "0x1022", "orig_len": 134},
+  {"name": "movemonster", "orig_off": "0x22b0", "orig_len": 1536},
+  {"name": "moveparty", "orig_off": "0x28b0", "orig_len": 286},
+  {"name": "Name", "orig_off": "0x29ce", "orig_len": 846},
+  {"name": "itemcost", "orig_off": "0x10a8", "orig_len": 216}
+]

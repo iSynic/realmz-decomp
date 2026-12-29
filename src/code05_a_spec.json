@@ -1,0 +1,20 @@
+[
+  {"name": "thiefenc", "orig_off": "0x0004", "orig_len": 2224},
+  {"name": "encounter", "orig_off": "0x08B4", "orig_len": 568},
+  {"name": "encounter2", "orig_off": "0x0AEC", "orig_len": 1620},
+  {"name": "fastplot", "orig_off": "0x1140", "orig_len": 216},
+  {"name": "fileprep", "orig_off": "0x1218", "orig_len": 886},
+  {"name": "flashrange", "orig_off": "0x158E", "orig_len": 224},
+  {"name": "loaddoor", "orig_off": "0x166E", "orig_len": 136},
+  {"name": "loaddoor2", "orig_off": "0x16F6", "orig_len": 150},
+  {"name": "savedoor2", "orig_off": "0x178C", "orig_len": 94},
+  {"name": "flashmessage", "orig_off": "0x17EA", "orig_len": 432},
+  {"name": "getbattleorder", "orig_off": "0x199A", "orig_len": 768},
+  {"name": "getchoice", "orig_off": "0x1C9A", "orig_len": 992},
+  {"name": "getnumspells", "orig_off": "0x207A", "orig_len": 744},
+  {"name": "getrange", "orig_off": "0x2362", "orig_len": 808},
+  {"name": "getscroll", "orig_off": "0x268A", "orig_len": 2060},
+  {"name": "getselection", "orig_off": "0x2E96", "orig_len": 28},
+  {"name": "getword", "orig_off": "0x2EB2", "orig_len": 146},
+  {"name": "Gender", "orig_off": "0x2F44", "orig_len": 612}
+]

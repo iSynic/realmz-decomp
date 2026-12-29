@@ -270,9 +270,10 @@ class TestRealmz122Pipeline(unittest.TestCase):
             Path("src/code09_stubs.c"),
             specs,
             Path("build/code09_out.rsrc"),
+            src2_path=Path("src/code09_part2.c"),
             show_diffs=False,
         )
-        self.assertEqual(len(reports), 23)
+        self.assertEqual(len(reports), 25)
         by_name = {r["name"]: r for r in reports}
         for nm in (
             "savegame", "saveland", "direction", "save_0b38", "Rand", "DialogNumLong", "DialogNum",
@@ -283,6 +284,224 @@ class TestRealmz122Pipeline(unittest.TestCase):
         self.assertGreaterEqual(by_name["initscenario"]["match_percent"], 95.0)
         self.assertEqual(by_name["showspecial"]["reb_len"], by_name["showspecial"]["orig_len"])
         self.assertGreaterEqual(by_name["showspecial"]["match_percent"], 96.0)
+        self.assertEqual(by_name["shareware"]["reb_len"], by_name["shareware"]["orig_len"])
+        self.assertGreaterEqual(by_name["shareware"]["match_percent"], 95.0)
+
+    def test_all_c_sources_thinkc5_limits(self) -> None:
+        c_files = sorted(Path("src").glob("*.c"))
+        self.assertGreaterEqual(len(c_files), 30)
+        for p in c_files:
+            sz = p.stat().st_size
+            self.assertLess(sz, 32768, f"{p} exceeds THINK C 5.0.1 32 KB limit ({sz} B)")
+            txt = p.read_text(encoding="utf-8", errors="replace")
+            for lineno, ln in enumerate(txt.splitlines(), 1):
+                self.assertFalse(
+                    "//" in ln and "://" not in ln,
+                    f"{p}:{lineno} contains C++ // comment (forbidden in THINK C 5.0.1 C89)",
+                )
+
+    def test_thinkc5_multisegment_code02_match(self) -> None:
+        if not build_thinkc5.DEFAULT_ORACLE.exists():
+            self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
+        import match_segment
+
+        specs_a = json.loads(Path("src/code02_a_spec.json").read_text(encoding="utf-8"))
+        _, rep_a = match_segment.match_segment_spec(
+            2,
+            Path("src/code02_a_segment.c"),
+            Path("src/code02_a_stubs.c"),
+            specs_a,
+            Path("build/code02_a_out.rsrc"),
+            show_diffs=False,
+        )
+        self.assertEqual(len(rep_a), 6)
+        by_a = {r["name"]: r for r in rep_a}
+        for nm in ("actionpicker", "attack", "beast"):
+            self.assertTrue(by_a[nm]["exact_match"], f"CODE 2a {nm} regressed: {by_a[nm]['match_percent']}%")
+        self.assertEqual(by_a["attack2"]["reb_len"], by_a["attack2"]["orig_len"])
+        self.assertGreaterEqual(by_a["attack2"]["match_percent"], 99.0)
+
+        specs_b = json.loads(Path("src/code02_b_spec.json").read_text(encoding="utf-8"))
+        _, rep_b = match_segment.match_segment_spec(
+            2,
+            Path("src/code02_b_segment.c"),
+            Path("src/code02_b_stubs.c"),
+            specs_b,
+            Path("build/code02_b_out.rsrc"),
+            src2_path=Path("src/code02_b_part2.c"),
+            show_diffs=False,
+        )
+        self.assertEqual(len(rep_b), 8)
+        by_b = {r["name"]: r for r in rep_b}
+        for nm in ("updatebootymoney", "cansee", "showspelllist"):
+            self.assertTrue(by_b[nm]["exact_match"], f"CODE 2b {nm} regressed: {by_b[nm]['match_percent']}%")
+        self.assertEqual(by_b["centerpict"]["reb_len"], by_b["centerpict"]["orig_len"])
+        self.assertGreaterEqual(by_b["centerpict"]["match_percent"], 99.0)
+
+    def test_thinkc5_multisegment_code04_match(self) -> None:
+        if not build_thinkc5.DEFAULT_ORACLE.exists():
+            self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
+        import match_segment
+
+        specs_a = json.loads(Path("src/code04_a_spec.json").read_text(encoding="utf-8"))
+        _, rep_a = match_segment.match_segment_spec(
+            4,
+            Path("src/code04_a_segment.c"),
+            Path("src/code04_a_stubs.c"),
+            specs_a,
+            Path("build/code04_a_out.rsrc"),
+            show_diffs=False,
+        )
+        self.assertEqual(len(rep_a), 1)
+        self.assertEqual(rep_a[0]["name"], "combatchoice")
+
+        specs_b = json.loads(Path("src/code04_b_spec.json").read_text(encoding="utf-8"))
+        _, rep_b = match_segment.match_segment_spec(
+            4,
+            Path("src/code04_b_segment.c"),
+            Path("src/code04_b_stubs.c"),
+            specs_b,
+            Path("build/code04_b_out.rsrc"),
+            show_diffs=False,
+        )
+        self.assertEqual(len(rep_b), 11)
+        by_b = {r["name"]: r for r in rep_b}
+        for nm in ("checkdelay", "combatupdate", "delay", "drawbody", "dropitem"):
+            self.assertTrue(by_b[nm]["exact_match"], f"CODE 4b {nm} regressed: {by_b[nm]['match_percent']}%")
+        for nm in ("combatinfo", "Display"):
+            self.assertEqual(by_b[nm]["reb_len"], by_b[nm]["orig_len"])
+            self.assertGreaterEqual(by_b[nm]["match_percent"], 96.0)
+
+    def test_thinkc5_multisegment_code05_match(self) -> None:
+        if not build_thinkc5.DEFAULT_ORACLE.exists():
+            self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
+        import match_segment
+
+        specs_a = json.loads(Path("src/code05_a_spec.json").read_text(encoding="utf-8"))
+        _, rep_a = match_segment.match_segment_spec(
+            5,
+            Path("src/code05_a_segment.c"),
+            Path("src/code05_a_stubs.c"),
+            specs_a,
+            Path("build/code05_a_out.rsrc"),
+            src2_path=Path("src/code05_a_part2.c"),
+            show_diffs=False,
+        )
+        self.assertEqual(len(rep_a), 18)
+        by_a = {r["name"]: r for r in rep_a}
+        for nm in (
+            "encounter", "fastplot", "flashrange", "loaddoor", "loaddoor2",
+            "savedoor2", "flashmessage", "getselection", "getword", "Gender",
+        ):
+            self.assertTrue(by_a[nm]["exact_match"], f"CODE 5a {nm} regressed: {by_a[nm]['match_percent']}%")
+
+        specs_b = json.loads(Path("src/code05_b_spec.json").read_text(encoding="utf-8"))
+        _, rep_b = match_segment.match_segment_spec(
+            5,
+            Path("src/code05_b_segment.c"),
+            Path("src/code05_b_stubs.c"),
+            specs_b,
+            Path("build/code05_b_out.rsrc"),
+            show_diffs=False,
+        )
+        self.assertEqual(len(rep_b), 5)
+        by_b = {r["name"]: r for r in rep_b}
+        for nm in ("heal", "iconselect", "inwindow"):
+            self.assertTrue(by_b[nm]["exact_match"], f"CODE 5b {nm} regressed: {by_b[nm]['match_percent']}%")
+
+        specs_c = json.loads(Path("src/code05_c_spec.json").read_text(encoding="utf-8"))
+        _, rep_c = match_segment.match_segment_spec(
+            5,
+            Path("src/code05_c_segment.c"),
+            Path("src/code05_c_stubs.c"),
+            specs_c,
+            Path("build/code05_c_out.rsrc"),
+            show_diffs=False,
+        )
+        self.assertEqual(len(rep_c), 2)
+        by_c = {r["name"]: r for r in rep_c}
+        self.assertEqual(by_c["iteminfo"]["reb_len"], by_c["iteminfo"]["orig_len"])
+        self.assertGreaterEqual(by_c["iteminfo"]["match_percent"], 97.0)
+
+    def test_thinkc5_multisegment_code07_match(self) -> None:
+        if not build_thinkc5.DEFAULT_ORACLE.exists():
+            self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
+        import match_segment
+
+        specs_a = json.loads(Path("src/code07_a_spec.json").read_text(encoding="utf-8"))
+        _, rep_a = match_segment.match_segment_spec(
+            7,
+            Path("src/code07_a_segment.c"),
+            Path("src/code07_a_stubs.c"),
+            specs_a,
+            Path("build/code07_a_out.rsrc"),
+            src2_path=Path("src/code07_a_part2.c"),
+            show_diffs=False,
+        )
+        self.assertEqual(len(rep_a), 21)
+        by_a = {r["name"]: r for r in rep_a}
+        for nm in (
+            "MenuInit", "getexp", "cleartarget", "pict", "string", "loadextracode",
+            "tween", "twixt", "randrange", "updateprep", "strength", "GetDialogNum",
+            "xy", "modify", "cancast", "itemcost",
+        ):
+            self.assertTrue(by_a[nm]["exact_match"], f"CODE 7a {nm} regressed: {by_a[nm]['match_percent']}%")
+        for nm in ("number", "picklock", "moveparty", "movemonster"):
+            self.assertEqual(by_a[nm]["reb_len"], by_a[nm]["orig_len"])
+
+        specs_b = json.loads(Path("src/code07_b_spec.json").read_text(encoding="utf-8"))
+        _, rep_b = match_segment.match_segment_spec(
+            7,
+            Path("src/code07_b_segment.c"),
+            Path("src/code07_b_stubs.c"),
+            specs_b,
+            Path("build/code07_b_out.rsrc"),
+            src2_path=Path("src/code07_b_part2.c"),
+            show_diffs=False,
+        )
+        self.assertEqual(len(rep_b), 4)
+        by_b = {r["name"]: r for r in rep_b}
+        self.assertTrue(by_b["movecalc"]["exact_match"], f"CODE 7b movecalc regressed: {by_b['movecalc']['match_percent']}%")
+
+    def test_thinkc5_multisegment_code10_match(self) -> None:
+        if not build_thinkc5.DEFAULT_ORACLE.exists():
+            self.skipTest(f"Systemless oracle not found at {build_thinkc5.DEFAULT_ORACLE}")
+        import match_segment
+
+        specs_a = json.loads(Path("src/code10_a_spec.json").read_text(encoding="utf-8"))
+        _, rep_a = match_segment.match_segment_spec(
+            10,
+            Path("src/code10_a_segment.c"),
+            Path("src/code10_a_stubs.c"),
+            specs_a,
+            Path("build/code10_a_out.rsrc"),
+            src2_path=Path("src/code10_a_part2.c"),
+            show_diffs=False,
+        )
+        self.assertEqual(len(rep_a), 10)
+        by_a = {r["name"]: r for r in rep_a}
+        for nm in ("showspellinfo", "spelleffect", "spellinfoupdate", "spelltargets"):
+            self.assertTrue(by_a[nm]["exact_match"], f"CODE 10a {nm} regressed: {by_a[nm]['match_percent']}%")
+        for nm in ("spelllist", "swap"):
+            self.assertEqual(by_a[nm]["reb_len"], by_a[nm]["orig_len"])
+            self.assertGreaterEqual(by_a[nm]["match_percent"], 98.0)
+
+        specs_b = json.loads(Path("src/code10_b_spec.json").read_text(encoding="utf-8"))
+        _, rep_b = match_segment.match_segment_spec(
+            10,
+            Path("src/code10_b_segment.c"),
+            Path("src/code10_b_stubs.c"),
+            specs_b,
+            Path("build/code10_b_out.rsrc"),
+            src2_path=Path("src/code10_b_part2.c"),
+            show_diffs=False,
+        )
+        self.assertEqual(len(rep_b), 14)
+        by_b = {r["name"]: r for r in rep_b}
+        for nm in ("plotwall", "tickcheck", "downbutton", "upbutton", "missileset"):
+            self.assertTrue(by_b[nm]["exact_match"], f"CODE 10b {nm} regressed: {by_b[nm]['match_percent']}%")
+        self.assertEqual(by_b["finddxdy"]["reb_len"], by_b["finddxdy"]["orig_len"])
+        self.assertGreaterEqual(by_b["finddxdy"]["match_percent"], 99.0)
 
     def test_thinkc5_multisegment_code15_match(self) -> None:
         if not build_thinkc5.DEFAULT_ORACLE.exists():
@@ -296,18 +515,19 @@ class TestRealmz122Pipeline(unittest.TestCase):
             Path("src/code15_stubs.c"),
             specs,
             Path("build/code15_out.rsrc"),
+            src2_path=Path("src/code15_part2.c"),
             show_diffs=False,
         )
-        self.assertEqual(len(reports), 24)
+        self.assertEqual(len(reports), 31)
         by_name = {r["name"]: r for r in reports}
         for nm in (
             "MainLoop", "showgold", "updatemain", "allocbuffers", "saveback",
             "restoreback", "drawparty", "updatepartyselect", "centeronwho",
             "err_38", "checksave", "setfiletype", "setfilekind", "drawline",
-            "makepath", "openscenario", "sound",
+            "makepath", "openscenario", "sound", "openmain", "scrollitems",
         ):
             self.assertTrue(by_name[nm]["exact_match"], f"CODE 15 {nm} regressed: {by_name[nm]['match_percent']}%")
-        for nm in ("HandleEvent", "selectportrait", "err_2e", "quitgame"):
+        for nm in ("realmz_main", "HandleEvent", "selectportrait", "err_2e", "quitgame", "mainloop2", "initbuffers"):
             self.assertEqual(by_name[nm]["reb_len"], by_name[nm]["orig_len"])
 
     def test_thinkc5_multisegment_code03_match(self) -> None:
@@ -322,12 +542,15 @@ class TestRealmz122Pipeline(unittest.TestCase):
             Path("src/code03_stubs.c"),
             specs,
             Path("build/code03_out.rsrc"),
+            src2_path=Path("src/code03_part2.c"),
             show_diffs=False,
         )
-        self.assertEqual(len(reports), 5)
+        self.assertEqual(len(reports), 14)
         by_name = {r["name"]: r for r in reports}
-        for nm in ("nexttarget", "checkmoney", "combaterror"):
+        for nm in ("centerpict", "nexttarget", "change", "checkmoney", "checkrange", "chooseclass", "combaterror"):
             self.assertTrue(by_name[nm]["exact_match"], f"CODE 3 {nm} regressed: {by_name[nm]['match_percent']}%")
+        self.assertEqual(by_name["checkkeypad"]["reb_len"], by_name["checkkeypad"]["orig_len"])
+        self.assertGreaterEqual(by_name["checkkeypad"]["match_percent"], 99.0)
 
     def test_thinkc5_multisegment_code08_match(self) -> None:
         if not build_thinkc5.DEFAULT_ORACLE.exists():
@@ -341,14 +564,19 @@ class TestRealmz122Pipeline(unittest.TestCase):
             Path("src/code08_stubs.c"),
             specs,
             Path("build/code08_out.rsrc"),
+            src2_path=Path("src/code08_part2.c"),
             show_diffs=False,
         )
-        self.assertEqual(len(reports), 10)
+        self.assertEqual(len(reports), 18)
         by_name = {r["name"]: r for r in reports}
-        for nm in ("addcharlist", "deletechar", "poolmoney", "choice2", "ploticon", "ploticon3", "plotitem"):
+        for nm in (
+            "partyloss", "addcharlist", "deletechar", "poolmoney", "choice2",
+            "reduce", "removeitem", "ploticon", "ploticon3", "plotitem",
+        ):
             self.assertTrue(by_name[nm]["exact_match"], f"CODE 8 {nm} regressed: {by_name[nm]['match_percent']}%")
-        for nm in ("pickportrait", "yesno"):
+        for nm in ("pickportrait", "yesno", "pickrace", "pickclass"):
             self.assertEqual(by_name[nm]["reb_len"], by_name[nm]["orig_len"])
+            self.assertGreaterEqual(by_name[nm]["match_percent"], 98.0)
 
 
 if __name__ == "__main__":

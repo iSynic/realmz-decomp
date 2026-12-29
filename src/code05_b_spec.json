@@ -1,0 +1,7 @@
+[
+  {"name": "HandleMenuChoice", "orig_off": "0x31A8", "orig_len": 3206},
+  {"name": "heal", "orig_off": "0x3E52", "orig_len": 368},
+  {"name": "iconselect", "orig_off": "0x3FC2", "orig_len": 528},
+  {"name": "inwindow", "orig_off": "0x41D2", "orig_len": 130},
+  {"name": "getup", "orig_off": "0x4254", "orig_len": 3740}
+]
