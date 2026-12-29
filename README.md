@@ -2,7 +2,7 @@
 
 A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeline for Classic 68020 Macintosh **Realmz** by Tim Phillips / Fantasoft, supporting both **Realmz 1.2.2** and **Realmz 2.0.4** under `versions/`:
 
-- **`versions/1.2.2/`** — **Realmz 1.2.2** (1994): all **227 / 227 (100.0%)** game functions across all 11 game `CODE` segments (`CODE 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15`) are decompiled, renamed in Ghidra, compiled cleanly with headless **THINK C 5.0.1** inside Systemless, and regression-tested.
+- **`versions/1.2.2/`** — **Realmz 1.2.2** (1994): all **227 / 227 (100.0%)** game functions across all 11 game `CODE` segments (`CODE 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15`) are decompiled, renamed in Ghidra, compiled cleanly with headless **THINK C 5.0.1** inside [Systemless](https://github.com/benletchford/systemless), and regression-tested.
 - **`versions/2.0.4/`** — **Realmz 2.0.4**: all **241 / 241 (100.0%)** game functions across all 12 game `CODE` segments (`CODE 2..12, 17`, including the new `CODE 17` offscreen `GWorld` 3D dungeon renderer) are decompiled, compiled cleanly with headless **THINK C 5.0.1**, and regression-tested.
 
 ---
