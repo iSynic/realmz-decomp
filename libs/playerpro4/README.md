@@ -4,8 +4,6 @@ Standalone, reusable C89 reconstruction of the **68k PlayerPRO 4 / MADLibrary** 
 
 ## Provenance
 
-Later PowerPC and macOS versions of PlayerPRO / MADLibrary (PlayerPRO 5.x / 6.x) were open-sourced by Antoine Rosset, while the early Classic 68k Macintosh **PlayerPRO 4** codebase was historically lost.
-
 This library was reconstructed directly from the 68k binary of **Realmz 3.3 (`CODE 16`)**, which statically embedded the full 68k PlayerPRO 4 / MADLibrary engine (94 functions covering 8-bit/16-bit software mixing, Sound Manager double-buffering, Apple Sound Chip / VBL playback, Quadra AV AWAC 16-bit DMA, Apple MIDI Manager output, ProTracker/MAD effects, MAD1 pattern compression, MACE 1:6 decompression, and Amiga MOD ↔ MAD conversion). All Realmz-specific dependencies have been removed so the engine can be dropped into any Classic 68k Macintosh project.
 
 ## Features
