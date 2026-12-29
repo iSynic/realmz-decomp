@@ -1,0 +1,12 @@
+[
+  {"name": "placemonster", "orig_off": "0x13e8", "orig_len": 302},
+  {"name": "addcharlist", "orig_off": "0x1516", "orig_len": 198},
+  {"name": "deletechar", "orig_off": "0x15dc", "orig_len": 290},
+  {"name": "poolmoney", "orig_off": "0x16fe", "orig_len": 206},
+  {"name": "pickportrait", "orig_off": "0x17cc", "orig_len": 470},
+  {"name": "yesno", "orig_off": "0x19a2", "orig_len": 372},
+  {"name": "choice2", "orig_off": "0x1b16", "orig_len": 368},
+  {"name": "ploticon", "orig_off": "0x3758", "orig_len": 86},
+  {"name": "ploticon3", "orig_off": "0x37ae", "orig_len": 56},
+  {"name": "plotitem", "orig_off": "0x37e6", "orig_len": 328}
+]

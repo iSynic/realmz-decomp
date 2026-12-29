@@ -1,0 +1,16 @@
+# Reference binaries & upstream repos
+Ref/
+
+# Generated extraction, build, and Ghidra scratch artifacts
+extracted/
+build/
+.ghidra_projects/
+*.gpr
+*.rep/
+
+# Local npm/python caches
+tools/rea-mcp/node_modules/
+tools/bin/
+__pycache__/
+*.pyc
+.venv/

@@ -1,0 +1,398 @@
+{
+  "compiler_family": "THINK C / Symantec C (68k Far Data model)",
+  "version_clues": {
+    "code1_size": 1214,
+    "code1_sha256": "a9f62e877b4d851097f8b78f5512a5c248329f11a44dfcfc754219dfe1438cf9",
+    "has_68040_cpusha_bc": true,
+    "has_flush_icache_trap_A0BD": true,
+    "has_separate_strs_support": true,
+    "has_crel_far_data_support": true,
+    "likely_versions": [
+      "THINK C 5.0.4 (1992)",
+      "THINK C 6.0 / 6.0.1 (1993) \u2014 prime candidate for 1994 Realmz 1.2.2",
+      "Symantec C++ 6.0 / 7.0 (1993-1994)"
+    ],
+    "note": "CODE 1 (1214 bytes) with 68040 CPUSHA BC + _HWPriv (0xA0BD) + CREL/DREL/ZERO/STRS is the THINK C 5.0.4 / 6.0 / 7.0 multi-segment Far-Data startup stub."
+  },
+  "inferred_flags": {
+    "cpu_target": "68020+ ({'extb.l': 2704, 'mulu.l': 60, 'divs.l': 6, 'divu.l': 1, 'rtd': 1})",
+    "far_data": true,
+    "far_code": false,
+    "separate_strs": false,
+    "macsbug_symbols": false,
+    "sane_fp_traps": {
+      "0xA9EB": 403,
+      "0xA9EC": 12
+    },
+    "total_link_w_frames": 364,
+    "total_link_l_frames": 0
+  },
+  "segments": [
+    {
+      "id": 1,
+      "size": 1214,
+      "vaddr": "0xA0010000",
+      "crel_count": 0,
+      "jt_entries": 10,
+      "link_frames": 0,
+      "insns": 442
+    },
+    {
+      "id": 2,
+      "size": 32228,
+      "vaddr": "0xA0020000",
+      "crel_count": 1832,
+      "jt_entries": 12,
+      "link_frames": 12,
+      "insns": 8680
+    },
+    {
+      "id": 3,
+      "size": 13856,
+      "vaddr": "0xA0030000",
+      "crel_count": 1064,
+      "jt_entries": 14,
+      "link_frames": 11,
+      "insns": 3430
+    },
+    {
+      "id": 4,
+      "size": 25058,
+      "vaddr": "0xA0040000",
+      "crel_count": 1803,
+      "jt_entries": 12,
+      "link_frames": 11,
+      "insns": 6386
+    },
+    {
+      "id": 5,
+      "size": 30882,
+      "vaddr": "0xA0050000",
+      "crel_count": 2255,
+      "jt_entries": 23,
+      "link_frames": 21,
+      "insns": 7905
+    },
+    {
+      "id": 6,
+      "size": 10342,
+      "vaddr": "0xA0060000",
+      "crel_count": 633,
+      "jt_entries": 13,
+      "link_frames": 14,
+      "insns": 2761
+    },
+    {
+      "id": 7,
+      "size": 23164,
+      "vaddr": "0xA0070000",
+      "crel_count": 1706,
+      "jt_entries": 21,
+      "link_frames": 22,
+      "insns": 5867
+    },
+    {
+      "id": 8,
+      "size": 14638,
+      "vaddr": "0xA0080000",
+      "crel_count": 1042,
+      "jt_entries": 17,
+      "link_frames": 16,
+      "insns": 3839
+    },
+    {
+      "id": 9,
+      "size": 13258,
+      "vaddr": "0xA0090000",
+      "crel_count": 756,
+      "jt_entries": 23,
+      "link_frames": 21,
+      "insns": 3598
+    },
+    {
+      "id": 10,
+      "size": 20166,
+      "vaddr": "0xA00A0000",
+      "crel_count": 1318,
+      "jt_entries": 23,
+      "link_frames": 20,
+      "insns": 5373
+    },
+    {
+      "id": 11,
+      "size": 10298,
+      "vaddr": "0xA00B0000",
+      "crel_count": 669,
+      "jt_entries": 19,
+      "link_frames": 22,
+      "insns": 2707
+    },
+    {
+      "id": 13,
+      "size": 334,
+      "vaddr": "0xA00D0000",
+      "crel_count": 0,
+      "jt_entries": 9,
+      "link_frames": 4,
+      "insns": 116
+    },
+    {
+      "id": 15,
+      "size": 14366,
+      "vaddr": "0xA00F0000",
+      "crel_count": 1156,
+      "jt_entries": 23,
+      "link_frames": 19,
+      "insns": 3544
+    },
+    {
+      "id": 16,
+      "size": 25206,
+      "vaddr": "0xA0100000",
+      "crel_count": 0,
+      "jt_entries": 30,
+      "link_frames": 171,
+      "insns": 8168
+    }
+  ],
+  "top_mac_traps": [
+    [
+      "0xA9EB (_FP68K)",
+      403
+    ],
+    [
+      "0xA873 (_SetPort)",
+      303
+    ],
+    [
+      "0xA862 (_ForeColor)",
+      191
+    ],
+    [
+      "0xA98D (_GetDialogItem)",
+      150
+    ],
+    [
+      "0xA884 (_DrawString)",
+      111
+    ],
+    [
+      "0xA893 (_MoveTo)",
+      89
+    ],
+    [
+      "0xA88A (_TextSize)",
+      80
+    ],
+    [
+      "0xA863 (_BackColor)",
+      71
+    ],
+    [
+      "0xA8F6 (_DrawPicture)",
+      69
+    ],
+    [
+      "0xA032 (_FlushEvents)",
+      65
+    ],
+    [
+      "0xAA1C (_SetCCursor)",
+      58
+    ],
+    [
+      "0xA9BE (_GetNewControl)",
+      56
+    ],
+    [
+      "0xA8A3 (_EraseRect)",
+      54
+    ],
+    [
+      "0xA8EC (_CopyBits)",
+      49
+    ],
+    [
+      "0xAA1E (_GetCIcon)",
+      43
+    ],
+    [
+      "0xA97C (_GetNewDialog)",
+      41
+    ],
+    [
+      "0xAA15 (_RGBBackColor)",
+      41
+    ],
+    [
+      "0xA887 (_TextFont)",
+      41
+    ],
+    [
+      "0xA983 (_DisposeDialog)",
+      39
+    ],
+    [
+      "0xA945 (_CheckItem)",
+      38
+    ],
+    [
+      "0xAA14 (_RGBForeColor)",
+      34
+    ],
+    [
+      "0xA8AD (_PtInRect)",
+      34
+    ],
+    [
+      "0xAA1F (_PlotCIcon)",
+      32
+    ],
+    [
+      "0xA991 (_ModalDialog)",
+      31
+    ],
+    [
+      "0xA939 (_EnableItem)",
+      31
+    ],
+    [
+      "0xA8A9 (_InsetRect)",
+      30
+    ],
+    [
+      "0xAA25 (_DisposeCIcon)",
+      27
+    ],
+    [
+      "0xA858 (_BitAnd)",
+      27
+    ],
+    [
+      "0xA981 (_DrawDialog)",
+      27
+    ],
+    [
+      "0xA888 (_TextFace)",
+      23
+    ]
+  ],
+  "code13_canary_disasm": [
+    "0xA00D0004: 206f0004         movea.l  $4(a7), a0",
+    "0xA00D0008: 43e80001         lea.l    $1(a0), a1",
+    "0xA00D000C: 7000             moveq    #$0, d0",
+    "0xA00D000E: 1210             move.b   (a0), d1",
+    "0xA00D0010: 10c0             move.b   d0, (a0)+",
+    "0xA00D0012: 1001             move.b   d1, d0",
+    "0xA00D0014: 66f8             bne.b    $a00d000e",
+    "0xA00D0016: 91c9             suba.l   a1, a0",
+    "0xA00D0018: 2008             move.l   a0, d0",
+    "0xA00D001A: 1300             move.b   d0, -(a1)",
+    "0xA00D001C: 2009             move.l   a1, d0",
+    "0xA00D001E: 4e75             rts      ",
+    "0xA00D0020: 206f0004         movea.l  $4(a7), a0",
+    "0xA00D0024: 7000             moveq    #$0, d0",
+    "0xA00D0026: 1010             move.b   (a0), d0",
+    "0xA00D0028: 6004             bra.b    $a00d002e",
+    "0xA00D002A: 10e80001         move.b   $1(a0), (a0)+",
+    "0xA00D002E: 51c8fffa         dbra     d0, $a00d002a",
+    "0xA00D0032: 4210             clr.b    (a0)",
+    "0xA00D0034: 202f0004         move.l   $4(a7), d0",
+    "0xA00D0038: 4e75             rts      ",
+    "0xA00D003A: 4e56ffb0         link.w   a6, #$ffb0",
+    "0xA00D003E: 204f             movea.l  a7, a0",
+    "0xA00D0040: 216e000e0012     move.l   $e(a6), $12(a0)",
+    "0xA00D0046: 316e000c0016     move.w   $c(a6), $16(a0)",
+    "0xA00D004C: 4228001a         clr.b    $1a(a0)",
+    "0xA00D0050: 4268001c         clr.w    $1c(a0)",
+    "0xA00D0054: a00c             atrap    #$A00C ; _GetFileInfo",
+    "0xA00D0056: 3d400012         move.w   d0, $12(a6)",
+    "0xA00D005A: 41e80020         lea.l    $20(a0), a0",
+    "0xA00D005E: 226e0008         movea.l  $8(a6), a1",
+    "0xA00D0062: 7010             moveq    #$10, d0",
+    "0xA00D0064: a02e             atrap    #$A02E ; _BlockMove",
+    "0xA00D0066: 4e5e             unlk     a6",
+    "0xA00D0068: 225f             movea.l  (a7)+, a1",
+    "0xA00D006A: 4fef000a         lea.l    $a(a7), a7",
+    "0xA00D006E: 4ed1             jmp      (a1)",
+    "0xA00D0070: 4e56ffb0         link.w   a6, #$ffb0",
+    "0xA00D0074: 204f             movea.l  a7, a0",
+    "0xA00D0076: 216e000e0012     move.l   $e(a6), $12(a0)",
+    "0xA00D007C: 316e000c0016     move.w   $c(a6), $16(a0)",
+    "0xA00D0082: 4228001a         clr.b    $1a(a0)",
+    "0xA00D0086: 4268001c         clr.w    $1c(a0)",
+    "0xA00D008A: a00c             atrap    #$A00C ; _GetFileInfo",
+    "0xA00D008C: 43e80020         lea.l    $20(a0), a1",
+    "0xA00D0090: 206e0008         movea.l  $8(a6), a0",
+    "0xA00D0094: 7010             moveq    #$10, d0",
+    "0xA00D0096: a02e             atrap    #$A02E ; _BlockMove",
+    "0xA00D0098: 204f             movea.l  a7, a0",
+    "0xA00D009A: a00d             atrap    #$A00D ; _SetFileInfo",
+    "0xA00D009C: 3d400012         move.w   d0, $12(a6)",
+    "0xA00D00A0: 4e5e             unlk     a6",
+    "0xA00D00A2: 225f             movea.l  (a7)+, a1",
+    "0xA00D00A4: 4fef000a         lea.l    $a(a7), a7",
+    "0xA00D00A8: 4ed1             jmp      (a1)",
+    "0xA00D00AA: 205f             movea.l  (a7)+, a0",
+    "0xA00D00AC: 301f             move.w   (a7)+, d0",
+    "0xA00D00AE: 2f08             move.l   a0, -(a7)",
+    "0xA00D00B0: 4e56ffe0         link.w   a6, #$ffe0",
+    "0xA00D00B4: 204f             movea.l  a7, a0",
+    "0xA00D00B6: 317cfffc0018     move.w   #$fffc, $18(a0)",
+    "0xA00D00BC: 317c0002001a     move.w   #$2, $1a(a0)",
+    "0xA00D00C2: 3140001c         move.w   d0, $1c(a0)",
+    "0xA00D00C6: a204             atrap    #$A204 ; ATRAP_A204",
+    "0xA00D00C8: 4e5e             unlk     a6",
+    "0xA00D00CA: 4e75             rts      ",
+    "0xA00D00CC: 206f0008         movea.l  $8(a7), a0",
+    "0xA00D00D0: 3f3c0001         move.w   #$1, -(a7)",
+    "0xA00D00D4: a9ee             atrap    #$A9EE ; _DECSTR68K",
+    "0xA00D00D6: 206f0004         movea.l  $4(a7), a0",
+    "0xA00D00DA: 2080             move.l   d0, (a0)",
+    "0xA00D00DC: 4efa000e         jmp      $a00d00ec(pc)",
+    "0xA00D00E0: 206f0004         movea.l  $4(a7), a0",
+    "0xA00D00E4: 202f0008         move.l   $8(a7), d0",
+    "0xA00D00E8: 4267             clr.w    -(a7)",
+    "0xA00D00EA: a9ee             atrap    #$A9EE ; _DECSTR68K",
+    "0xA00D00EC: 205f             movea.l  (a7)+, a0",
+    "0xA00D00EE: 504f             addq.w   #$8, a7",
+    "0xA00D00F0: 4ed0             jmp      (a0)",
+    "0xA00D00F2: 206f0004         movea.l  $4(a7), a0",
+    "0xA00D00F6: 2050             movea.l  (a0), a0",
+    "0xA00D00F8: a9e1             atrap    #$A9E1 ; _HandToHand",
+    "0xA00D00FA: 226f0004         movea.l  $4(a7), a1",
+    "0xA00D00FE: 2288             move.l   a0, (a1)",
+    "0xA00D0100: 3f400008         move.w   d0, $8(a7)",
+    "0xA00D0104: 2e9f             move.l   (a7)+, (a7)",
+    "0xA00D0106: 4e75             rts      ",
+    "0xA00D0108: 4e560000         link.w   a6, #$0",
+    "0xA00D010C: 594f             subq.w   #$4, a7",
+    "0xA00D010E: 2f3c53545223     move.l   #$53545223, -(a7)",
+    "0xA00D0114: 3f2e000a         move.w   $a(a6), -(a7)",
+    "0xA00D0118: a9a0             atrap    #$A9A0 ; _GetResource",
+    "0xA00D011A: 226e000c         movea.l  $c(a6), a1",
+    "0xA00D011E: 4211             clr.b    (a1)",
+    "0xA00D0120: 201f             move.l   (a7)+, d0",
+    "0xA00D0122: 6722             beq.b    $a00d0146",
+    "0xA00D0124: 2040             movea.l  d0, a0",
+    "0xA00D0126: 2050             movea.l  (a0), a0",
+    "0xA00D0128: 3018             move.w   (a0)+, d0",
+    "0xA00D012A: 322e0008         move.w   $8(a6), d1",
+    "0xA00D012E: 6716             beq.b    $a00d0146",
+    "0xA00D0130: b240             cmp.w    d0, d1",
+    "0xA00D0132: 6212             bhi.b    $a00d0146",
+    "0xA00D0134: 7000             moveq    #$0, d0",
+    "0xA00D0136: 5341             subq.w   #$1, d1",
+    "0xA00D0138: 6706             beq.b    $a00d0140",
+    "0xA00D013A: 1018             move.b   (a0)+, d0",
+    "0xA00D013C: d1c0             adda.l   d0, a0",
+    "0xA00D013E: 60f6             bra.b    $a00d0136",
+    "0xA00D0140: 1010             move.b   (a0), d0",
+    "0xA00D0142: 5240             addq.w   #$1, d0",
+    "0xA00D0144: a02e             atrap    #$A02E ; _BlockMove",
+    "0xA00D0146: 4e5e             unlk     a6",
+    "0xA00D0148: 205f             movea.l  (a7)+, a0",
+    "0xA00D014A: 508f             addq.l   #$8, a7",
+    "0xA00D014C: 4ed0             jmp      (a0)"
+  ]
+}

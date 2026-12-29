@@ -1,0 +1,2136 @@
+{
+  "runtime_verified": {
+    "CODE_01": {
+      "size": 1214,
+      "body_matched": 1198,
+      "status": "matched_100"
+    },
+    "CODE_13": {
+      "size": 334,
+      "library": "THINK C 5.0.1 MacTraps.rsrc",
+      "status": "library_exact"
+    },
+    "CODE_16": {
+      "size": 25206,
+      "library": "THINK C 5.0.1 ANSI.rsrc",
+      "status": "library_exact"
+    }
+  },
+  "segments": [
+    {
+      "segment": 2,
+      "vaddr": "0xA0020000",
+      "size": 32228,
+      "crel_count": 1832,
+      "functions": [
+        {
+          "address": "0xa0020004",
+          "offset": "0x0004",
+          "size": 870,
+          "name": "seg02_entry_0004",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa002036a",
+          "offset": "0x036A",
+          "size": 2344,
+          "name": "seg02_entry_036a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0020c92",
+          "offset": "0x0C92",
+          "size": 6680,
+          "name": "seg02_entry_0c92",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00226ea",
+          "offset": "0x26EA",
+          "size": 1802,
+          "name": "seg02_entry_26ea",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0022df4",
+          "offset": "0x2DF4",
+          "size": 256,
+          "name": "seg02_entry_2df4",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0022ef4",
+          "offset": "0x2EF4",
+          "size": 344,
+          "name": "seg02_entry_2ef4",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa002304c",
+          "offset": "0x304C",
+          "size": 7462,
+          "name": "seg02_entry_304c",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0024d9c",
+          "offset": "0x4D9C",
+          "size": 242,
+          "name": "FUN_a0024d9c",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0024e8e",
+          "offset": "0x4E8E",
+          "size": 3916,
+          "name": "seg02_entry_4e8e",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0025dda",
+          "offset": "0x5DDA",
+          "size": 630,
+          "name": "seg02_entry_5dda",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0026050",
+          "offset": "0x6050",
+          "size": 4158,
+          "name": "seg02_entry_6050",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa002708e",
+          "offset": "0x708E",
+          "size": 322,
+          "name": "FUN_a002708e",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00271d0",
+          "offset": "0x71D0",
+          "size": 634,
+          "name": "seg02_entry_71d0",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa002744a",
+          "offset": "0x744A",
+          "size": 2458,
+          "name": "seg02_entry_744a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "segment": 3,
+      "vaddr": "0xA0030000",
+      "size": 13856,
+      "crel_count": 1064,
+      "functions": [
+        {
+          "address": "0xa0030004",
+          "offset": "0x0004",
+          "size": 1634,
+          "name": "seg03_entry_0004",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0030666",
+          "offset": "0x0666",
+          "size": 302,
+          "name": "nexttarget",
+          "status": "matched_100",
+          "source": "src/code03_segment.c",
+          "notes": "216/216 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa0030794",
+          "offset": "0x0794",
+          "size": 934,
+          "name": "seg03_entry_0794",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0030b3a",
+          "offset": "0x0B3A",
+          "size": 1640,
+          "name": "seg03_entry_0b3a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00311a2",
+          "offset": "0x11A2",
+          "size": 600,
+          "name": "seg03_entry_11a2",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00313fa",
+          "offset": "0x13FA",
+          "size": 128,
+          "name": "checkfortype",
+          "status": "in_progress",
+          "source": "src/code03_segment.c",
+          "notes": "120/128B (-8B): loop-1 base ptr diff"
+        },
+        {
+          "address": "0xa003147a",
+          "offset": "0x147A",
+          "size": 418,
+          "name": "seg03_entry_147a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa003161c",
+          "offset": "0x161C",
+          "size": 78,
+          "name": "checkmoney",
+          "status": "matched_100",
+          "source": "src/code03_segment.c",
+          "notes": "46/46 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa003166a",
+          "offset": "0x166A",
+          "size": 356,
+          "name": "seg03_entry_166a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00317ce",
+          "offset": "0x17CE",
+          "size": 278,
+          "name": "checkforitem",
+          "status": "in_progress",
+          "source": "src/code03_segment.c",
+          "notes": "194/278B: THINK C 5.0.1 CSEs &c[i].items[j] into a2-a4"
+        },
+        {
+          "address": "0xa00318e4",
+          "offset": "0x18E4",
+          "size": 656,
+          "name": "seg03_entry_18e4",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0031b74",
+          "offset": "0x1B74",
+          "size": 470,
+          "name": "seg03_entry_1b74",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0031d4a",
+          "offset": "0x1D4A",
+          "size": 6110,
+          "name": "seg03_entry_1d4a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0033548",
+          "offset": "0x3548",
+          "size": 216,
+          "name": "combaterror",
+          "status": "matched_100",
+          "source": "src/code03_segment.c",
+          "notes": "156/156 non-CREL/JT bytes (100.00%)"
+        }
+      ]
+    },
+    {
+      "segment": 4,
+      "vaddr": "0xA0040000",
+      "size": 25058,
+      "crel_count": 1803,
+      "functions": [
+        {
+          "address": "0xa0040004",
+          "offset": "0x0004",
+          "size": 328,
+          "name": "seg04_entry_0004",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa004014c",
+          "offset": "0x014C",
+          "size": 56,
+          "name": "seg04_entry_014c",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0040184",
+          "offset": "0x0184",
+          "size": 14094,
+          "name": "seg04_entry_0184",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00438a0",
+          "offset": "0x38A0",
+          "size": 2850,
+          "name": "seg04_entry_38a0",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00443c2",
+          "offset": "0x43C2",
+          "size": 3692,
+          "name": "seg04_entry_43c2",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0045232",
+          "offset": "0x5232",
+          "size": 184,
+          "name": "seg04_entry_5232",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00452ea",
+          "offset": "0x52EA",
+          "size": 1834,
+          "name": "seg04_entry_52ea",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0045a14",
+          "offset": "0x5A14",
+          "size": 240,
+          "name": "seg04_entry_5a14",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0045b04",
+          "offset": "0x5B04",
+          "size": 48,
+          "name": "delay",
+          "status": "matched_100",
+          "source": "src/canary_match.c",
+          "notes": "44/44 non-CREL bytes (100.00%)"
+        },
+        {
+          "address": "0xa0045b34",
+          "offset": "0x5B34",
+          "size": 858,
+          "name": "seg04_entry_5b34",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0045e8e",
+          "offset": "0x5E8E",
+          "size": 618,
+          "name": "seg04_entry_5e8e",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00460f8",
+          "offset": "0x60F8",
+          "size": 234,
+          "name": "seg04_entry_60f8",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "segment": 5,
+      "vaddr": "0xA0050000",
+      "size": 30882,
+      "crel_count": 2255,
+      "functions": [
+        {
+          "address": "0xa0050004",
+          "offset": "0x0004",
+          "size": 2224,
+          "name": "FUN_a0050004",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00508b4",
+          "offset": "0x08B4",
+          "size": 568,
+          "name": "seg05_entry_08b4",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0050aec",
+          "offset": "0x0AEC",
+          "size": 1620,
+          "name": "seg05_entry_0aec",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0051140",
+          "offset": "0x1140",
+          "size": 216,
+          "name": "seg05_entry_1140",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0051218",
+          "offset": "0x1218",
+          "size": 886,
+          "name": "seg05_entry_1218",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa005158e",
+          "offset": "0x158E",
+          "size": 224,
+          "name": "seg05_entry_158e",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa005166e",
+          "offset": "0x166E",
+          "size": 136,
+          "name": "seg05_entry_166e",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00516f6",
+          "offset": "0x16F6",
+          "size": 150,
+          "name": "seg05_entry_16f6",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa005178c",
+          "offset": "0x178C",
+          "size": 94,
+          "name": "FUN_a005178c",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00517ea",
+          "offset": "0x17EA",
+          "size": 432,
+          "name": "seg05_entry_17ea",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa005199a",
+          "offset": "0x199A",
+          "size": 768,
+          "name": "seg05_entry_199a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0051c9a",
+          "offset": "0x1C9A",
+          "size": 992,
+          "name": "seg05_entry_1c9a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa005207a",
+          "offset": "0x207A",
+          "size": 744,
+          "name": "seg05_entry_207a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0052362",
+          "offset": "0x2362",
+          "size": 808,
+          "name": "seg05_entry_2362",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa005268a",
+          "offset": "0x268A",
+          "size": 2060,
+          "name": "seg05_entry_268a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0052e96",
+          "offset": "0x2E96",
+          "size": 28,
+          "name": "getselection",
+          "status": "matched_100",
+          "source": "src/canary_match.c",
+          "notes": "24/24 non-CREL bytes (100.00%)"
+        },
+        {
+          "address": "0xa0052eb2",
+          "offset": "0x2EB2",
+          "size": 146,
+          "name": "seg05_entry_2eb2",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0052f44",
+          "offset": "0x2F44",
+          "size": 612,
+          "name": "seg05_entry_2f44",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00531a8",
+          "offset": "0x31A8",
+          "size": 3206,
+          "name": "seg05_entry_31a8",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0053e52",
+          "offset": "0x3E52",
+          "size": 368,
+          "name": "seg05_entry_3e52",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0053fc2",
+          "offset": "0x3FC2",
+          "size": 528,
+          "name": "seg05_entry_3fc2",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00541d2",
+          "offset": "0x41D2",
+          "size": 130,
+          "name": "seg05_entry_41d2",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0054254",
+          "offset": "0x4254",
+          "size": 3740,
+          "name": "seg05_entry_4254",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00550f4",
+          "offset": "0x50F4",
+          "size": 1690,
+          "name": "seg05_entry_50f4",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00574fa",
+          "offset": "0x74FA",
+          "size": 936,
+          "name": "seg05_entry_74fa",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "segment": 6,
+      "vaddr": "0xA0060000",
+      "size": 10342,
+      "crel_count": 633,
+      "functions": [
+        {
+          "name": "killbody",
+          "addr": "0xA0060004",
+          "bytes": 1054,
+          "status": "compiler_opt_diff",
+          "notes": "1014/1054B; THINK C 5.0.1 loop bound hoist diff"
+        },
+        {
+          "name": "levelup",
+          "addr": "0xA0060422",
+          "bytes": 1854,
+          "status": "matched",
+          "match_pct": 100.0
+        },
+        {
+          "name": "savelog",
+          "addr": "0xA0060B60",
+          "bytes": 274,
+          "status": "matched",
+          "match_pct": 100.0
+        },
+        {
+          "name": "loadlog",
+          "addr": "0xA0060C72",
+          "bytes": 148,
+          "status": "matched",
+          "match_pct": 100.0
+        },
+        {
+          "name": "loadsavedgame",
+          "addr": "0xA0060D06",
+          "bytes": 2566,
+          "status": "compiler_opt_diff",
+          "notes": "2558/2566B (703/707 insns = 99.4%); single t=0 loop bound hoist diff"
+        },
+        {
+          "name": "loaditem",
+          "addr": "0xA006170C",
+          "bytes": 120,
+          "status": "matched",
+          "match_pct": 100.0
+        },
+        {
+          "name": "loadland",
+          "addr": "0xA0061784",
+          "bytes": 212,
+          "status": "matched",
+          "match_pct": 100.0
+        },
+        {
+          "name": "loadpixmap",
+          "addr": "0xA0061858",
+          "bytes": 282,
+          "status": "matched",
+          "match_pct": 100.0
+        },
+        {
+          "name": "loadspell2",
+          "addr": "0xA0061972",
+          "bytes": 202,
+          "status": "matched",
+          "match_pct": 100.0
+        },
+        {
+          "name": "loadspell",
+          "addr": "0xA0061A3C",
+          "bytes": 122,
+          "status": "matched",
+          "match_pct": 100.0
+        },
+        {
+          "name": "makescroll",
+          "addr": "0xA0061AB6",
+          "bytes": 2028,
+          "status": "matched",
+          "match_pct": 100.0
+        },
+        {
+          "name": "fastplotmap",
+          "addr": "0xA00622A2",
+          "bytes": 274,
+          "status": "matched",
+          "match_pct": 100.0
+        },
+        {
+          "name": "showmap",
+          "addr": "0xA00623B4",
+          "bytes": 1084,
+          "status": "compiler_opt_diff",
+          "notes": "1082/1084B (-2B); a2 vs a3 regalloc + link #-10 vs #-8"
+        },
+        {
+          "name": "setspellsmenu",
+          "addr": "0xA00627F0",
+          "bytes": 118,
+          "status": "matched",
+          "match_pct": 100.0
+        }
+      ],
+      "status": "complete_14_of_14",
+      "matched_functions": 11,
+      "matched_bytes": 5634
+    },
+    {
+      "segment": 7,
+      "vaddr": "0xA0070000",
+      "size": 23164,
+      "crel_count": 1706,
+      "functions": [
+        {
+          "address": "0xa0070004",
+          "offset": "0x0004",
+          "size": 656,
+          "name": "seg07_entry_0004",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0070294",
+          "offset": "0x0294",
+          "size": 836,
+          "name": "seg07_entry_0294",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00705d8",
+          "offset": "0x05D8",
+          "size": 112,
+          "name": "seg07_entry_05d8",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0070648",
+          "offset": "0x0648",
+          "size": 68,
+          "name": "seg07_entry_0648",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa007068c",
+          "offset": "0x068C",
+          "size": 30,
+          "name": "seg07_entry_068c",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00706aa",
+          "offset": "0x06AA",
+          "size": 32,
+          "name": "seg07_entry_06aa",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00706ca",
+          "offset": "0x06CA",
+          "size": 94,
+          "name": "FUN_a00706ca",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0070728",
+          "offset": "0x0728",
+          "size": 30,
+          "name": "FUN_a0070728",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0070746",
+          "offset": "0x0746",
+          "size": 50,
+          "name": "seg07_entry_0746",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0070778",
+          "offset": "0x0778",
+          "size": 30,
+          "name": "seg07_entry_0778",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0070796",
+          "offset": "0x0796",
+          "size": 236,
+          "name": "seg07_entry_0796",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0070882",
+          "offset": "0x0882",
+          "size": 712,
+          "name": "seg07_entry_0882",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0070b68",
+          "offset": "0x0B68",
+          "size": 294,
+          "name": "FUN_a0070b68",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0070d6c",
+          "offset": "0x0D6C",
+          "size": 74,
+          "name": "seg07_entry_0d6c",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0070db6",
+          "offset": "0x0DB6",
+          "size": 318,
+          "name": "seg07_entry_0db6",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0070ef4",
+          "offset": "0x0EF4",
+          "size": 302,
+          "name": "seg07_entry_0ef4",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0071022",
+          "offset": "0x1022",
+          "size": 134,
+          "name": "seg07_entry_1022",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00710a8",
+          "offset": "0x10A8",
+          "size": 208,
+          "name": "FUN_a00710a8",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0071180",
+          "offset": "0x1180",
+          "size": 4400,
+          "name": "seg07_entry_1180",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00722b0",
+          "offset": "0x22B0",
+          "size": 1536,
+          "name": "seg07_entry_22b0",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00728b0",
+          "offset": "0x28B0",
+          "size": 286,
+          "name": "seg07_entry_28b0",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00729ce",
+          "offset": "0x29CE",
+          "size": 846,
+          "name": "seg07_entry_29ce",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0072d1c",
+          "offset": "0x2D1C",
+          "size": 3014,
+          "name": "seg07_entry_2d1c",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0073908",
+          "offset": "0x3908",
+          "size": 8324,
+          "name": "seg07_entry_3908",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0075a26",
+          "offset": "0x5A26",
+          "size": 86,
+          "name": "seg07_entry_5a26",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "segment": 8,
+      "vaddr": "0xA0080000",
+      "size": 14638,
+      "crel_count": 1042,
+      "functions": [
+        {
+          "address": "0xa0080004",
+          "offset": "0x0004",
+          "size": 4640,
+          "name": "seg08_entry_0004",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa008123e",
+          "offset": "0x123E",
+          "size": 426,
+          "name": "seg08_entry_123e",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00813e8",
+          "offset": "0x13E8",
+          "size": 302,
+          "name": "seg08_entry_13e8",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0081516",
+          "offset": "0x1516",
+          "size": 198,
+          "name": "seg08_entry_1516",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00815dc",
+          "offset": "0x15DC",
+          "size": 290,
+          "name": "seg08_entry_15dc",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00816fe",
+          "offset": "0x16FE",
+          "size": 206,
+          "name": "seg08_entry_16fe",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00817cc",
+          "offset": "0x17CC",
+          "size": 470,
+          "name": "seg08_entry_17cc",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00819a2",
+          "offset": "0x19A2",
+          "size": 372,
+          "name": "seg08_entry_19a2",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0081b16",
+          "offset": "0x1B16",
+          "size": 368,
+          "name": "seg08_entry_1b16",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0081c86",
+          "offset": "0x1C86",
+          "size": 696,
+          "name": "seg08_entry_1c86",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0081f3e",
+          "offset": "0x1F3E",
+          "size": 790,
+          "name": "seg08_entry_1f3e",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0082254",
+          "offset": "0x2254",
+          "size": 682,
+          "name": "seg08_entry_2254",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00824fe",
+          "offset": "0x24FE",
+          "size": 782,
+          "name": "seg08_entry_24fe",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa008280c",
+          "offset": "0x280C",
+          "size": 922,
+          "name": "FUN_a008280c",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0082ba6",
+          "offset": "0x2BA6",
+          "size": 2994,
+          "name": "seg08_entry_2ba6",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0083758",
+          "offset": "0x3758",
+          "size": 86,
+          "name": "seg08_entry_3758",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00837ae",
+          "offset": "0x37AE",
+          "size": 56,
+          "name": "seg08_entry_37ae",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00837e6",
+          "offset": "0x37E6",
+          "size": 328,
+          "name": "seg08_entry_37e6",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        }
+      ],
+      "status": "in_progress_10_of_18",
+      "matched_functions": 7,
+      "matched_bytes": 1532
+    },
+    {
+      "segment": 9,
+      "vaddr": "0xA0090000",
+      "size": 13258,
+      "crel_count": 756,
+      "functions": [
+        {
+          "address": "0xa0090004",
+          "offset": "0x0004",
+          "size": 2028,
+          "name": "seg09_entry_0004",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00907f0",
+          "offset": "0x07F0",
+          "size": 152,
+          "name": "saveland",
+          "status": "matched_100",
+          "source": "src/code09_segment.c",
+          "notes": "106/106 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa0090888",
+          "offset": "0x0888",
+          "size": 328,
+          "name": "seg09_entry_0888",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0090a70",
+          "offset": "0x0A70",
+          "size": 200,
+          "name": "order",
+          "status": "in_progress",
+          "source": "src/code09_segment.c",
+          "notes": "188/200B (-12B): loop-1 base ptr optimization diff"
+        },
+        {
+          "address": "0xa0090b38",
+          "offset": "0x0B38",
+          "size": 174,
+          "name": "save_0b38",
+          "status": "matched_100",
+          "source": "src/code09_segment.c",
+          "notes": "130/130 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa0090be6",
+          "offset": "0x0BE6",
+          "size": 1952,
+          "name": "seg09_entry_0be6",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0091386",
+          "offset": "0x1386",
+          "size": 288,
+          "name": "dividemoney",
+          "status": "in_progress",
+          "source": "src/code09_segment.c",
+          "notes": "260/288B (-28B): frameless vs link #-6 register coloring"
+        },
+        {
+          "address": "0xa00914a6",
+          "offset": "0x14A6",
+          "size": 56,
+          "name": "Rand",
+          "status": "matched_100",
+          "source": "src/code09_segment.c",
+          "notes": "56/56 exact bytes (100.00%)"
+        },
+        {
+          "address": "0xa00914de",
+          "offset": "0x14DE",
+          "size": 78,
+          "name": "DialogNumLong",
+          "status": "matched_100",
+          "source": "src/code09_segment.c",
+          "notes": "48/48 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa009152c",
+          "offset": "0x152C",
+          "size": 80,
+          "name": "DialogNum",
+          "status": "matched_100",
+          "source": "src/code09_segment.c",
+          "notes": "50/50 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa009157c",
+          "offset": "0x157C",
+          "size": 50,
+          "name": "DialogStr",
+          "status": "matched_100",
+          "source": "src/code09_segment.c",
+          "notes": "30/30 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00915ae",
+          "offset": "0x15AE",
+          "size": 226,
+          "name": "seg09_15ae",
+          "status": "matched_100",
+          "source": "src/code09_segment.c",
+          "notes": "164/164 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa0091690",
+          "offset": "0x1690",
+          "size": 410,
+          "name": "scatter",
+          "status": "matched_100",
+          "source": "src/code09_segment.c",
+          "notes": "318/318 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa009182a",
+          "offset": "0x182A",
+          "size": 1240,
+          "name": "seg09_entry_182a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0091d02",
+          "offset": "0x1D02",
+          "size": 110,
+          "name": "showcharge",
+          "status": "matched_100",
+          "source": "src/code09_segment.c",
+          "notes": "88/88 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa0091d70",
+          "offset": "0x1D70",
+          "size": 44,
+          "name": "showcharge2",
+          "status": "matched_100",
+          "source": "src/code09_segment.c",
+          "notes": "38/38 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa0091d9c",
+          "offset": "0x1D9C",
+          "size": 680,
+          "name": "seg09_entry_1d9c",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0092044",
+          "offset": "0x2044",
+          "size": 416,
+          "name": "seg09_entry_2044",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00921e4",
+          "offset": "0x21E4",
+          "size": 422,
+          "name": "showresult",
+          "status": "in_progress",
+          "source": "src/code09_segment.c",
+          "notes": "430/434B (-4B): monpos/pos lea a4 CSE diff; switch+tail 100% exact"
+        },
+        {
+          "address": "0xa0092396",
+          "offset": "0x2396",
+          "size": 98,
+          "name": "seg09_2396",
+          "status": "matched_100",
+          "source": "src/code09_segment.c",
+          "notes": "76/76 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00923f8",
+          "offset": "0x23F8",
+          "size": 796,
+          "name": "seg09_entry_23f8",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0092714",
+          "offset": "0x2714",
+          "size": 232,
+          "name": "showspecial",
+          "status": "in_progress",
+          "source": "src/code09_segment.c",
+          "notes": "232/232B exact insns (172/178B=96.63%); only 2 PC-rel jsr DialogStr/DialogNum displacements"
+        },
+        {
+          "address": "0xa00927fc",
+          "offset": "0x27FC",
+          "size": 380,
+          "name": "seg09_entry_27fc",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0092978",
+          "offset": "0x2978",
+          "size": 594,
+          "name": "seg09_entry_2978",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa0092bca",
+          "offset": "0x2BCA",
+          "size": 1938,
+          "name": "seg09_entry_2bca",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        }
+      ],
+      "status": "in_progress_23_of_25",
+      "matched_functions": 14,
+      "matched_bytes": 4790
+    },
+    {
+      "segment": 10,
+      "vaddr": "0xA00A0000",
+      "size": 20166,
+      "crel_count": 1318,
+      "functions": [
+        {
+          "address": "0xa00a0004",
+          "offset": "0x0004",
+          "size": 396,
+          "name": "seg10_entry_0004",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a01a2",
+          "offset": "0x01A2",
+          "size": 1286,
+          "name": "seg10_entry_01a2",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a06a8",
+          "offset": "0x06A8",
+          "size": 442,
+          "name": "seg10_entry_06a8",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a0862",
+          "offset": "0x0862",
+          "size": 1690,
+          "name": "seg10_entry_0862",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a0efc",
+          "offset": "0x0EFC",
+          "size": 556,
+          "name": "seg10_entry_0efc",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a1128",
+          "offset": "0x1128",
+          "size": 716,
+          "name": "seg10_entry_1128",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a1406",
+          "offset": "0x1406",
+          "size": 2818,
+          "name": "seg10_entry_1406",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a1f08",
+          "offset": "0x1F08",
+          "size": 1082,
+          "name": "seg10_entry_1f08",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a2342",
+          "offset": "0x2342",
+          "size": 2434,
+          "name": "seg10_entry_2342",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a2cc4",
+          "offset": "0x2CC4",
+          "size": 202,
+          "name": "seg10_entry_2cc4",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a2d8e",
+          "offset": "0x2D8E",
+          "size": 2294,
+          "name": "seg10_entry_2d8e",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a369a",
+          "offset": "0x369A",
+          "size": 510,
+          "name": "seg10_entry_369a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a3898",
+          "offset": "0x3898",
+          "size": 1448,
+          "name": "seg10_entry_3898",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a3e40",
+          "offset": "0x3E40",
+          "size": 1946,
+          "name": "seg10_entry_3e40",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a460a",
+          "offset": "0x460A",
+          "size": 352,
+          "name": "seg10_entry_460a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a476a",
+          "offset": "0x476A",
+          "size": 120,
+          "name": "FUN_a00a476a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a47e2",
+          "offset": "0x47E2",
+          "size": 298,
+          "name": "seg10_entry_47e2",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a490c",
+          "offset": "0x490C",
+          "size": 288,
+          "name": "seg10_entry_490c",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a4a2c",
+          "offset": "0x4A2C",
+          "size": 120,
+          "name": "seg10_entry_4a2c",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a4aa4",
+          "offset": "0x4AA4",
+          "size": 134,
+          "name": "seg10_entry_4aa4",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a4b2a",
+          "offset": "0x4B2A",
+          "size": 274,
+          "name": "seg10_entry_4b2a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a4c3c",
+          "offset": "0x4C3C",
+          "size": 238,
+          "name": "seg10_entry_4c3c",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a4d2a",
+          "offset": "0x4D2A",
+          "size": 118,
+          "name": "seg10_entry_4d2a",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00a4da0",
+          "offset": "0x4DA0",
+          "size": 294,
+          "name": "seg10_entry_4da0",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "segment": 11,
+      "vaddr": "0xA00B0000",
+      "size": 10298,
+      "crel_count": 669,
+      "functions": [
+        {
+          "address": "0xa00b0004",
+          "offset": "0x0004",
+          "size": 1562,
+          "name": "wear",
+          "status": "in_progress",
+          "source": "src/code11_segment.c",
+          "notes": "1562/1562B exact insns (1072/1084B=98.89%); only 12B PC-rel jsr warn shifted by -42B from updateitems+updatespec"
+        },
+        {
+          "address": "0xa00b061e",
+          "offset": "0x061E",
+          "size": 80,
+          "name": "SetupFade",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "50/50 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b066e",
+          "offset": "0x066E",
+          "size": 114,
+          "name": "CalcFadeStep",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "102/102 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b06e0",
+          "offset": "0x06E0",
+          "size": 184,
+          "name": "FadeOut",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "156/156 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b0798",
+          "offset": "0x0798",
+          "size": 216,
+          "name": "FadeIn",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "176/176 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b0870",
+          "offset": "0x0870",
+          "size": 82,
+          "name": "FadeBlack",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "66/66 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b08c2",
+          "offset": "0x08C2",
+          "size": 130,
+          "name": "CleanupFade",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "94/94 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b0944",
+          "offset": "0x0944",
+          "size": 128,
+          "name": "FadeScreen",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "124/124 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b09c4",
+          "offset": "0x09C4",
+          "size": 68,
+          "name": "getversion",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "68/68 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b0a08",
+          "offset": "0x0A08",
+          "size": 238,
+          "name": "updatemoney",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "160/160 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b0af6",
+          "offset": "0x0AF6",
+          "size": 274,
+          "name": "updatearrow",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "162/162 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b0c08",
+          "offset": "0x0C08",
+          "size": 300,
+          "name": "updatebooty",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "266/266 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b0d34",
+          "offset": "0x0D34",
+          "size": 1078,
+          "name": "updatechar",
+          "status": "in_progress",
+          "source": "src/code11_segment.c",
+          "notes": "1078/1078B exact insns (897/900B=99.67%); only 3B PC-rel jsr updatepictbox/updatelight shifted by -20B from updateitems"
+        },
+        {
+          "address": "0xa00b116a",
+          "offset": "0x116A",
+          "size": 924,
+          "name": "updatecharinfo",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "612/612 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b1506",
+          "offset": "0x1506",
+          "size": 506,
+          "name": "updatecharshort",
+          "status": "in_progress",
+          "source": "src/code11_segment.c",
+          "notes": "506/506B exact insns (350/352B=99.43%); only 2B PC-rel jsr updatepictbox/updatelight shifted by -20B from updateitems"
+        },
+        {
+          "address": "0xa00b1700",
+          "offset": "0x1700",
+          "size": 866,
+          "name": "updatecontrols",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "632/632 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b1a62",
+          "offset": "0x1A62",
+          "size": 388,
+          "name": "updatefat",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "234/234 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b1be6",
+          "offset": "0x1BE6",
+          "size": 380,
+          "name": "updateitems",
+          "status": "in_progress",
+          "source": "src/code11_segment.c",
+          "notes": "360/380B (-20B): THINK C 5.0.1 reuses (a4) for ploticon & skips hoisting bottom+1 into d6"
+        },
+        {
+          "address": "0xa00b1d62",
+          "offset": "0x1D62",
+          "size": 142,
+          "name": "updatelight",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "118/118 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b1df0",
+          "offset": "0x1DF0",
+          "size": 308,
+          "name": "updatepictbox",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "206/206 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b1f24",
+          "offset": "0x1F24",
+          "size": 626,
+          "name": "updatespec",
+          "status": "in_progress",
+          "source": "src/code11_segment.c",
+          "notes": "604/626B (-22B): THINK C 5.0.1 simplifies loop-1 t=0 base pointers without muls.w t/#9 or hoisting caste-1"
+        },
+        {
+          "address": "0xa00b2196",
+          "offset": "0x2196",
+          "size": 304,
+          "name": "updatespell",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "250/250 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b22c6",
+          "offset": "0x22C6",
+          "size": 746,
+          "name": "viewcharacter",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "454/454 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b25b0",
+          "offset": "0x25B0",
+          "size": 104,
+          "name": "checkdemo",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "78/78 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00b2618",
+          "offset": "0x2618",
+          "size": 546,
+          "name": "warn",
+          "status": "matched_100",
+          "source": "src/code11_segment.c",
+          "notes": "394/394 non-CREL/JT bytes (100.00%)"
+        }
+      ]
+    },
+    {
+      "segment": 15,
+      "vaddr": "0xA00F0000",
+      "size": 14366,
+      "crel_count": 1156,
+      "functions": [
+        {
+          "address": "0xa00f0004",
+          "offset": "0x0004",
+          "size": 2098,
+          "name": "FUN_a00f0004",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00f0836",
+          "offset": "0x0836",
+          "size": 106,
+          "name": "seg15_entry_0836",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00f08a0",
+          "offset": "0x08A0",
+          "size": 50,
+          "name": "seg15_entry_08a0",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00f08d4",
+          "offset": "0x08D4",
+          "size": 318,
+          "name": "FUN_a00f08d4",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00f0a12",
+          "offset": "0x0A12",
+          "size": 122,
+          "name": "showgold",
+          "status": "matched_100",
+          "source": "src/code15_segment.c",
+          "notes": "82/82 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00f0a8c",
+          "offset": "0x0A8C",
+          "size": 352,
+          "name": "FUN_a00f0a8c",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00f0bec",
+          "offset": "0x0BEC",
+          "size": 384,
+          "name": "seg15_entry_0bec",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00f0d6c",
+          "offset": "0x0D6C",
+          "size": 656,
+          "name": "seg15_entry_0d6c",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00f0ffc",
+          "offset": "0x0FFC",
+          "size": 578,
+          "name": "seg15_entry_0ffc",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00f1264",
+          "offset": "0x1264",
+          "size": 194,
+          "name": "seg15_entry_1264",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00f1326",
+          "offset": "0x1326",
+          "size": 308,
+          "name": "FUN_a00f1326",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00f145a",
+          "offset": "0x145A",
+          "size": 98,
+          "name": "saveback",
+          "status": "matched_100",
+          "source": "src/code15_segment.c",
+          "notes": "70/70 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00f14bc",
+          "offset": "0x14BC",
+          "size": 98,
+          "name": "restoreback",
+          "status": "matched_100",
+          "source": "src/code15_segment.c",
+          "notes": "70/70 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00f151e",
+          "offset": "0x151E",
+          "size": 72,
+          "name": "drawparty",
+          "status": "matched_100",
+          "source": "src/code15_segment.c",
+          "notes": "44/44 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00f1566",
+          "offset": "0x1566",
+          "size": 104,
+          "name": "updatepartyselect",
+          "status": "matched_100",
+          "source": "src/code15_segment.c",
+          "notes": "60/60 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00f15ce",
+          "offset": "0x15CE",
+          "size": 222,
+          "name": "centeronwho",
+          "status": "matched_100",
+          "source": "src/code15_segment.c",
+          "notes": "194/194 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00f16ac",
+          "offset": "0x16AC",
+          "size": 16,
+          "name": "err_2e",
+          "status": "in_progress",
+          "source": "src/code15_segment.c",
+          "notes": "16/16B exact insns (12/14B); only 2B PC-rel jsr quitgame"
+        },
+        {
+          "address": "0xa00f16bc",
+          "offset": "0x16BC",
+          "size": 18,
+          "name": "err_38",
+          "status": "matched_100",
+          "source": "src/code15_segment.c",
+          "notes": "14/14 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00f16ce",
+          "offset": "0x16CE",
+          "size": 234,
+          "name": "checksave",
+          "status": "matched_100",
+          "source": "src/code15_segment.c",
+          "notes": "188/188 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00f17b8",
+          "offset": "0x17B8",
+          "size": 652,
+          "name": "FUN_a00f17b8",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00f1a44",
+          "offset": "0x1A44",
+          "size": 348,
+          "name": "seg15_entry_1a44",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00f1ba0",
+          "offset": "0x1BA0",
+          "size": 82,
+          "name": "setfiletype",
+          "status": "matched_100",
+          "source": "src/code15_segment.c",
+          "notes": "52/52 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00f1bf2",
+          "offset": "0x1BF2",
+          "size": 166,
+          "name": "setfilekind",
+          "status": "matched_100",
+          "source": "src/code15_segment.c",
+          "notes": "152/152 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00f1caa",
+          "offset": "0x1CAA",
+          "size": 146,
+          "name": "drawline",
+          "status": "matched_100",
+          "source": "src/code15_segment.c",
+          "notes": "98/98 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00f1d3c",
+          "offset": "0x1D3C",
+          "size": 232,
+          "name": "loadmonstermenu",
+          "status": "in_progress",
+          "source": "src/code15_segment.c",
+          "notes": "230/232B (-2B)"
+        },
+        {
+          "address": "0xa00f1e24",
+          "offset": "0x1E24",
+          "size": 222,
+          "name": "quitgame",
+          "status": "in_progress",
+          "source": "src/code15_segment.c",
+          "notes": "222/222B exact insns (111/116B=95.69%); only PC-rel jsr savechar + non-CREL addr"
+        },
+        {
+          "address": "0xa00f1f02",
+          "offset": "0x1F02",
+          "size": 38,
+          "name": "makepath",
+          "status": "matched_100",
+          "source": "src/code15_segment.c",
+          "notes": "22/22 non-CREL/JT bytes (100.00%)"
+        },
+        {
+          "address": "0xa00f1f28",
+          "offset": "0x1F28",
+          "size": 1664,
+          "name": "seg15_entry_1f28",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00f25a8",
+          "offset": "0x25A8",
+          "size": 4206,
+          "name": "seg15_entry_25a8",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00f3616",
+          "offset": "0x3616",
+          "size": 382,
+          "name": "seg15_entry_3616",
+          "status": "unmatched",
+          "source": "",
+          "notes": ""
+        },
+        {
+          "address": "0xa00f3796",
+          "offset": "0x3796",
+          "size": 136,
+          "name": "sound",
+          "status": "matched_100",
+          "source": "src/code15_segment.c",
+          "notes": "98/98 non-CREL/JT bytes (100.00%)"
+        }
+      ],
+      "status": "in_progress_24_of_31",
+      "matched_functions": 17,
+      "matched_bytes": 2474
+    }
+  ]
+}

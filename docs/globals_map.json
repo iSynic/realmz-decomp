@@ -1,0 +1,1452 @@
+{
+  "a5_base": "0x80000000",
+  "below_a5_size": 72292,
+  "globals": [
+    {
+      "address": "0x7FFEE59C",
+      "a5_offset": "-0x11A64",
+      "name": "lastpix",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 06:loadpixmap"
+      ]
+    },
+    {
+      "address": "0x7ffee59e",
+      "a5_offset": "-0x11a62",
+      "name": "font",
+      "c_type": "short",
+      "size": 2,
+      "verified_in": "CODE 11 (updatemoney, updatechar, updatecharshort)"
+    },
+    {
+      "address": "0x7ffee5a0",
+      "a5_offset": "-0x11a60",
+      "name": "curchan",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 15 (sound)"
+    },
+    {
+      "address": "0x7ffee702",
+      "a5_offset": "-0x118fe",
+      "name": "gFInfo",
+      "c_type": "FInfo",
+      "size": 16,
+      "verified_in": "CODE 15 (setfiletype)"
+    },
+    {
+      "address": "0x7ffee74e",
+      "a5_offset": "-0x118b2",
+      "name": "basepath",
+      "c_type": "char[64]",
+      "size": 64,
+      "verified_in": "CODE 15 (makepath)"
+    },
+    {
+      "address": "0x7FFEE780",
+      "a5_offset": "-0x11880",
+      "name": "killparty",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 06:killbody"
+      ]
+    },
+    {
+      "address": "0x7FFEE781",
+      "a5_offset": "-0x1187F",
+      "name": "charnum",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 06:killbody",
+        "CODE 11:0x1df0"
+      ]
+    },
+    {
+      "address": "0x7FFEE783",
+      "a5_offset": "-0x1187D",
+      "name": "currentlog",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 06:savelog",
+        "CODE 06:loadlog"
+      ]
+    },
+    {
+      "address": "0x7FFEE807",
+      "a5_offset": "-0x117F9",
+      "name": "charselectnew",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 06:killbody",
+        "CODE 06:setspellsmenu"
+      ]
+    },
+    {
+      "address": "0x7ffee81c",
+      "a5_offset": "-0x117e4",
+      "name": "inscroll",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7FFEE81D",
+      "a5_offset": "-0x117E3",
+      "name": "indung",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 06:loadland",
+        "CODE 06:showmap"
+      ]
+    },
+    {
+      "address": "0x7FFEE81F",
+      "a5_offset": "-0x117E1",
+      "name": "editon",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 06:showmap"
+      ]
+    },
+    {
+      "address": "0x7ffee820",
+      "a5_offset": "-0x117e0",
+      "name": "incamp",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updatecontrols)"
+    },
+    {
+      "address": "0x7ffee821",
+      "a5_offset": "-0x117df",
+      "name": "initems",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7ffee822",
+      "a5_offset": "-0x117de",
+      "name": "inswap",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7ffee823",
+      "a5_offset": "-0x117dd",
+      "name": "inbooty",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7FFEE824",
+      "a5_offset": "-0x117DC",
+      "name": "logloaded",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 06:savelog",
+        "CODE 06:loadlog"
+      ]
+    },
+    {
+      "address": "0x7ffee825",
+      "a5_offset": "-0x117db",
+      "name": "campavail",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updatecontrols)"
+    },
+    {
+      "address": "0x7ffee826",
+      "a5_offset": "-0x117da",
+      "name": "intemple",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7ffee827",
+      "a5_offset": "-0x117d9",
+      "name": "inshop",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7ffee829",
+      "a5_offset": "-0x117d7",
+      "name": "templeavail",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updatecontrols)"
+    },
+    {
+      "address": "0x7ffee82b",
+      "a5_offset": "-0x117d5",
+      "name": "canshop",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updatecontrols)"
+    },
+    {
+      "address": "0x7ffee82c",
+      "a5_offset": "-0x117d4",
+      "name": "shopequip",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updateitems)"
+    },
+    {
+      "address": "0x7ffee840",
+      "a5_offset": "-0x117c0",
+      "name": "fat",
+      "c_type": "short",
+      "size": 2,
+      "verified_in": "CODE 11 (updatefat)"
+    },
+    {
+      "address": "0x7ffee842",
+      "a5_offset": "-0x117be",
+      "name": "partycondition",
+      "c_type": "short[20]",
+      "size": 40,
+      "verified_in": "CODE 11 (wear)"
+    },
+    {
+      "address": "0x7FFEE866",
+      "a5_offset": "-0x1179A",
+      "name": "dunglevel",
+      "c_type": "long",
+      "size": 4,
+      "verified_by": [
+        "CODE 06:showmap"
+      ]
+    },
+    {
+      "address": "0x7FFEE86A",
+      "a5_offset": "-0x11796",
+      "name": "lookx",
+      "c_type": "long",
+      "size": 4,
+      "verified_by": [
+        "CODE 06:showmap",
+        "CODE 11:0x0af6"
+      ]
+    },
+    {
+      "address": "0x7FFEE86E",
+      "a5_offset": "-0x11792",
+      "name": "looky",
+      "c_type": "long",
+      "size": 4,
+      "verified_by": [
+        "CODE 06:showmap",
+        "CODE 11:0x0af6"
+      ]
+    },
+    {
+      "address": "0x7FFEE87A",
+      "a5_offset": "-0x11786",
+      "name": "landlevel",
+      "c_type": "long",
+      "size": 4,
+      "verified_by": [
+        "CODE 06:showmap"
+      ]
+    },
+    {
+      "address": "0x7FFEE87E",
+      "a5_offset": "-0x11782",
+      "name": "partyx",
+      "c_type": "long",
+      "size": 4,
+      "verified_by": [
+        "CODE 06:showmap"
+      ]
+    },
+    {
+      "address": "0x7FFEE882",
+      "a5_offset": "-0x1177E",
+      "name": "partyy",
+      "c_type": "long",
+      "size": 4,
+      "verified_by": [
+        "CODE 06:showmap"
+      ]
+    },
+    {
+      "address": "0x7ffee896",
+      "a5_offset": "-0x1176a",
+      "name": "moneypool",
+      "c_type": "long[3]",
+      "size": 12,
+      "verified_in": "CODE 11 (updatemoney)"
+    },
+    {
+      "address": "0x7FFEE8B6",
+      "a5_offset": "-0x1174A",
+      "name": "filename",
+      "c_type": "char[256]",
+      "size": 256,
+      "verified_by": [
+        "CODE 06:loaditem",
+        "CODE 06:loadspell2",
+        "CODE 06:loadspell",
+        "CODE 06:showmap"
+      ]
+    },
+    {
+      "address": "0x7FFEE90E",
+      "a5_offset": "-0x116F2",
+      "name": "templong",
+      "c_type": "long",
+      "size": 4,
+      "verified_by": [
+        "CODE 06:showmap",
+        "CODE 11:checkdemo"
+      ]
+    },
+    {
+      "address": "0x7ffee912",
+      "a5_offset": "-0x116ee",
+      "name": "select",
+      "c_type": "char[10]",
+      "size": 10,
+      "verified_in": "CODE 11 (wear)"
+    },
+    {
+      "address": "0x7FFEE91C",
+      "a5_offset": "-0x116E4",
+      "name": "gClut",
+      "c_type": "CTabHandle",
+      "size": 4,
+      "verified_by": [
+        "CODE 11:SetupFade",
+        "CODE 11:CalcFadeStep",
+        "CODE 11:FadeOut",
+        "CODE 11:FadeIn",
+        "CODE 11:FadeBlack",
+        "CODE 11:CleanupFade"
+      ]
+    },
+    {
+      "address": "0x7FFEE920",
+      "a5_offset": "-0x116E0",
+      "name": "gOrigClut",
+      "c_type": "CTabHandle",
+      "size": 4,
+      "verified_by": [
+        "CODE 11:SetupFade",
+        "CODE 11:FadeIn",
+        "CODE 11:CleanupFade",
+        "CODE 11:FadeScreen"
+      ]
+    },
+    {
+      "address": "0x7FFEE924",
+      "a5_offset": "-0x116DC",
+      "name": "gTempHandle",
+      "c_type": "Handle",
+      "size": 4,
+      "verified_by": [
+        "CODE 11:SetupFade"
+      ]
+    },
+    {
+      "address": "0x7FFEE930",
+      "a5_offset": "-0x116D0",
+      "name": "demodata",
+      "c_type": "char[40]",
+      "size": 40,
+      "verified_by": [
+        "CODE 11:checkdemo"
+      ]
+    },
+    {
+      "address": "0x7FFEEB28",
+      "a5_offset": "-0x114D8",
+      "name": "themap",
+      "c_type": "MapRecord",
+      "size": 340,
+      "verified_by": [
+        "CODE 06:showmap"
+      ]
+    },
+    {
+      "address": "0x7ffeec92",
+      "a5_offset": "-0x1136e",
+      "name": "scroll",
+      "c_type": "DialogPtr",
+      "size": 4,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7ffeec96",
+      "a5_offset": "-0x1136a",
+      "name": "spellwindow",
+      "c_type": "DialogPtr",
+      "size": 4,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7ffeeca2",
+      "a5_offset": "-0x1135e",
+      "name": "templewindow",
+      "c_type": "DialogPtr",
+      "size": 4,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7ffeed2a",
+      "a5_offset": "-0x112d6",
+      "name": "buttonrect",
+      "c_type": "Rect",
+      "size": 8,
+      "verified_in": "CODE 11 (updatefat, viewcharacter)"
+    },
+    {
+      "address": "0x7ffef6f2",
+      "a5_offset": "-0x1090e",
+      "name": "itemswindow",
+      "c_type": "WindowPtr",
+      "size": 4,
+      "verified_in": "CODE 11 (updateitems, warn)"
+    },
+    {
+      "address": "0x7FFEF6F6",
+      "a5_offset": "-0x1090A",
+      "name": "mapstats",
+      "c_type": "char[44]",
+      "size": 44,
+      "verified_by": [
+        "CODE 06:loadpixmap"
+      ]
+    },
+    {
+      "address": "0x7FFEF88A",
+      "a5_offset": "-0x10776",
+      "name": "randlevel",
+      "c_type": "RandLevelRecord",
+      "size": 644,
+      "verified_by": [
+        "CODE 06:loadland"
+      ]
+    },
+    {
+      "address": "0x7FFEFB50",
+      "a5_offset": "-0x104B0",
+      "name": "gthePixels",
+      "c_type": "PixMapHandle",
+      "size": 4,
+      "verified_by": [
+        "CODE 06:loadpixmap",
+        "CODE 06:fastplotmap"
+      ]
+    },
+    {
+      "address": "0x7ffefb54",
+      "a5_offset": "-0x104ac",
+      "name": "gbuff1",
+      "c_type": "BitMap**",
+      "size": 4,
+      "verified_in": "CODE 15 (saveback, restoreback)"
+    },
+    {
+      "address": "0x7ffefb58",
+      "a5_offset": "-0x104a8",
+      "name": "gbuff2",
+      "c_type": "BitMap**",
+      "size": 4,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7ffefb64",
+      "a5_offset": "-0x1049c",
+      "name": "greycolor",
+      "c_type": "RGBColor",
+      "size": 6,
+      "verified_in": "CODE 11 (updatefat, updatecharshort)"
+    },
+    {
+      "address": "0x7ffefb6a",
+      "a5_offset": "-0x10496",
+      "name": "cyancolor",
+      "c_type": "RGBColor",
+      "size": 6,
+      "verified_in": "CODE 11 (updatebooty, updatechar, updatecharinfo, updatecharshort)"
+    },
+    {
+      "address": "0x7ffefb70",
+      "a5_offset": "-0x10490",
+      "name": "shopcolor",
+      "c_type": "RGBColor",
+      "size": 6,
+      "verified_in": "CODE 15 (showgold)"
+    },
+    {
+      "address": "0x7ffefb96",
+      "a5_offset": "-0x1046a",
+      "name": "grey",
+      "c_type": "PicHandle",
+      "size": 4,
+      "verified_in": "CODE 11 (updatecontrols)"
+    },
+    {
+      "address": "0x7ffefba8",
+      "a5_offset": "-0x10458",
+      "name": "sword",
+      "c_type": "CCrsrHandle",
+      "size": 4,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7ffefbb4",
+      "a5_offset": "-0x1044c",
+      "name": "mouse",
+      "c_type": "CCrsrHandle",
+      "size": 4,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7ffefcc4",
+      "a5_offset": "-0x1033c",
+      "name": "currange",
+      "c_type": "double",
+      "size": 10,
+      "verified_in": "CODE 11 (updatespell)"
+    },
+    {
+      "address": "0x7ffefcd6",
+      "a5_offset": "-0x1032a",
+      "name": "t",
+      "c_type": "short",
+      "size": 2,
+      "verified_in": "CODE 11 (updatemoney, updatecharinfo, updatespec)"
+    },
+    {
+      "address": "0x7ffefcd8",
+      "a5_offset": "-0x10328",
+      "name": "tt",
+      "c_type": "short",
+      "size": 2,
+      "verified_in": "CODE 11 (updatespec)"
+    },
+    {
+      "address": "0x7ffefcdc",
+      "a5_offset": "-0x10324",
+      "name": "itemType",
+      "c_type": "short",
+      "size": 2,
+      "verified_in": "CODE 11 (viewcharacter)"
+    },
+    {
+      "address": "0x7ffefcde",
+      "a5_offset": "-0x10322",
+      "name": "itemHit",
+      "c_type": "short",
+      "size": 2,
+      "verified_in": "CODE 11 (viewcharacter, warn)"
+    },
+    {
+      "address": "0x7FFEFCE0",
+      "a5_offset": "-0x10320",
+      "name": "tempid",
+      "c_type": "short",
+      "size": 2,
+      "verified_by": [
+        "CODE 06:fastplotmap"
+      ]
+    },
+    {
+      "address": "0x7FFEFCE2",
+      "a5_offset": "-0x1031E",
+      "name": "temp",
+      "c_type": "short",
+      "size": 2,
+      "verified_by": [
+        "CODE 06:fastplotmap",
+        "CODE 06:killbody"
+      ]
+    },
+    {
+      "address": "0x7FFEFCE6",
+      "a5_offset": "-0x1031A",
+      "name": "itemRect",
+      "c_type": "Rect",
+      "size": 8,
+      "verified_by": [
+        "CODE 06:fastplotmap",
+        "CODE 06:showmap"
+      ]
+    },
+    {
+      "address": "0x7ffefcfc",
+      "a5_offset": "-0x10304",
+      "name": "itemHandle",
+      "c_type": "Handle",
+      "size": 4,
+      "verified_in": "CODE 11 (viewcharacter)"
+    },
+    {
+      "address": "0x7ffefd00",
+      "a5_offset": "-0x10300",
+      "name": "picLightGreen",
+      "c_type": "PicHandle",
+      "size": 4,
+      "verified_in": "CODE 11 (updatelight)"
+    },
+    {
+      "address": "0x7ffefd04",
+      "a5_offset": "-0x102fc",
+      "name": "picLightYellow",
+      "c_type": "PicHandle",
+      "size": 4,
+      "verified_in": "CODE 11 (updatelight)"
+    },
+    {
+      "address": "0x7ffefd08",
+      "a5_offset": "-0x102f8",
+      "name": "picLightRed",
+      "c_type": "PicHandle",
+      "size": 4,
+      "verified_in": "CODE 11 (updatelight)"
+    },
+    {
+      "address": "0x7ffefd0c",
+      "a5_offset": "-0x102f4",
+      "name": "marker",
+      "c_type": "PicHandle",
+      "size": 4,
+      "verified_in": "CODE 11 (updatecontrols, updateitems)"
+    },
+    {
+      "address": "0x7ffefd50",
+      "a5_offset": "-0x102b0",
+      "name": "spellrange",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updatespell)"
+    },
+    {
+      "address": "0x7ffefd51",
+      "a5_offset": "-0x102af",
+      "name": "numoftar",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updatespell)"
+    },
+    {
+      "address": "0x7ffefd52",
+      "a5_offset": "-0x102ae",
+      "name": "targetnum",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updatespell)"
+    },
+    {
+      "address": "0x7FFEFD55",
+      "a5_offset": "-0x102AB",
+      "name": "castcaste",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 06:loadspell2"
+      ]
+    },
+    {
+      "address": "0x7FFEFD56",
+      "a5_offset": "-0x102AA",
+      "name": "castlevel",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 06:loadspell2"
+      ]
+    },
+    {
+      "address": "0x7FFEFD57",
+      "a5_offset": "-0x102A9",
+      "name": "castnum",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 06:loadspell2"
+      ]
+    },
+    {
+      "address": "0x7FFEFD59",
+      "a5_offset": "-0x102A7",
+      "name": "size",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 06:killbody"
+      ]
+    },
+    {
+      "address": "0x7ffefd5a",
+      "a5_offset": "-0x102a6",
+      "name": "charselectold",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updatecontrols)"
+    },
+    {
+      "address": "0x7ffefd5b",
+      "a5_offset": "-0x102a5",
+      "name": "charup",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updatearrow, updatecontrols, updatespell)"
+    },
+    {
+      "address": "0x7ffefd9c",
+      "a5_offset": "-0x10264",
+      "name": "sndchan",
+      "c_type": "SndChannelPtr[8]",
+      "size": 32,
+      "verified_in": "CODE 15 (sound)"
+    },
+    {
+      "address": "0x7FFEFDB4",
+      "a5_offset": "-0x1024C",
+      "name": "spellrect",
+      "c_type": "Rect",
+      "size": 8,
+      "verified_by": [
+        "CODE 06:killbody"
+      ]
+    },
+    {
+      "address": "0x7FFEFDEA",
+      "a5_offset": "-0x10216",
+      "name": "killmon",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 06:killbody"
+      ]
+    },
+    {
+      "address": "0x7FFEFE14",
+      "a5_offset": "-0x101EC",
+      "name": "spellinfo",
+      "c_type": "char[30]",
+      "size": 30,
+      "verified_by": [
+        "CODE 06:loadspell2",
+        "CODE 06:loadspell"
+      ]
+    },
+    {
+      "address": "0x7FFEFE3E",
+      "a5_offset": "-0x101C2",
+      "name": "monpos",
+      "c_type": "char[40][2]",
+      "size": 80,
+      "verified_by": [
+        "CODE 06:killbody"
+      ]
+    },
+    {
+      "address": "0x7FFEFEA2",
+      "a5_offset": "-0x1015E",
+      "name": "pos",
+      "c_type": "char[10][2]",
+      "size": 20,
+      "verified_by": [
+        "CODE 06:killbody",
+        "CODE 11:0x0af6"
+      ]
+    },
+    {
+      "address": "0x7FFEFEB4",
+      "a5_offset": "-0x1014C",
+      "name": "monster",
+      "c_type": "MonsterRecord[40]",
+      "size": 6800,
+      "verified_by": [
+        "CODE 06:killbody"
+      ]
+    },
+    {
+      "address": "0x7FFF2092",
+      "a5_offset": "-0xDF6E",
+      "name": "delayspeed",
+      "c_type": "short",
+      "size": 2,
+      "verified_by": [
+        "CODE 04:delay"
+      ]
+    },
+    {
+      "address": "0x7fff2098",
+      "a5_offset": "-0xdf68",
+      "name": "soundvol",
+      "c_type": "short",
+      "size": 2,
+      "verified_in": "CODE 15 (sound)"
+    },
+    {
+      "address": "0x7fff209d",
+      "a5_offset": "-0xdf63",
+      "name": "maxchan",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 15 (sound)"
+    },
+    {
+      "address": "0x7FFF20A6",
+      "a5_offset": "-0xDF5A",
+      "name": "q",
+      "c_type": "char[57]",
+      "size": 57,
+      "verified_by": [
+        "CODE 06:killbody"
+      ]
+    },
+    {
+      "address": "0x7fff20df",
+      "a5_offset": "-0xdf21",
+      "name": "lightthresh",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updatelight, wear [up])"
+    },
+    {
+      "address": "0x7fff20e4",
+      "a5_offset": "-0xdf1c",
+      "name": "incr",
+      "c_type": "unsigned char",
+      "size": 1,
+      "verified_in": "CODE 11 (updateitems)"
+    },
+    {
+      "address": "0x7fff20e5",
+      "a5_offset": "-0xdf1b",
+      "name": "spellx",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updatespell)"
+    },
+    {
+      "address": "0x7fff20e6",
+      "a5_offset": "-0xdf1a",
+      "name": "spelly",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updatespell)"
+    },
+    {
+      "address": "0x7FFF20E7",
+      "a5_offset": "-0xDF19",
+      "name": "curdir",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 11:0x0af6"
+      ]
+    },
+    {
+      "address": "0x7FFF20E8",
+      "a5_offset": "-0xDF18",
+      "name": "lastdir",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 11:0x0af6"
+      ]
+    },
+    {
+      "address": "0x7fff20f0",
+      "a5_offset": "-0xdf10",
+      "name": "itemselectnew",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updateitems)"
+    },
+    {
+      "address": "0x7fff20fa",
+      "a5_offset": "-0xdf06",
+      "name": "box3",
+      "c_type": "Rect",
+      "size": 8,
+      "verified_in": "CODE 11 (updateitems)"
+    },
+    {
+      "address": "0x7fff2102",
+      "a5_offset": "-0xdefe",
+      "name": "backrect",
+      "c_type": "Rect",
+      "size": 8,
+      "verified_in": "CODE 15 (saveback, restoreback)"
+    },
+    {
+      "address": "0x7fff210a",
+      "a5_offset": "-0xdef6",
+      "name": "box",
+      "c_type": "Rect",
+      "size": 8,
+      "verified_in": "CODE 11 (updatecharshort)"
+    },
+    {
+      "address": "0x7FFF211A",
+      "a5_offset": "-0xDEE6",
+      "name": "textrect",
+      "c_type": "Rect",
+      "size": 8,
+      "verified_by": [
+        "CODE 06:killbody"
+      ]
+    },
+    {
+      "address": "0x7FFF212E",
+      "a5_offset": "-0xDED2",
+      "name": "iconhand",
+      "c_type": "CIconHandle",
+      "size": 4,
+      "verified_by": [
+        "CODE 06:killbody",
+        "CODE 06:showmap"
+      ]
+    },
+    {
+      "address": "0x7FFF2162",
+      "a5_offset": "-0xDE9E",
+      "name": "gCurrent",
+      "c_type": "DialogPtr",
+      "size": 4,
+      "verified_by": [
+        "CODE 06:showmap",
+        "CODE 11:0x0a08"
+      ]
+    },
+    {
+      "address": "0x7fff2166",
+      "a5_offset": "-0xde9a",
+      "name": "gGeneration",
+      "c_type": "DialogPtr",
+      "size": 4,
+      "verified_in": "CODE 11 (viewcharacter)"
+    },
+    {
+      "address": "0x7fff216a",
+      "a5_offset": "-0xde96",
+      "name": "background",
+      "c_type": "DialogPtr",
+      "size": 4,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7fff216e",
+      "a5_offset": "-0xde92",
+      "name": "charstat",
+      "c_type": "DialogPtr",
+      "size": 4,
+      "verified_in": "CODE 11 (updatecharinfo)"
+    },
+    {
+      "address": "0x7fff2172",
+      "a5_offset": "-0xde8e",
+      "name": "gswap",
+      "c_type": "DialogPtr",
+      "size": 4,
+      "verified_in": "CODE 11 (updatemoney, warn)"
+    },
+    {
+      "address": "0x7fff218e",
+      "a5_offset": "-0xde72",
+      "name": "shopbut",
+      "c_type": "ControlHandle",
+      "size": 4,
+      "verified_in": "CODE 11 (updatecontrols)"
+    },
+    {
+      "address": "0x7fff21a2",
+      "a5_offset": "-0xde5e",
+      "name": "overviewbut",
+      "c_type": "ControlHandle",
+      "size": 4,
+      "verified_in": "CODE 11 (updatecontrols)"
+    },
+    {
+      "address": "0x7fff21ca",
+      "a5_offset": "-0xde36",
+      "name": "viewspellsbut",
+      "c_type": "ControlHandle",
+      "size": 4,
+      "verified_in": "CODE 11 (updatecontrols)"
+    },
+    {
+      "address": "0x7fff21ce",
+      "a5_offset": "-0xde32",
+      "name": "rest",
+      "c_type": "ControlHandle",
+      "size": 4,
+      "verified_in": "CODE 11 (updatecontrols)"
+    },
+    {
+      "address": "0x7FFF2222",
+      "a5_offset": "-0xDDDE",
+      "name": "gSpellMenu",
+      "c_type": "MenuHandle",
+      "size": 4,
+      "verified_by": [
+        "CODE 06:setspellsmenu"
+      ]
+    },
+    {
+      "address": "0x7FFF2234",
+      "a5_offset": "-0xDDCC",
+      "name": "tempselection",
+      "c_type": "short",
+      "size": 2,
+      "verified_by": [
+        "CODE 05:getselection"
+      ]
+    },
+    {
+      "address": "0x7fff2236",
+      "a5_offset": "-0xddca",
+      "name": "reply",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (wear)"
+    },
+    {
+      "address": "0x7fff223f",
+      "a5_offset": "-0xddc1",
+      "name": "inspell",
+      "c_type": "Boolean",
+      "size": 1,
+      "verified_in": "CODE 11 (updatecontrols, warn)"
+    },
+    {
+      "address": "0x7fff2241",
+      "a5_offset": "-0xddbf",
+      "name": "lg",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updateitems)"
+    },
+    {
+      "address": "0x7FFF224B",
+      "a5_offset": "-0xDDB5",
+      "name": "incombat",
+      "c_type": "char",
+      "size": 1,
+      "verified_by": [
+        "CODE 06:killbody",
+        "CODE 11:0x1df0"
+      ]
+    },
+    {
+      "address": "0x7fff224e",
+      "a5_offset": "-0xddb2",
+      "name": "undead",
+      "c_type": "char",
+      "size": 1,
+      "verified_in": "CODE 11 (updatecontrols)"
+    },
+    {
+      "address": "0x7FFF2254",
+      "a5_offset": "-0xDDAC",
+      "name": "point",
+      "c_type": "Point",
+      "size": 4,
+      "verified_by": [
+        "CODE 06:showmap",
+        "CODE 11:0x0af6"
+      ]
+    },
+    {
+      "address": "0x7FFF2258",
+      "a5_offset": "-0xDDA8",
+      "name": "icon",
+      "c_type": "Rect",
+      "size": 8,
+      "verified_by": [
+        "CODE 06:showmap",
+        "CODE 11:0x1df0"
+      ]
+    },
+    {
+      "address": "0x7fff2268",
+      "a5_offset": "-0xdd98",
+      "name": "selectrect",
+      "c_type": "Rect",
+      "size": 8,
+      "verified_in": "CODE 11 (updatecontrols)"
+    },
+    {
+      "address": "0x7fff2278",
+      "a5_offset": "-0xdd88",
+      "name": "gshop",
+      "c_type": "WindowPtr",
+      "size": 4,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7fff227c",
+      "a5_offset": "-0xdd84",
+      "name": "mainwin",
+      "c_type": "WindowPtr",
+      "size": 4,
+      "verified_in": "CODE 11 (updatelight, updatechar, updatecontrols, updatefat, warn)"
+    },
+    {
+      "address": "0x7FFF2280",
+      "a5_offset": "-0xDD80",
+      "name": "look",
+      "c_type": "WindowPtr",
+      "size": 4,
+      "verified_by": [
+        "CODE 06:loadlog",
+        "CODE 06:fastplotmap",
+        "CODE 06:showmap",
+        "CODE 06:killbody"
+      ]
+    },
+    {
+      "address": "0x7fff2284",
+      "a5_offset": "-0xdd7c",
+      "name": "bootywindow",
+      "c_type": "WindowPtr",
+      "size": 4,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7fff228c",
+      "a5_offset": "-0xdd74",
+      "name": "gTheEvent",
+      "c_type": "EventRecord",
+      "size": 16,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7fff229e",
+      "a5_offset": "-0xdd62",
+      "name": "characterl",
+      "c_type": "CharRecord",
+      "size": 520,
+      "verified_in": "CODE 11 (updateitems, updatespec, viewcharacter)"
+    },
+    {
+      "address": "0x7fff24a6",
+      "a5_offset": "-0xdb5a",
+      "name": "characterr",
+      "c_type": "CharRecord",
+      "size": 520,
+      "verified_in": "CODE 11 (wear)"
+    },
+    {
+      "address": "0x7FFF26AE",
+      "a5_offset": "-0xD952",
+      "name": "c",
+      "c_type": "CharRecord[6]",
+      "size": 3120,
+      "verified_by": [
+        "CODE 06:killbody",
+        "CODE 11:0x1df0"
+      ]
+    },
+    {
+      "address": "0x7FFF32DE",
+      "a5_offset": "-0xCD22",
+      "name": "item",
+      "c_type": "char[100]",
+      "size": 100,
+      "verified_by": [
+        "CODE 06:loaditem"
+      ]
+    },
+    {
+      "address": "0x7FFF3342",
+      "a5_offset": "-0xCCBE",
+      "name": "nummon",
+      "c_type": "unsigned char",
+      "size": 1,
+      "verified_by": [
+        "CODE 06:killbody"
+      ]
+    },
+    {
+      "address": "0x7FFF334C",
+      "a5_offset": "-0xCCB4",
+      "name": "tempstr",
+      "c_type": "Str255",
+      "size": 256,
+      "verified_by": [
+        "CODE 06:setspellsmenu",
+        "CODE 11:0x0c08"
+      ]
+    },
+    {
+      "address": "0x7FFF3816",
+      "a5_offset": "-0xC7EA",
+      "name": "field",
+      "c_type": "short[90][90]",
+      "size": 16200,
+      "verified_by": [
+        "CODE 06:loadland",
+        "CODE 06:showmap"
+      ]
+    },
+    {
+      "address": "0x7FFF775E",
+      "a5_offset": "-0x88A2",
+      "name": "door",
+      "c_type": "char[4000]",
+      "size": 4000,
+      "verified_by": [
+        "CODE 06:loadland"
+      ]
+    },
+    {
+      "address": "0x7FFFD584",
+      "a5_offset": "-0x2A7C",
+      "name": "logdata",
+      "c_type": "char[3002]",
+      "size": 3002,
+      "verified_by": [
+        "CODE 06:savelog",
+        "CODE 06:loadlog"
+      ]
+    },
+    {
+      "address": "0x7ffff5f2",
+      "a5_offset": "-0xa0e",
+      "name": "oldrange",
+      "c_type": "short",
+      "size": 2,
+      "verified_in": "CODE 11 (updatespell static)"
+    },
+    {
+      "address": "0x7ffff666",
+      "a5_offset": "-0x99a",
+      "name": "screenBits",
+      "c_type": "BitMap",
+      "size": 14,
+      "verified_in": "CODE 11 (warn)"
+    },
+    {
+      "address": "0x7FFEE918",
+      "a5_offset": "-0x116e8",
+      "name": "needupdate",
+      "c_type": "char",
+      "size": 1,
+      "notes": "Flag requesting main UI redraw (levelup, makescroll)"
+    },
+    {
+      "address": "0x7FFF224D",
+      "a5_offset": "-0xddb3",
+      "name": "scribing",
+      "c_type": "char",
+      "size": 1,
+      "notes": "Scroll scribing mode flag (makescroll)"
+    },
+    {
+      "address": "0x7FFF2238",
+      "a5_offset": "-0xddc8",
+      "name": "gStop",
+      "c_type": "char",
+      "size": 1,
+      "notes": "Stop/cancel flag (makescroll)"
+    },
+    {
+      "address": "0x7FFF2237",
+      "a5_offset": "-0xddc9",
+      "name": "gQuit",
+      "c_type": "char",
+      "size": 1,
+      "notes": "Quit game flag (makescroll)"
+    },
+    {
+      "address": "0x7FFEFD58",
+      "a5_offset": "-0x102a8",
+      "name": "powerlevel",
+      "c_type": "char",
+      "size": 1,
+      "notes": "Current cast spell power level (makescroll)"
+    },
+    {
+      "address": "0x7FFEE83C",
+      "a5_offset": "-0x117c4",
+      "name": "currentscenario",
+      "c_type": "short",
+      "size": 2,
+      "notes": "Current scenario menu index (loadsavedgame)"
+    },
+    {
+      "address": "0x7FFEE744",
+      "a5_offset": "-0x118bc",
+      "name": "percent",
+      "c_type": "float",
+      "size": 4,
+      "notes": "Difficulty/damage percentage (loadsavedgame)"
+    },
+    {
+      "address": "0x7FFEE74C",
+      "a5_offset": "-0x118b4",
+      "name": "deltax",
+      "c_type": "char",
+      "size": 1,
+      "notes": "Start of 240-byte saved state block (loadsavedgame)"
+    },
+    {
+      "address": "0x7FFEE856",
+      "a5_offset": "-0x117aa",
+      "name": "x",
+      "c_type": "long",
+      "size": 4,
+      "notes": "Start of 19-long saved coordinate block (loadsavedgame)"
+    },
+    {
+      "address": "0x7FFEE8A2",
+      "a5_offset": "-0x1175e",
+      "name": "tyme",
+      "c_type": "struct tm",
+      "size": 18,
+      "notes": "In-game calendar/clock struct (loadsavedgame)"
+    },
+    {
+      "address": "0x7FFF2202",
+      "a5_offset": "-0xddfe",
+      "name": "gGame",
+      "c_type": "MenuHandle",
+      "size": 4,
+      "notes": "Scenario/Game menu handle (loadsavedgame)"
+    },
+    {
+      "address": "0x7FFEECA6",
+      "a5_offset": "-0x1135a",
+      "name": "treasure_buf",
+      "c_type": "char[118]",
+      "size": 118,
+      "notes": "Treasure record buffer Data H1 / :Current:CT (loadsavedgame)"
+    },
+    {
+      "address": "0x7FFEFBB8",
+      "a5_offset": "-0x10448",
+      "name": "enc_buf",
+      "c_type": "char[106]",
+      "size": 106,
+      "notes": "Simple encounter record buffer Data F1 / :Current:CE (loadsavedgame)"
+    },
+    {
+      "address": "0x7FFEEDE6",
+      "a5_offset": "-0x1121a",
+      "name": "str_buf",
+      "c_type": "char[9][256]",
+      "size": 2304,
+      "notes": "Encounter string buffer Data F1/G1 (loadsavedgame)"
+    },
+    {
+      "address": "0x7FFEFC22",
+      "a5_offset": "-0x103de",
+      "name": "enc2_buf",
+      "c_type": "char[160]",
+      "size": 160,
+      "notes": "Complex encounter record buffer Data G1 / :Current:CE2 (loadsavedgame)"
+    },
+    {
+      "address": "0x7FFEE960",
+      "a5_offset": "-0x116a0",
+      "name": "note_buf",
+      "c_type": "char[260]",
+      "size": 260,
+      "notes": "Note/description buffer Data C1/D1 (loadsavedgame)"
+    },
+    {
+      "address": "0x7FFEF722",
+      "a5_offset": "-0x108de",
+      "name": "spellfield",
+      "c_type": "SpellField[20]",
+      "size": 360,
+      "notes": "Active spell field overlays (CODE 9 drawspellfields)"
+    },
+    {
+      "address": "0x7FFFE4D4",
+      "a5_offset": "-0x1b2c",
+      "name": "gMenuBar",
+      "c_type": "Handle",
+      "size": 4,
+      "notes": "Main menu bar handle (CODE 15 MainLoop/updatemain)"
+    },
+    {
+      "address": "0x7FFF20EC",
+      "a5_offset": "-0xdf14",
+      "name": "thePart",
+      "c_type": "short",
+      "size": 2,
+      "notes": "FindWindow result part code (CODE 15 HandleEvent)"
+    },
+    {
+      "address": "0x7FFEFD10",
+      "a5_offset": "-0x102f0",
+      "name": "menuChoice",
+      "c_type": "long",
+      "size": 4,
+      "notes": "MenuSelect/MenuKey result (CODE 15 HandleEvent)"
+    },
+    {
+      "address": "0x7FFEE804",
+      "a5_offset": "-0x117fc",
+      "name": "commandkey",
+      "c_type": "char",
+      "size": 1,
+      "notes": "Last command-key character (CODE 15 HandleEvent)"
+    },
+    {
+      "address": "0x7FFEE907",
+      "a5_offset": "-0x116f9",
+      "name": "suspended",
+      "c_type": "char",
+      "size": 1,
+      "notes": "Application suspend/resume flag (CODE 15 HandleEvent)"
+    },
+    {
+      "address": "0x7FFF214A",
+      "a5_offset": "-0xdeb6",
+      "name": "gCurCtrl",
+      "c_type": "ControlHandle",
+      "size": 4,
+      "notes": "Currently active item list control (CODE 8 plotitem)"
+    },
+    {
+      "address": "0x7FFF2142",
+      "a5_offset": "-0xdebe",
+      "name": "gRightCtrl",
+      "c_type": "ControlHandle",
+      "size": 4,
+      "notes": "Right-pane item list control (CODE 8 plotitem)"
+    },
+    {
+      "address": "0x7FFEE805",
+      "a5_offset": "-0x117fb",
+      "name": "cl",
+      "c_type": "char",
+      "size": 1,
+      "notes": "Left selected character index in swap/shop (CODE 8 poolmoney)"
+    },
+    {
+      "address": "0x7FFEE806",
+      "a5_offset": "-0x117fa",
+      "name": "cr",
+      "c_type": "char",
+      "size": 1,
+      "notes": "Right selected character index in swap/shop (CODE 8 poolmoney)"
+    }
+  ]
+}

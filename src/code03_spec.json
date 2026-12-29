@@ -1,0 +1,7 @@
+[
+  {"name": "nexttarget", "orig_off": "0x0666", "orig_len": 302},
+  {"name": "checkfortype", "orig_off": "0x13fa", "orig_len": 128},
+  {"name": "checkmoney", "orig_off": "0x161c", "orig_len": 78},
+  {"name": "checkforitem", "orig_off": "0x17ce", "orig_len": 278},
+  {"name": "combaterror", "orig_off": "0x3548", "orig_len": 216}
+]
