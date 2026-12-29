@@ -108,20 +108,24 @@ Each version separates clean, community-facing **8.x-named C89 source files** (`
 versions/
   1.2.2/
     src/                      154 clean 8.x-named C89 files + realmz_globals.h (227/227 funcs)
+    resources/                Build-ready Classic Mac UI/art/audio .rsrc (1,321 resources) + manifest.json
     harness/                  THINK C 5.0.1 segment #include drivers, stubs, and specs
     docs/                     1.2.2 architecture guide, 227/227 progress ledger & global map
   2.0.4/
     src/                      165 clean 8.x-named C89 files + realmz_globals.h (241/241 funcs)
+    resources/                Build-ready Classic Mac UI/art/audio .rsrc (1,552 resources) + manifest.json
     harness/                  THINK C 5.0.1 segment #include drivers, stubs, and specs
     docs/                     2.0.4 architecture & 1.2.2->2.0.4->8.x Classic diff, 241/241 ledger
   3.3/
     src/                      303 clean 8.x-named C89 files + realmz_globals.h (377/377 funcs)
+    resources/                Build-ready Classic Mac UI/art/audio .rsrc (1,750 resources) + manifest.json
     harness/                  THINK C 5.0.1 segment #include drivers, stubs, and specs
     docs/                     3.3 architecture & 1.2.2->2.0.4->3.3->8.x diff, 377/377 ledger
 tools/
   build_thinkc5.py            Headless THINK C 5.0.1 multi-segment build driver via Systemless
   match_segment.py            Per-function non-CREL/JT byte matcher (handles switch JTs & SANE pools)
   split_to_8x_layout.py       Splits segment units into 8.x-named src/*.c + thin harness/*.c drivers
+  export_resources.py         Strips CODE/CREL/DATA/DREL to emit build-ready .rsrc + manifest.json
   diff_func_disasm.py         Normalized 68k instruction-level SequenceMatcher differ
   segment_diff.py             CREL- and JT-masked binary diffing utilities
   thinkc_unpack.py            Resource fork / CODE / DATA 0 RLE / DREL 0 / CREL unpacker
@@ -134,11 +138,17 @@ tools/
 
 ---
 
+## License
+
+This repository (including the reconstructed C89 source code and Classic Mac non-code UI/art/audio resources under `versions/*/resources/`) is distributed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License (CC BY-NC-SA 4.0)** — the same license under which Tim Phillips / Fantasoft released the Realmz source code. See [`LICENSE`](LICENSE) for the full text.
+
+> **Note:** THINK C 5.0.1 and compiled executable binaries (`Ref/`, `extracted/`, `extracted_*/`, and `build/`) are excluded via `.gitignore`.
+
+---
+
 ## Running Verification
 
-> **Note:** No copyrighted game binaries, data files, or THINK C binaries are included in this repository (`Ref/`, `extracted/`, `extracted_*/`, and `build/` are gitignored).
-
-To run the full verification pipeline locally, place the Realmz 1.2.2 / 2.0.4 / 3.3 resource forks, THINK C 5.0.1 (`Ref/THINKC/`), and the Systemless CLI oracle in their configured paths, unpack the reference segments, and run:
+To run the full verification pipeline locally, place the Realmz 1.2.2 / 2.0.4 / 3.3 reference binaries, THINK C 5.0.1 (`Ref/THINKC/`), and the Systemless CLI oracle in their configured paths, unpack the reference segments, and run:
 
 ```powershell
 python tools/thinkc_unpack.py
