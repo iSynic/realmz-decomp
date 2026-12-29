@@ -4965,9 +4965,9 @@ extern RealmzState *gS_ptr;
 #define alt_cursor_flag (gS.alt_cursor_flag)
 #define alt_md_num (gS.alt_md_num)
 #define altcursor (gS.altcursor)
-#define applResRef (gS.applResRef)
+#define applResRef Appl_Rsrc_Fork_Ref_Num
 #define appnum (gS.appnum)
-#define appnum33 (gS.appnum33)
+#define appnum33 appnum
 #define ask (gS.ask)
 #define attackloop (gS.attackloop)
 #define autocombat (gS.autocombat)
@@ -5451,7 +5451,7 @@ extern RealmzState *gS_ptr;
 #define leftarrowr (gS.leftarrowr)
 #define leftcharacter (gS.leftcharacter)
 #define leftscroll (gS.leftscroll)
-#define leftshift (gS.leftshift)
+#define leftshift GlobalLeft
 #define levitate_flag (gS.levitate_flag)
 #define levitate_redraw (gS.levitate_redraw)
 #define lg33 (gS.lg33)
@@ -5543,7 +5543,7 @@ extern RealmzState *gS_ptr;
 #define nospell204 (gS.nospell204)
 #define notecursor (gS.notecursor)
 #define nspells (gS.nspells)
-#define numchannel33 (gS.numchannel33)
+#define numchannel33 numchannel
 #define numdropped_33 (gS.numdropped_33)
 #define numenemy (gS.numenemy)
 #define numenemy_w (gS.numenemy_w)
@@ -5619,7 +5619,7 @@ extern RealmzState *gS_ptr;
 #define rec1_0b38 (gS.rec1_0b38)
 #define rec2_0b38 (gS.rec2_0b38)
 #define redpat (gS.redpat)
-#define reducesound33 (gS.reducesound33)
+#define reducesound33 reducesound
 #define reg_check_33 (gS.reg_check_33)
 #define reg_flag (gS.reg_flag)
 #define reg_flag_33 (gS.reg_flag_33)
@@ -5636,11 +5636,11 @@ extern RealmzState *gS_ptr;
 #define regenerate204 (gS.regenerate204)
 #define regflag (gS.regflag)
 #define regflags (gS.regflags)
-#define regname33 (gS.regname33)
+#define regname33 ((char *)Name_String)
 #define regname_33 (gS.regname_33)
-#define regname_buf (gS.regname_buf)
-#define regnum (gS.regnum)
-#define regserial (gS.regserial)
+#define regname_buf Name_String
+#define regnum serial
+#define regserial showserial
 #define reply204 (gS.reply204)
 #define reply33 (gS.reply33)
 #define reply_33 (gS.reply_33)
@@ -5678,7 +5678,7 @@ extern RealmzState *gS_ptr;
 #define secret_abort_98c9 (gS.secret_abort_98c9)
 #define seemless (gS.seemless)
 #define seenit (gS.seenit)
-#define serial33 (gS.serial33)
+#define serial33 serial
 #define shareshop (gS.shareshop)
 #define shop (gS.shop)
 #define shop_flag_a9f0 (gS.shop_flag_a9f0)
@@ -5709,7 +5709,7 @@ extern RealmzState *gS_ptr;
 #define soundchan (gS.soundchan)
 #define soundoff (gS.soundoff)
 #define soundon (gS.soundon)
-#define soundvol (gS.soundvol)
+#define soundvol volume
 #define specdamage (gS.specdamage)
 #define special_enc (gS.special_enc)
 #define speedmode (gS.speedmode)
@@ -5773,7 +5773,7 @@ extern RealmzState *gS_ptr;
 #define timeenc (gS.timeenc)
 #define tiny (gS.tiny)
 #define todoqueindex (gS.todoqueindex)
-#define topshift (gS.topshift)
+#define topshift GlobalTop
 #define torch (gS.torch)
 #define torchbut (gS.torchbut)
 #define totalexp (gS.totalexp)

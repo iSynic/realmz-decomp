@@ -45,7 +45,7 @@ short openpref(short mode)
 	short file_ref_num;
 	short dummyrefnum = 0;
 
-	GetIndString(pref_file_name, 129, 114);
+	GetIndString(pref_file_name, 6002, 3);
 	FindFolder(kOnSystemDisk, kPreferencesFolderType, kDontCreateFolder, &vol_ref, &dir_ID);
 
 	if (!mode) {
