@@ -114,7 +114,9 @@ char didattack;
 float diffmult;
 char displaytag;
 long door_loc;
+#ifndef REALMZ_UNIFIED_BUILD
 DoorRec doorlist[4];
+#endif
 TimeEncRecord dotime;
 char drawright_flag;
 DialogPtr dummy;
@@ -131,8 +133,10 @@ char enemy[12];
 Rect errrect;
 #endif
 unsigned char f70d_solid2;
+#ifndef REALMZ_UNIFIED_BUILD
 unsigned char f70e_a;
 unsigned char f70f_b;
+#endif
 unsigned char f70f_solid;
 unsigned char f710_base;
 unsigned char f712_a;
@@ -163,7 +167,9 @@ MenuHandle gApple;
 MenuHandle gBeast;
 CTabHandle gClut;
 CTabHandle gColorTable;
+#ifndef REALMZ_UNIFIED_BUILD
 ControlHandle gCurCtrl;
+#endif
 DialogPtr gCurrent;
 FInfo gFInfo;
 MenuHandle gFile;
@@ -253,7 +259,9 @@ char itemselectnew;
 WindowPtr itemswindow;
 short itemused;
 short key;
+#ifndef REALMZ_UNIFIED_BUILD
 short key_g;
+#endif
 char killmon;
 char killparty;
 unsigned char land_base_hi;
@@ -264,8 +272,10 @@ unsigned char land_min_wall;
 unsigned char land_pair[8][2];
 unsigned char land_rubble_hi;
 unsigned char land_rubble_lo;
+#ifndef REALMZ_UNIFIED_BUILD
 unsigned char land_solid_max;
 unsigned char land_solid_min;
+#endif
 unsigned char land_spec_hi;
 unsigned char land_spec_lo;
 char land_tree_chance;
@@ -274,7 +284,9 @@ unsigned char land_tree_hi;
 unsigned char land_tree_lo;
 char lastcaste;
 char lastdir;
+#ifndef REALMZ_UNIFIED_BUILD
 short lastkey;
+#endif
 short lastmonmenu;
 char lastpix;
 char lastshown;
@@ -306,7 +318,9 @@ Rect maprect;
 short mapshiftx;
 short mapshifty;
 char mapstats[0x2C];
+#ifndef REALMZ_UNIFIED_BUILD
 unsigned char mapstats2[22][2];
+#endif
 PicHandle marker;
 #ifndef REALMZ_UNIFIED_BUILD
 BitMap maskbits;

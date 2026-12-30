@@ -251,7 +251,11 @@ extern char didattack;
 extern float diffmult;
 extern char displaytag;
 extern long door_loc;
+#ifdef REALMZ_UNIFIED_BUILD
+#define doorlist ((DoorRec *)door)
+#else
 extern DoorRec doorlist[4];
+#endif
 extern TimeEncRecord dotime;
 extern char drawright_flag;
 extern DialogPtr dummy;
@@ -267,8 +271,13 @@ extern char enemy[12];
 #define errrect infosmall
 extern short extracode[5];
 extern unsigned char f70d_solid2;
+#ifdef REALMZ_UNIFIED_BUILD
+#define f70e_a (((unsigned char *)&mapstats)[0])
+#define f70f_b (((unsigned char *)&mapstats)[1])
+#else
 extern unsigned char f70e_a;
 extern unsigned char f70f_b;
+#endif
 extern unsigned char f70f_solid;
 extern unsigned char f710_base;
 extern unsigned char f712_a;
@@ -299,7 +308,11 @@ extern FILE *fp;
 extern MenuHandle gApple;
 extern MenuHandle gBeast;
 extern CTabHandle gColorTable;
+#ifdef REALMZ_UNIFIED_BUILD
+#define gCurCtrl theControl
+#else
 extern ControlHandle gCurCtrl;
+#endif
 extern FInfo gFInfo;
 extern MenuHandle gFile;
 extern GDHandle gMainDevice;
@@ -368,7 +381,11 @@ extern short itemidx;
 extern ControlHandle itemsbut;
 extern short itemused;
 extern short key;
+#ifdef REALMZ_UNIFIED_BUILD
+#define key_g key
+#else
 extern short key_g;
+#endif
 extern unsigned char land_base_hi;
 extern unsigned char land_base_lo;
 extern char land_chance[8];
@@ -377,8 +394,13 @@ extern unsigned char land_min_wall;
 extern unsigned char land_pair[8][2];
 extern unsigned char land_rubble_hi;
 extern unsigned char land_rubble_lo;
+#ifdef REALMZ_UNIFIED_BUILD
+#define land_solid_max (((unsigned char *)&mapstats)[1])
+#define land_solid_min (((unsigned char *)&mapstats)[0])
+#else
 extern unsigned char land_solid_max;
 extern unsigned char land_solid_min;
+#endif
 extern unsigned char land_spec_hi;
 extern unsigned char land_spec_lo;
 extern char land_tree_chance;
@@ -387,7 +409,11 @@ extern unsigned char land_tree_hi;
 extern unsigned char land_tree_lo;
 extern char lastcaste;
 extern char lastgame;
+#ifdef REALMZ_UNIFIED_BUILD
+#define lastkey key
+#else
 extern short lastkey;
+#endif
 extern short lastmonmenu;
 extern char lastshown;
 extern char lastspell[6][2];
@@ -415,7 +441,11 @@ extern char map_known[20];
 extern Rect maprect;
 extern short mapshiftx;
 extern short mapshifty;
+#ifdef REALMZ_UNIFIED_BUILD
+#define mapstats2 ((unsigned char (*)[2])&mapstats)
+#else
 extern unsigned char mapstats2[22][2];
+#endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern BitMap maskbits;
 #endif

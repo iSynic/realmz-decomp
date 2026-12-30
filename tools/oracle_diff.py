@@ -492,6 +492,15 @@ def run_version(
         fail_reasons.append(
             f"rebuilt hit {len(new_reb_errors)} error dialog(s)/halt(s) not in orig: {new_reb_errors[0]}"
         )
+    # Visual regression gate on core overland/movement checkpoints so blank canvases,
+    # broken movement, or missing tileset/APs never slip past the oracle.
+    OVERLAND_GATE_MAX_PCT = 2.0
+    for sname, sr in shot_reports.items():
+        if sname in ("05_overland", "05_bywater_overland", "06_walked", "07_bywater_after_intro"):
+            if isinstance(sr, dict) and sr.get("diff_pct", 0.0) > OVERLAND_GATE_MAX_PCT:
+                fail_reasons.append(
+                    f"visual regression on {sname}: {sr['diff_pct']:.3f}% > {OVERLAND_GATE_MAX_PCT:.1f}%"
+                )
 
     passed = len(fail_reasons) == 0
     if not passed:
