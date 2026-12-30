@@ -29,7 +29,7 @@ from PIL import Image, ImageChops
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "tools"))
-from boot_realmz import DEFAULT_ORACLE, package_realmz_zip  # noqa: E402
+from boot_realmz import DEFAULT_ORACLE, package_realmz_zip, wrap_appledouble  # noqa: E402
 
 VERSION_DEFAULTS = {
     "1.2.2": {
@@ -40,9 +40,8 @@ VERSION_DEFAULTS = {
         "scenario": Path(r"tools\oracle_scenarios\realmz_122_boot.json"),
     },
     "2.0.4": {
-        "orig_rsrc": Path(r"Ref\Realmz 2.0.4\Realmz 2.0.4.rsrc"),
+        "orig_zip": Path(r"build\_boot_test_204_orig\realmz_boot.zip"),
         "rebuilt_rsrc": Path(r"build\Realmz_2.0.4_rebuilt.rsrc"),
-        "data_dir": Path(r"Ref\Realmz 2.0.4"),
         "app_name": "Realmz 2.0.4",
         "scenario": Path(r"tools\oracle_scenarios\realmz_204_boot.json"),
     },
@@ -209,6 +208,21 @@ def diff_screenshots(orig_png: Path, reb_png: Path, diff_out: Path) -> dict:
     }
 
 
+def swap_rsrc_in_zip(base_zip: Path, rsrc_path: Path, out_zip: Path, app_name: str, force: bool) -> None:
+    if not force and out_zip.exists() and out_zip.stat().st_mtime >= rsrc_path.stat().st_mtime:
+        return
+    out_zip.parent.mkdir(parents=True, exist_ok=True)
+    app_ad = wrap_appledouble(rsrc_path.read_bytes())
+    target_entry = f"__MACOSX/Realmz/._{app_name}"
+    import zipfile
+    with zipfile.ZipFile(base_zip, "r") as zin, zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_STORED) as zout:
+        for item in zin.infolist():
+            if item.filename == target_entry:
+                zout.writestr(target_entry, app_ad)
+            else:
+                zout.writestr(item, zin.read(item.filename))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Differential Systemless oracle for Realmz")
     ap.add_argument("version", choices=sorted(VERSION_DEFAULTS.keys()), help="Realmz version")
@@ -223,29 +237,37 @@ def main() -> int:
     args = ap.parse_args()
 
     cfg = VERSION_DEFAULTS[args.version]
-    orig_rsrc = args.orig_rsrc or (REPO_ROOT / cfg["orig_rsrc"] if not cfg["orig_rsrc"].is_absolute() else cfg["orig_rsrc"])
     rebuilt_rsrc = args.rebuilt_rsrc or (REPO_ROOT / cfg["rebuilt_rsrc"])
-    data_dir = args.data_dir or (REPO_ROOT / cfg["data_dir"] if not cfg["data_dir"].is_absolute() else cfg["data_dir"])
     scenario_path = args.scenario or (REPO_ROOT / cfg["scenario"])
     work_dir = args.work_dir or (REPO_ROOT / "build" / f"_oracle_diff_{args.version}")
     app_name = cfg["app_name"]
-
-    for p, desc in [(orig_rsrc, "original .rsrc"), (rebuilt_rsrc, "rebuilt .rsrc"), (scenario_path, "scenario JSON")]:
-        if not p.exists():
-            print(f"ERROR: missing {desc}: {p}", file=sys.stderr)
-            return 2
-
-    scenario = json.loads(scenario_path.read_text(encoding="utf-8"))
-    raw_steps = scenario["steps"]
 
     orig_dir = work_dir / "orig"
     reb_dir = work_dir / "rebuilt"
     diff_dir = work_dir / "diffs"
 
-    orig_zip = work_dir / "orig.zip"
-    reb_zip = work_dir / "rebuilt.zip"
-    ensure_zip(orig_rsrc, data_dir, orig_zip, app_name, args.repackage)
-    ensure_zip(rebuilt_rsrc, data_dir, reb_zip, app_name, args.repackage)
+    if "orig_zip" in cfg and not args.orig_rsrc:
+        orig_zip = REPO_ROOT / cfg["orig_zip"]
+        for p, desc in [(orig_zip, "original .zip"), (rebuilt_rsrc, "rebuilt .rsrc"), (scenario_path, "scenario JSON")]:
+            if not p.exists():
+                print(f"ERROR: missing {desc}: {p}", file=sys.stderr)
+                return 2
+        reb_zip = work_dir / "rebuilt.zip"
+        swap_rsrc_in_zip(orig_zip, rebuilt_rsrc, reb_zip, app_name, args.repackage)
+    else:
+        orig_rsrc = args.orig_rsrc or (REPO_ROOT / cfg["orig_rsrc"] if not cfg["orig_rsrc"].is_absolute() else cfg["orig_rsrc"])
+        data_dir = args.data_dir or (REPO_ROOT / cfg["data_dir"] if not cfg["data_dir"].is_absolute() else cfg["data_dir"])
+        for p, desc in [(orig_rsrc, "original .rsrc"), (rebuilt_rsrc, "rebuilt .rsrc"), (scenario_path, "scenario JSON")]:
+            if not p.exists():
+                print(f"ERROR: missing {desc}: {p}", file=sys.stderr)
+                return 2
+        orig_zip = work_dir / "orig.zip"
+        reb_zip = work_dir / "rebuilt.zip"
+        ensure_zip(orig_rsrc, data_dir, orig_zip, app_name, args.repackage)
+        ensure_zip(rebuilt_rsrc, data_dir, reb_zip, app_name, args.repackage)
+
+    scenario = json.loads(scenario_path.read_text(encoding="utf-8"))
+    raw_steps = scenario["steps"]
 
     orig_steps, checkpoints = expand_scenario(raw_steps, orig_dir)
     reb_steps, _ = expand_scenario(raw_steps, reb_dir)

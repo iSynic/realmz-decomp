@@ -179,7 +179,7 @@ extern char attackloop;
 extern ControlHandle attacks;
 extern Rect backrect;
 extern ControlHandle barbut;
-extern char basepath[64];
+#define basepath scenarioname
 extern BattleRecord battle;
 extern short battlenum;
 extern char behind;

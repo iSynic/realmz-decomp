@@ -44,7 +44,6 @@ ControlHandle attacks;
 DialogPtr background;
 Rect backrect;
 ControlHandle barbut;
-char basepath[64];
 BattleRecord battle;
 short battlenum;
 char behind;

@@ -5350,7 +5350,7 @@ extern RealmzState *gS_ptr;
 #define gotword_33 gotword
 #define greencolor (gS.greencolor)
 #define greyPat (gS.greyPat)
-#define grey_ppat (gS.grey_ppat)
+#define grey_ppat base
 #define greybox (gS.greybox)
 #define greypat (gS.greypat)
 #define greyppat (gS.greyppat)
@@ -5767,7 +5767,7 @@ extern RealmzState *gS_ptr;
 #define templecost (gS.templecost)
 #define tempmon (gS.tempmon)
 #define tempvalue (gS.tempvalue)
-#define textfont204 (gS.textfont204)
+#define textfont204 font
 #define theControl gCurCtrl
 #define theItem (gS.theItem)
 #define theMenu (gS.theMenu)

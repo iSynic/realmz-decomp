@@ -255,7 +255,11 @@ char checkforrandom;
 	itemRect.right = 623;
 	EraseRect(&itemRect);
 	MoveTo(585, 401);
+#ifdef REALMZ_UNIFIED_BUILD
+	string(tmptr->tm_yday + 1);
+#else
 	string(tmptr->tm_yday);
+#endif
 
 	SetPort(oldport);
 	TextFont(font);

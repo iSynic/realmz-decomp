@@ -37,6 +37,8 @@
     {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
     {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
     {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
     {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 90},
     {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
     {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 180},
@@ -48,6 +50,9 @@
     {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
     {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
     {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 120},
-    {"op": "checkpoint", "name": "09_simple_encounter"}
+    {"op": "checkpoint", "name": "09_simple_encounter"},
+
+    {"op": "click", "x": 220, "y": 120, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "10_after_encounter"}
   ]
 }
