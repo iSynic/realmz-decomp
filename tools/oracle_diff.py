@@ -59,6 +59,13 @@ VERSION_DEFAULTS = {
         "app_name": "Realmz 4.1.2",
         "scenario": Path(r"tools\oracle_scenarios\realmz_412_boot.json"),
     },
+    "5.1.5": {
+        "orig_rsrc": Path(r"build\realmz_515_stage\Realmz 5.1.5ƒ\Realmz 5.1.5.rsrc"),
+        "rebuilt_rsrc": Path(r"build\Realmz_5.1.5_rebuilt.rsrc"),
+        "data_dir": Path(r"build\realmz_515_stage\Realmz 5.1.5ƒ"),
+        "app_name": "Realmz 5.1.5",
+        "scenario": Path(r"tools\oracle_scenarios\realmz_515_boot.json"),
+    },
 }
 
 TRAP_KEEP_RE = re.compile(

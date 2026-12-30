@@ -1,0 +1,2083 @@
+{
+  "a": {
+    "files": [
+      "GWorldInit.c",
+      "MADPlaySoundData.c",
+      "StartDoubleBuffer.c",
+      "class_seg08.c",
+      "code03_c_segment.c",
+      "code05_b_segment.c",
+      "code12_segment.c",
+      "encounters_seg16.c",
+      "fileprep.c",
+      "getnumspells.c",
+      "main.c",
+      "menuinit.c",
+      "movemonster.c",
+      "new_515_seg09.c",
+      "newland.c",
+      "openmain.c",
+      "preferences.c",
+      "race.c",
+      "save-direction-order.c",
+      "show_splash.c",
+      "showcharge.c",
+      "showitems-showspecial_seg12.c",
+      "updatebooty.c"
+    ],
+    "func_count": 29,
+    "modified": 23,
+    "new": 6,
+    "total_bytes": 54524,
+    "functions": [
+      {
+        "name": "drawline",
+        "vaddr": "0xA0020FE0",
+        "seg": 2,
+        "size": 154,
+        "classification": "modified",
+        "cfile": "GWorldInit.c"
+      },
+      {
+        "name": "MADReadNote",
+        "vaddr": "0xA0104838",
+        "seg": 16,
+        "size": 632,
+        "classification": "modified",
+        "cfile": "MADPlaySoundData.c"
+      },
+      {
+        "name": "StartDoubleBuffer",
+        "vaddr": "0xA01061AE",
+        "seg": 16,
+        "size": 266,
+        "classification": "modified",
+        "cfile": "StartDoubleBuffer.c"
+      },
+      {
+        "name": "pickclass",
+        "vaddr": "0xA00858A6",
+        "seg": 8,
+        "size": 504,
+        "classification": "modified",
+        "cfile": "class_seg08.c"
+      },
+      {
+        "name": "collide",
+        "vaddr": "0xA0034CCC",
+        "seg": 3,
+        "size": 548,
+        "classification": "modified",
+        "cfile": "code03_c_segment.c"
+      },
+      {
+        "name": "fastplot",
+        "vaddr": "0xA00512D6",
+        "seg": 5,
+        "size": 232,
+        "classification": "modified",
+        "cfile": "code05_b_segment.c"
+      },
+      {
+        "name": "getrange",
+        "vaddr": "0xA00527A8",
+        "seg": 5,
+        "size": 820,
+        "classification": "modified",
+        "cfile": "code05_b_segment.c"
+      },
+      {
+        "name": "updatemain",
+        "vaddr": "0xA00240EA",
+        "seg": 2,
+        "size": 210,
+        "classification": "modified",
+        "cfile": "code12_segment.c"
+      },
+      {
+        "name": "mainloop2",
+        "vaddr": "0xA00242F0",
+        "seg": 2,
+        "size": 1142,
+        "classification": "modified",
+        "cfile": "code12_segment.c"
+      },
+      {
+        "name": "thiefenc",
+        "vaddr": "0xA01009A2",
+        "seg": 16,
+        "size": 2578,
+        "classification": "modified",
+        "cfile": "encounters_seg16.c"
+      },
+      {
+        "name": "fileprep",
+        "vaddr": "0xA00513BE",
+        "seg": 5,
+        "size": 2020,
+        "classification": "modified",
+        "cfile": "fileprep.c"
+      },
+      {
+        "name": "NEW_515_seg05_2710",
+        "vaddr": "0xA0052710",
+        "seg": 5,
+        "size": 152,
+        "classification": "new",
+        "cfile": "getnumspells.c"
+      },
+      {
+        "name": "shopchoice",
+        "vaddr": "0xA00334D8",
+        "seg": 3,
+        "size": 4288,
+        "classification": "modified",
+        "cfile": "main.c"
+      },
+      {
+        "name": "MenuInit",
+        "vaddr": "0xA002004A",
+        "seg": 2,
+        "size": 2122,
+        "classification": "modified",
+        "cfile": "menuinit.c"
+      },
+      {
+        "name": "movemonster",
+        "vaddr": "0xA0080004",
+        "seg": 8,
+        "size": 1700,
+        "classification": "modified",
+        "cfile": "movemonster.c"
+      },
+      {
+        "name": "NEW_515_seg09_566C",
+        "vaddr": "0xA009566C",
+        "seg": 9,
+        "size": 80,
+        "classification": "new",
+        "cfile": "new_515_seg09.c"
+      },
+      {
+        "name": "NEW_515_seg09_5E56",
+        "vaddr": "0xA0095E56",
+        "seg": 9,
+        "size": 132,
+        "classification": "new",
+        "cfile": "new_515_seg09.c"
+      },
+      {
+        "name": "NEW_515_seg09_6950",
+        "vaddr": "0xA0096950",
+        "seg": 9,
+        "size": 454,
+        "classification": "new",
+        "cfile": "new_515_seg09.c"
+      },
+      {
+        "name": "NEW_515_seg09_6B16",
+        "vaddr": "0xA0096B16",
+        "seg": 9,
+        "size": 4128,
+        "classification": "new",
+        "cfile": "new_515_seg09.c"
+      },
+      {
+        "name": "newland",
+        "vaddr": "0xA0071ED2",
+        "seg": 7,
+        "size": 23258,
+        "classification": "modified",
+        "cfile": "newland.c"
+      },
+      {
+        "name": "openmain",
+        "vaddr": "0xA0024766",
+        "seg": 2,
+        "size": 852,
+        "classification": "modified",
+        "cfile": "openmain.c"
+      },
+      {
+        "name": "preferences",
+        "vaddr": "0xA00E3DF8",
+        "seg": 14,
+        "size": 2914,
+        "classification": "modified",
+        "cfile": "preferences.c"
+      },
+      {
+        "name": "NEW_515_seg08_3F56",
+        "vaddr": "0xA0083F56",
+        "seg": 8,
+        "size": 972,
+        "classification": "new",
+        "cfile": "race.c"
+      },
+      {
+        "name": "savegame",
+        "vaddr": "0xA00934D2",
+        "seg": 9,
+        "size": 3030,
+        "classification": "modified",
+        "cfile": "save-direction-order.c"
+      },
+      {
+        "name": "saveland",
+        "vaddr": "0xA00940A8",
+        "seg": 9,
+        "size": 278,
+        "classification": "modified",
+        "cfile": "save-direction-order.c"
+      },
+      {
+        "name": "show_splash",
+        "vaddr": "0xA010739E",
+        "seg": 16,
+        "size": 278,
+        "classification": "modified",
+        "cfile": "show_splash.c"
+      },
+      {
+        "name": "showcharge2",
+        "vaddr": "0xA0095856",
+        "seg": 9,
+        "size": 58,
+        "classification": "modified",
+        "cfile": "showcharge.c"
+      },
+      {
+        "name": "showitemstats",
+        "vaddr": "0xA00962F2",
+        "seg": 9,
+        "size": 400,
+        "classification": "modified",
+        "cfile": "showitems-showspecial_seg12.c"
+      },
+      {
+        "name": "updatebooty",
+        "vaddr": "0xA00B1C92",
+        "seg": 11,
+        "size": 322,
+        "classification": "modified",
+        "cfile": "updatebooty.c"
+      }
+    ]
+  },
+  "b": {
+    "files": [
+      "GWorldInit_seg12.c",
+      "SetSoundVol_glue.c",
+      "addcharlist.c",
+      "calcw.c",
+      "centercursor.c",
+      "checkrange-checkforitem.c",
+      "checkstat.c",
+      "code03_a2_segment.c",
+      "code05_d_segment.c",
+      "code06_b_segment.c",
+      "code11_a_segment.c",
+      "code16_a_segment.c",
+      "combatinfo-combatchoice.c",
+      "combatmap.c",
+      "moveicon.c",
+      "music.c",
+      "name.c",
+      "new_515_seg08.c",
+      "new_515_seg13.c",
+      "question.c",
+      "showresults_seg09.c",
+      "spelltargets.c",
+      "temple.c",
+      "updatespec.c"
+    ],
+    "func_count": 40,
+    "modified": 29,
+    "new": 11,
+    "total_bytes": 54512,
+    "functions": [
+      {
+        "name": "allocbuffers",
+        "vaddr": "0xA00241BC",
+        "seg": 2,
+        "size": 308,
+        "classification": "modified",
+        "cfile": "GWorldInit_seg12.c"
+      },
+      {
+        "name": "SetSoundVol_glue",
+        "vaddr": "0xA00F42D2",
+        "seg": 15,
+        "size": 36,
+        "classification": "modified",
+        "cfile": "SetSoundVol_glue.c"
+      },
+      {
+        "name": "addcharlist",
+        "vaddr": "0xA0084322",
+        "seg": 8,
+        "size": 230,
+        "classification": "modified",
+        "cfile": "addcharlist.c"
+      },
+      {
+        "name": "calcw",
+        "vaddr": "0xA00221E2",
+        "seg": 2,
+        "size": 142,
+        "classification": "modified",
+        "cfile": "calcw.c"
+      },
+      {
+        "name": "ToolBoxInit",
+        "vaddr": "0xA0110034",
+        "seg": 17,
+        "size": 4044,
+        "classification": "modified",
+        "cfile": "centercursor.c"
+      },
+      {
+        "name": "MainLoop",
+        "vaddr": "0xA01110CE",
+        "seg": 17,
+        "size": 284,
+        "classification": "modified",
+        "cfile": "centercursor.c"
+      },
+      {
+        "name": "checkforitem",
+        "vaddr": "0xA0033352",
+        "seg": 3,
+        "size": 288,
+        "classification": "modified",
+        "cfile": "checkrange-checkforitem.c"
+      },
+      {
+        "name": "checkstat",
+        "vaddr": "0xA0022DB4",
+        "seg": 2,
+        "size": 208,
+        "classification": "modified",
+        "cfile": "checkstat.c"
+      },
+      {
+        "name": "spellanim",
+        "vaddr": "0xA00303B0",
+        "seg": 3,
+        "size": 2488,
+        "classification": "modified",
+        "cfile": "code03_a2_segment.c"
+      },
+      {
+        "name": "centerfield",
+        "vaddr": "0xA0030D68",
+        "seg": 3,
+        "size": 666,
+        "classification": "modified",
+        "cfile": "code03_a2_segment.c"
+      },
+      {
+        "name": "heal",
+        "vaddr": "0xA00563AE",
+        "seg": 5,
+        "size": 410,
+        "classification": "modified",
+        "cfile": "code05_d_segment.c"
+      },
+      {
+        "name": "levelup",
+        "vaddr": "0xA0064C4E",
+        "seg": 6,
+        "size": 1412,
+        "classification": "modified",
+        "cfile": "code06_b_segment.c"
+      },
+      {
+        "name": "savelog",
+        "vaddr": "0xA006634C",
+        "seg": 6,
+        "size": 300,
+        "classification": "modified",
+        "cfile": "code06_b_segment.c"
+      },
+      {
+        "name": "loadland",
+        "vaddr": "0xA0066682",
+        "seg": 6,
+        "size": 278,
+        "classification": "modified",
+        "cfile": "code06_b_segment.c"
+      },
+      {
+        "name": "movecalc",
+        "vaddr": "0xA002107A",
+        "seg": 2,
+        "size": 718,
+        "classification": "modified",
+        "cfile": "code11_a_segment.c"
+      },
+      {
+        "name": "getcharrange",
+        "vaddr": "0xA0021600",
+        "seg": 2,
+        "size": 576,
+        "classification": "modified",
+        "cfile": "code11_a_segment.c"
+      },
+      {
+        "name": "savechar",
+        "vaddr": "0xA0021F4A",
+        "seg": 2,
+        "size": 396,
+        "classification": "modified",
+        "cfile": "code11_a_segment.c"
+      },
+      {
+        "name": "setfilekind",
+        "vaddr": "0xA0022132",
+        "seg": 2,
+        "size": 176,
+        "classification": "modified",
+        "cfile": "code11_a_segment.c"
+      },
+      {
+        "name": "scrollitems",
+        "vaddr": "0xA0022270",
+        "seg": 2,
+        "size": 1774,
+        "classification": "modified",
+        "cfile": "code11_a_segment.c"
+      },
+      {
+        "name": "custom_dialog_412",
+        "vaddr": "0xA010070E",
+        "seg": 16,
+        "size": 660,
+        "classification": "modified",
+        "cfile": "code16_a_segment.c"
+      },
+      {
+        "name": "combatchoice",
+        "vaddr": "0xA0042A9A",
+        "seg": 4,
+        "size": 19234,
+        "classification": "modified",
+        "cfile": "combatinfo-combatchoice.c"
+      },
+      {
+        "name": "NEW_515_seg05_0004",
+        "vaddr": "0xA0050004",
+        "seg": 5,
+        "size": 2258,
+        "classification": "new",
+        "cfile": "combatmap.c"
+      },
+      {
+        "name": "moveicon",
+        "vaddr": "0xA007036C",
+        "seg": 7,
+        "size": 5708,
+        "classification": "modified",
+        "cfile": "moveicon.c"
+      },
+      {
+        "name": "music",
+        "vaddr": "0xA01111EA",
+        "seg": 17,
+        "size": 1024,
+        "classification": "modified",
+        "cfile": "music.c"
+      },
+      {
+        "name": "Name",
+        "vaddr": "0xA00806A8",
+        "seg": 8,
+        "size": 1006,
+        "classification": "modified",
+        "cfile": "name.c"
+      },
+      {
+        "name": "NEW_515_seg08_0A96",
+        "vaddr": "0xA0080A96",
+        "seg": 8,
+        "size": 38,
+        "classification": "new",
+        "cfile": "new_515_seg08.c"
+      },
+      {
+        "name": "NEW_515_seg08_0ABC",
+        "vaddr": "0xA0080ABC",
+        "seg": 8,
+        "size": 232,
+        "classification": "new",
+        "cfile": "new_515_seg08.c"
+      },
+      {
+        "name": "NEW_515_seg08_5A9E",
+        "vaddr": "0xA0085A9E",
+        "seg": 8,
+        "size": 2008,
+        "classification": "new",
+        "cfile": "new_515_seg08.c"
+      },
+      {
+        "name": "NEW_515_seg13_0004",
+        "vaddr": "0xA00D0004",
+        "seg": 13,
+        "size": 134,
+        "classification": "new",
+        "cfile": "new_515_seg13.c"
+      },
+      {
+        "name": "NEW_515_seg13_008A",
+        "vaddr": "0xA00D008A",
+        "seg": 13,
+        "size": 108,
+        "classification": "new",
+        "cfile": "new_515_seg13.c"
+      },
+      {
+        "name": "NEW_515_seg13_00F6",
+        "vaddr": "0xA00D00F6",
+        "seg": 13,
+        "size": 630,
+        "classification": "new",
+        "cfile": "new_515_seg13.c"
+      },
+      {
+        "name": "NEW_515_seg13_036C",
+        "vaddr": "0xA00D036C",
+        "seg": 13,
+        "size": 282,
+        "classification": "new",
+        "cfile": "new_515_seg13.c"
+      },
+      {
+        "name": "NEW_515_seg13_0486",
+        "vaddr": "0xA00D0486",
+        "seg": 13,
+        "size": 110,
+        "classification": "new",
+        "cfile": "new_515_seg13.c"
+      },
+      {
+        "name": "NEW_515_seg13_04F4",
+        "vaddr": "0xA00D04F4",
+        "seg": 13,
+        "size": 138,
+        "classification": "new",
+        "cfile": "new_515_seg13.c"
+      },
+      {
+        "name": "NEW_515_seg13_057E",
+        "vaddr": "0xA00D057E",
+        "seg": 13,
+        "size": 204,
+        "classification": "new",
+        "cfile": "new_515_seg13.c"
+      },
+      {
+        "name": "choice2",
+        "vaddr": "0xA008559A",
+        "seg": 8,
+        "size": 780,
+        "classification": "modified",
+        "cfile": "question.c"
+      },
+      {
+        "name": "showresult",
+        "vaddr": "0xA00960B6",
+        "seg": 9,
+        "size": 466,
+        "classification": "modified",
+        "cfile": "showresults_seg09.c"
+      },
+      {
+        "name": "spelltargets",
+        "vaddr": "0xA00A307A",
+        "seg": 10,
+        "size": 1454,
+        "classification": "modified",
+        "cfile": "spelltargets.c"
+      },
+      {
+        "name": "temple",
+        "vaddr": "0xA00A414A",
+        "seg": 10,
+        "size": 2692,
+        "classification": "modified",
+        "cfile": "temple.c"
+      },
+      {
+        "name": "updatespec",
+        "vaddr": "0xA00B31F0",
+        "seg": 11,
+        "size": 612,
+        "classification": "modified",
+        "cfile": "updatespec.c"
+      }
+    ]
+  },
+  "c": {
+    "files": [
+      "InitVBLTask.c",
+      "MADDirectSave.c",
+      "centerpict.c",
+      "checkpiratename.c",
+      "checkscenarios.c",
+      "code02_b_segment.c",
+      "code05_a_segment.c",
+      "code08_b_segment.c",
+      "code16_c_segment.c",
+      "combatsetup.c",
+      "getscroll.c",
+      "loadland-loadpixmap.c",
+      "loadsavedgame_seg06.c",
+      "new_515_seg02.c",
+      "pool.c",
+      "quitgame.c",
+      "reduce.c",
+      "shoploop.c",
+      "showresults_seg10.c",
+      "showtargets.c",
+      "sound.c",
+      "spellselect.c",
+      "swap.c",
+      "updatecharinfo.c",
+      "updatecontrols.c"
+    ],
+    "func_count": 39,
+    "modified": 23,
+    "new": 16,
+    "total_bytes": 54524,
+    "functions": [
+      {
+        "name": "InitVBLTask",
+        "vaddr": "0xA01053A0",
+        "seg": 16,
+        "size": 52,
+        "classification": "modified",
+        "cfile": "InitVBLTask.c"
+      },
+      {
+        "name": "MADDirectSave",
+        "vaddr": "0xA0105176",
+        "seg": 16,
+        "size": 474,
+        "classification": "modified",
+        "cfile": "MADDirectSave.c"
+      },
+      {
+        "name": "centerpict",
+        "vaddr": "0xA0031002",
+        "seg": 3,
+        "size": 2102,
+        "classification": "modified",
+        "cfile": "centerpict.c"
+      },
+      {
+        "name": "checkpiratename",
+        "vaddr": "0xA00A00DE",
+        "seg": 10,
+        "size": 1470,
+        "classification": "modified",
+        "cfile": "checkpiratename.c"
+      },
+      {
+        "name": "checkscenarios",
+        "vaddr": "0xA00D064A",
+        "seg": 13,
+        "size": 138,
+        "classification": "modified",
+        "cfile": "checkscenarios.c"
+      },
+      {
+        "name": "booty",
+        "vaddr": "0xA00D0E18",
+        "seg": 13,
+        "size": 13620,
+        "classification": "modified",
+        "cfile": "code02_b_segment.c"
+      },
+      {
+        "name": "combatupdate2",
+        "vaddr": "0xA00509F4",
+        "seg": 5,
+        "size": 2274,
+        "classification": "modified",
+        "cfile": "code05_a_segment.c"
+      },
+      {
+        "name": "NEW_515_seg08_36C6",
+        "vaddr": "0xA00836C6",
+        "seg": 8,
+        "size": 366,
+        "classification": "new",
+        "cfile": "code08_b_segment.c"
+      },
+      {
+        "name": "deletechar",
+        "vaddr": "0xA0084408",
+        "seg": 8,
+        "size": 328,
+        "classification": "modified",
+        "cfile": "code08_b_segment.c"
+      },
+      {
+        "name": "MADInitLibrary_helper3",
+        "vaddr": "0xA010423E",
+        "seg": 16,
+        "size": 202,
+        "classification": "modified",
+        "cfile": "code16_c_segment.c"
+      },
+      {
+        "name": "combatsetup",
+        "vaddr": "0xA00F25F4",
+        "seg": 15,
+        "size": 5646,
+        "classification": "modified",
+        "cfile": "combatsetup.c"
+      },
+      {
+        "name": "getscroll",
+        "vaddr": "0xA0052ADC",
+        "seg": 5,
+        "size": 1980,
+        "classification": "modified",
+        "cfile": "getscroll.c"
+      },
+      {
+        "name": "NEW_515_seg06_6478",
+        "vaddr": "0xA0066478",
+        "seg": 6,
+        "size": 270,
+        "classification": "new",
+        "cfile": "loadland-loadpixmap.c"
+      },
+      {
+        "name": "loadsavedgame",
+        "vaddr": "0xA00651D2",
+        "seg": 6,
+        "size": 4318,
+        "classification": "modified",
+        "cfile": "loadsavedgame_seg06.c"
+      },
+      {
+        "name": "NEW_515_seg02_0C4E",
+        "vaddr": "0xA0020C4E",
+        "seg": 2,
+        "size": 914,
+        "classification": "new",
+        "cfile": "new_515_seg02.c"
+      },
+      {
+        "name": "NEW_515_seg02_1348",
+        "vaddr": "0xA0021348",
+        "seg": 2,
+        "size": 88,
+        "classification": "new",
+        "cfile": "new_515_seg02.c"
+      },
+      {
+        "name": "NEW_515_seg02_3256",
+        "vaddr": "0xA0023256",
+        "seg": 2,
+        "size": 70,
+        "classification": "new",
+        "cfile": "new_515_seg02.c"
+      },
+      {
+        "name": "NEW_515_seg02_329C",
+        "vaddr": "0xA002329C",
+        "seg": 2,
+        "size": 132,
+        "classification": "new",
+        "cfile": "new_515_seg02.c"
+      },
+      {
+        "name": "NEW_515_seg02_3320",
+        "vaddr": "0xA0023320",
+        "seg": 2,
+        "size": 338,
+        "classification": "new",
+        "cfile": "new_515_seg02.c"
+      },
+      {
+        "name": "NEW_515_seg02_3472",
+        "vaddr": "0xA0023472",
+        "seg": 2,
+        "size": 144,
+        "classification": "new",
+        "cfile": "new_515_seg02.c"
+      },
+      {
+        "name": "NEW_515_seg02_3502",
+        "vaddr": "0xA0023502",
+        "seg": 2,
+        "size": 90,
+        "classification": "new",
+        "cfile": "new_515_seg02.c"
+      },
+      {
+        "name": "NEW_515_seg02_355C",
+        "vaddr": "0xA002355C",
+        "seg": 2,
+        "size": 152,
+        "classification": "new",
+        "cfile": "new_515_seg02.c"
+      },
+      {
+        "name": "NEW_515_seg02_35F4",
+        "vaddr": "0xA00235F4",
+        "seg": 2,
+        "size": 326,
+        "classification": "new",
+        "cfile": "new_515_seg02.c"
+      },
+      {
+        "name": "NEW_515_seg02_373A",
+        "vaddr": "0xA002373A",
+        "seg": 2,
+        "size": 338,
+        "classification": "new",
+        "cfile": "new_515_seg02.c"
+      },
+      {
+        "name": "NEW_515_seg02_388C",
+        "vaddr": "0xA002388C",
+        "seg": 2,
+        "size": 130,
+        "classification": "new",
+        "cfile": "new_515_seg02.c"
+      },
+      {
+        "name": "NEW_515_seg02_3F00",
+        "vaddr": "0xA0023F00",
+        "seg": 2,
+        "size": 192,
+        "classification": "new",
+        "cfile": "new_515_seg02.c"
+      },
+      {
+        "name": "NEW_515_seg02_4D1A",
+        "vaddr": "0xA0024D1A",
+        "seg": 2,
+        "size": 62,
+        "classification": "new",
+        "cfile": "new_515_seg02.c"
+      },
+      {
+        "name": "NEW_515_seg02_4D58",
+        "vaddr": "0xA0024D58",
+        "seg": 2,
+        "size": 62,
+        "classification": "new",
+        "cfile": "new_515_seg02.c"
+      },
+      {
+        "name": "poolmoney",
+        "vaddr": "0xA0084550",
+        "seg": 8,
+        "size": 224,
+        "classification": "modified",
+        "cfile": "pool.c"
+      },
+      {
+        "name": "quitgame",
+        "vaddr": "0xA0022E84",
+        "seg": 2,
+        "size": 452,
+        "classification": "modified",
+        "cfile": "quitgame.c"
+      },
+      {
+        "name": "reduce",
+        "vaddr": "0xA0086276",
+        "seg": 8,
+        "size": 1018,
+        "classification": "modified",
+        "cfile": "reduce.c"
+      },
+      {
+        "name": "shoploop",
+        "vaddr": "0xA00945EC",
+        "seg": 9,
+        "size": 736,
+        "classification": "modified",
+        "cfile": "shoploop.c"
+      },
+      {
+        "name": "showresults",
+        "vaddr": "0xA00A069C",
+        "seg": 10,
+        "size": 3496,
+        "classification": "modified",
+        "cfile": "showresults_seg10.c"
+      },
+      {
+        "name": "showtargets",
+        "vaddr": "0xA00A72FA",
+        "seg": 10,
+        "size": 602,
+        "classification": "modified",
+        "cfile": "showtargets.c"
+      },
+      {
+        "name": "sound",
+        "vaddr": "0xA0023FC0",
+        "seg": 2,
+        "size": 298,
+        "classification": "modified",
+        "cfile": "sound.c"
+      },
+      {
+        "name": "Spellselect",
+        "vaddr": "0xA00B004A",
+        "seg": 11,
+        "size": 6726,
+        "classification": "modified",
+        "cfile": "spellselect.c"
+      },
+      {
+        "name": "swap",
+        "vaddr": "0xA00A3628",
+        "seg": 10,
+        "size": 2620,
+        "classification": "modified",
+        "cfile": "swap.c"
+      },
+      {
+        "name": "updatecharinfo",
+        "vaddr": "0xA00B21F0",
+        "seg": 11,
+        "size": 1184,
+        "classification": "modified",
+        "cfile": "updatecharinfo.c"
+      },
+      {
+        "name": "updatecontrols",
+        "vaddr": "0xA00B28E8",
+        "seg": 11,
+        "size": 890,
+        "classification": "modified",
+        "cfile": "updatecontrols.c"
+      }
+    ]
+  },
+  "d": {
+    "files": [
+      "castspell.c",
+      "checkserial.c",
+      "code04_c_segment.c",
+      "code07_a_segment.c",
+      "code08_c_segment.c",
+      "code09_segment.c",
+      "code11_c_segment.c",
+      "code16_d_segment.c",
+      "combat.c",
+      "combatinfo-combatchoice_seg04.c",
+      "destroymonster.c",
+      "encounters.c",
+      "files_seg11.c",
+      "flashmessage.c",
+      "initbuffers.c",
+      "modify-cancast.c",
+      "newcharacter.c",
+      "partyselect.c",
+      "partyselect_seg11.c",
+      "portrait-picklock.c",
+      "registergame.c",
+      "scrolltext.c",
+      "share-movecost-dialog.c",
+      "showstats.c",
+      "threed.c",
+      "warn_seg09.c"
+    ],
+    "func_count": 42,
+    "modified": 41,
+    "new": 1,
+    "total_bytes": 54538,
+    "functions": [
+      {
+        "name": "castspell",
+        "vaddr": "0xA0060004",
+        "seg": 6,
+        "size": 6902,
+        "classification": "modified",
+        "cfile": "castspell.c"
+      },
+      {
+        "name": "checkserial",
+        "vaddr": "0xA00E3B5C",
+        "seg": 14,
+        "size": 260,
+        "classification": "modified",
+        "cfile": "checkserial.c"
+      },
+      {
+        "name": "compactitems",
+        "vaddr": "0xA00475BC",
+        "seg": 4,
+        "size": 302,
+        "classification": "modified",
+        "cfile": "code04_c_segment.c"
+      },
+      {
+        "name": "drawbody",
+        "vaddr": "0xA004792C",
+        "seg": 4,
+        "size": 628,
+        "classification": "modified",
+        "cfile": "code04_c_segment.c"
+      },
+      {
+        "name": "dropitem",
+        "vaddr": "0xA0047BA0",
+        "seg": 4,
+        "size": 240,
+        "classification": "modified",
+        "cfile": "code04_c_segment.c"
+      },
+      {
+        "name": "modify",
+        "vaddr": "0xA0070004",
+        "seg": 7,
+        "size": 346,
+        "classification": "modified",
+        "cfile": "code07_a_segment.c"
+      },
+      {
+        "name": "moveparty",
+        "vaddr": "0xA00719B8",
+        "seg": 7,
+        "size": 620,
+        "classification": "modified",
+        "cfile": "code07_a_segment.c"
+      },
+      {
+        "name": "removeitem",
+        "vaddr": "0xA0086670",
+        "seg": 8,
+        "size": 1020,
+        "classification": "modified",
+        "cfile": "code08_c_segment.c"
+      },
+      {
+        "name": "resist",
+        "vaddr": "0xA0097B36",
+        "seg": 9,
+        "size": 1018,
+        "classification": "modified",
+        "cfile": "code08_c_segment.c"
+      },
+      {
+        "name": "order",
+        "vaddr": "0xA00943A6",
+        "seg": 9,
+        "size": 394,
+        "classification": "modified",
+        "cfile": "code09_segment.c"
+      },
+      {
+        "name": "showpartyinfo",
+        "vaddr": "0xA0095890",
+        "seg": 9,
+        "size": 1478,
+        "classification": "modified",
+        "cfile": "code09_segment.c"
+      },
+      {
+        "name": "openshop",
+        "vaddr": "0xA0096482",
+        "seg": 9,
+        "size": 932,
+        "classification": "modified",
+        "cfile": "code09_segment.c"
+      },
+      {
+        "name": "updatemoney",
+        "vaddr": "0xA00B1A90",
+        "seg": 11,
+        "size": 240,
+        "classification": "modified",
+        "cfile": "code11_c_segment.c"
+      },
+      {
+        "name": "updatechar",
+        "vaddr": "0xA00B1DD4",
+        "seg": 11,
+        "size": 1052,
+        "classification": "modified",
+        "cfile": "code11_c_segment.c"
+      },
+      {
+        "name": "updatecharshort",
+        "vaddr": "0xA00B2690",
+        "seg": 11,
+        "size": 600,
+        "classification": "modified",
+        "cfile": "code11_c_segment.c"
+      },
+      {
+        "name": "updatefat",
+        "vaddr": "0xA00B2C62",
+        "seg": 11,
+        "size": 412,
+        "classification": "modified",
+        "cfile": "code11_c_segment.c"
+      },
+      {
+        "name": "updateitems",
+        "vaddr": "0xA00B2DFE",
+        "seg": 11,
+        "size": 478,
+        "classification": "modified",
+        "cfile": "code11_c_segment.c"
+      },
+      {
+        "name": "updatelight",
+        "vaddr": "0xA00B2FDC",
+        "seg": 11,
+        "size": 146,
+        "classification": "modified",
+        "cfile": "code11_c_segment.c"
+      },
+      {
+        "name": "updatepictbox",
+        "vaddr": "0xA00B306E",
+        "seg": 11,
+        "size": 386,
+        "classification": "modified",
+        "cfile": "code11_c_segment.c"
+      },
+      {
+        "name": "updatespell",
+        "vaddr": "0xA00B3454",
+        "seg": 11,
+        "size": 304,
+        "classification": "modified",
+        "cfile": "code11_c_segment.c"
+      },
+      {
+        "name": "wear",
+        "vaddr": "0xA00B3584",
+        "seg": 11,
+        "size": 2224,
+        "classification": "modified",
+        "cfile": "code11_c_segment.c"
+      },
+      {
+        "name": "InitVBLTask0",
+        "vaddr": "0xA010537C",
+        "seg": 16,
+        "size": 34,
+        "classification": "modified",
+        "cfile": "code16_d_segment.c"
+      },
+      {
+        "name": "combat",
+        "vaddr": "0xA0040004",
+        "seg": 4,
+        "size": 10512,
+        "classification": "modified",
+        "cfile": "combat.c"
+      },
+      {
+        "name": "combatinfo",
+        "vaddr": "0xA0042914",
+        "seg": 4,
+        "size": 334,
+        "classification": "modified",
+        "cfile": "combatinfo-combatchoice_seg04.c"
+      },
+      {
+        "name": "destroymonster",
+        "vaddr": "0xA00F3C02",
+        "seg": 15,
+        "size": 372,
+        "classification": "modified",
+        "cfile": "destroymonster.c"
+      },
+      {
+        "name": "encounter2",
+        "vaddr": "0xA0101636",
+        "seg": 16,
+        "size": 5300,
+        "classification": "modified",
+        "cfile": "encounters.c"
+      },
+      {
+        "name": "checksave",
+        "vaddr": "0xA0022CA2",
+        "seg": 2,
+        "size": 274,
+        "classification": "modified",
+        "cfile": "files_seg11.c"
+      },
+      {
+        "name": "flashmessage",
+        "vaddr": "0xA0051E1C",
+        "seg": 5,
+        "size": 536,
+        "classification": "modified",
+        "cfile": "flashmessage.c"
+      },
+      {
+        "name": "initbuffers",
+        "vaddr": "0xA0023BFA",
+        "seg": 2,
+        "size": 700,
+        "classification": "modified",
+        "cfile": "initbuffers.c"
+      },
+      {
+        "name": "cancast",
+        "vaddr": "0xA007015E",
+        "seg": 7,
+        "size": 188,
+        "classification": "modified",
+        "cfile": "modify-cancast.c"
+      },
+      {
+        "name": "NEW_515_seg08_0BA4",
+        "vaddr": "0xA0080BA4",
+        "seg": 8,
+        "size": 3436,
+        "classification": "new",
+        "cfile": "newcharacter.c"
+      },
+      {
+        "name": "newcharacter",
+        "vaddr": "0xA0081B06",
+        "seg": 8,
+        "size": 330,
+        "classification": "modified",
+        "cfile": "newcharacter.c"
+      },
+      {
+        "name": "iconselect",
+        "vaddr": "0xA0056548",
+        "seg": 5,
+        "size": 2522,
+        "classification": "modified",
+        "cfile": "partyselect.c"
+      },
+      {
+        "name": "updatepartyselect",
+        "vaddr": "0xA0022B68",
+        "seg": 2,
+        "size": 92,
+        "classification": "modified",
+        "cfile": "partyselect_seg11.c"
+      },
+      {
+        "name": "pickportrait",
+        "vaddr": "0xA0084630",
+        "seg": 8,
+        "size": 2596,
+        "classification": "modified",
+        "cfile": "portrait-picklock.c"
+      },
+      {
+        "name": "picklock",
+        "vaddr": "0xA0085054",
+        "seg": 8,
+        "size": 862,
+        "classification": "modified",
+        "cfile": "portrait-picklock.c"
+      },
+      {
+        "name": "registergame",
+        "vaddr": "0xA01115EA",
+        "seg": 17,
+        "size": 1402,
+        "classification": "modified",
+        "cfile": "registergame.c"
+      },
+      {
+        "name": "scrolltext",
+        "vaddr": "0xA0071C24",
+        "seg": 7,
+        "size": 686,
+        "classification": "modified",
+        "cfile": "scrolltext.c"
+      },
+      {
+        "name": "shareware",
+        "vaddr": "0xA00D06D4",
+        "seg": 13,
+        "size": 1606,
+        "classification": "modified",
+        "cfile": "share-movecost-dialog.c"
+      },
+      {
+        "name": "ShowStats",
+        "vaddr": "0xA00A198E",
+        "seg": 10,
+        "size": 2148,
+        "classification": "modified",
+        "cfile": "showstats.c"
+      },
+      {
+        "name": "updatewalls",
+        "vaddr": "0xA00A589C",
+        "seg": 10,
+        "size": 556,
+        "classification": "modified",
+        "cfile": "threed.c"
+      },
+      {
+        "name": "checkdemo",
+        "vaddr": "0xA00F3DCC",
+        "seg": 15,
+        "size": 70,
+        "classification": "modified",
+        "cfile": "warn_seg09.c"
+      }
+    ]
+  },
+  "e": {
+    "files": [
+      "attack_seg02.c",
+      "buttonchoice.c",
+      "change.c",
+      "checkcomputer.c",
+      "checkpirate.c",
+      "code10_a_segment.c",
+      "code10_b_segment.c",
+      "combatupdate-2.c",
+      "files.c",
+      "getchoice.c",
+      "getword-gender.c",
+      "items.c",
+      "mactraps_glue.c",
+      "makescroll.c",
+      "misc_seg11.c",
+      "new_515_seg03.c",
+      "new_515_seg14.c",
+      "partyselect_seg12.c",
+      "playerpro.c",
+      "playerpro_seg16.c",
+      "ploticon.c",
+      "pref.c",
+      "resolvespell.c",
+      "setupnewgame.c",
+      "showitems-showspecial.c",
+      "showspelllist.c"
+    ],
+    "func_count": 49,
+    "modified": 34,
+    "new": 15,
+    "total_bytes": 54512,
+    "functions": [
+      {
+        "name": "attack",
+        "vaddr": "0xA0090004",
+        "seg": 9,
+        "size": 3808,
+        "classification": "modified",
+        "cfile": "attack_seg02.c"
+      },
+      {
+        "name": "buttonchoice",
+        "vaddr": "0xA00F0A60",
+        "seg": 15,
+        "size": 5850,
+        "classification": "modified",
+        "cfile": "buttonchoice.c"
+      },
+      {
+        "name": "change",
+        "vaddr": "0xA0031980",
+        "seg": 3,
+        "size": 1072,
+        "classification": "modified",
+        "cfile": "change.c"
+      },
+      {
+        "name": "checkcomputer",
+        "vaddr": "0xA0023174",
+        "seg": 2,
+        "size": 226,
+        "classification": "modified",
+        "cfile": "checkcomputer.c"
+      },
+      {
+        "name": "checkpirate",
+        "vaddr": "0xA00A0004",
+        "seg": 10,
+        "size": 218,
+        "classification": "modified",
+        "cfile": "checkpirate.c"
+      },
+      {
+        "name": "showtargets_10",
+        "vaddr": "0xA00A21F2",
+        "seg": 10,
+        "size": 442,
+        "classification": "modified",
+        "cfile": "code10_a_segment.c"
+      },
+      {
+        "name": "spelllist",
+        "vaddr": "0xA00A23AC",
+        "seg": 10,
+        "size": 2104,
+        "classification": "modified",
+        "cfile": "code10_a_segment.c"
+      },
+      {
+        "name": "timeclick",
+        "vaddr": "0xA00A4E6A",
+        "seg": 10,
+        "size": 2610,
+        "classification": "modified",
+        "cfile": "code10_b_segment.c"
+      },
+      {
+        "name": "threed",
+        "vaddr": "0xA00A5B44",
+        "seg": 10,
+        "size": 3766,
+        "classification": "modified",
+        "cfile": "code10_b_segment.c"
+      },
+      {
+        "name": "toweap",
+        "vaddr": "0xA00A6E06",
+        "seg": 10,
+        "size": 232,
+        "classification": "modified",
+        "cfile": "code10_b_segment.c"
+      },
+      {
+        "name": "tomissle",
+        "vaddr": "0xA00A6EEE",
+        "seg": 10,
+        "size": 90,
+        "classification": "modified",
+        "cfile": "code10_b_segment.c"
+      },
+      {
+        "name": "missileset",
+        "vaddr": "0xA00A6F48",
+        "seg": 10,
+        "size": 296,
+        "classification": "modified",
+        "cfile": "code10_b_segment.c"
+      },
+      {
+        "name": "combatupdate",
+        "vaddr": "0xA00508D6",
+        "seg": 5,
+        "size": 286,
+        "classification": "modified",
+        "cfile": "combatupdate-2.c"
+      },
+      {
+        "name": "setfiletype",
+        "vaddr": "0xA00220D6",
+        "seg": 2,
+        "size": 92,
+        "classification": "modified",
+        "cfile": "files.c"
+      },
+      {
+        "name": "getchoice",
+        "vaddr": "0xA005232C",
+        "seg": 5,
+        "size": 996,
+        "classification": "modified",
+        "cfile": "getchoice.c"
+      },
+      {
+        "name": "Gender",
+        "vaddr": "0xA00545B6",
+        "seg": 5,
+        "size": 630,
+        "classification": "modified",
+        "cfile": "getword-gender.c"
+      },
+      {
+        "name": "items",
+        "vaddr": "0xA0061CAC",
+        "seg": 6,
+        "size": 10412,
+        "classification": "modified",
+        "cfile": "items.c"
+      },
+      {
+        "name": "NEW_515_seg15_42F6",
+        "vaddr": "0xA00F42F6",
+        "seg": 15,
+        "size": 8,
+        "classification": "new",
+        "cfile": "mactraps_glue.c"
+      },
+      {
+        "name": "makescroll",
+        "vaddr": "0xA0066AA0",
+        "seg": 6,
+        "size": 2140,
+        "classification": "modified",
+        "cfile": "makescroll.c"
+      },
+      {
+        "name": "tween",
+        "vaddr": "0xA0021488",
+        "seg": 2,
+        "size": 46,
+        "classification": "modified",
+        "cfile": "misc_seg11.c"
+      },
+      {
+        "name": "updateprep",
+        "vaddr": "0xA002150E",
+        "seg": 2,
+        "size": 242,
+        "classification": "modified",
+        "cfile": "misc_seg11.c"
+      },
+      {
+        "name": "xy",
+        "vaddr": "0xA002188A",
+        "seg": 2,
+        "size": 408,
+        "classification": "modified",
+        "cfile": "misc_seg11.c"
+      },
+      {
+        "name": "scratch",
+        "vaddr": "0xA0021A22",
+        "seg": 2,
+        "size": 714,
+        "classification": "modified",
+        "cfile": "misc_seg11.c"
+      },
+      {
+        "name": "scratch2",
+        "vaddr": "0xA0021CEC",
+        "seg": 2,
+        "size": 606,
+        "classification": "modified",
+        "cfile": "misc_seg11.c"
+      },
+      {
+        "name": "NEW_515_seg03_2748",
+        "vaddr": "0xA0032748",
+        "seg": 3,
+        "size": 326,
+        "classification": "new",
+        "cfile": "new_515_seg03.c"
+      },
+      {
+        "name": "NEW_515_seg03_3472",
+        "vaddr": "0xA0033472",
+        "seg": 3,
+        "size": 102,
+        "classification": "new",
+        "cfile": "new_515_seg03.c"
+      },
+      {
+        "name": "NEW_515_seg03_4598",
+        "vaddr": "0xA0034598",
+        "seg": 3,
+        "size": 1844,
+        "classification": "new",
+        "cfile": "new_515_seg03.c"
+      },
+      {
+        "name": "NEW_515_seg03_4FC4",
+        "vaddr": "0xA0034FC4",
+        "seg": 3,
+        "size": 168,
+        "classification": "new",
+        "cfile": "new_515_seg03.c"
+      },
+      {
+        "name": "NEW_515_seg03_506C",
+        "vaddr": "0xA003506C",
+        "seg": 3,
+        "size": 750,
+        "classification": "new",
+        "cfile": "new_515_seg03.c"
+      },
+      {
+        "name": "NEW_515_seg03_535A",
+        "vaddr": "0xA003535A",
+        "seg": 3,
+        "size": 282,
+        "classification": "new",
+        "cfile": "new_515_seg03.c"
+      },
+      {
+        "name": "NEW_515_seg14_28A6",
+        "vaddr": "0xA00E28A6",
+        "seg": 14,
+        "size": 70,
+        "classification": "new",
+        "cfile": "new_515_seg14.c"
+      },
+      {
+        "name": "selectportrait",
+        "vaddr": "0xA00239F0",
+        "seg": 2,
+        "size": 472,
+        "classification": "modified",
+        "cfile": "partyselect_seg12.c"
+      },
+      {
+        "name": "RInitMusic",
+        "vaddr": "0xA0103A68",
+        "seg": 16,
+        "size": 1738,
+        "classification": "modified",
+        "cfile": "playerpro.c"
+      },
+      {
+        "name": "NEW_515_seg16_4308",
+        "vaddr": "0xA0104308",
+        "seg": 16,
+        "size": 58,
+        "classification": "new",
+        "cfile": "playerpro_seg16.c"
+      },
+      {
+        "name": "NEW_515_seg16_445A",
+        "vaddr": "0xA010445A",
+        "seg": 16,
+        "size": 12,
+        "classification": "new",
+        "cfile": "playerpro_seg16.c"
+      },
+      {
+        "name": "NEW_515_seg16_4AB0",
+        "vaddr": "0xA0104AB0",
+        "seg": 16,
+        "size": 38,
+        "classification": "new",
+        "cfile": "playerpro_seg16.c"
+      },
+      {
+        "name": "NEW_515_seg16_4AD6",
+        "vaddr": "0xA0104AD6",
+        "seg": 16,
+        "size": 16,
+        "classification": "new",
+        "cfile": "playerpro_seg16.c"
+      },
+      {
+        "name": "NEW_515_seg16_4AE6",
+        "vaddr": "0xA0104AE6",
+        "seg": 16,
+        "size": 22,
+        "classification": "new",
+        "cfile": "playerpro_seg16.c"
+      },
+      {
+        "name": "NEW_515_seg16_539E",
+        "vaddr": "0xA010539E",
+        "seg": 16,
+        "size": 2,
+        "classification": "new",
+        "cfile": "playerpro_seg16.c"
+      },
+      {
+        "name": "NEW_515_seg16_6516",
+        "vaddr": "0xA0106516",
+        "seg": 16,
+        "size": 262,
+        "classification": "new",
+        "cfile": "playerpro_seg16.c"
+      },
+      {
+        "name": "plotitem",
+        "vaddr": "0xA0083C48",
+        "seg": 8,
+        "size": 486,
+        "classification": "modified",
+        "cfile": "ploticon.c"
+      },
+      {
+        "name": "updateport",
+        "vaddr": "0xA0083E2E",
+        "seg": 8,
+        "size": 296,
+        "classification": "modified",
+        "cfile": "ploticon.c"
+      },
+      {
+        "name": "savepref",
+        "vaddr": "0xA00E3658",
+        "seg": 14,
+        "size": 616,
+        "classification": "modified",
+        "cfile": "pref.c"
+      },
+      {
+        "name": "getpref",
+        "vaddr": "0xA00E38C0",
+        "seg": 14,
+        "size": 668,
+        "classification": "modified",
+        "cfile": "pref.c"
+      },
+      {
+        "name": "resolvespell",
+        "vaddr": "0xA0086A6C",
+        "seg": 8,
+        "size": 5230,
+        "classification": "modified",
+        "cfile": "resolvespell.c"
+      },
+      {
+        "name": "initscenario",
+        "vaddr": "0xA00948CC",
+        "seg": 9,
+        "size": 2812,
+        "classification": "modified",
+        "cfile": "setupnewgame.c"
+      },
+      {
+        "name": "showspecial",
+        "vaddr": "0xA0096826",
+        "seg": 9,
+        "size": 298,
+        "classification": "modified",
+        "cfile": "showitems-showspecial.c"
+      },
+      {
+        "name": "drawspellfields",
+        "vaddr": "0xA00A7554",
+        "seg": 10,
+        "size": 336,
+        "classification": "modified",
+        "cfile": "showitems-showspecial.c"
+      },
+      {
+        "name": "showspelllist",
+        "vaddr": "0xA0061AFA",
+        "seg": 6,
+        "size": 314,
+        "classification": "modified",
+        "cfile": "showspelllist.c"
+      }
+    ]
+  },
+  "f": {
+    "files": [
+      "Display.c",
+      "FindFolder_glue.c",
+      "MIDINoteOn.c",
+      "bodycount.c",
+      "cansee.c",
+      "checkkeypad.c",
+      "clearshoptext.c",
+      "code02_a_segment.c",
+      "code03_b_segment.c",
+      "code11_b_segment.c",
+      "code16_e_segment.c",
+      "getbattleorder.c",
+      "getup.c",
+      "handlemenuchoice.c",
+      "killbody.c",
+      "mapstuff.c",
+      "new_515_seg06.c",
+      "new_515_seg11.c",
+      "orderform.c",
+      "partyselect_seg08.c",
+      "pref_seg14.c",
+      "save-direction-order_seg09.c",
+      "spelleffect.c",
+      "takegold.c",
+      "tickcheck.c-updatetorch_seg10.c"
+    ],
+    "func_count": 35,
+    "modified": 32,
+    "new": 3,
+    "total_bytes": 54510,
+    "functions": [
+      {
+        "name": "Display",
+        "vaddr": "0xA004771A",
+        "seg": 4,
+        "size": 530,
+        "classification": "modified",
+        "cfile": "Display.c"
+      },
+      {
+        "name": "FindFolder_glue",
+        "vaddr": "0xA00F4386",
+        "seg": 15,
+        "size": 348,
+        "classification": "modified",
+        "cfile": "FindFolder_glue.c"
+      },
+      {
+        "name": "MIDINoteOn",
+        "vaddr": "0xA010441A",
+        "seg": 16,
+        "size": 64,
+        "classification": "modified",
+        "cfile": "MIDINoteOn.c"
+      },
+      {
+        "name": "bodycount",
+        "vaddr": "0xA00F0004",
+        "seg": 15,
+        "size": 2114,
+        "classification": "modified",
+        "cfile": "bodycount.c"
+      },
+      {
+        "name": "updatenpcmenu",
+        "vaddr": "0xA00F099A",
+        "seg": 15,
+        "size": 198,
+        "classification": "modified",
+        "cfile": "bodycount.c"
+      },
+      {
+        "name": "cansee",
+        "vaddr": "0xA00F213A",
+        "seg": 15,
+        "size": 602,
+        "classification": "modified",
+        "cfile": "cansee.c"
+      },
+      {
+        "name": "cansee2",
+        "vaddr": "0xA00F2394",
+        "seg": 15,
+        "size": 608,
+        "classification": "modified",
+        "cfile": "cansee.c"
+      },
+      {
+        "name": "checkkeypad",
+        "vaddr": "0xA003288E",
+        "seg": 3,
+        "size": 2264,
+        "classification": "modified",
+        "cfile": "checkkeypad.c"
+      },
+      {
+        "name": "clearshoptext",
+        "vaddr": "0xA0022AB4",
+        "seg": 2,
+        "size": 108,
+        "classification": "modified",
+        "cfile": "clearshoptext.c"
+      },
+      {
+        "name": "bodyground",
+        "vaddr": "0xA00355E6",
+        "seg": 3,
+        "size": 340,
+        "classification": "modified",
+        "cfile": "code02_a_segment.c"
+      },
+      {
+        "name": "attack2",
+        "vaddr": "0xA0090EE4",
+        "seg": 9,
+        "size": 9710,
+        "classification": "modified",
+        "cfile": "code02_a_segment.c"
+      },
+      {
+        "name": "nexttarget",
+        "vaddr": "0xA0031838",
+        "seg": 3,
+        "size": 328,
+        "classification": "modified",
+        "cfile": "code03_b_segment.c"
+      },
+      {
+        "name": "checkforenemy",
+        "vaddr": "0xA0031DB0",
+        "seg": 3,
+        "size": 1706,
+        "classification": "modified",
+        "cfile": "code03_b_segment.c"
+      },
+      {
+        "name": "checkforsecret",
+        "vaddr": "0xA003245A",
+        "seg": 3,
+        "size": 622,
+        "classification": "modified",
+        "cfile": "code03_b_segment.c"
+      },
+      {
+        "name": "checkfortype",
+        "vaddr": "0xA00326C8",
+        "seg": 3,
+        "size": 128,
+        "classification": "modified",
+        "cfile": "code03_b_segment.c"
+      },
+      {
+        "name": "drawparty",
+        "vaddr": "0xA0022B20",
+        "seg": 2,
+        "size": 72,
+        "classification": "modified",
+        "cfile": "code11_b_segment.c"
+      },
+      {
+        "name": "openscenario",
+        "vaddr": "0xA0024ABA",
+        "seg": 2,
+        "size": 608,
+        "classification": "modified",
+        "cfile": "code11_b_segment.c"
+      },
+      {
+        "name": "MyDoubleBackProc",
+        "vaddr": "0xA010661C",
+        "seg": 16,
+        "size": 968,
+        "classification": "modified",
+        "cfile": "code16_e_segment.c"
+      },
+      {
+        "name": "getbattleorder",
+        "vaddr": "0xA0052034",
+        "seg": 5,
+        "size": 760,
+        "classification": "modified",
+        "cfile": "getbattleorder.c"
+      },
+      {
+        "name": "getup",
+        "vaddr": "0xA00532B4",
+        "seg": 5,
+        "size": 4622,
+        "classification": "modified",
+        "cfile": "getup.c"
+      },
+      {
+        "name": "HandleMenuChoice",
+        "vaddr": "0xA005482C",
+        "seg": 5,
+        "size": 7042,
+        "classification": "modified",
+        "cfile": "handlemenuchoice.c"
+      },
+      {
+        "name": "killbody",
+        "vaddr": "0xA0064558",
+        "seg": 6,
+        "size": 1782,
+        "classification": "modified",
+        "cfile": "killbody.c"
+      },
+      {
+        "name": "setspellsmenu",
+        "vaddr": "0xA002390E",
+        "seg": 2,
+        "size": 226,
+        "classification": "modified",
+        "cfile": "mapstuff.c"
+      },
+      {
+        "name": "fastplotmap",
+        "vaddr": "0xA00672FC",
+        "seg": 6,
+        "size": 344,
+        "classification": "modified",
+        "cfile": "mapstuff.c"
+      },
+      {
+        "name": "showmap",
+        "vaddr": "0xA0067454",
+        "seg": 6,
+        "size": 1486,
+        "classification": "modified",
+        "cfile": "mapstuff.c"
+      },
+      {
+        "name": "NEW_515_seg06_6798",
+        "vaddr": "0xA0066798",
+        "seg": 6,
+        "size": 570,
+        "classification": "new",
+        "cfile": "new_515_seg06.c"
+      },
+      {
+        "name": "NEW_515_seg11_0004",
+        "vaddr": "0xA00B0004",
+        "seg": 11,
+        "size": 70,
+        "classification": "new",
+        "cfile": "new_515_seg11.c"
+      },
+      {
+        "name": "NEW_515_seg11_3E34",
+        "vaddr": "0xA00B3E34",
+        "seg": 11,
+        "size": 4188,
+        "classification": "new",
+        "cfile": "new_515_seg11.c"
+      },
+      {
+        "name": "orderform",
+        "vaddr": "0xA00E29D8",
+        "seg": 14,
+        "size": 3166,
+        "classification": "modified",
+        "cfile": "orderform.c"
+      },
+      {
+        "name": "partyselect",
+        "vaddr": "0xA0081CA6",
+        "seg": 8,
+        "size": 6688,
+        "classification": "modified",
+        "cfile": "partyselect_seg08.c"
+      },
+      {
+        "name": "openpref",
+        "vaddr": "0xA00E3D22",
+        "seg": 14,
+        "size": 214,
+        "classification": "modified",
+        "cfile": "pref_seg14.c"
+      },
+      {
+        "name": "dividemoney",
+        "vaddr": "0xA0095440",
+        "seg": 9,
+        "size": 292,
+        "classification": "modified",
+        "cfile": "save-direction-order_seg09.c"
+      },
+      {
+        "name": "spelleffect",
+        "vaddr": "0xA00A2BE4",
+        "seg": 10,
+        "size": 1174,
+        "classification": "modified",
+        "cfile": "spelleffect.c"
+      },
+      {
+        "name": "takegold",
+        "vaddr": "0xA00A4064",
+        "seg": 10,
+        "size": 230,
+        "classification": "modified",
+        "cfile": "takegold.c"
+      },
+      {
+        "name": "tickcheck",
+        "vaddr": "0xA00A69FA",
+        "seg": 10,
+        "size": 338,
+        "classification": "modified",
+        "cfile": "tickcheck.c-updatetorch_seg10.c"
+      }
+    ]
+  }
+}

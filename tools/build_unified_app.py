@@ -71,6 +71,15 @@ SLOT_ASSIGNMENT_33 = {
     "seg06_a.c": 12, "seg14_a.c": 12, "seg14_a_p2.c": 12, "seg08_b.c": 12, "seg08_b_p2.c": 12,
 }
 
+SLOT_ASSIGNMENT_515 = {
+    **SLOT_ASSIGNMENT_33,
+    "seg03_c.c": 9,      # Move from Slot 11 (LearnOOPShapes.c) -> Slot 9 (00s10.c)
+    "seg16_d.c": 9,      # Move from Slot 4 (00s05.c) -> Slot 9 (00s10.c)
+    "seg16_b_p2.c": 9,   # Move from Slot 7 (00s08.c) -> Slot 9 (00s10.c)
+    "seg16_b.c": 9,      # Move from Slot 7 (00s08.c) -> Slot 9 (00s10.c)
+    "seg03_a2.c": 9,     # Move from Slot 2 (00s03.c) -> Slot 9 (00s10.c)
+}
+
 CLEAN_C_SLOTS = [
     "00s3.c",            # Slot 0 (Seg 1, CODE 2):  globals_1.c (main) + mactraps_glue.c + CODE 2a
     "00s4.c",            # Slot 1 (Seg 3, CODE 4):  globals_2.c + CODE 2b
@@ -422,11 +431,12 @@ def build_13_slot_wrappers_33(ver_dir: Path, thinkc_dir: Path = build_thinkc5.DE
     buckets[0].append("globals_1.c")
     buckets[1].append("globals_2.c")
     buckets[2].append("globals_3.c")
+    slot_map = SLOT_ASSIGNMENT_515 if ver_dir.name == "5.1.5" else SLOT_ASSIGNMENT_33
     for seg in segments:
         fname = seg["file"]
-        if fname not in SLOT_ASSIGNMENT_33:
-            raise RuntimeError(f"Unassigned 3.3 segment file: {fname}")
-        buckets[SLOT_ASSIGNMENT_33[fname]].append(fname)
+        if fname not in slot_map:
+            raise RuntimeError(f"Unassigned 3.3+ segment file: {fname}")
+        buckets[slot_map[fname]].append(fname)
     buckets[0].append("mactraps_glue.c")
 
     def _inline_local_headers(txt: str) -> str:
@@ -561,9 +571,9 @@ def build_unified_app(
     work_dir = Path(f"build/_unified_{ver}")
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    is_33 = ver in ("3.3", "4.1.2")
+    is_33 = ver in ("3.3", "4.1.2", "5.1.5")
     slot_wrappers = build_13_slot_wrappers_33(ver_dir, thinkc_dir) if is_33 else build_10_slot_wrappers(ver_dir, thinkc_dir)
-    cfg = build_thinkc5.CompilerConfig(separate_strs=(ver in ("2.0.4", "3.3", "4.1.2")))
+    cfg = build_thinkc5.CompilerConfig(separate_strs=(ver in ("2.0.4", "3.3", "4.1.2", "5.1.5")))
     proj_rsrc = build_clean_appl_project_rsrc(thinkc_dir, cfg)
     n_segs = len(slot_wrappers) + 1
     print(f"[{ver}] Building {n_segs}-segment unified app ({len(slot_wrappers)} game CODE segments + ANSI)...")

@@ -1,0 +1,7146 @@
+{
+  "total_515_funcs": 418,
+  "total_412_funcs": 382,
+  "identical": 184,
+  "raw_exact": 99,
+  "modified": 182,
+  "new": 52,
+  "removed_412": [
+    {
+      "seg": 3,
+      "off": "0x5BF2",
+      "vaddr": "0xA0035BF2",
+      "size": 614,
+      "name": "chooseclass",
+      "source": "versions/5.1.5/src/class.c"
+    },
+    {
+      "seg": 5,
+      "off": "0x0004",
+      "vaddr": "0xA0050004",
+      "size": 3500,
+      "name": "combatmap",
+      "source": "versions/5.1.5/src/combatmap.c"
+    },
+    {
+      "seg": 5,
+      "off": "0x2C42",
+      "vaddr": "0xA0052C42",
+      "size": 230,
+      "name": "getnumspells",
+      "source": "versions/5.1.5/src/getnumspells.c"
+    },
+    {
+      "seg": 6,
+      "off": "0x4AC6",
+      "vaddr": "0xA0064AC6",
+      "size": 370,
+      "name": "loadpixmap",
+      "source": "versions/5.1.5/src/loadland-loadpixmap.c"
+    },
+    {
+      "seg": 8,
+      "off": "0x0A42",
+      "vaddr": "0xA0080A42",
+      "size": 3278,
+      "name": "newcharacter",
+      "source": "versions/5.1.5/src/newcharacter.c"
+    },
+    {
+      "seg": 8,
+      "off": "0x33F2",
+      "vaddr": "0xA00833F2",
+      "size": 274,
+      "name": "plotportrait",
+      "source": "versions/5.1.5/src/code08_b_segment.c + versions/5.1.5/src/code08_b_part2.c"
+    },
+    {
+      "seg": 8,
+      "off": "0x48F2",
+      "vaddr": "0xA00848F2",
+      "size": 756,
+      "name": "pickrace",
+      "source": "versions/5.1.5/src/race.c"
+    },
+    {
+      "seg": 9,
+      "off": "0x1FCC",
+      "vaddr": "0xA0091FCC",
+      "size": 202,
+      "name": "seg09_15ae",
+      "source": "versions/5.1.5/src/share-movecost-dialog_seg09.c"
+    },
+    {
+      "seg": 9,
+      "off": "0x35FE",
+      "vaddr": "0xA00935FE",
+      "size": 1284,
+      "name": "iteminfo",
+      "source": "versions/5.1.5/src/code09_segment.c + versions/5.1.5/src/code09_part2.c"
+    },
+    {
+      "seg": 11,
+      "off": "0x0A34",
+      "vaddr": "0xA00B0A34",
+      "size": 116,
+      "name": "getexp",
+      "source": "versions/5.1.5/src/code11_a_segment.c + versions/5.1.5/src/code11_a_part2.c"
+    },
+    {
+      "seg": 11,
+      "off": "0x1044",
+      "vaddr": "0xA00B1044",
+      "size": 312,
+      "name": "strength",
+      "source": "versions/5.1.5/src/misc_seg11.c"
+    },
+    {
+      "seg": 11,
+      "off": "0x602E",
+      "vaddr": "0xA00B602E",
+      "size": 1744,
+      "name": "viewcharacter",
+      "source": "versions/5.1.5/src/code11_c_segment.c + versions/5.1.5/src/code11_c_part2.c"
+    },
+    {
+      "seg": 12,
+      "off": "0x2A22",
+      "vaddr": "0xA00C2A22",
+      "size": 94,
+      "name": "selectmusic",
+      "source": "versions/5.1.5/src/selectmusic.c"
+    },
+    {
+      "seg": 16,
+      "off": "0x0A94",
+      "vaddr": "0xA0100A94",
+      "size": 682,
+      "name": "convert_old_char_412",
+      "source": "versions/5.1.5/src/code16_a_segment.c"
+    },
+    {
+      "seg": 16,
+      "off": "0x4350",
+      "vaddr": "0xA0104350",
+      "size": 68,
+      "name": "MADLoadMusicRsrc",
+      "source": "versions/5.1.5/src/playerpro_seg16.c"
+    },
+    {
+      "seg": 16,
+      "off": "0x5584",
+      "vaddr": "0xA0105584",
+      "size": 46,
+      "name": "SetSoundVector",
+      "source": "versions/5.1.5/src/SetSoundVector.c"
+    }
+  ],
+  "segment_stats": [
+    {
+      "seg": 2,
+      "size_412": 27390,
+      "size_515": 19862,
+      "delta_bytes": -7528,
+      "funcs_412": 7,
+      "funcs_515": 61,
+      "identical": 17,
+      "raw_exact": 2,
+      "modified": 30,
+      "new": 14
+    },
+    {
+      "seg": 3,
+      "size_412": 24908,
+      "size_515": 22330,
+      "delta_bytes": -2578,
+      "funcs_412": 19,
+      "funcs_515": 24,
+      "identical": 5,
+      "raw_exact": 0,
+      "modified": 13,
+      "new": 6
+    },
+    {
+      "seg": 4,
+      "size_412": 21244,
+      "size_515": 31888,
+      "delta_bytes": 10644,
+      "funcs_412": 8,
+      "funcs_515": 9,
+      "identical": 2,
+      "raw_exact": 0,
+      "modified": 7,
+      "new": 0
+    },
+    {
+      "seg": 5,
+      "size_412": 28926,
+      "size_515": 28580,
+      "delta_bytes": -346,
+      "funcs_412": 23,
+      "funcs_515": 23,
+      "identical": 7,
+      "raw_exact": 0,
+      "modified": 14,
+      "new": 2
+    },
+    {
+      "seg": 6,
+      "size_412": 23896,
+      "size_515": 31266,
+      "delta_bytes": 7370,
+      "funcs_412": 15,
+      "funcs_515": 18,
+      "identical": 5,
+      "raw_exact": 0,
+      "modified": 11,
+      "new": 2
+    },
+    {
+      "seg": 7,
+      "size_412": 24332,
+      "size_515": 31148,
+      "delta_bytes": 6816,
+      "funcs_412": 7,
+      "funcs_515": 7,
+      "identical": 1,
+      "raw_exact": 0,
+      "modified": 6,
+      "new": 0
+    },
+    {
+      "seg": 8,
+      "size_412": 27050,
+      "size_515": 32474,
+      "delta_bytes": 5424,
+      "funcs_412": 25,
+      "funcs_515": 29,
+      "identical": 7,
+      "raw_exact": 0,
+      "modified": 16,
+      "new": 6
+    },
+    {
+      "seg": 9,
+      "size_412": 16672,
+      "size_515": 32560,
+      "delta_bytes": 15888,
+      "funcs_412": 28,
+      "funcs_515": 29,
+      "identical": 10,
+      "raw_exact": 2,
+      "modified": 15,
+      "new": 4
+    },
+    {
+      "seg": 10,
+      "size_412": 28656,
+      "size_515": 30372,
+      "delta_bytes": 1716,
+      "funcs_412": 27,
+      "funcs_515": 28,
+      "identical": 8,
+      "raw_exact": 0,
+      "modified": 20,
+      "new": 0
+    },
+    {
+      "seg": 11,
+      "size_412": 28402,
+      "size_515": 20112,
+      "delta_bytes": -8290,
+      "funcs_412": 54,
+      "funcs_515": 17,
+      "identical": 1,
+      "raw_exact": 0,
+      "modified": 14,
+      "new": 2
+    },
+    {
+      "seg": 13,
+      "size_412": 26872,
+      "size_515": 17230,
+      "delta_bytes": -9642,
+      "funcs_412": 0,
+      "funcs_515": 11,
+      "identical": 1,
+      "raw_exact": 0,
+      "modified": 3,
+      "new": 7
+    },
+    {
+      "seg": 14,
+      "size_412": 18526,
+      "size_515": 18778,
+      "delta_bytes": 252,
+      "funcs_412": 19,
+      "funcs_515": 20,
+      "identical": 13,
+      "raw_exact": 1,
+      "modified": 6,
+      "new": 1
+    },
+    {
+      "seg": 15,
+      "size_412": 17258,
+      "size_515": 17636,
+      "delta_bytes": 378,
+      "funcs_412": 36,
+      "funcs_515": 37,
+      "identical": 26,
+      "raw_exact": 23,
+      "modified": 10,
+      "new": 1
+    },
+    {
+      "seg": 16,
+      "size_412": 30552,
+      "size_515": 29934,
+      "delta_bytes": -618,
+      "funcs_412": 96,
+      "funcs_515": 99,
+      "identical": 79,
+      "raw_exact": 70,
+      "modified": 13,
+      "new": 7
+    },
+    {
+      "seg": 17,
+      "size_412": 0,
+      "size_515": 7012,
+      "delta_bytes": 7012,
+      "funcs_412": 0,
+      "funcs_515": 6,
+      "identical": 2,
+      "raw_exact": 1,
+      "modified": 4,
+      "new": 0
+    }
+  ],
+  "segments": {
+    "2": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0020004",
+        "size": 70,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x0004",
+          "size": 70,
+          "name": "getversion",
+          "source": "versions/5.1.5/src/GetVersStr.c"
+        }
+      },
+      {
+        "off": "0x004A",
+        "vaddr": "0xA002004A",
+        "size": 2122,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7609,
+        "match_412": {
+          "seg": 11,
+          "off": "0x004A",
+          "size": 1584,
+          "name": "MenuInit",
+          "source": "versions/5.1.5/src/menuinit.c"
+        }
+      },
+      {
+        "off": "0x0894",
+        "vaddr": "0xA0020894",
+        "size": 954,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x067A",
+          "size": 954,
+          "name": "updatemonstermenu",
+          "source": "versions/5.1.5/src/menuinit.c"
+        }
+      },
+      {
+        "off": "0x0C4E",
+        "vaddr": "0xA0020C4E",
+        "size": 914,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x0FE0",
+        "vaddr": "0xA0020FE0",
+        "size": 154,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9487,
+        "match_412": {
+          "seg": 11,
+          "off": "0x2AEC",
+          "size": 158,
+          "name": "drawline",
+          "source": "versions/5.1.5/src/GWorldInit.c"
+        }
+      },
+      {
+        "off": "0x107A",
+        "vaddr": "0xA002107A",
+        "size": 718,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.6939,
+        "match_412": {
+          "seg": 11,
+          "off": "0x0D54",
+          "size": 752,
+          "name": "movecalc",
+          "source": "versions/5.1.5/src/code11_a_segment.c + versions/5.1.5/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1348",
+        "vaddr": "0xA0021348",
+        "size": 88,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x13A0",
+        "vaddr": "0xA00213A0",
+        "size": 68,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x0AA8",
+          "size": 68,
+          "name": "cleartarget",
+          "source": "versions/5.1.5/src/misc_seg11.c"
+        }
+      },
+      {
+        "off": "0x13E4",
+        "vaddr": "0xA00213E4",
+        "size": 30,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x0AEC",
+          "size": 30,
+          "name": "pict",
+          "source": "versions/5.1.5/src/misc_seg11.c"
+        }
+      },
+      {
+        "off": "0x1402",
+        "vaddr": "0xA0021402",
+        "size": 32,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x0B0A",
+          "size": 32,
+          "name": "string",
+          "source": "versions/5.1.5/src/misc_seg11.c"
+        }
+      },
+      {
+        "off": "0x1422",
+        "vaddr": "0xA0021422",
+        "size": 102,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x0B2A",
+          "size": 102,
+          "name": "loadextracode",
+          "source": "versions/5.1.5/src/misc_seg11.c"
+        }
+      },
+      {
+        "off": "0x1488",
+        "vaddr": "0xA0021488",
+        "size": 46,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8372,
+        "match_412": {
+          "seg": 11,
+          "off": "0x0B90",
+          "size": 40,
+          "name": "tween",
+          "source": "versions/5.1.5/src/misc_seg11.c"
+        }
+      },
+      {
+        "off": "0x14B6",
+        "vaddr": "0xA00214B6",
+        "size": 44,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x0BB8",
+          "size": 44,
+          "name": "twixt",
+          "source": "versions/5.1.5/src/misc_seg11.c"
+        }
+      },
+      {
+        "off": "0x14E2",
+        "vaddr": "0xA00214E2",
+        "size": 44,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x0BE4",
+          "size": 44,
+          "name": "randrange",
+          "source": "versions/5.1.5/src/misc_seg11.c"
+        }
+      },
+      {
+        "off": "0x150E",
+        "vaddr": "0xA002150E",
+        "size": 242,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7562,
+        "match_412": {
+          "seg": 11,
+          "off": "0x0C10",
+          "size": 324,
+          "name": "updateprep",
+          "source": "versions/5.1.5/src/misc_seg11.c"
+        }
+      },
+      {
+        "off": "0x1600",
+        "vaddr": "0xA0021600",
+        "size": 576,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.5191,
+        "match_412": {
+          "seg": 11,
+          "off": "0x117C",
+          "size": 210,
+          "name": "getcharrange",
+          "source": "versions/5.1.5/src/code11_a_segment.c + versions/5.1.5/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1840",
+        "vaddr": "0xA0021840",
+        "size": 74,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x124E",
+          "size": 74,
+          "name": "GetDialogNum",
+          "source": "versions/5.1.5/src/misc_seg11.c"
+        }
+      },
+      {
+        "off": "0x188A",
+        "vaddr": "0xA002188A",
+        "size": 408,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8871,
+        "match_412": {
+          "seg": 11,
+          "off": "0x1298",
+          "size": 336,
+          "name": "xy",
+          "source": "versions/5.1.5/src/misc_seg11.c"
+        }
+      },
+      {
+        "off": "0x1A22",
+        "vaddr": "0xA0021A22",
+        "size": 714,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7747,
+        "match_412": {
+          "seg": 11,
+          "off": "0x13E8",
+          "size": 1088,
+          "name": "scratch",
+          "source": "versions/5.1.5/src/misc_seg11.c"
+        }
+      },
+      {
+        "off": "0x1CEC",
+        "vaddr": "0xA0021CEC",
+        "size": 606,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8093,
+        "match_412": {
+          "seg": 11,
+          "off": "0x1828",
+          "size": 862,
+          "name": "scratch2",
+          "source": "versions/5.1.5/src/misc_seg11.c"
+        }
+      },
+      {
+        "off": "0x1F4A",
+        "vaddr": "0xA0021F4A",
+        "size": 396,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7018,
+        "match_412": {
+          "seg": 11,
+          "off": "0x1B86",
+          "size": 402,
+          "name": "savechar",
+          "source": "versions/5.1.5/src/code11_a_segment.c + versions/5.1.5/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x20D6",
+        "vaddr": "0xA00220D6",
+        "size": 92,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7586,
+        "match_412": {
+          "seg": 11,
+          "off": "0x1D18",
+          "size": 82,
+          "name": "setfiletype",
+          "source": "versions/5.1.5/src/files.c"
+        }
+      },
+      {
+        "off": "0x2132",
+        "vaddr": "0xA0022132",
+        "size": 176,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7667,
+        "match_412": {
+          "seg": 11,
+          "off": "0x1D6A",
+          "size": 184,
+          "name": "setfilekind",
+          "source": "versions/5.1.5/src/code11_a_segment.c + versions/5.1.5/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x21E2",
+        "vaddr": "0xA00221E2",
+        "size": 142,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9028,
+        "match_412": {
+          "seg": 11,
+          "off": "0x1E22",
+          "size": 146,
+          "name": "calcw",
+          "source": "versions/5.1.5/src/calcw.c"
+        }
+      },
+      {
+        "off": "0x2270",
+        "vaddr": "0xA0022270",
+        "size": 1774,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9674,
+        "match_412": {
+          "seg": 11,
+          "off": "0x1EB4",
+          "size": 1786,
+          "name": "scrollitems",
+          "source": "versions/5.1.5/src/code11_a_segment.c + versions/5.1.5/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x295E",
+        "vaddr": "0xA002295E",
+        "size": 220,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x25AE",
+          "size": 220,
+          "name": "showgold",
+          "source": "versions/5.1.5/src/showgold.c"
+        }
+      },
+      {
+        "off": "0x2A3A",
+        "vaddr": "0xA0022A3A",
+        "size": 122,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x268A",
+          "size": 122,
+          "name": "cleargoldboxes",
+          "source": "versions/5.1.5/src/cleargoldboxes.c"
+        }
+      },
+      {
+        "off": "0x2AB4",
+        "vaddr": "0xA0022AB4",
+        "size": 108,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.963,
+        "match_412": {
+          "seg": 11,
+          "off": "0x2704",
+          "size": 108,
+          "name": "clearshoptext",
+          "source": "versions/5.1.5/src/clearshoptext.c"
+        }
+      },
+      {
+        "off": "0x2B20",
+        "vaddr": "0xA0022B20",
+        "size": 72,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9722,
+        "match_412": {
+          "seg": 11,
+          "off": "0x2770",
+          "size": 72,
+          "name": "drawparty",
+          "source": "versions/5.1.5/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2B68",
+        "vaddr": "0xA0022B68",
+        "size": 92,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.6327,
+        "match_412": {
+          "seg": 11,
+          "off": "0x27B8",
+          "size": 104,
+          "name": "updatepartyselect",
+          "source": "versions/5.1.5/src/partyselect_seg11.c"
+        }
+      },
+      {
+        "off": "0x2BC4",
+        "vaddr": "0xA0022BC4",
+        "size": 222,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x2820",
+          "size": 222,
+          "name": "centeronwho",
+          "source": "versions/5.1.5/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2CA2",
+        "vaddr": "0xA0022CA2",
+        "size": 274,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9781,
+        "match_412": {
+          "seg": 11,
+          "off": "0x28FE",
+          "size": 274,
+          "name": "checksave",
+          "source": "versions/5.1.5/src/files_seg11.c"
+        }
+      },
+      {
+        "off": "0x2DB4",
+        "vaddr": "0xA0022DB4",
+        "size": 208,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7103,
+        "match_412": {
+          "seg": 11,
+          "off": "0x2A10",
+          "size": 220,
+          "name": "checkstat",
+          "source": "versions/5.1.5/src/checkstat.c"
+        }
+      },
+      {
+        "off": "0x2E84",
+        "vaddr": "0xA0022E84",
+        "size": 452,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.953,
+        "match_412": {
+          "seg": 11,
+          "off": "0x2B8A",
+          "size": 442,
+          "name": "quitgame",
+          "source": "versions/5.1.5/src/quitgame.c"
+        }
+      },
+      {
+        "off": "0x3048",
+        "vaddr": "0xA0023048",
+        "size": 38,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x2D44",
+          "size": 38,
+          "name": "makepath",
+          "source": "versions/5.1.5/src/makepath.c"
+        }
+      },
+      {
+        "off": "0x306E",
+        "vaddr": "0xA002306E",
+        "size": 118,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x2D6A",
+          "size": 118,
+          "name": "saveback",
+          "source": "versions/5.1.5/src/GWorldInit_seg11.c"
+        }
+      },
+      {
+        "off": "0x30E4",
+        "vaddr": "0xA00230E4",
+        "size": 144,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x2DE0",
+          "size": 144,
+          "name": "restoreback",
+          "source": "versions/5.1.5/src/GWorldInit_seg11.c"
+        }
+      },
+      {
+        "off": "0x3174",
+        "vaddr": "0xA0023174",
+        "size": 226,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8203,
+        "match_412": {
+          "seg": 15,
+          "off": "0x21E2",
+          "size": 208,
+          "name": "checkcomputer",
+          "source": "versions/5.1.5/src/checkcomputer.c"
+        }
+      },
+      {
+        "off": "0x3256",
+        "vaddr": "0xA0023256",
+        "size": 70,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x329C",
+        "vaddr": "0xA002329C",
+        "size": 132,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x3320",
+        "vaddr": "0xA0023320",
+        "size": 338,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x3472",
+        "vaddr": "0xA0023472",
+        "size": 144,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x3502",
+        "vaddr": "0xA0023502",
+        "size": 90,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x355C",
+        "vaddr": "0xA002355C",
+        "size": 152,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x35F4",
+        "vaddr": "0xA00235F4",
+        "size": 326,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x373A",
+        "vaddr": "0xA002373A",
+        "size": 338,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x388C",
+        "vaddr": "0xA002388C",
+        "size": 130,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x390E",
+        "vaddr": "0xA002390E",
+        "size": 226,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.6612,
+        "match_412": {
+          "seg": 6,
+          "off": "0x56F6",
+          "size": 264,
+          "name": "setspellsmenu",
+          "source": "versions/5.1.5/src/mapstuff.c"
+        }
+      },
+      {
+        "off": "0x39F0",
+        "vaddr": "0xA00239F0",
+        "size": 472,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8277,
+        "match_412": {
+          "seg": 12,
+          "off": "0x14BC",
+          "size": 480,
+          "name": "selectportrait",
+          "source": "versions/5.1.5/src/partyselect_seg12.c"
+        }
+      },
+      {
+        "off": "0x3BC8",
+        "vaddr": "0xA0023BC8",
+        "size": 50,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 12,
+          "off": "0x224E",
+          "size": 50,
+          "name": "memout",
+          "source": "versions/5.1.5/src/misc_seg12.c"
+        }
+      },
+      {
+        "off": "0x3BFA",
+        "vaddr": "0xA0023BFA",
+        "size": 700,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8903,
+        "match_412": {
+          "seg": 12,
+          "off": "0x2280",
+          "size": 868,
+          "name": "initbuffers",
+          "source": "versions/5.1.5/src/initbuffers.c"
+        }
+      },
+      {
+        "off": "0x3EB6",
+        "vaddr": "0xA0023EB6",
+        "size": 74,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 12,
+          "off": "0x25E4",
+          "size": 74,
+          "name": "quiet",
+          "source": "versions/5.1.5/src/quiet.c"
+        }
+      },
+      {
+        "off": "0x3F00",
+        "vaddr": "0xA0023F00",
+        "size": 192,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x3FC0",
+        "vaddr": "0xA0023FC0",
+        "size": 298,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7619,
+        "match_412": {
+          "seg": 12,
+          "off": "0x2A80",
+          "size": 332,
+          "name": "sound",
+          "source": "versions/5.1.5/src/sound.c"
+        }
+      },
+      {
+        "off": "0x40EA",
+        "vaddr": "0xA00240EA",
+        "size": 210,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9333,
+        "match_412": {
+          "seg": 12,
+          "off": "0x1FD0",
+          "size": 210,
+          "name": "updatemain",
+          "source": "versions/5.1.5/src/code12_segment.c + versions/5.1.5/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x41BC",
+        "vaddr": "0xA00241BC",
+        "size": 308,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.837,
+        "match_412": {
+          "seg": 12,
+          "off": "0x20A2",
+          "size": 428,
+          "name": "allocbuffers",
+          "source": "versions/5.1.5/src/GWorldInit_seg12.c"
+        }
+      },
+      {
+        "off": "0x42F0",
+        "vaddr": "0xA00242F0",
+        "size": 1142,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9808,
+        "match_412": {
+          "seg": 12,
+          "off": "0x1B56",
+          "size": 1146,
+          "name": "mainloop2",
+          "source": "versions/5.1.5/src/code12_segment.c + versions/5.1.5/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x4766",
+        "vaddr": "0xA0024766",
+        "size": 852,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.977,
+        "match_412": {
+          "seg": 12,
+          "off": "0x17DE",
+          "size": 888,
+          "name": "openmain",
+          "source": "versions/5.1.5/src/openmain.c"
+        }
+      },
+      {
+        "off": "0x4ABA",
+        "vaddr": "0xA0024ABA",
+        "size": 608,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.6474,
+        "match_412": {
+          "seg": 11,
+          "off": "0x2E70",
+          "size": 362,
+          "name": "openscenario",
+          "source": "versions/5.1.5/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x4D1A",
+        "vaddr": "0xA0024D1A",
+        "size": 62,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x4D58",
+        "vaddr": "0xA0024D58",
+        "size": 62,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      }
+    ],
+    "3": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0030004",
+        "size": 940,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 2,
+          "off": "0x0004",
+          "size": 940,
+          "name": "actionpicker",
+          "source": "versions/5.1.5/src/actionpicker.c"
+        }
+      },
+      {
+        "off": "0x03B0",
+        "vaddr": "0xA00303B0",
+        "size": 2488,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9755,
+        "match_412": {
+          "seg": 3,
+          "off": "0x1D00",
+          "size": 2498,
+          "name": "spellanim",
+          "source": "versions/5.1.5/src/code03_a2_segment.c"
+        }
+      },
+      {
+        "off": "0x0D68",
+        "vaddr": "0xA0030D68",
+        "size": 666,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7655,
+        "match_412": {
+          "seg": 3,
+          "off": "0x26C2",
+          "size": 750,
+          "name": "centerfield",
+          "source": "versions/5.1.5/src/code03_a2_segment.c"
+        }
+      },
+      {
+        "off": "0x1002",
+        "vaddr": "0xA0031002",
+        "size": 2102,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9233,
+        "match_412": {
+          "seg": 3,
+          "off": "0x29B0",
+          "size": 2044,
+          "name": "centerpict",
+          "source": "versions/5.1.5/src/centerpict.c"
+        }
+      },
+      {
+        "off": "0x1838",
+        "vaddr": "0xA0031838",
+        "size": 328,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9939,
+        "match_412": {
+          "seg": 3,
+          "off": "0x31AC",
+          "size": 328,
+          "name": "nexttarget",
+          "source": "versions/5.1.5/src/code03_b_segment.c"
+        }
+      },
+      {
+        "off": "0x1980",
+        "vaddr": "0xA0031980",
+        "size": 1072,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8945,
+        "match_412": {
+          "seg": 3,
+          "off": "0x32F4",
+          "size": 1070,
+          "name": "change",
+          "source": "versions/5.1.5/src/change.c"
+        }
+      },
+      {
+        "off": "0x1DB0",
+        "vaddr": "0xA0031DB0",
+        "size": 1706,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8976,
+        "match_412": {
+          "seg": 3,
+          "off": "0x3722",
+          "size": 1672,
+          "name": "checkforenemy",
+          "source": "versions/5.1.5/src/code03_b_segment.c"
+        }
+      },
+      {
+        "off": "0x245A",
+        "vaddr": "0xA003245A",
+        "size": 622,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9776,
+        "match_412": {
+          "seg": 3,
+          "off": "0x3DAA",
+          "size": 626,
+          "name": "checkforsecret",
+          "source": "versions/5.1.5/src/code03_b_segment.c"
+        }
+      },
+      {
+        "off": "0x26C8",
+        "vaddr": "0xA00326C8",
+        "size": 128,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9375,
+        "match_412": {
+          "seg": 3,
+          "off": "0x401C",
+          "size": 128,
+          "name": "checkfortype",
+          "source": "versions/5.1.5/src/code03_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2748",
+        "vaddr": "0xA0032748",
+        "size": 326,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x288E",
+        "vaddr": "0xA003288E",
+        "size": 2264,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8946,
+        "match_412": {
+          "seg": 3,
+          "off": "0x409C",
+          "size": 1966,
+          "name": "checkkeypad",
+          "source": "versions/5.1.5/src/checkkeypad.c"
+        }
+      },
+      {
+        "off": "0x3166",
+        "vaddr": "0xA0033166",
+        "size": 150,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 3,
+          "off": "0x484A",
+          "size": 150,
+          "name": "checkmoney",
+          "source": "versions/5.1.5/src/checkmoneypool.c"
+        }
+      },
+      {
+        "off": "0x31FC",
+        "vaddr": "0xA00331FC",
+        "size": 342,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 3,
+          "off": "0x48E0",
+          "size": 342,
+          "name": "checkrange",
+          "source": "versions/5.1.5/src/checkrange-checkforitem.c"
+        }
+      },
+      {
+        "off": "0x3352",
+        "vaddr": "0xA0033352",
+        "size": 288,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7402,
+        "match_412": {
+          "seg": 3,
+          "off": "0x4A36",
+          "size": 274,
+          "name": "checkforitem",
+          "source": "versions/5.1.5/src/checkrange-checkforitem.c"
+        }
+      },
+      {
+        "off": "0x3472",
+        "vaddr": "0xA0033472",
+        "size": 102,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x34D8",
+        "vaddr": "0xA00334D8",
+        "size": 4288,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9591,
+        "match_412": {
+          "seg": 3,
+          "off": "0x4B48",
+          "size": 4266,
+          "name": "shopchoice",
+          "source": "versions/5.1.5/src/main.c"
+        }
+      },
+      {
+        "off": "0x4598",
+        "vaddr": "0xA0034598",
+        "size": 1844,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x4CCC",
+        "vaddr": "0xA0034CCC",
+        "size": 548,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.967,
+        "match_412": {
+          "seg": 3,
+          "off": "0x5E58",
+          "size": 544,
+          "name": "collide",
+          "source": "versions/5.1.5/src/code03_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4EF0",
+        "vaddr": "0xA0034EF0",
+        "size": 212,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 3,
+          "off": "0x6078",
+          "size": 212,
+          "name": "combaterror",
+          "source": "versions/5.1.5/src/code03_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4FC4",
+        "vaddr": "0xA0034FC4",
+        "size": 168,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x506C",
+        "vaddr": "0xA003506C",
+        "size": 750,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x535A",
+        "vaddr": "0xA003535A",
+        "size": 282,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x5474",
+        "vaddr": "0xA0035474",
+        "size": 370,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 2,
+          "off": "0x3688",
+          "size": 370,
+          "name": "bodyfield",
+          "source": "versions/5.1.5/src/bodyfield.c"
+        }
+      },
+      {
+        "off": "0x55E6",
+        "vaddr": "0xA00355E6",
+        "size": 340,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9329,
+        "match_412": {
+          "seg": 2,
+          "off": "0x37FA",
+          "size": 346,
+          "name": "bodyground",
+          "source": "versions/5.1.5/src/code02_a_segment.c + versions/5.1.5/src/code02_a_part2.c"
+        }
+      }
+    ],
+    "4": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0040004",
+        "size": 10512,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8879,
+        "match_412": {
+          "seg": 12,
+          "off": "0x2BCC",
+          "size": 10062,
+          "name": "combat",
+          "source": "versions/5.1.5/src/combat.c"
+        }
+      },
+      {
+        "off": "0x2914",
+        "vaddr": "0xA0042914",
+        "size": 334,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9547,
+        "match_412": {
+          "seg": 4,
+          "off": "0x0004",
+          "size": 328,
+          "name": "combatinfo",
+          "source": "versions/5.1.5/src/combatinfo-combatchoice_seg04.c"
+        }
+      },
+      {
+        "off": "0x2A62",
+        "vaddr": "0xA0042A62",
+        "size": 56,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 4,
+          "off": "0x014C",
+          "size": 56,
+          "name": "checkdelay",
+          "source": "versions/5.1.5/src/code04_c_segment.c"
+        }
+      },
+      {
+        "off": "0x2A9A",
+        "vaddr": "0xA0042A9A",
+        "size": 19234,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.897,
+        "match_412": {
+          "seg": 4,
+          "off": "0x0184",
+          "size": 19104,
+          "name": "combatchoice",
+          "source": "versions/5.1.5/src/combatinfo-combatchoice.c"
+        }
+      },
+      {
+        "off": "0x75BC",
+        "vaddr": "0xA00475BC",
+        "size": 302,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8684,
+        "match_412": {
+          "seg": 4,
+          "off": "0x4C24",
+          "size": 306,
+          "name": "compactitems",
+          "source": "versions/5.1.5/src/code04_c_segment.c"
+        }
+      },
+      {
+        "off": "0x76EA",
+        "vaddr": "0xA00476EA",
+        "size": 48,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 4,
+          "off": "0x4D56",
+          "size": 48,
+          "name": "delay",
+          "source": "versions/5.1.5/src/delay.c"
+        }
+      },
+      {
+        "off": "0x771A",
+        "vaddr": "0xA004771A",
+        "size": 530,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9586,
+        "match_412": {
+          "seg": 4,
+          "off": "0x4D86",
+          "size": 534,
+          "name": "Display",
+          "source": "versions/5.1.5/src/Display.c"
+        }
+      },
+      {
+        "off": "0x792C",
+        "vaddr": "0xA004792C",
+        "size": 628,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9502,
+        "match_412": {
+          "seg": 4,
+          "off": "0x4F9C",
+          "size": 618,
+          "name": "drawbody",
+          "source": "versions/5.1.5/src/code04_c_segment.c"
+        }
+      },
+      {
+        "off": "0x7BA0",
+        "vaddr": "0xA0047BA0",
+        "size": 240,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8395,
+        "match_412": {
+          "seg": 4,
+          "off": "0x5206",
+          "size": 246,
+          "name": "dropitem",
+          "source": "versions/5.1.5/src/code04_c_segment.c"
+        }
+      }
+    ],
+    "5": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0050004",
+        "size": 2258,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x08D6",
+        "vaddr": "0xA00508D6",
+        "size": 286,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9236,
+        "match_412": {
+          "seg": 5,
+          "off": "0x0DB0",
+          "size": 290,
+          "name": "combatupdate",
+          "source": "versions/5.1.5/src/combatupdate-2.c"
+        }
+      },
+      {
+        "off": "0x09F4",
+        "vaddr": "0xA00509F4",
+        "size": 2274,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9547,
+        "match_412": {
+          "seg": 5,
+          "off": "0x0ED2",
+          "size": 2276,
+          "name": "combatupdate2",
+          "source": "versions/5.1.5/src/code05_a_segment.c"
+        }
+      },
+      {
+        "off": "0x12D6",
+        "vaddr": "0xA00512D6",
+        "size": 232,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7153,
+        "match_412": {
+          "seg": 5,
+          "off": "0x17B6",
+          "size": 344,
+          "name": "fastplot",
+          "source": "versions/5.1.5/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x13BE",
+        "vaddr": "0xA00513BE",
+        "size": 2020,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9801,
+        "match_412": {
+          "seg": 5,
+          "off": "0x190E",
+          "size": 2008,
+          "name": "fileprep",
+          "source": "versions/5.1.5/src/fileprep.c"
+        }
+      },
+      {
+        "off": "0x1BA2",
+        "vaddr": "0xA0051BA2",
+        "size": 224,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 5,
+          "off": "0x20E6",
+          "size": 224,
+          "name": "flashrange",
+          "source": "versions/5.1.5/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x1C82",
+        "vaddr": "0xA0051C82",
+        "size": 150,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 5,
+          "off": "0x21C6",
+          "size": 150,
+          "name": "loaddoor",
+          "source": "versions/5.1.5/src/flashrange-loaddoor.c"
+        }
+      },
+      {
+        "off": "0x1D18",
+        "vaddr": "0xA0051D18",
+        "size": 158,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 5,
+          "off": "0x225C",
+          "size": 158,
+          "name": "loaddoor2",
+          "source": "versions/5.1.5/src/flashrange-loaddoor.c"
+        }
+      },
+      {
+        "off": "0x1DB6",
+        "vaddr": "0xA0051DB6",
+        "size": 102,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 5,
+          "off": "0x22FA",
+          "size": 102,
+          "name": "savedoor2",
+          "source": "versions/5.1.5/src/flashrange-loaddoor.c"
+        }
+      },
+      {
+        "off": "0x1E1C",
+        "vaddr": "0xA0051E1C",
+        "size": 536,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.983,
+        "match_412": {
+          "seg": 5,
+          "off": "0x2360",
+          "size": 522,
+          "name": "flashmessage",
+          "source": "versions/5.1.5/src/flashmessage.c"
+        }
+      },
+      {
+        "off": "0x2034",
+        "vaddr": "0xA0052034",
+        "size": 760,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9816,
+        "match_412": {
+          "seg": 5,
+          "off": "0x256A",
+          "size": 760,
+          "name": "getbattleorder",
+          "source": "versions/5.1.5/src/getbattleorder.c"
+        }
+      },
+      {
+        "off": "0x232C",
+        "vaddr": "0xA005232C",
+        "size": 996,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9698,
+        "match_412": {
+          "seg": 5,
+          "off": "0x2862",
+          "size": 992,
+          "name": "getchoice",
+          "source": "versions/5.1.5/src/getchoice.c"
+        }
+      },
+      {
+        "off": "0x2710",
+        "vaddr": "0xA0052710",
+        "size": 152,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x27A8",
+        "vaddr": "0xA00527A8",
+        "size": 820,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8325,
+        "match_412": {
+          "seg": 5,
+          "off": "0x2D28",
+          "size": 804,
+          "name": "getrange",
+          "source": "versions/5.1.5/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2ADC",
+        "vaddr": "0xA0052ADC",
+        "size": 1980,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9747,
+        "match_412": {
+          "seg": 5,
+          "off": "0x304C",
+          "size": 1980,
+          "name": "getscroll",
+          "source": "versions/5.1.5/src/getscroll.c"
+        }
+      },
+      {
+        "off": "0x3298",
+        "vaddr": "0xA0053298",
+        "size": 28,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 5,
+          "off": "0x3808",
+          "size": 28,
+          "name": "getselection",
+          "source": "versions/5.1.5/src/getselection.c"
+        }
+      },
+      {
+        "off": "0x32B4",
+        "vaddr": "0xA00532B4",
+        "size": 4622,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9316,
+        "match_412": {
+          "seg": 5,
+          "off": "0x3824",
+          "size": 4524,
+          "name": "getup",
+          "source": "versions/5.1.5/src/getup.c"
+        }
+      },
+      {
+        "off": "0x44C2",
+        "vaddr": "0xA00544C2",
+        "size": 244,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 5,
+          "off": "0x49D0",
+          "size": 244,
+          "name": "getword",
+          "source": "versions/5.1.5/src/getword-gender.c"
+        }
+      },
+      {
+        "off": "0x45B6",
+        "vaddr": "0xA00545B6",
+        "size": 630,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8848,
+        "match_412": {
+          "seg": 5,
+          "off": "0x4AC4",
+          "size": 672,
+          "name": "Gender",
+          "source": "versions/5.1.5/src/getword-gender.c"
+        }
+      },
+      {
+        "off": "0x482C",
+        "vaddr": "0xA005482C",
+        "size": 7042,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9173,
+        "match_412": {
+          "seg": 5,
+          "off": "0x4D64",
+          "size": 6672,
+          "name": "HandleMenuChoice",
+          "source": "versions/5.1.5/src/handlemenuchoice.c"
+        }
+      },
+      {
+        "off": "0x63AE",
+        "vaddr": "0xA00563AE",
+        "size": 410,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9109,
+        "match_412": {
+          "seg": 5,
+          "off": "0x6774",
+          "size": 398,
+          "name": "heal",
+          "source": "versions/5.1.5/src/code05_d_segment.c"
+        }
+      },
+      {
+        "off": "0x6548",
+        "vaddr": "0xA0056548",
+        "size": 2522,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.6718,
+        "match_412": {
+          "seg": 5,
+          "off": "0x6902",
+          "size": 1914,
+          "name": "iconselect",
+          "source": "versions/5.1.5/src/partyselect.c"
+        }
+      },
+      {
+        "off": "0x6F22",
+        "vaddr": "0xA0056F22",
+        "size": 130,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 5,
+          "off": "0x707C",
+          "size": 130,
+          "name": "inwindow",
+          "source": "versions/5.1.5/src/code05_d_segment.c"
+        }
+      }
+    ],
+    "6": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0060004",
+        "size": 6902,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9367,
+        "match_412": {
+          "seg": 3,
+          "off": "0x0004",
+          "size": 6976,
+          "name": "castspell",
+          "source": "versions/5.1.5/src/castspell.c"
+        }
+      },
+      {
+        "off": "0x1AFA",
+        "vaddr": "0xA0061AFA",
+        "size": 314,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.953,
+        "match_412": {
+          "seg": 3,
+          "off": "0x1B44",
+          "size": 324,
+          "name": "showspelllist",
+          "source": "versions/5.1.5/src/showspelllist.c"
+        }
+      },
+      {
+        "off": "0x1C34",
+        "vaddr": "0xA0061C34",
+        "size": 120,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 3,
+          "off": "0x1C88",
+          "size": 120,
+          "name": "drawquickslot",
+          "source": "versions/5.1.5/src/drawquickslot.c"
+        }
+      },
+      {
+        "off": "0x1CAC",
+        "vaddr": "0xA0061CAC",
+        "size": 10412,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8623,
+        "match_412": {
+          "seg": 6,
+          "off": "0x0004",
+          "size": 10392,
+          "name": "items",
+          "source": "versions/5.1.5/src/items.c"
+        }
+      },
+      {
+        "off": "0x4558",
+        "vaddr": "0xA0064558",
+        "size": 1782,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9343,
+        "match_412": {
+          "seg": 6,
+          "off": "0x289C",
+          "size": 1750,
+          "name": "killbody",
+          "source": "versions/5.1.5/src/killbody.c"
+        }
+      },
+      {
+        "off": "0x4C4E",
+        "vaddr": "0xA0064C4E",
+        "size": 1412,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.5065,
+        "match_412": {
+          "seg": 6,
+          "off": "0x2F72",
+          "size": 1802,
+          "name": "levelup",
+          "source": "versions/5.1.5/src/code06_b_segment.c + versions/5.1.5/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x51D2",
+        "vaddr": "0xA00651D2",
+        "size": 4318,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8255,
+        "match_412": {
+          "seg": 6,
+          "off": "0x367C",
+          "size": 4196,
+          "name": "loadsavedgame",
+          "source": "versions/5.1.5/src/loadsavedgame_seg06.c"
+        }
+      },
+      {
+        "off": "0x62B0",
+        "vaddr": "0xA00662B0",
+        "size": 156,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 6,
+          "off": "0x46E0",
+          "size": 156,
+          "name": "loadlog",
+          "source": "versions/5.1.5/src/loadsavedgame.c"
+        }
+      },
+      {
+        "off": "0x634C",
+        "vaddr": "0xA006634C",
+        "size": 300,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.98,
+        "match_412": {
+          "seg": 6,
+          "off": "0x477C",
+          "size": 300,
+          "name": "savelog",
+          "source": "versions/5.1.5/src/code06_b_segment.c + versions/5.1.5/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x6478",
+        "vaddr": "0xA0066478",
+        "size": 270,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x6586",
+        "vaddr": "0xA0066586",
+        "size": 252,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 6,
+          "off": "0x48A8",
+          "size": 252,
+          "name": "loaditem",
+          "source": "versions/5.1.5/src/loaditem.c"
+        }
+      },
+      {
+        "off": "0x6682",
+        "vaddr": "0xA0066682",
+        "size": 278,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9648,
+        "match_412": {
+          "seg": 6,
+          "off": "0x49A4",
+          "size": 290,
+          "name": "loadland",
+          "source": "versions/5.1.5/src/code06_b_segment.c + versions/5.1.5/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x6798",
+        "vaddr": "0xA0066798",
+        "size": 570,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x69D2",
+        "vaddr": "0xA00669D2",
+        "size": 140,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 6,
+          "off": "0x4C38",
+          "size": 140,
+          "name": "loadspell2",
+          "source": "versions/5.1.5/src/loadspell.c"
+        }
+      },
+      {
+        "off": "0x6A5E",
+        "vaddr": "0xA0066A5E",
+        "size": 66,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 6,
+          "off": "0x4CC4",
+          "size": 66,
+          "name": "loadspell",
+          "source": "versions/5.1.5/src/code06_b_segment.c + versions/5.1.5/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x6AA0",
+        "vaddr": "0xA0066AA0",
+        "size": 2140,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9514,
+        "match_412": {
+          "seg": 6,
+          "off": "0x4D06",
+          "size": 2140,
+          "name": "makescroll",
+          "source": "versions/5.1.5/src/makescroll.c"
+        }
+      },
+      {
+        "off": "0x72FC",
+        "vaddr": "0xA00672FC",
+        "size": 344,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8128,
+        "match_412": {
+          "seg": 6,
+          "off": "0x5562",
+          "size": 404,
+          "name": "fastplotmap",
+          "source": "versions/5.1.5/src/mapstuff.c"
+        }
+      },
+      {
+        "off": "0x7454",
+        "vaddr": "0xA0067454",
+        "size": 1486,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.951,
+        "match_412": {
+          "seg": 6,
+          "off": "0x57FE",
+          "size": 1370,
+          "name": "showmap",
+          "source": "versions/5.1.5/src/mapstuff.c"
+        }
+      }
+    ],
+    "7": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0070004",
+        "size": 346,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9595,
+        "match_412": {
+          "seg": 7,
+          "off": "0x0004",
+          "size": 346,
+          "name": "modify",
+          "source": "versions/5.1.5/src/code07_a_segment.c + versions/5.1.5/src/code07_a_part2.c"
+        }
+      },
+      {
+        "off": "0x015E",
+        "vaddr": "0xA007015E",
+        "size": 188,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.4884,
+        "match_412": {
+          "seg": 7,
+          "off": "0x015E",
+          "size": 156,
+          "name": "cancast",
+          "source": "versions/5.1.5/src/modify-cancast.c"
+        }
+      },
+      {
+        "off": "0x021A",
+        "vaddr": "0xA007021A",
+        "size": 338,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 7,
+          "off": "0x01FA",
+          "size": 338,
+          "name": "itemcost",
+          "source": "versions/5.1.5/src/items_seg07.c"
+        }
+      },
+      {
+        "off": "0x036C",
+        "vaddr": "0xA007036C",
+        "size": 5708,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9348,
+        "match_412": {
+          "seg": 7,
+          "off": "0x034C",
+          "size": 5760,
+          "name": "moveicon",
+          "source": "versions/5.1.5/src/moveicon.c"
+        }
+      },
+      {
+        "off": "0x19B8",
+        "vaddr": "0xA00719B8",
+        "size": 620,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.6972,
+        "match_412": {
+          "seg": 7,
+          "off": "0x19CC",
+          "size": 384,
+          "name": "moveparty",
+          "source": "versions/5.1.5/src/code07_a_segment.c + versions/5.1.5/src/code07_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1C24",
+        "vaddr": "0xA0071C24",
+        "size": 686,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9792,
+        "match_412": {
+          "seg": 7,
+          "off": "0x1B4C",
+          "size": 658,
+          "name": "scrolltext",
+          "source": "versions/5.1.5/src/scrolltext.c"
+        }
+      },
+      {
+        "off": "0x1ED2",
+        "vaddr": "0xA0071ED2",
+        "size": 23258,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7195,
+        "match_412": {
+          "seg": 7,
+          "off": "0x1DDE",
+          "size": 16686,
+          "name": "newland",
+          "source": "versions/5.1.5/src/newland.c"
+        }
+      }
+    ],
+    "8": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0080004",
+        "size": 1700,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9361,
+        "match_412": {
+          "seg": 8,
+          "off": "0x0004",
+          "size": 1616,
+          "name": "movemonster",
+          "source": "versions/5.1.5/src/movemonster.c"
+        }
+      },
+      {
+        "off": "0x06A8",
+        "vaddr": "0xA00806A8",
+        "size": 1006,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9662,
+        "match_412": {
+          "seg": 8,
+          "off": "0x0654",
+          "size": 1006,
+          "name": "Name",
+          "source": "versions/5.1.5/src/name.c"
+        }
+      },
+      {
+        "off": "0x0A96",
+        "vaddr": "0xA0080A96",
+        "size": 38,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x0ABC",
+        "vaddr": "0xA0080ABC",
+        "size": 232,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x0BA4",
+        "vaddr": "0xA0080BA4",
+        "size": 3436,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x1910",
+        "vaddr": "0xA0081910",
+        "size": 502,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 12,
+          "off": "0x12C6",
+          "size": 502,
+          "name": "HandleEvent",
+          "source": "versions/5.1.5/src/centercursor.c"
+        }
+      },
+      {
+        "off": "0x1B06",
+        "vaddr": "0xA0081B06",
+        "size": 330,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.816,
+        "match_412": {
+          "seg": 12,
+          "off": "0x169C",
+          "size": 322,
+          "name": "newcharacter",
+          "source": "versions/5.1.5/src/newcharacter.c"
+        }
+      },
+      {
+        "off": "0x1C50",
+        "vaddr": "0xA0081C50",
+        "size": 86,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 8,
+          "off": "0x1710",
+          "size": 86,
+          "name": "number",
+          "source": "versions/5.1.5/src/number.c"
+        }
+      },
+      {
+        "off": "0x1CA6",
+        "vaddr": "0xA0081CA6",
+        "size": 6688,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8621,
+        "match_412": {
+          "seg": 8,
+          "off": "0x1766",
+          "size": 5784,
+          "name": "partyselect",
+          "source": "versions/5.1.5/src/partyselect_seg08.c"
+        }
+      },
+      {
+        "off": "0x36C6",
+        "vaddr": "0xA00836C6",
+        "size": 366,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x3834",
+        "vaddr": "0xA0083834",
+        "size": 600,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 8,
+          "off": "0x2DFE",
+          "size": 600,
+          "name": "partyloss",
+          "source": "versions/5.1.5/src/code08_b_segment.c + versions/5.1.5/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3A8C",
+        "vaddr": "0xA0083A8C",
+        "size": 302,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 8,
+          "off": "0x3056",
+          "size": 302,
+          "name": "placemonster",
+          "source": "versions/5.1.5/src/code08_b_segment.c + versions/5.1.5/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3BBA",
+        "vaddr": "0xA0083BBA",
+        "size": 86,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 8,
+          "off": "0x3184",
+          "size": 86,
+          "name": "ploticon",
+          "source": "versions/5.1.5/src/ploticon.c"
+        }
+      },
+      {
+        "off": "0x3C10",
+        "vaddr": "0xA0083C10",
+        "size": 56,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 8,
+          "off": "0x31DA",
+          "size": 56,
+          "name": "ploticon3",
+          "source": "versions/5.1.5/src/ploticon.c"
+        }
+      },
+      {
+        "off": "0x3C48",
+        "vaddr": "0xA0083C48",
+        "size": 486,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9896,
+        "match_412": {
+          "seg": 8,
+          "off": "0x3212",
+          "size": 480,
+          "name": "plotitem",
+          "source": "versions/5.1.5/src/ploticon.c"
+        }
+      },
+      {
+        "off": "0x3E2E",
+        "vaddr": "0xA0083E2E",
+        "size": 296,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9865,
+        "match_412": {
+          "seg": 8,
+          "off": "0x3504",
+          "size": 296,
+          "name": "updateport",
+          "source": "versions/5.1.5/src/ploticon.c"
+        }
+      },
+      {
+        "off": "0x3F56",
+        "vaddr": "0xA0083F56",
+        "size": 972,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x4322",
+        "vaddr": "0xA0084322",
+        "size": 230,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9358,
+        "match_412": {
+          "seg": 8,
+          "off": "0x362C",
+          "size": 206,
+          "name": "addcharlist",
+          "source": "versions/5.1.5/src/addcharlist.c"
+        }
+      },
+      {
+        "off": "0x4408",
+        "vaddr": "0xA0084408",
+        "size": 328,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9557,
+        "match_412": {
+          "seg": 8,
+          "off": "0x36FA",
+          "size": 304,
+          "name": "deletechar",
+          "source": "versions/5.1.5/src/code08_b_segment.c + versions/5.1.5/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x4550",
+        "vaddr": "0xA0084550",
+        "size": 224,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.87,
+        "match_412": {
+          "seg": 8,
+          "off": "0x382A",
+          "size": 222,
+          "name": "poolmoney",
+          "source": "versions/5.1.5/src/pool.c"
+        }
+      },
+      {
+        "off": "0x4630",
+        "vaddr": "0xA0084630",
+        "size": 2596,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.6961,
+        "match_412": {
+          "seg": 8,
+          "off": "0x3908",
+          "size": 1656,
+          "name": "pickportrait",
+          "source": "versions/5.1.5/src/portrait-picklock.c"
+        }
+      },
+      {
+        "off": "0x5054",
+        "vaddr": "0xA0085054",
+        "size": 862,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9415,
+        "match_412": {
+          "seg": 8,
+          "off": "0x3F80",
+          "size": 846,
+          "name": "picklock",
+          "source": "versions/5.1.5/src/portrait-picklock.c"
+        }
+      },
+      {
+        "off": "0x53B2",
+        "vaddr": "0xA00853B2",
+        "size": 488,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 8,
+          "off": "0x42CE",
+          "size": 488,
+          "name": "yesno",
+          "source": "versions/5.1.5/src/question.c"
+        }
+      },
+      {
+        "off": "0x559A",
+        "vaddr": "0xA008559A",
+        "size": 780,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.886,
+        "match_412": {
+          "seg": 8,
+          "off": "0x44B6",
+          "size": 624,
+          "name": "choice2",
+          "source": "versions/5.1.5/src/question.c"
+        }
+      },
+      {
+        "off": "0x58A6",
+        "vaddr": "0xA00858A6",
+        "size": 504,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9212,
+        "match_412": {
+          "seg": 8,
+          "off": "0x4726",
+          "size": 460,
+          "name": "pickclass",
+          "source": "versions/5.1.5/src/class_seg08.c"
+        }
+      },
+      {
+        "off": "0x5A9E",
+        "vaddr": "0xA0085A9E",
+        "size": 2008,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x6276",
+        "vaddr": "0xA0086276",
+        "size": 1018,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7856,
+        "match_412": {
+          "seg": 8,
+          "off": "0x4BE6",
+          "size": 978,
+          "name": "reduce",
+          "source": "versions/5.1.5/src/reduce.c"
+        }
+      },
+      {
+        "off": "0x6670",
+        "vaddr": "0xA0086670",
+        "size": 1020,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7084,
+        "match_412": {
+          "seg": 8,
+          "off": "0x4FB8",
+          "size": 928,
+          "name": "removeitem",
+          "source": "versions/5.1.5/src/code08_c_segment.c + versions/5.1.5/src/code08_c_part2.c"
+        }
+      },
+      {
+        "off": "0x6A6C",
+        "vaddr": "0xA0086A6C",
+        "size": 5230,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7185,
+        "match_412": {
+          "seg": 8,
+          "off": "0x579A",
+          "size": 4624,
+          "name": "resolvespell",
+          "source": "versions/5.1.5/src/resolvespell.c"
+        }
+      }
+    ],
+    "9": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0090004",
+        "size": 3808,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8052,
+        "match_412": {
+          "seg": 2,
+          "off": "0x03B0",
+          "size": 3718,
+          "name": "attack",
+          "source": "versions/5.1.5/src/attack_seg02.c"
+        }
+      },
+      {
+        "off": "0x0EE4",
+        "vaddr": "0xA0090EE4",
+        "size": 9710,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8754,
+        "match_412": {
+          "seg": 2,
+          "off": "0x1236",
+          "size": 9298,
+          "name": "attack2",
+          "source": "versions/5.1.5/src/code02_a_segment.c + versions/5.1.5/src/code02_a_part2.c"
+        }
+      },
+      {
+        "off": "0x34D2",
+        "vaddr": "0xA00934D2",
+        "size": 3030,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9509,
+        "match_412": {
+          "seg": 9,
+          "off": "0x0004",
+          "size": 2876,
+          "name": "savegame",
+          "source": "versions/5.1.5/src/save-direction-order.c"
+        }
+      },
+      {
+        "off": "0x40A8",
+        "vaddr": "0xA00940A8",
+        "size": 278,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9928,
+        "match_412": {
+          "seg": 9,
+          "off": "0x0B40",
+          "size": 278,
+          "name": "saveland",
+          "source": "versions/5.1.5/src/save-direction-order.c"
+        }
+      },
+      {
+        "off": "0x41BE",
+        "vaddr": "0xA00941BE",
+        "size": 488,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 9,
+          "off": "0x0C56",
+          "size": 488,
+          "name": "direction",
+          "source": "versions/5.1.5/src/code09_segment.c + versions/5.1.5/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x43A6",
+        "vaddr": "0xA00943A6",
+        "size": 394,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.5482,
+        "match_412": {
+          "seg": 9,
+          "off": "0x0E3E",
+          "size": 270,
+          "name": "order",
+          "source": "versions/5.1.5/src/code09_segment.c + versions/5.1.5/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x4530",
+        "vaddr": "0xA0094530",
+        "size": 188,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 9,
+          "off": "0x0F4C",
+          "size": 188,
+          "name": "save_0b38",
+          "source": "versions/5.1.5/src/save-direction-order.c"
+        }
+      },
+      {
+        "off": "0x45EC",
+        "vaddr": "0xA00945EC",
+        "size": 736,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9973,
+        "match_412": {
+          "seg": 9,
+          "off": "0x1008",
+          "size": 736,
+          "name": "shoploop",
+          "source": "versions/5.1.5/src/shoploop.c"
+        }
+      },
+      {
+        "off": "0x48CC",
+        "vaddr": "0xA00948CC",
+        "size": 2812,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9856,
+        "match_412": {
+          "seg": 9,
+          "off": "0x12E8",
+          "size": 2748,
+          "name": "initscenario",
+          "source": "versions/5.1.5/src/setupnewgame.c"
+        }
+      },
+      {
+        "off": "0x53C8",
+        "vaddr": "0xA00953C8",
+        "size": 120,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 10,
+          "off": "0x6B66",
+          "size": 120,
+          "name": "downbutton",
+          "source": "versions/5.1.5/src/code10_b_segment.c + versions/5.1.5/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x5440",
+        "vaddr": "0xA0095440",
+        "size": 292,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8828,
+        "match_412": {
+          "seg": 9,
+          "off": "0x1DA4",
+          "size": 288,
+          "name": "dividemoney",
+          "source": "versions/5.1.5/src/save-direction-order_seg09.c"
+        }
+      },
+      {
+        "off": "0x5564",
+        "vaddr": "0xA0095564",
+        "size": 56,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 9,
+          "off": "0x1EC4",
+          "size": 56,
+          "name": "Rand",
+          "source": "versions/5.1.5/src/share-movecost-dialog_seg09.c"
+        }
+      },
+      {
+        "off": "0x559C",
+        "vaddr": "0xA009559C",
+        "size": 78,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 9,
+          "off": "0x1EFC",
+          "size": 78,
+          "name": "DialogNumLong",
+          "source": "versions/5.1.5/src/share-movecost-dialog_seg09.c"
+        }
+      },
+      {
+        "off": "0x55EA",
+        "vaddr": "0xA00955EA",
+        "size": 80,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 9,
+          "off": "0x1F4A",
+          "size": 80,
+          "name": "DialogNum",
+          "source": "versions/5.1.5/src/share-movecost-dialog_seg09.c"
+        }
+      },
+      {
+        "off": "0x563A",
+        "vaddr": "0xA009563A",
+        "size": 50,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 9,
+          "off": "0x1F9A",
+          "size": 50,
+          "name": "DialogStr",
+          "source": "versions/5.1.5/src/share-movecost-dialog_seg09.c"
+        }
+      },
+      {
+        "off": "0x566C",
+        "vaddr": "0xA009566C",
+        "size": 80,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x56BC",
+        "vaddr": "0xA00956BC",
+        "size": 410,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 9,
+          "off": "0x2096",
+          "size": 410,
+          "name": "scatter",
+          "source": "versions/5.1.5/src/code09_segment.c + versions/5.1.5/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x5856",
+        "vaddr": "0xA0095856",
+        "size": 58,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9655,
+        "match_412": {
+          "seg": 9,
+          "off": "0x290A",
+          "size": 58,
+          "name": "showcharge2",
+          "source": "versions/5.1.5/src/showcharge.c"
+        }
+      },
+      {
+        "off": "0x5890",
+        "vaddr": "0xA0095890",
+        "size": 1478,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.513,
+        "match_412": {
+          "seg": 9,
+          "off": "0x2944",
+          "size": 986,
+          "name": "showpartyinfo",
+          "source": "versions/5.1.5/src/code09_segment.c + versions/5.1.5/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x5E56",
+        "vaddr": "0xA0095E56",
+        "size": 132,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x5EDA",
+        "vaddr": "0xA0095EDA",
+        "size": 476,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 9,
+          "off": "0x2D1E",
+          "size": 476,
+          "name": "showmoninfo",
+          "source": "versions/5.1.5/src/code09_segment.c + versions/5.1.5/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x60B6",
+        "vaddr": "0xA00960B6",
+        "size": 466,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9365,
+        "match_412": {
+          "seg": 9,
+          "off": "0x2EFA",
+          "size": 448,
+          "name": "showresult",
+          "source": "versions/5.1.5/src/showresults_seg09.c"
+        }
+      },
+      {
+        "off": "0x6288",
+        "vaddr": "0xA0096288",
+        "size": 106,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 9,
+          "off": "0x30BA",
+          "size": 106,
+          "name": "seg09_2396",
+          "source": "versions/5.1.5/src/showresults_seg09.c"
+        }
+      },
+      {
+        "off": "0x62F2",
+        "vaddr": "0xA00962F2",
+        "size": 400,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9479,
+        "match_412": {
+          "seg": 16,
+          "off": "0x0924",
+          "size": 368,
+          "name": "showitemstats",
+          "source": "versions/5.1.5/src/showitems-showspecial_seg12.c"
+        }
+      },
+      {
+        "off": "0x6482",
+        "vaddr": "0xA0096482",
+        "size": 932,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.985,
+        "match_412": {
+          "seg": 9,
+          "off": "0x3124",
+          "size": 940,
+          "name": "openshop",
+          "source": "versions/5.1.5/src/code09_segment.c + versions/5.1.5/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x6826",
+        "vaddr": "0xA0096826",
+        "size": 298,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9,
+        "match_412": {
+          "seg": 9,
+          "off": "0x34D0",
+          "size": 302,
+          "name": "showspecial",
+          "source": "versions/5.1.5/src/showitems-showspecial.c"
+        }
+      },
+      {
+        "off": "0x6950",
+        "vaddr": "0xA0096950",
+        "size": 454,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x6B16",
+        "vaddr": "0xA0096B16",
+        "size": 4128,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x7B36",
+        "vaddr": "0xA0097B36",
+        "size": 1018,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.759,
+        "match_412": {
+          "seg": 8,
+          "off": "0x5358",
+          "size": 1090,
+          "name": "resist",
+          "source": "versions/5.1.5/src/code08_c_segment.c + versions/5.1.5/src/code08_c_part2.c"
+        }
+      }
+    ],
+    "10": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA00A0004",
+        "size": 218,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.4577,
+        "match_412": {
+          "seg": 10,
+          "off": "0x0004",
+          "size": 656,
+          "name": "checkpirate",
+          "source": "versions/5.1.5/src/checkpirate.c"
+        }
+      },
+      {
+        "off": "0x00DE",
+        "vaddr": "0xA00A00DE",
+        "size": 1470,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8123,
+        "match_412": {
+          "seg": 10,
+          "off": "0x0294",
+          "size": 1204,
+          "name": "checkpiratename",
+          "source": "versions/5.1.5/src/checkpiratename.c"
+        }
+      },
+      {
+        "off": "0x069C",
+        "vaddr": "0xA00A069C",
+        "size": 3496,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8847,
+        "match_412": {
+          "seg": 10,
+          "off": "0x0C62",
+          "size": 3250,
+          "name": "showresults",
+          "source": "versions/5.1.5/src/showresults_seg10.c"
+        }
+      },
+      {
+        "off": "0x1444",
+        "vaddr": "0xA00A1444",
+        "size": 520,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 10,
+          "off": "0x1914",
+          "size": 520,
+          "name": "showspellinfo",
+          "source": "versions/5.1.5/src/showspellinfo.c"
+        }
+      },
+      {
+        "off": "0x164C",
+        "vaddr": "0xA00A164C",
+        "size": 834,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 10,
+          "off": "0x1B1C",
+          "size": 834,
+          "name": "spellinfoupdate",
+          "source": "versions/5.1.5/src/showspellinfo.c"
+        }
+      },
+      {
+        "off": "0x198E",
+        "vaddr": "0xA00A198E",
+        "size": 2148,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.6832,
+        "match_412": {
+          "seg": 10,
+          "off": "0x1E5E",
+          "size": 1634,
+          "name": "ShowStats",
+          "source": "versions/5.1.5/src/showstats.c"
+        }
+      },
+      {
+        "off": "0x21F2",
+        "vaddr": "0xA00A21F2",
+        "size": 442,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9685,
+        "match_412": {
+          "seg": 10,
+          "off": "0x24C0",
+          "size": 446,
+          "name": "showtargets_10",
+          "source": "versions/5.1.5/src/code10_a_segment.c + versions/5.1.5/src/code10_a_part2.c"
+        }
+      },
+      {
+        "off": "0x23AC",
+        "vaddr": "0xA00A23AC",
+        "size": 2104,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.774,
+        "match_412": {
+          "seg": 10,
+          "off": "0x267E",
+          "size": 2056,
+          "name": "spelllist",
+          "source": "versions/5.1.5/src/code10_a_segment.c + versions/5.1.5/src/code10_a_part2.c"
+        }
+      },
+      {
+        "off": "0x2BE4",
+        "vaddr": "0xA00A2BE4",
+        "size": 1174,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.6135,
+        "match_412": {
+          "seg": 10,
+          "off": "0x2E86",
+          "size": 606,
+          "name": "spelleffect",
+          "source": "versions/5.1.5/src/spelleffect.c"
+        }
+      },
+      {
+        "off": "0x307A",
+        "vaddr": "0xA00A307A",
+        "size": 1454,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9702,
+        "match_412": {
+          "seg": 10,
+          "off": "0x30E4",
+          "size": 1428,
+          "name": "spelltargets",
+          "source": "versions/5.1.5/src/spelltargets.c"
+        }
+      },
+      {
+        "off": "0x3628",
+        "vaddr": "0xA00A3628",
+        "size": 2620,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9794,
+        "match_412": {
+          "seg": 10,
+          "off": "0x3678",
+          "size": 2624,
+          "name": "swap",
+          "source": "versions/5.1.5/src/swap.c"
+        }
+      },
+      {
+        "off": "0x4064",
+        "vaddr": "0xA00A4064",
+        "size": 230,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.807,
+        "match_412": {
+          "seg": 10,
+          "off": "0x40B8",
+          "size": 226,
+          "name": "takegold",
+          "source": "versions/5.1.5/src/takegold.c"
+        }
+      },
+      {
+        "off": "0x414A",
+        "vaddr": "0xA00A414A",
+        "size": 2692,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.937,
+        "match_412": {
+          "seg": 10,
+          "off": "0x419A",
+          "size": 2640,
+          "name": "temple",
+          "source": "versions/5.1.5/src/temple.c"
+        }
+      },
+      {
+        "off": "0x4BCE",
+        "vaddr": "0xA00A4BCE",
+        "size": 668,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 10,
+          "off": "0x4BEA",
+          "size": 668,
+          "name": "textbox",
+          "source": "versions/5.1.5/src/textbox-time.c"
+        }
+      },
+      {
+        "off": "0x4E6A",
+        "vaddr": "0xA00A4E6A",
+        "size": 2610,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8728,
+        "match_412": {
+          "seg": 10,
+          "off": "0x4E86",
+          "size": 2358,
+          "name": "timeclick",
+          "source": "versions/5.1.5/src/code10_b_segment.c + versions/5.1.5/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x589C",
+        "vaddr": "0xA00A589C",
+        "size": 556,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9588,
+        "match_412": {
+          "seg": 10,
+          "off": "0x57BC",
+          "size": 512,
+          "name": "updatewalls",
+          "source": "versions/5.1.5/src/threed.c"
+        }
+      },
+      {
+        "off": "0x5AC8",
+        "vaddr": "0xA00A5AC8",
+        "size": 124,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 10,
+          "off": "0x59BC",
+          "size": 124,
+          "name": "plotwall",
+          "source": "versions/5.1.5/src/threed.c"
+        }
+      },
+      {
+        "off": "0x5B44",
+        "vaddr": "0xA00A5B44",
+        "size": 3766,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9979,
+        "match_412": {
+          "seg": 10,
+          "off": "0x5A38",
+          "size": 3766,
+          "name": "threed",
+          "source": "versions/5.1.5/src/code10_b_segment.c + versions/5.1.5/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x69FA",
+        "vaddr": "0xA00A69FA",
+        "size": 338,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9091,
+        "match_412": {
+          "seg": 10,
+          "off": "0x68EE",
+          "size": 344,
+          "name": "tickcheck",
+          "source": "versions/5.1.5/src/tickcheck.c-updatetorch_seg10.c"
+        }
+      },
+      {
+        "off": "0x6B4C",
+        "vaddr": "0xA00A6B4C",
+        "size": 288,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 10,
+          "off": "0x6A46",
+          "size": 288,
+          "name": "updatetorch",
+          "source": "versions/5.1.5/src/tickcheck.c-updatetorch_seg10.c"
+        }
+      },
+      {
+        "off": "0x6C6C",
+        "vaddr": "0xA00A6C6C",
+        "size": 136,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 10,
+          "off": "0x6BDE",
+          "size": 136,
+          "name": "upbutton",
+          "source": "versions/5.1.5/src/code10_b_segment.c + versions/5.1.5/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x6CF4",
+        "vaddr": "0xA00A6CF4",
+        "size": 274,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 10,
+          "off": "0x6C66",
+          "size": 274,
+          "name": "finddxdy",
+          "source": "versions/5.1.5/src/code10_b_segment.c + versions/5.1.5/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x6E06",
+        "vaddr": "0xA00A6E06",
+        "size": 232,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.6583,
+        "match_412": {
+          "seg": 10,
+          "off": "0x6D78",
+          "size": 248,
+          "name": "toweap",
+          "source": "versions/5.1.5/src/code10_b_segment.c + versions/5.1.5/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x6EEE",
+        "vaddr": "0xA00A6EEE",
+        "size": 90,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9778,
+        "match_412": {
+          "seg": 10,
+          "off": "0x6E70",
+          "size": 90,
+          "name": "tomissle",
+          "source": "versions/5.1.5/src/code10_b_segment.c + versions/5.1.5/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x6F48",
+        "vaddr": "0xA00A6F48",
+        "size": 296,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9763,
+        "match_412": {
+          "seg": 10,
+          "off": "0x6ECA",
+          "size": 294,
+          "name": "missileset",
+          "source": "versions/5.1.5/src/code10_b_segment.c + versions/5.1.5/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x7070",
+        "vaddr": "0xA00A7070",
+        "size": 650,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 9,
+          "off": "0x3E96",
+          "size": 650,
+          "name": "warn",
+          "source": "versions/5.1.5/src/warn.c"
+        }
+      },
+      {
+        "off": "0x72FA",
+        "vaddr": "0xA00A72FA",
+        "size": 602,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9631,
+        "match_412": {
+          "seg": 9,
+          "off": "0x3C48",
+          "size": 590,
+          "name": "showtargets",
+          "source": "versions/5.1.5/src/showtargets.c"
+        }
+      },
+      {
+        "off": "0x7554",
+        "vaddr": "0xA00A7554",
+        "size": 336,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.6949,
+        "match_412": {
+          "seg": 9,
+          "off": "0x3B02",
+          "size": 326,
+          "name": "drawspellfields",
+          "source": "versions/5.1.5/src/showitems-showspecial.c"
+        }
+      }
+    ],
+    "11": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA00B0004",
+        "size": 70,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x004A",
+        "vaddr": "0xA00B004A",
+        "size": 6726,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7872,
+        "match_412": {
+          "seg": 11,
+          "off": "0x2FDA",
+          "size": 5322,
+          "name": "Spellselect",
+          "source": "versions/5.1.5/src/spellselect.c"
+        }
+      },
+      {
+        "off": "0x1A90",
+        "vaddr": "0xA00B1A90",
+        "size": 240,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9174,
+        "match_412": {
+          "seg": 11,
+          "off": "0x44A4",
+          "size": 244,
+          "name": "updatemoney",
+          "source": "versions/5.1.5/src/code11_c_segment.c + versions/5.1.5/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x1B80",
+        "vaddr": "0xA00B1B80",
+        "size": 274,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 11,
+          "off": "0x4598",
+          "size": 274,
+          "name": "updatearrow",
+          "source": "versions/5.1.5/src/updatearrow.c"
+        }
+      },
+      {
+        "off": "0x1C92",
+        "vaddr": "0xA00B1C92",
+        "size": 322,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9174,
+        "match_412": {
+          "seg": 11,
+          "off": "0x46AA",
+          "size": 332,
+          "name": "updatebooty",
+          "source": "versions/5.1.5/src/updatebooty.c"
+        }
+      },
+      {
+        "off": "0x1DD4",
+        "vaddr": "0xA00B1DD4",
+        "size": 1052,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.5924,
+        "match_412": {
+          "seg": 11,
+          "off": "0x47F6",
+          "size": 1156,
+          "name": "updatechar",
+          "source": "versions/5.1.5/src/code11_c_segment.c + versions/5.1.5/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x21F0",
+        "vaddr": "0xA00B21F0",
+        "size": 1184,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8391,
+        "match_412": {
+          "seg": 11,
+          "off": "0x4C7A",
+          "size": 1190,
+          "name": "updatecharinfo",
+          "source": "versions/5.1.5/src/updatecharinfo.c"
+        }
+      },
+      {
+        "off": "0x2690",
+        "vaddr": "0xA00B2690",
+        "size": 600,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9042,
+        "match_412": {
+          "seg": 11,
+          "off": "0x5120",
+          "size": 590,
+          "name": "updatecharshort",
+          "source": "versions/5.1.5/src/code11_c_segment.c + versions/5.1.5/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x28E8",
+        "vaddr": "0xA00B28E8",
+        "size": 890,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8629,
+        "match_412": {
+          "seg": 11,
+          "off": "0x536E",
+          "size": 890,
+          "name": "updatecontrols",
+          "source": "versions/5.1.5/src/updatecontrols.c"
+        }
+      },
+      {
+        "off": "0x2C62",
+        "vaddr": "0xA00B2C62",
+        "size": 412,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9298,
+        "match_412": {
+          "seg": 11,
+          "off": "0x56E8",
+          "size": 414,
+          "name": "updatefat",
+          "source": "versions/5.1.5/src/code11_c_segment.c + versions/5.1.5/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x2DFE",
+        "vaddr": "0xA00B2DFE",
+        "size": 478,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8918,
+        "match_412": {
+          "seg": 11,
+          "off": "0x5886",
+          "size": 428,
+          "name": "updateitems",
+          "source": "versions/5.1.5/src/code11_c_segment.c + versions/5.1.5/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x2FDC",
+        "vaddr": "0xA00B2FDC",
+        "size": 146,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9028,
+        "match_412": {
+          "seg": 11,
+          "off": "0x5A32",
+          "size": 142,
+          "name": "updatelight",
+          "source": "versions/5.1.5/src/code11_c_segment.c + versions/5.1.5/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x306E",
+        "vaddr": "0xA00B306E",
+        "size": 386,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7845,
+        "match_412": {
+          "seg": 11,
+          "off": "0x5AC0",
+          "size": 338,
+          "name": "updatepictbox",
+          "source": "versions/5.1.5/src/code11_c_segment.c + versions/5.1.5/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x31F0",
+        "vaddr": "0xA00B31F0",
+        "size": 612,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.4441,
+        "match_412": {
+          "seg": 11,
+          "off": "0x5C12",
+          "size": 748,
+          "name": "updatespec",
+          "source": "versions/5.1.5/src/updatespec.c"
+        }
+      },
+      {
+        "off": "0x3454",
+        "vaddr": "0xA00B3454",
+        "size": 304,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9868,
+        "match_412": {
+          "seg": 11,
+          "off": "0x5EFE",
+          "size": 304,
+          "name": "updatespell",
+          "source": "versions/5.1.5/src/code11_c_segment.c + versions/5.1.5/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x3584",
+        "vaddr": "0xA00B3584",
+        "size": 2224,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7427,
+        "match_412": {
+          "seg": 11,
+          "off": "0x66FE",
+          "size": 2036,
+          "name": "wear",
+          "source": "versions/5.1.5/src/code11_c_segment.c + versions/5.1.5/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x3E34",
+        "vaddr": "0xA00B3E34",
+        "size": 4188,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      }
+    ],
+    "13": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA00D0004",
+        "size": 134,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x008A",
+        "vaddr": "0xA00D008A",
+        "size": 108,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x00F6",
+        "vaddr": "0xA00D00F6",
+        "size": 630,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x036C",
+        "vaddr": "0xA00D036C",
+        "size": 282,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x0486",
+        "vaddr": "0xA00D0486",
+        "size": 110,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x04F4",
+        "vaddr": "0xA00D04F4",
+        "size": 138,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x057E",
+        "vaddr": "0xA00D057E",
+        "size": 204,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x064A",
+        "vaddr": "0xA00D064A",
+        "size": 138,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9855,
+        "match_412": {
+          "seg": 9,
+          "off": "0x2880",
+          "size": 138,
+          "name": "checkscenarios",
+          "source": "versions/5.1.5/src/checkscenarios.c"
+        }
+      },
+      {
+        "off": "0x06D4",
+        "vaddr": "0xA00D06D4",
+        "size": 1606,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8058,
+        "match_412": {
+          "seg": 9,
+          "off": "0x2276",
+          "size": 1546,
+          "name": "shareware",
+          "source": "versions/5.1.5/src/share-movecost-dialog.c"
+        }
+      },
+      {
+        "off": "0x0D1A",
+        "vaddr": "0xA00D0D1A",
+        "size": 254,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 2,
+          "off": "0x3954",
+          "size": 254,
+          "name": "updatebootymoney",
+          "source": "versions/5.1.5/src/code02_b_segment.c + versions/5.1.5/src/code02_b_part2.c"
+        }
+      },
+      {
+        "off": "0x0E18",
+        "vaddr": "0xA00D0E18",
+        "size": 13620,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7571,
+        "match_412": {
+          "seg": 2,
+          "off": "0x3A52",
+          "size": 12460,
+          "name": "booty",
+          "source": "versions/5.1.5/src/code02_b_segment.c + versions/5.1.5/src/code02_b_part2.c"
+        }
+      }
+    ],
+    "14": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA00E0004",
+        "size": 2302,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 14,
+          "off": "0x0004",
+          "size": 2302,
+          "name": "beast",
+          "source": "versions/5.1.5/src/beast.c"
+        }
+      },
+      {
+        "off": "0x0902",
+        "vaddr": "0xA00E0902",
+        "size": 700,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 14,
+          "off": "0x0902",
+          "size": 700,
+          "name": "buildmonster",
+          "source": "versions/5.1.5/src/buildmonster.c"
+        }
+      },
+      {
+        "off": "0x0BBE",
+        "vaddr": "0xA00E0BBE",
+        "size": 1736,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 14,
+          "off": "0x0BBE",
+          "size": 1736,
+          "name": "GWorldInit",
+          "source": "versions/5.1.5/src/GWorldInit_seg14_2.c"
+        }
+      },
+      {
+        "off": "0x1286",
+        "vaddr": "0xA00E1286",
+        "size": 108,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 14,
+          "off": "0x1286",
+          "size": 108,
+          "name": "HideMenuBar",
+          "source": "versions/5.1.5/src/showlogo.c"
+        }
+      },
+      {
+        "off": "0x12F2",
+        "vaddr": "0xA00E12F2",
+        "size": 28,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 14,
+          "off": "0x12F2",
+          "size": 28,
+          "name": "ShowMenuBar",
+          "source": "versions/5.1.5/src/showlogo.c"
+        }
+      },
+      {
+        "off": "0x130E",
+        "vaddr": "0xA00E130E",
+        "size": 202,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 14,
+          "off": "0x130E",
+          "size": 202,
+          "name": "updatecompass",
+          "source": "versions/5.1.5/src/MacrocosmMain.c"
+        }
+      },
+      {
+        "off": "0x13D8",
+        "vaddr": "0xA00E13D8",
+        "size": 522,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 14,
+          "off": "0x13D8",
+          "size": 522,
+          "name": "UpdateWindow",
+          "source": "versions/5.1.5/src/MacrocosmMain.c"
+        }
+      },
+      {
+        "off": "0x15E2",
+        "vaddr": "0xA00E15E2",
+        "size": 1406,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 14,
+          "off": "0x15E2",
+          "size": 1406,
+          "name": "Render",
+          "source": "versions/5.1.5/src/GWorldInit_seg14.c"
+        }
+      },
+      {
+        "off": "0x1B60",
+        "vaddr": "0xA00E1B60",
+        "size": 3398,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 14,
+          "off": "0x1B60",
+          "size": 3398,
+          "name": "SetViewVariables",
+          "source": "versions/5.1.5/src/MacrocosmMain_seg14.c"
+        }
+      },
+      {
+        "off": "0x28A6",
+        "vaddr": "0xA00E28A6",
+        "size": 70,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x28EC",
+        "vaddr": "0xA00E28EC",
+        "size": 60,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 14,
+          "off": "0x28A6",
+          "size": 60,
+          "name": "Copy_Part_Of_String",
+          "source": "versions/5.1.5/src/orderform.c"
+        }
+      },
+      {
+        "off": "0x2928",
+        "vaddr": "0xA00E2928",
+        "size": 176,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 14,
+          "off": "0x28E2",
+          "size": 176,
+          "name": "printstat",
+          "source": "versions/5.1.5/src/orderform.c"
+        }
+      },
+      {
+        "off": "0x29D8",
+        "vaddr": "0xA00E29D8",
+        "size": 3166,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7348,
+        "match_412": {
+          "seg": 14,
+          "off": "0x2992",
+          "size": 2740,
+          "name": "orderform",
+          "source": "versions/5.1.5/src/orderform.c"
+        }
+      },
+      {
+        "off": "0x3636",
+        "vaddr": "0xA00E3636",
+        "size": 34,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 14,
+          "off": "0x3446",
+          "size": 34,
+          "name": "getappname",
+          "source": "versions/5.1.5/src/getappname.c"
+        }
+      },
+      {
+        "off": "0x3658",
+        "vaddr": "0xA00E3658",
+        "size": 616,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9837,
+        "match_412": {
+          "seg": 14,
+          "off": "0x3468",
+          "size": 608,
+          "name": "savepref",
+          "source": "versions/5.1.5/src/pref.c"
+        }
+      },
+      {
+        "off": "0x38C0",
+        "vaddr": "0xA00E38C0",
+        "size": 668,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9617,
+        "match_412": {
+          "seg": 14,
+          "off": "0x36C8",
+          "size": 638,
+          "name": "getpref",
+          "source": "versions/5.1.5/src/pref.c"
+        }
+      },
+      {
+        "off": "0x3B5C",
+        "vaddr": "0xA00E3B5C",
+        "size": 260,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9139,
+        "match_412": {
+          "seg": 14,
+          "off": "0x3946",
+          "size": 274,
+          "name": "checkserial",
+          "source": "versions/5.1.5/src/checkserial.c"
+        }
+      },
+      {
+        "off": "0x3C60",
+        "vaddr": "0xA00E3C60",
+        "size": 194,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 14,
+          "off": "0x3A58",
+          "size": 194,
+          "name": "createpref",
+          "source": "versions/5.1.5/src/pref_seg14.c"
+        }
+      },
+      {
+        "off": "0x3D22",
+        "vaddr": "0xA00E3D22",
+        "size": 214,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.5015,
+        "match_412": {
+          "seg": 14,
+          "off": "0x3B1A",
+          "size": 448,
+          "name": "openpref",
+          "source": "versions/5.1.5/src/pref_seg14.c"
+        }
+      },
+      {
+        "off": "0x3DF8",
+        "vaddr": "0xA00E3DF8",
+        "size": 2914,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9628,
+        "match_412": {
+          "seg": 14,
+          "off": "0x3CDA",
+          "size": 2948,
+          "name": "preferences",
+          "source": "versions/5.1.5/src/preferences.c"
+        }
+      }
+    ],
+    "15": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA00F0004",
+        "size": 2114,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.763,
+        "match_412": {
+          "seg": 15,
+          "off": "0x0004",
+          "size": 2080,
+          "name": "bodycount",
+          "source": "versions/5.1.5/src/bodycount.c"
+        }
+      },
+      {
+        "off": "0x0846",
+        "vaddr": "0xA00F0846",
+        "size": 340,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x0824",
+          "size": 340,
+          "name": "monsterupdate",
+          "source": "versions/5.1.5/src/bodycount.c"
+        }
+      },
+      {
+        "off": "0x099A",
+        "vaddr": "0xA00F099A",
+        "size": 198,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.867,
+        "match_412": {
+          "seg": 15,
+          "off": "0x0978",
+          "size": 208,
+          "name": "updatenpcmenu",
+          "source": "versions/5.1.5/src/bodycount.c"
+        }
+      },
+      {
+        "off": "0x0A60",
+        "vaddr": "0xA00F0A60",
+        "size": 5850,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7582,
+        "match_412": {
+          "seg": 15,
+          "off": "0x0A48",
+          "size": 6042,
+          "name": "buttonchoice",
+          "source": "versions/5.1.5/src/buttonchoice.c"
+        }
+      },
+      {
+        "off": "0x213A",
+        "vaddr": "0xA00F213A",
+        "size": 602,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9539,
+        "match_412": {
+          "seg": 15,
+          "off": "0x22B2",
+          "size": 614,
+          "name": "cansee",
+          "source": "versions/5.1.5/src/cansee.c"
+        }
+      },
+      {
+        "off": "0x2394",
+        "vaddr": "0xA00F2394",
+        "size": 608,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.4767,
+        "match_412": {
+          "seg": 15,
+          "off": "0x2518",
+          "size": 592,
+          "name": "cansee2",
+          "source": "versions/5.1.5/src/cansee.c"
+        }
+      },
+      {
+        "off": "0x25F4",
+        "vaddr": "0xA00F25F4",
+        "size": 5646,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8517,
+        "match_412": {
+          "seg": 15,
+          "off": "0x2768",
+          "size": 4982,
+          "name": "combatsetup",
+          "source": "versions/5.1.5/src/combatsetup.c"
+        }
+      },
+      {
+        "off": "0x3C02",
+        "vaddr": "0xA00F3C02",
+        "size": 372,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9615,
+        "match_412": {
+          "seg": 15,
+          "off": "0x3ADE",
+          "size": 356,
+          "name": "destroymonster",
+          "source": "versions/5.1.5/src/destroymonster.c"
+        }
+      },
+      {
+        "off": "0x3D76",
+        "vaddr": "0xA00F3D76",
+        "size": 86,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x3C42",
+          "size": 86,
+          "name": "emptyque",
+          "source": "versions/5.1.5/src/emptyque.c"
+        }
+      },
+      {
+        "off": "0x3DCC",
+        "vaddr": "0xA00F3DCC",
+        "size": 70,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9429,
+        "match_412": {
+          "seg": 9,
+          "off": "0x2230",
+          "size": 70,
+          "name": "checkdemo",
+          "source": "versions/5.1.5/src/warn_seg09.c"
+        }
+      },
+      {
+        "off": "0x3E12",
+        "vaddr": "0xA00F3E12",
+        "size": 74,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x3C98",
+          "size": 74,
+          "name": "lookupicon",
+          "source": "versions/5.1.5/src/lookupicon.c"
+        }
+      },
+      {
+        "off": "0x3E5C",
+        "vaddr": "0xA00F3E5C",
+        "size": 28,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x3CE2",
+          "size": 28,
+          "name": "CtoPstr_glue",
+          "source": "versions/5.1.5/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x3E78",
+        "vaddr": "0xA00F3E78",
+        "size": 26,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x3CFE",
+          "size": 26,
+          "name": "PtoCstr_glue",
+          "source": "versions/5.1.5/src/PtoCstr_glue.c"
+        }
+      },
+      {
+        "off": "0x3E92",
+        "vaddr": "0xA00F3E92",
+        "size": 526,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x3D18",
+          "size": 526,
+          "name": "Gestalt_glue",
+          "source": "versions/5.1.5/src/Gestalt_glue.c"
+        }
+      },
+      {
+        "off": "0x40A0",
+        "vaddr": "0xA00F40A0",
+        "size": 14,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x3F26",
+          "size": 14,
+          "name": "GetPtrSize_glue",
+          "source": "versions/5.1.5/src/GetPtrSize_glue.c"
+        }
+      },
+      {
+        "off": "0x40AE",
+        "vaddr": "0xA00F40AE",
+        "size": 14,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x3F34",
+          "size": 14,
+          "name": "GetHandleSize_glue",
+          "source": "versions/5.1.5/src/mactraps_glue.c"
+        }
+      },
+      {
+        "off": "0x40BC",
+        "vaddr": "0xA00F40BC",
+        "size": 20,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x3F42",
+          "size": 20,
+          "name": "NGetTrapAddress_glue",
+          "source": "versions/5.1.5/src/NGetTrapAddress_glue.c"
+        }
+      },
+      {
+        "off": "0x40D0",
+        "vaddr": "0xA00F40D0",
+        "size": 18,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x3F56",
+          "size": 18,
+          "name": "PBControl_glue",
+          "source": "versions/5.1.5/src/PBControl_glue.c"
+        }
+      },
+      {
+        "off": "0x40E2",
+        "vaddr": "0xA00F40E2",
+        "size": 18,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x3F68",
+          "size": 18,
+          "name": "PBStatus_glue",
+          "source": "versions/5.1.5/src/PBStatus_glue.c"
+        }
+      },
+      {
+        "off": "0x40F4",
+        "vaddr": "0xA00F40F4",
+        "size": 64,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x3F7A",
+          "size": 64,
+          "name": "FSOpen_glue",
+          "source": "versions/5.1.5/src/FSOpen_glue.c"
+        }
+      },
+      {
+        "off": "0x4134",
+        "vaddr": "0xA00F4134",
+        "size": 26,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x3FBA",
+          "size": 26,
+          "name": "FSClose_glue",
+          "source": "versions/5.1.5/src/FSClose_glue.c"
+        }
+      },
+      {
+        "off": "0x414E",
+        "vaddr": "0xA00F414E",
+        "size": 72,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x3FD4",
+          "size": 72,
+          "name": "FSRead_glue",
+          "source": "versions/5.1.5/src/FSRead_glue.c"
+        }
+      },
+      {
+        "off": "0x4196",
+        "vaddr": "0xA00F4196",
+        "size": 66,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x401C",
+          "size": 66,
+          "name": "GetVInfo_glue",
+          "source": "versions/5.1.5/src/GetVInfo_glue.c"
+        }
+      },
+      {
+        "off": "0x41D8",
+        "vaddr": "0xA00F41D8",
+        "size": 54,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x405E",
+          "size": 54,
+          "name": "GetFInfo_glue",
+          "source": "versions/5.1.5/src/GetFInfo_glue.c"
+        }
+      },
+      {
+        "off": "0x420E",
+        "vaddr": "0xA00F420E",
+        "size": 34,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x4094",
+          "size": 34,
+          "name": "GetVol_glue",
+          "source": "versions/5.1.5/src/GetVol_glue.c"
+        }
+      },
+      {
+        "off": "0x4230",
+        "vaddr": "0xA00F4230",
+        "size": 32,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x40B6",
+          "size": 32,
+          "name": "SetVol_glue",
+          "source": "versions/5.1.5/src/SetVol_glue.c"
+        }
+      },
+      {
+        "off": "0x4250",
+        "vaddr": "0xA00F4250",
+        "size": 58,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x40D6",
+          "size": 58,
+          "name": "SetFInfo_glue",
+          "source": "versions/5.1.5/src/SetFInfo_glue.c"
+        }
+      },
+      {
+        "off": "0x428A",
+        "vaddr": "0xA00F428A",
+        "size": 34,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x4110",
+          "size": 34,
+          "name": "GetEOF_glue",
+          "source": "versions/5.1.5/src/GetEOF_glue.c"
+        }
+      },
+      {
+        "off": "0x42AC",
+        "vaddr": "0xA00F42AC",
+        "size": 38,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x4132",
+          "size": 38,
+          "name": "SetFPos_glue",
+          "source": "versions/5.1.5/src/SetFPos_glue.c"
+        }
+      },
+      {
+        "off": "0x42D2",
+        "vaddr": "0xA00F42D2",
+        "size": 36,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9,
+        "match_412": {
+          "seg": 15,
+          "off": "0x4158",
+          "size": 44,
+          "name": "SetSoundVol_glue",
+          "source": "versions/5.1.5/src/SetSoundVol_glue.c"
+        }
+      },
+      {
+        "off": "0x42F6",
+        "vaddr": "0xA00F42F6",
+        "size": 8,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x42FE",
+        "vaddr": "0xA00F42FE",
+        "size": 6,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x4184",
+          "size": 6,
+          "name": "GetSoundVol_glue",
+          "source": "versions/5.1.5/src/GetSoundVol_glue.c"
+        }
+      },
+      {
+        "off": "0x4304",
+        "vaddr": "0xA00F4304",
+        "size": 20,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x418A",
+          "size": 20,
+          "name": "StringToNum_glue",
+          "source": "versions/5.1.5/src/StringToNum_glue.c"
+        }
+      },
+      {
+        "off": "0x4318",
+        "vaddr": "0xA00F4318",
+        "size": 18,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x419E",
+          "size": 18,
+          "name": "NumToString_glue",
+          "source": "versions/5.1.5/src/NumToString_glue.c"
+        }
+      },
+      {
+        "off": "0x432A",
+        "vaddr": "0xA00F432A",
+        "size": 22,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x41B0",
+          "size": 22,
+          "name": "HandToHand_glue",
+          "source": "versions/5.1.5/src/HandToHand_glue.c"
+        }
+      },
+      {
+        "off": "0x4340",
+        "vaddr": "0xA00F4340",
+        "size": 70,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 15,
+          "off": "0x41C6",
+          "size": 70,
+          "name": "GetIndString_glue",
+          "source": "versions/5.1.5/src/GetIndString_glue.c"
+        }
+      },
+      {
+        "off": "0x4386",
+        "vaddr": "0xA00F4386",
+        "size": 348,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9971,
+        "match_412": {
+          "seg": 15,
+          "off": "0x420C",
+          "size": 350,
+          "name": "FindFolder_glue",
+          "source": "versions/5.1.5/src/FindFolder_glue.c"
+        }
+      }
+    ],
+    "16": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0100004",
+        "size": 276,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x0004",
+          "size": 276,
+          "name": "write_custom_rsrc",
+          "source": "versions/5.1.5/src/code16_a_segment.c"
+        }
+      },
+      {
+        "off": "0x0118",
+        "vaddr": "0xA0100118",
+        "size": 1526,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x0118",
+          "size": 1526,
+          "name": "custom_picker_412",
+          "source": "versions/5.1.5/src/code16_a_segment.c"
+        }
+      },
+      {
+        "off": "0x070E",
+        "vaddr": "0xA010070E",
+        "size": 660,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.6365,
+        "match_412": {
+          "seg": 16,
+          "off": "0x070E",
+          "size": 534,
+          "name": "custom_dialog_412",
+          "source": "versions/5.1.5/src/code16_a_segment.c"
+        }
+      },
+      {
+        "off": "0x09A2",
+        "vaddr": "0xA01009A2",
+        "size": 2578,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8878,
+        "match_412": {
+          "seg": 16,
+          "off": "0x0D3E",
+          "size": 2450,
+          "name": "thiefenc",
+          "source": "versions/5.1.5/src/encounters_seg16.c"
+        }
+      },
+      {
+        "off": "0x13B4",
+        "vaddr": "0xA01013B4",
+        "size": 642,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x16D0",
+          "size": 642,
+          "name": "encounter",
+          "source": "versions/5.1.5/src/encounters_seg16.c"
+        }
+      },
+      {
+        "off": "0x1636",
+        "vaddr": "0xA0101636",
+        "size": 5300,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9422,
+        "match_412": {
+          "seg": 16,
+          "off": "0x1952",
+          "size": 5114,
+          "name": "encounter2",
+          "source": "versions/5.1.5/src/encounters.c"
+        }
+      },
+      {
+        "off": "0x2AEA",
+        "vaddr": "0xA0102AEA",
+        "size": 62,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x2D4C",
+          "size": 62,
+          "name": "DoVolSlide",
+          "source": "versions/5.1.5/src/DoVolSlide.c"
+        }
+      },
+      {
+        "off": "0x2B28",
+        "vaddr": "0xA0102B28",
+        "size": 106,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x2D8A",
+          "size": 106,
+          "name": "CheckPeriod",
+          "source": "versions/5.1.5/src/CheckPeriod.c"
+        }
+      },
+      {
+        "off": "0x2B92",
+        "vaddr": "0xA0102B92",
+        "size": 690,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x2DF4",
+          "size": 690,
+          "name": "DoEffect",
+          "source": "versions/5.1.5/src/DoEffect.c"
+        }
+      },
+      {
+        "off": "0x2E44",
+        "vaddr": "0xA0102E44",
+        "size": 816,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x30A6",
+          "size": 816,
+          "name": "SetUpEffect",
+          "source": "versions/5.1.5/src/SetUpEffect.c"
+        }
+      },
+      {
+        "off": "0x3174",
+        "vaddr": "0xA0103174",
+        "size": 168,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x33D6",
+          "size": 168,
+          "name": "InitMixBuf",
+          "source": "versions/5.1.5/src/InitMixBuf.c"
+        }
+      },
+      {
+        "off": "0x321C",
+        "vaddr": "0xA010321C",
+        "size": 60,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x347E",
+          "size": 60,
+          "name": "CloseMixBuf",
+          "source": "versions/5.1.5/src/CloseMixBuf.c"
+        }
+      },
+      {
+        "off": "0x3258",
+        "vaddr": "0xA0103258",
+        "size": 386,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x34BA",
+          "size": 386,
+          "name": "SampleInt8Stereo16",
+          "source": "versions/5.1.5/src/SampleInt8Stereo16.c"
+        }
+      },
+      {
+        "off": "0x33DA",
+        "vaddr": "0xA01033DA",
+        "size": 390,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x363C",
+          "size": 390,
+          "name": "SampleInt16Stereo16",
+          "source": "versions/5.1.5/src/SampleInt16Stereo16.c"
+        }
+      },
+      {
+        "off": "0x3560",
+        "vaddr": "0xA0103560",
+        "size": 50,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x37C2",
+          "size": 50,
+          "name": "SampleStereo16",
+          "source": "versions/5.1.5/src/SampleStereo16.c"
+        }
+      },
+      {
+        "off": "0x3592",
+        "vaddr": "0xA0103592",
+        "size": 102,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x37F4",
+          "size": 102,
+          "name": "DirectSaveStereo16",
+          "source": "versions/5.1.5/src/DirectSaveStereo16.c"
+        }
+      },
+      {
+        "off": "0x35F8",
+        "vaddr": "0xA01035F8",
+        "size": 374,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x385A",
+          "size": 374,
+          "name": "SampleInt8Stereo8",
+          "source": "versions/5.1.5/src/SampleInt8Stereo8.c"
+        }
+      },
+      {
+        "off": "0x376E",
+        "vaddr": "0xA010376E",
+        "size": 386,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x39D0",
+          "size": 386,
+          "name": "SampleInt16Stereo8",
+          "source": "versions/5.1.5/src/SampleInt16Stereo8.c"
+        }
+      },
+      {
+        "off": "0x38F0",
+        "vaddr": "0xA01038F0",
+        "size": 50,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x3B52",
+          "size": 50,
+          "name": "SampleStereo8",
+          "source": "versions/5.1.5/src/SampleStereo8.c"
+        }
+      },
+      {
+        "off": "0x3922",
+        "vaddr": "0xA0103922",
+        "size": 80,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x3B84",
+          "size": 80,
+          "name": "DirectSaveStereo8",
+          "source": "versions/5.1.5/src/DirectSaveStereo8.c"
+        }
+      },
+      {
+        "off": "0x3972",
+        "vaddr": "0xA0103972",
+        "size": 64,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x3BD4",
+          "size": 64,
+          "name": "GetMADCommand",
+          "source": "versions/5.1.5/src/GetMADCommand.c"
+        }
+      },
+      {
+        "off": "0x39B2",
+        "vaddr": "0xA01039B2",
+        "size": 182,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x3C14",
+          "size": 182,
+          "name": "CleanDriver",
+          "source": "versions/5.1.5/src/CleanDriver.c"
+        }
+      },
+      {
+        "off": "0x3A68",
+        "vaddr": "0xA0103A68",
+        "size": 1738,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.98,
+        "match_412": {
+          "seg": 16,
+          "off": "0x3CCA",
+          "size": 1670,
+          "name": "RInitMusic",
+          "source": "versions/5.1.5/src/playerpro.c"
+        }
+      },
+      {
+        "off": "0x4132",
+        "vaddr": "0xA0104132",
+        "size": 28,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x4394",
+          "size": 28,
+          "name": "MADLoadMusicPtr",
+          "source": "versions/5.1.5/src/playerpro_seg16.c"
+        }
+      },
+      {
+        "off": "0x414E",
+        "vaddr": "0xA010414E",
+        "size": 92,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x43B0",
+          "size": 92,
+          "name": "MADLoadMusicFile_to_Reset",
+          "source": "versions/5.1.5/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x41AA",
+        "vaddr": "0xA01041AA",
+        "size": 84,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x440C",
+          "size": 84,
+          "name": "MADInitLibrary_helper1",
+          "source": "versions/5.1.5/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x41FE",
+        "vaddr": "0xA01041FE",
+        "size": 64,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x4460",
+          "size": 64,
+          "name": "MADInitLibrary_helper2",
+          "source": "versions/5.1.5/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x423E",
+        "vaddr": "0xA010423E",
+        "size": 202,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8745,
+        "match_412": {
+          "seg": 16,
+          "off": "0x44A0",
+          "size": 260,
+          "name": "MADInitLibrary_helper3",
+          "source": "versions/5.1.5/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4308",
+        "vaddr": "0xA0104308",
+        "size": 58,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x4342",
+        "vaddr": "0xA0104342",
+        "size": 152,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x45A4",
+          "size": 152,
+          "name": "MADDisposeMusic",
+          "source": "versions/5.1.5/src/playerpro_seg16.c"
+        }
+      },
+      {
+        "off": "0x43DA",
+        "vaddr": "0xA01043DA",
+        "size": 64,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x463C",
+          "size": 64,
+          "name": "MIDINoteOff",
+          "source": "versions/5.1.5/src/MIDINoteOff.c"
+        }
+      },
+      {
+        "off": "0x441A",
+        "vaddr": "0xA010441A",
+        "size": 64,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9143,
+        "match_412": {
+          "seg": 16,
+          "off": "0x467C",
+          "size": 76,
+          "name": "MIDINoteOn",
+          "source": "versions/5.1.5/src/MIDINoteOn.c"
+        }
+      },
+      {
+        "off": "0x445A",
+        "vaddr": "0xA010445A",
+        "size": 12,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x4466",
+        "vaddr": "0xA0104466",
+        "size": 266,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x46C8",
+          "size": 266,
+          "name": "InitVolTable",
+          "source": "versions/5.1.5/src/InitVolTable.c"
+        }
+      },
+      {
+        "off": "0x4570",
+        "vaddr": "0xA0104570",
+        "size": 104,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x47D2",
+          "size": 104,
+          "name": "MADChangeTracks",
+          "source": "versions/5.1.5/src/MADChangeTracks.c"
+        }
+      },
+      {
+        "off": "0x45D8",
+        "vaddr": "0xA01045D8",
+        "size": 58,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x483A",
+          "size": 58,
+          "name": "KillFreqTable",
+          "source": "versions/5.1.5/src/KillFreqTable.c"
+        }
+      },
+      {
+        "off": "0x4612",
+        "vaddr": "0xA0104612",
+        "size": 66,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x4874",
+          "size": 66,
+          "name": "LoadPeriodTable",
+          "source": "versions/5.1.5/src/LoadPeriodTable.c"
+        }
+      },
+      {
+        "off": "0x4654",
+        "vaddr": "0xA0104654",
+        "size": 240,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x48B6",
+          "size": 240,
+          "name": "InitFreqTable",
+          "source": "versions/5.1.5/src/InitFreqTable.c"
+        }
+      },
+      {
+        "off": "0x4744",
+        "vaddr": "0xA0104744",
+        "size": 244,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x49A6",
+          "size": 244,
+          "name": "MADPlaySoundData",
+          "source": "versions/5.1.5/src/MADPlaySoundData.c"
+        }
+      },
+      {
+        "off": "0x4838",
+        "vaddr": "0xA0104838",
+        "size": 632,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9433,
+        "match_412": {
+          "seg": 16,
+          "off": "0x4A9A",
+          "size": 708,
+          "name": "MADReadNote",
+          "source": "versions/5.1.5/src/MADPlaySoundData.c"
+        }
+      },
+      {
+        "off": "0x4AB0",
+        "vaddr": "0xA0104AB0",
+        "size": 38,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x4AD6",
+        "vaddr": "0xA0104AD6",
+        "size": 16,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x4AE6",
+        "vaddr": "0xA0104AE6",
+        "size": 22,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x4AFC",
+        "vaddr": "0xA0104AFC",
+        "size": 70,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x4D5E",
+          "size": 70,
+          "name": "MADAttachDriver",
+          "source": "versions/5.1.5/src/MADAttachDriver.c"
+        }
+      },
+      {
+        "off": "0x4B42",
+        "vaddr": "0xA0104B42",
+        "size": 194,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x4DA4",
+          "size": 194,
+          "name": "DecompressMAD1",
+          "source": "versions/5.1.5/src/DecompressMAD1.c"
+        }
+      },
+      {
+        "off": "0x4C04",
+        "vaddr": "0xA0104C04",
+        "size": 174,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x4E66",
+          "size": 174,
+          "name": "CompressMAD1",
+          "source": "versions/5.1.5/src/CompressMAD1.c"
+        }
+      },
+      {
+        "off": "0x4CB2",
+        "vaddr": "0xA0104CB2",
+        "size": 110,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x4F14",
+          "size": 110,
+          "name": "MACEExpand",
+          "source": "versions/5.1.5/src/MACEExpand.c"
+        }
+      },
+      {
+        "off": "0x4D20",
+        "vaddr": "0xA0104D20",
+        "size": 12,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x4F82",
+          "size": 12,
+          "name": "MADIdentity",
+          "source": "versions/5.1.5/src/MADIdentity.c"
+        }
+      },
+      {
+        "off": "0x4D2C",
+        "vaddr": "0xA0104D2C",
+        "size": 814,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x4F8E",
+          "size": 814,
+          "name": "MADLoadMusic",
+          "source": "versions/5.1.5/src/MADIdentity.c"
+        }
+      },
+      {
+        "off": "0x505A",
+        "vaddr": "0xA010505A",
+        "size": 192,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x52BC",
+          "size": 192,
+          "name": "AWACInterrupt",
+          "source": "versions/5.1.5/src/AWACInterrupt.c"
+        }
+      },
+      {
+        "off": "0x511A",
+        "vaddr": "0xA010511A",
+        "size": 92,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x537C",
+          "size": 92,
+          "name": "VBLSoundProc",
+          "source": "versions/5.1.5/src/VBLSoundProc.c"
+        }
+      },
+      {
+        "off": "0x5176",
+        "vaddr": "0xA0105176",
+        "size": 474,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.949,
+        "match_412": {
+          "seg": 16,
+          "off": "0x53D8",
+          "size": 428,
+          "name": "MADDirectSave",
+          "source": "versions/5.1.5/src/MADDirectSave.c"
+        }
+      },
+      {
+        "off": "0x5350",
+        "vaddr": "0xA0105350",
+        "size": 44,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x55B2",
+          "size": 44,
+          "name": "ClearSoundVector",
+          "source": "versions/5.1.5/src/ClearSoundVector.c"
+        }
+      },
+      {
+        "off": "0x537C",
+        "vaddr": "0xA010537C",
+        "size": 34,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9714,
+        "match_412": {
+          "seg": 16,
+          "off": "0x55DE",
+          "size": 36,
+          "name": "InitVBLTask0",
+          "source": "versions/5.1.5/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x539E",
+        "vaddr": "0xA010539E",
+        "size": 2,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x53A0",
+        "vaddr": "0xA01053A0",
+        "size": 52,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9615,
+        "match_412": {
+          "seg": 16,
+          "off": "0x5602",
+          "size": 52,
+          "name": "InitVBLTask",
+          "source": "versions/5.1.5/src/InitVBLTask.c"
+        }
+      },
+      {
+        "off": "0x53D4",
+        "vaddr": "0xA01053D4",
+        "size": 34,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x5636",
+          "size": 34,
+          "name": "KillVBLTask",
+          "source": "versions/5.1.5/src/KillVBLTask.c"
+        }
+      },
+      {
+        "off": "0x53F6",
+        "vaddr": "0xA01053F6",
+        "size": 80,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x5658",
+          "size": 80,
+          "name": "InstallVBLTask_CopyASCMono",
+          "source": "versions/5.1.5/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x5446",
+        "vaddr": "0xA0105446",
+        "size": 30,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x56A8",
+          "size": 30,
+          "name": "MADDriver_helper_4b02",
+          "source": "versions/5.1.5/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x5464",
+        "vaddr": "0xA0105464",
+        "size": 48,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x56C6",
+          "size": 48,
+          "name": "CopyASCStereo",
+          "source": "versions/5.1.5/src/CopyASCStereo.c"
+        }
+      },
+      {
+        "off": "0x5494",
+        "vaddr": "0xA0105494",
+        "size": 288,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x56F6",
+          "size": 288,
+          "name": "SampleInt16_8",
+          "source": "versions/5.1.5/src/SampleInt16_8.c"
+        }
+      },
+      {
+        "off": "0x55B4",
+        "vaddr": "0xA01055B4",
+        "size": 332,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x5816",
+          "size": 332,
+          "name": "SampleInt16_16",
+          "source": "versions/5.1.5/src/SampleInt16_16.c"
+        }
+      },
+      {
+        "off": "0x5700",
+        "vaddr": "0xA0105700",
+        "size": 50,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x5962",
+          "size": 50,
+          "name": "SampleInt16",
+          "source": "versions/5.1.5/src/SampleInt16.c"
+        }
+      },
+      {
+        "off": "0x5732",
+        "vaddr": "0xA0105732",
+        "size": 90,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x5994",
+          "size": 90,
+          "name": "Sampler16Stereo",
+          "source": "versions/5.1.5/src/Sampler16Stereo.c"
+        }
+      },
+      {
+        "off": "0x578C",
+        "vaddr": "0xA010578C",
+        "size": 326,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x59EE",
+          "size": 326,
+          "name": "SampleInt16Multi_8",
+          "source": "versions/5.1.5/src/SampleInt16Multi_8.c"
+        }
+      },
+      {
+        "off": "0x58D2",
+        "vaddr": "0xA01058D2",
+        "size": 364,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x5B34",
+          "size": 364,
+          "name": "SampleInt16Multi_16",
+          "source": "versions/5.1.5/src/SampleInt16Multi_16.c"
+        }
+      },
+      {
+        "off": "0x5A3E",
+        "vaddr": "0xA0105A3E",
+        "size": 62,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x5CA0",
+          "size": 62,
+          "name": "SampleInt16Multi",
+          "source": "versions/5.1.5/src/SampleInt16Multi.c"
+        }
+      },
+      {
+        "off": "0x5A7C",
+        "vaddr": "0xA0105A7C",
+        "size": 90,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x5CDE",
+          "size": 90,
+          "name": "Sampler16Multi",
+          "source": "versions/5.1.5/src/Sampler16Multi.c"
+        }
+      },
+      {
+        "off": "0x5AD6",
+        "vaddr": "0xA0105AD6",
+        "size": 74,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x5D38",
+          "size": 74,
+          "name": "Sampler16Mono",
+          "source": "versions/5.1.5/src/Sampler16Mono.c"
+        }
+      },
+      {
+        "off": "0x5B20",
+        "vaddr": "0xA0105B20",
+        "size": 264,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x5D82",
+          "size": 264,
+          "name": "SampleInt8_8",
+          "source": "versions/5.1.5/src/SampleInt8_8.c"
+        }
+      },
+      {
+        "off": "0x5C28",
+        "vaddr": "0xA0105C28",
+        "size": 278,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x5E8A",
+          "size": 278,
+          "name": "SampleInt8_16",
+          "source": "versions/5.1.5/src/SampleInt8_16.c"
+        }
+      },
+      {
+        "off": "0x5D3E",
+        "vaddr": "0xA0105D3E",
+        "size": 278,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x5FA0",
+          "size": 278,
+          "name": "SampleInt8Multi_8",
+          "source": "versions/5.1.5/src/SampleInt8Multi_8.c"
+        }
+      },
+      {
+        "off": "0x5E54",
+        "vaddr": "0xA0105E54",
+        "size": 290,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x60B6",
+          "size": 290,
+          "name": "SampleInt8Multi_16",
+          "source": "versions/5.1.5/src/SampleInt8Multi_16.c"
+        }
+      },
+      {
+        "off": "0x5F76",
+        "vaddr": "0xA0105F76",
+        "size": 50,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x61D8",
+          "size": 50,
+          "name": "SampleInt8",
+          "source": "versions/5.1.5/src/SampleInt8.c"
+        }
+      },
+      {
+        "off": "0x5FA8",
+        "vaddr": "0xA0105FA8",
+        "size": 62,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x620A",
+          "size": 62,
+          "name": "SampleInt8Multi",
+          "source": "versions/5.1.5/src/SampleInt8Multi.c"
+        }
+      },
+      {
+        "off": "0x5FE6",
+        "vaddr": "0xA0105FE6",
+        "size": 84,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x6248",
+          "size": 84,
+          "name": "Sampler8Mono",
+          "source": "versions/5.1.5/src/Sampler8Mono.c"
+        }
+      },
+      {
+        "off": "0x603A",
+        "vaddr": "0xA010603A",
+        "size": 102,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x629C",
+          "size": 102,
+          "name": "Sampler8Stereo",
+          "source": "versions/5.1.5/src/Sampler8Stereo.c"
+        }
+      },
+      {
+        "off": "0x60A0",
+        "vaddr": "0xA01060A0",
+        "size": 86,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x6302",
+          "size": 86,
+          "name": "Sampler8Multi",
+          "source": "versions/5.1.5/src/Sampler8Multi.c"
+        }
+      },
+      {
+        "off": "0x60F6",
+        "vaddr": "0xA01060F6",
+        "size": 38,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x6358",
+          "size": 38,
+          "name": "CreateSndChannel",
+          "source": "versions/5.1.5/src/CreateSndChannel.c"
+        }
+      },
+      {
+        "off": "0x611C",
+        "vaddr": "0xA010611C",
+        "size": 58,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x637E",
+          "size": 58,
+          "name": "CloseSndChannel",
+          "source": "versions/5.1.5/src/CloseSndChannel.c"
+        }
+      },
+      {
+        "off": "0x6156",
+        "vaddr": "0xA0106156",
+        "size": 54,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x63B8",
+          "size": 54,
+          "name": "OpenSndChannel",
+          "source": "versions/5.1.5/src/OpenSndChannel.c"
+        }
+      },
+      {
+        "off": "0x618C",
+        "vaddr": "0xA010618C",
+        "size": 34,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x63EE",
+          "size": 34,
+          "name": "GetSoundHeaderLen",
+          "source": "versions/5.1.5/src/GetSoundHeaderLen.c"
+        }
+      },
+      {
+        "off": "0x61AE",
+        "vaddr": "0xA01061AE",
+        "size": 266,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9925,
+        "match_412": {
+          "seg": 16,
+          "off": "0x6410",
+          "size": 266,
+          "name": "StartDoubleBuffer",
+          "source": "versions/5.1.5/src/StartDoubleBuffer.c"
+        }
+      },
+      {
+        "off": "0x62B8",
+        "vaddr": "0xA01062B8",
+        "size": 60,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x651A",
+          "size": 60,
+          "name": "StopDoubleBuffer",
+          "source": "versions/5.1.5/src/StopDoubleBuffer.c"
+        }
+      },
+      {
+        "off": "0x62F4",
+        "vaddr": "0xA01062F4",
+        "size": 54,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x6556",
+          "size": 54,
+          "name": "RestartDoubleBuffer",
+          "source": "versions/5.1.5/src/RestartDoubleBuffer.c"
+        }
+      },
+      {
+        "off": "0x632A",
+        "vaddr": "0xA010632A",
+        "size": 336,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x658C",
+          "size": 336,
+          "name": "NoteTickUpdate",
+          "source": "versions/5.1.5/src/NoteTickUpdate.c"
+        }
+      },
+      {
+        "off": "0x647A",
+        "vaddr": "0xA010647A",
+        "size": 54,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x66DC",
+          "size": 54,
+          "name": "Interpolate8Mono",
+          "source": "versions/5.1.5/src/Interpolate8Mono.c"
+        }
+      },
+      {
+        "off": "0x64B0",
+        "vaddr": "0xA01064B0",
+        "size": 54,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x6712",
+          "size": 54,
+          "name": "Interpolate8Stereo",
+          "source": "versions/5.1.5/src/Interpolate8Stereo.c"
+        }
+      },
+      {
+        "off": "0x64E6",
+        "vaddr": "0xA01064E6",
+        "size": 48,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x6748",
+          "size": 48,
+          "name": "Interpolate16Stereo",
+          "source": "versions/5.1.5/src/Interpolate16Stereo.c"
+        }
+      },
+      {
+        "off": "0x6516",
+        "vaddr": "0xA0106516",
+        "size": 262,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_412": null
+      },
+      {
+        "off": "0x661C",
+        "vaddr": "0xA010661C",
+        "size": 968,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8808,
+        "match_412": {
+          "seg": 16,
+          "off": "0x6778",
+          "size": 1230,
+          "name": "MyDoubleBackProc",
+          "source": "versions/5.1.5/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x69E4",
+        "vaddr": "0xA01069E4",
+        "size": 50,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x6C46",
+          "size": 50,
+          "name": "FindNoteFromPeriod",
+          "source": "versions/5.1.5/src/FindNoteFromPeriod.c"
+        }
+      },
+      {
+        "off": "0x6A16",
+        "vaddr": "0xA0106A16",
+        "size": 106,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x6C78",
+          "size": 106,
+          "name": "LoadMODFile",
+          "source": "versions/5.1.5/src/LoadMODFile.c"
+        }
+      },
+      {
+        "off": "0x6A80",
+        "vaddr": "0xA0106A80",
+        "size": 68,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x6CE2",
+          "size": 68,
+          "name": "GetMODCommandPtr",
+          "source": "versions/5.1.5/src/GetMODCommandPtr.c"
+        }
+      },
+      {
+        "off": "0x6AC4",
+        "vaddr": "0xA0106AC4",
+        "size": 1260,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x6D26",
+          "size": 1260,
+          "name": "ConvertMODToMAD",
+          "source": "versions/5.1.5/src/ConvertMODToMAD.c"
+        }
+      },
+      {
+        "off": "0x6FB0",
+        "vaddr": "0xA0106FB0",
+        "size": 928,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x7212",
+          "size": 928,
+          "name": "ConvertMADToMOD",
+          "source": "versions/5.1.5/src/ConvertMADToMOD.c"
+        }
+      },
+      {
+        "off": "0x7350",
+        "vaddr": "0xA0107350",
+        "size": 78,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x75B2",
+          "size": 78,
+          "name": "fade_gamma",
+          "source": "versions/5.1.5/src/fade.c"
+        }
+      },
+      {
+        "off": "0x739E",
+        "vaddr": "0xA010739E",
+        "size": 278,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9716,
+        "match_412": {
+          "seg": 16,
+          "off": "0x7600",
+          "size": 286,
+          "name": "show_splash",
+          "source": "versions/5.1.5/src/show_splash.c"
+        }
+      },
+      {
+        "off": "0x74B4",
+        "vaddr": "0xA01074B4",
+        "size": 58,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 16,
+          "off": "0x771E",
+          "size": 58,
+          "name": "delay",
+          "source": "versions/5.1.5/src/delay.c"
+        }
+      }
+    ],
+    "17": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0110004",
+        "size": 48,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 12,
+          "off": "0x0004",
+          "size": 48,
+          "name": "centercursor",
+          "source": "versions/5.1.5/src/centercursor.c"
+        }
+      },
+      {
+        "off": "0x0034",
+        "vaddr": "0xA0110034",
+        "size": 4044,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.78,
+        "match_412": {
+          "seg": 12,
+          "off": "0x0034",
+          "size": 4264,
+          "name": "ToolBoxInit",
+          "source": "versions/5.1.5/src/centercursor.c"
+        }
+      },
+      {
+        "off": "0x1000",
+        "vaddr": "0xA0111000",
+        "size": 206,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_412": {
+          "seg": 12,
+          "off": "0x10DC",
+          "size": 206,
+          "name": "realmz_main",
+          "source": "versions/5.1.5/src/centercursor.c"
+        }
+      },
+      {
+        "off": "0x10CE",
+        "vaddr": "0xA01110CE",
+        "size": 284,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9648,
+        "match_412": {
+          "seg": 12,
+          "off": "0x11AA",
+          "size": 284,
+          "name": "MainLoop",
+          "source": "versions/5.1.5/src/centercursor.c"
+        }
+      },
+      {
+        "off": "0x11EA",
+        "vaddr": "0xA01111EA",
+        "size": 1024,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9116,
+        "match_412": {
+          "seg": 12,
+          "off": "0x262E",
+          "size": 1012,
+          "name": "music",
+          "source": "versions/5.1.5/src/music.c"
+        }
+      },
+      {
+        "off": "0x15EA",
+        "vaddr": "0xA01115EA",
+        "size": 1402,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8804,
+        "match_412": {
+          "seg": 10,
+          "off": "0x0748",
+          "size": 1306,
+          "name": "registergame",
+          "source": "versions/5.1.5/src/registergame.c"
+        }
+      }
+    ]
+  }
+}

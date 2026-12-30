@@ -1,0 +1,175 @@
+{
+  "reference_source": "c:\\Users\\erich\\Documents\\Realmz 1.2.2\\versions\\4.1.2\\src",
+  "segments": [
+    {
+      "segment_id": 1,
+      "vaddr": "0xA0010000",
+      "size": 1234,
+      "crel_count": 0,
+      "jump_table_entries": 10,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 2,
+      "vaddr": "0xA0020000",
+      "size": 19862,
+      "crel_count": 1344,
+      "jump_table_entries": 50,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 3,
+      "vaddr": "0xA0030000",
+      "size": 22330,
+      "crel_count": 1591,
+      "jump_table_entries": 23,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 4,
+      "vaddr": "0xA0040000",
+      "size": 31888,
+      "crel_count": 2455,
+      "jump_table_entries": 7,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 5,
+      "vaddr": "0xA0050000",
+      "size": 28580,
+      "crel_count": 1992,
+      "jump_table_entries": 20,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 6,
+      "vaddr": "0xA0060000",
+      "size": 31266,
+      "crel_count": 2252,
+      "jump_table_entries": 14,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 7,
+      "vaddr": "0xA0070000",
+      "size": 31148,
+      "crel_count": 2360,
+      "jump_table_entries": 6,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 8,
+      "vaddr": "0xA0080000",
+      "size": 32474,
+      "crel_count": 2372,
+      "jump_table_entries": 26,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 9,
+      "vaddr": "0xA0090000",
+      "size": 32560,
+      "crel_count": 1809,
+      "jump_table_entries": 27,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 10,
+      "vaddr": "0xA00A0000",
+      "size": 30372,
+      "crel_count": 2085,
+      "jump_table_entries": 27,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 11,
+      "vaddr": "0xA00B0000",
+      "size": 20112,
+      "crel_count": 1315,
+      "jump_table_entries": 16,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 12,
+      "vaddr": "0xA00C0000",
+      "size": 25314,
+      "crel_count": 0,
+      "jump_table_entries": 31,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 13,
+      "vaddr": "0xA00D0000",
+      "size": 17230,
+      "crel_count": 931,
+      "jump_table_entries": 7,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 14,
+      "vaddr": "0xA00E0000",
+      "size": 18778,
+      "crel_count": 1179,
+      "jump_table_entries": 16,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 15,
+      "vaddr": "0xA00F0000",
+      "size": 17636,
+      "crel_count": 1000,
+      "jump_table_entries": 35,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 16,
+      "vaddr": "0xA0100000",
+      "size": 29934,
+      "crel_count": 814,
+      "jump_table_entries": 19,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 17,
+      "vaddr": "0xA0110000",
+      "size": 7012,
+      "crel_count": 525,
+      "jump_table_entries": 5,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    }
+  ]
+}
