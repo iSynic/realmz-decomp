@@ -1,31 +1,31 @@
 # Realmz Decompilation (`realmz-decomp`)
 
-A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeline for the complete Classic 68020 Macintosh THINK C lineage of **Realmz** by Tim Phillips / Fantasoft, covering **5 complete versions** (**1,645 / 1,645 functions total**) under `versions/`:
+A C89 source reconstruction and automated **THINK C 5.0.1** / **Metrowerks CodeWarrior 68k** analysis & build pipeline for Classic 68020 Macintosh **Realmz** by Tim Phillips / Fantasoft, covering **6 complete versions** (**1,953 / 1,953 functions total**) under `versions/`:
 
 - **`versions/1.2.2/`** — **Realmz 1.2.2** (1994): all **227 / 227 (100.0%)** game functions across all 11 game `CODE` segments (`CODE 2..11, 15`) are decompiled, renamed in Ghidra, compiled cleanly as a bootable unified Classic Mac app with headless **THINK C 5.0.1** inside [Systemless](https://github.com/benletchford/systemless), oracle-verified, and regression-tested.
 - **`versions/2.0.4/`** — **Realmz 2.0.4**: all **241 / 241 (100.0%)** game functions across all 12 game `CODE` segments (`CODE 2..12, 17`, including the new `CODE 17` offscreen `GWorld` 3D dungeon renderer) are decompiled, compiled as a bootable unified app, oracle-verified, and regression-tested.
 - **`versions/3.3/`** — **Realmz 3.3**: all **377 / 377 (100.0%)** game functions across all 14 game `CODE` segments (`CODE 2..12, 14, 15, 16`, including the PlayerPRO / MADLibrary MOD music engine in `CODE 16`, expanded 3D `GWorld` + preferences/orderform in `CODE 14`, `scrolltext` + 16.7 KB `newland` in `CODE 7`, and fog-of-war land maps) are decompiled, compiled as a bootable unified app, oracle-verified (11-checkpoint *City of Bywater* playthrough), and regression-tested.
 - **`versions/4.1.2/`** — **Realmz 4.1.2**: all **382 / 382 (100.0%)** game functions across all 14 game `CODE` segments (`CODE 2..12, 14, 15, 16` — **311 identical**, **66 modified**, and **5 brand-new** vs `3.3`, introducing the 6-attribute system, ascending AC, point-buy spell selection, `:Data Files:Custom Names` spell/race editors, old-format character converter, and *Realmz of Arcana* / PC Editor 4.0 support) are reconstructed, compiled cleanly into a bootable unified Classic Mac app, and Systemless oracle-verified (`0.000%` exact title match).
 - **`versions/5.1.5/`** — **Realmz 5.1.5** (1998, final pure-68k THINK C / Symantec C release): all **418 / 418 (100.0%)** game functions across all 15 game `CODE` segments (`CODE 2..11, 13..17` — **184 identical**, **182 modified**, and **52 brand-new** vs `4.1.2`, introducing the 872-byte `CharRecord` with 13 career statistics & age groups, data-driven `Data Race`/`Data Caste` tables, 40-byte `TileDef` tilesets, 18-NPC `holdover`, simultaneous AoE spell animations, and scenario installer/uninstaller) are reconstructed, compiled cleanly into a bootable unified Classic Mac app (5.91 MB), and Systemless oracle-verified (`0.000%` exact title match + all 6 starter characters loaded).
+- **`versions/6.1.2/`** — **Realmz 6.1.2** (1999, first **Metrowerks CodeWarrior 68k Far-Model** release): all **308 / 308 (100.0%)** MacsBug-named game functions (unpacked from single flat `CODE 1` + compressed `DATA 0` via `tools/cw68k_unpack.py`, with external 7.25 MB `:Data Files:The Family Jewels` resources, ColorGammaLib, QuickTime/GWorld `movie` viewer, `Data CI` contact info, 30-caste browser, `Data RI` restrictions, and `showrange`/`showque`) are reconstructed, compiled cleanly into a bootable unified 68k app (548 KB), and Systemless oracle-verified (`99.962%` pixel-identical title screen, 0 errors).
 - **`libs/playerpro4/`** — **Standalone 68k PlayerPRO 4 / MADLibrary**: isolated, zero-dependency C89 reconstruction of Antoine Rosset's lost 68k tracker music engine (**94 functions**, 8 modular `.c` files + `include/PlayerPRO4.h`), preserved for **THINK C**, **CodeWarrior 68k**, and **Retro68K**.
 
 > **Want to build or verify from source?** See **[`BUILD.md`](BUILD.md)** for the <1-second host C89 pre-checker, headless THINK C 5.0.1 unified application builder, Systemless boot-tester & oracle differ, binary-truth verifier, manual Classic Mac IDE instructions, and the 52-test regression suite.
 
 ---
 
-## Multi-Version Match Summary (**1,645 / 1,645 Functions**)
+## Multi-Version Match Summary (**1,953 / 1,953 Functions**)
 
-| Metric | Realmz 1.2.2 (`versions/1.2.2/`) | Realmz 2.0.4 (`versions/2.0.4/`) | Realmz 3.3 (`versions/3.3/`) | Realmz 4.1.2 (`versions/4.1.2/`) | Realmz 5.1.5 (`versions/5.1.5/`) |
-|---|---|---|---|---|---|
-| **Total Game Functions** | **227 / 227** (11 segs) | **241 / 241** (12 segs) | **377 / 377** (14 segs) | **382 / 382** (14 segs) | **418 / 418** (15 segs) |
-| **Original Game Code Size** | **208,256 B** | **258,888 B** | **334,912 B** | **339,134 B** | **367,722 B** |
-| **Exact / Identical Parity** | **131 / 227** (57.7%) + `CODE 1` | **148 / 241** (61.4%) + `CODE 1` | **139 / 377** (36.9%) | **311 / 382** identical to 3.3 | **184 / 418** identical to 4.1.2 |
-| **Instruction / Diff Status** | **158 / 227** (69.6%) | **167 / 241** (69.3%) | **181 / 377** (48.0%) | **66** mod + **5** new | **182** mod + **52** new |
-| **Compiling Coverage** | **227 / 227** (0 pending) | **241 / 241** (0 pending) | **377 / 377** (0 pending) | **382 / 382** (60/60 TUs) | **418 / 418** (60/60 TUs) |
-| **Runtime Libraries** | `CODE 1` (1,214 B), `MacTraps`, `ANSI` | `CODE 1` (1,214 B), `ANSI`, `MacTraps` | `CODE 1` (1,234 B), `ANSI` (26.9 KB) | `CODE 1` (1,234 B), `ANSI` (26.9 KB) | `CODE 1` (1,234 B), `ANSI` (25.3 KB) |
-| **`belowA5` Globals Block** | 72,292 B | 179,248 B | 234,658 B | 234,480 B | 253,236 B |
-| **Unified Build & Oracle** | **PASS** (3.41 MB, `02_title` 0.000%) | **PASS** (3.95 MB, `02_title` 0.000%) | **PASS** (5.27 MB, 11-step Bywater) | **PASS** (5.33 MB, `02_title` 0.000%) | **PASS** (5.91 MB, `02_title` 0.000%) |
-| **Automated Verification** | `test_pipeline.py` (22 tests) | `test_v204.py` (14 tests) | `test_v33.py` (16 tests) | `oracle_diff.py 4.1.2` | `oracle_diff.py 5.1.5` |
+| Metric | Realmz 1.2.2 | Realmz 2.0.4 | Realmz 3.3 | Realmz 4.1.2 | Realmz 5.1.5 | Realmz 6.1.2 |
+|---|---|---|---|---|---|---|
+| **Compiler** | THINK C 5.0.1 | THINK C 5.0.1 | THINK C 6 / Symantec 7 | THINK C 6 / Symantec 7 | THINK C 6 / Symantec 7 | **CodeWarrior 68k Far** |
+| **Game Functions** | **227 / 227** (11 segs) | **241 / 241** (12 segs) | **377 / 377** (14 segs) | **382 / 382** (14 segs) | **418 / 418** (15 segs) | **308 / 308** (MacsBug) |
+| **Original Game Code** | **208,256 B** | **258,888 B** | **334,912 B** | **339,134 B** | **367,722 B** | **398,560 B** (`CODE 1`) |
+| **Exact / Diff Parity** | 131 exact / 158 instr | 148 exact / 167 instr | 139 exact / 181 instr | 311 id / 66 mod / 5 new | 184 id / 182 mod / 52 new | 308 MacsBug-named (95% ≈ 8.x) |
+| **Compiling Coverage** | **227 / 227** (0 pending) | **241 / 241** (0 pending) | **377 / 377** (0 pending) | **382 / 382** (60/60 TUs) | **418 / 418** (60/60 TUs) | **308 / 308** (60/60 TUs) |
+| **`belowA5` Globals** | 72,292 B | 179,248 B | 234,658 B | 234,480 B | 253,236 B | 258,024 B (`aboveA5` Far) |
+| **Unified Build & Oracle** | **PASS** (3.41 MB, 0.000%) | **PASS** (3.95 MB, 0.000%) | **PASS** (5.27 MB, 11-step) | **PASS** (5.33 MB, 0.000%) | **PASS** (5.91 MB, 0.000%) | **PASS** (548 KB, 99.96%) |
+| **Verification** | `test_pipeline.py` (22) | `test_v204.py` (14) | `test_v33.py` (16) | `oracle_diff.py 4.1.2` | `oracle_diff.py 5.1.5` | `oracle_diff.py 6.1.2` |
 
 ---
 
@@ -92,6 +92,10 @@ A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeli
 - **[`BUILD.md`](BUILD.md)** — Complete build & verification guide: <1s host C89 pre-check (`check_c89_host.py`), headless THINK C 5.0.1 unified app builds (`build_unified_app.py`), Systemless boot-testing (`boot_realmz.py`), manual Classic Mac IDE builds (THINK C 5/6/7, CodeWarrior Pro, Retro68K), and the 52-test byte-matching suite.
 - **[`libs/playerpro4/README.md`](libs/playerpro4/README.md)** — Standalone 68k **PlayerPRO 4 / MADLibrary** C89 library (94 functions, 8 modular `.c` files + `include/PlayerPRO4.h`, zero Realmz dependencies) for THINK C, CodeWarrior 68k, and Retro68K.
 
+### Realmz 6.1.2
+- **[`versions/6.1.2/DIFF_VS_515.md`](versions/6.1.2/DIFF_VS_515.md)** & **[`versions/6.1.2/docs/diff_vs_515.json`](versions/6.1.2/docs/diff_vs_515.json)** — Complete Realmz 6.1.2 (Metrowerks CodeWarrior 68k Far-Model) vs 5.1.5 analysis (308 MacsBug-named game functions, `:Data Files:The Family Jewels` external resource fork, ColorGammaLib, QuickTime/GWorld `movie` viewer, `Data CI` contact info, 30-caste browser, `Data RI` restrictions).
+- **[`versions/6.1.2/docs/function_map.md`](versions/6.1.2/docs/function_map.md)** & **[`versions/6.1.2/docs/data0_strings_612.txt`](versions/6.1.2/docs/data0_strings_612.txt)**.
+
 ### Realmz 5.1.5
 - **[`versions/5.1.5/DIFF_VS_412.md`](versions/5.1.5/DIFF_VS_412.md)** & **[`versions/5.1.5/docs/diff_vs_412.json`](versions/5.1.5/docs/diff_vs_412.json)** — Complete Realmz 5.1.5 vs 4.1.2 function diff (184 identical, 182 modified, 52 brand-new functions; 872-byte `CharRecord` with 13 career stats & age groups, `Data Race`/`Data Caste`, 40-byte `TileDef`, 18-NPC `holdover`, simultaneous AoE animations, scenario installer/uninstaller).
 - **[`versions/5.1.5/docs/function_map.md`](versions/5.1.5/docs/function_map.md)**, **[`versions/5.1.5/docs/jt_symbol_map.txt`](versions/5.1.5/docs/jt_symbol_map.txt)**, & **[`versions/5.1.5/docs/compiler_fingerprint.json`](versions/5.1.5/docs/compiler_fingerprint.json)**.
@@ -156,9 +160,16 @@ versions/
     resources/                Build-ready Classic Mac UI/art/audio .rsrc (1,698 resources, CC BY-NC-SA 4.0) + manifest.json
     DIFF_VS_412.md            Complete 5.1.5 vs 4.1.2 function classification & slice guide
     docs/                     5.1.5 function map, JT symbol map, compiler fingerprint & diff JSON
+  6.1.2/
+    src/                      Clean 8.x-named C89 files + age.c, contactinfo.c, gammafade.c, movie.c, showque.c, showrange.c, etc. (308/308 funcs)
+    project/                  Unified multi-segment seg*.c wrappers + segments.json
+    resources/                Build-ready Classic Mac app .rsrc (107 resources, pairs with :Data Files:The Family Jewels, CC BY-NC-SA 4.0)
+    DIFF_VS_515.md            Complete 6.1.2 (CW68k MacsBug) vs 5.1.5 classification & slice guide
+    docs/                     6.1.2 MacsBug function map, DATA 0 string dump & diff JSON
 tools/
+  cw68k_unpack.py             Metrowerks CodeWarrior 68k Far-Model CODE 1 + DATA 0 decompressor, MacsBug extractor & ELF builder
   check_c89_host.py           Fast (<1s) host C89 syntax, type & cross-TU symbol pre-checker (MSVC/clang/gcc)
-  build_unified_app.py        Headless unified multi-segment Classic Mac app builder (1.2.2, 2.0.4, 3.3, 4.1.2, 5.1.5)
+  build_unified_app.py        Headless unified multi-segment Classic Mac app builder (1.2.2, 2.0.4, 3.3, 4.1.2, 5.1.5, 6.1.2)
   boot_realmz.py              Headless Systemless boot-tester & PNG screenshot capture for built .rsrc apps
   oracle_diff.py              Automated side-by-side Systemless oracle playthrough & pixel/state differ (orig vs rebuilt)
   verify_binary_truth.py      Binary-truth auditor (Checks A–G: paths, buffer sizes, arity across all 410 funcs, split heap buffers)
@@ -193,14 +204,14 @@ This repository (including the reconstructed C89 source code and Classic Mac non
 See **[`BUILD.md`](BUILD.md)** for full instructions, including manual Classic Mac IDE setup (THINK C 5.0.1/6/7, CodeWarrior Pro on Mac OS 9, and Retro68K) and the standalone `libs/playerpro4/` music engine.
 
 ```bash
-# 1. Fast (<1s) host C89 syntax & cross-TU symbol pre-check across all 5 versions (no THINK C needed)
+# 1. Fast (<1s) host C89 syntax & cross-TU symbol pre-check across all 6 versions (no THINK C needed)
 python tools/check_c89_host.py --all
 
-# 2. Build a unified, bootable Classic Mac 68k app headlessly (1.2.2, 2.0.4, 3.3, 4.1.2, or 5.1.5)
-python tools/build_unified_app.py 5.1.5
+# 2. Build a unified, bootable Classic Mac 68k app headlessly (1.2.2, 2.0.4, 3.3, 4.1.2, 5.1.5, or 6.1.2)
+python tools/build_unified_app.py 6.1.2
 
 # 3. Run automated side-by-side Systemless oracle verification (original vs rebuilt)
-python tools/oracle_diff.py 5.1.5
+python tools/oracle_diff.py 6.1.2
 
 # 4. Run the binary-truth static auditor (paths, buffer sizes, split heap buffers, all-function arity)
 python tools/verify_binary_truth.py

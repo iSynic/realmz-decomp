@@ -1,0 +1,4920 @@
+{
+  "version": "6.1.2",
+  "compiler": "Metrowerks CodeWarrior 68k Far-Model",
+  "code1_base": "0xA0010000",
+  "code1_size": 469956,
+  "a5_base": "0x80000000",
+  "below_a5_size": 8008,
+  "above_a5_size": 258024,
+  "total_macsbug_functions": 316,
+  "game_functions_count": 308,
+  "runtime_macsbug_count": 8,
+  "classification_counts": {
+    "matched_515": 189,
+    "new_in_612": 37,
+    "mapped_515_file": 79,
+    "matched_515_ci": 3
+  },
+  "in_ref_orig_count": 293,
+  "functions": [
+    {
+      "index": 8,
+      "name": "actionpicker",
+      "vaddr": "0xA00216E4",
+      "start_off": "0x116E4",
+      "end_off": "0x11ACA",
+      "size": 998,
+      "total_size": 1014,
+      "classification": "matched_515",
+      "cfile": "actionpicker.c",
+      "match_515_name": "actionpicker",
+      "ref_files": [
+        "actionpicker.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 9,
+      "name": "age",
+      "vaddr": "0xA0021ADA",
+      "start_off": "0x11ADA",
+      "end_off": "0x11BAE",
+      "size": 212,
+      "total_size": 218,
+      "classification": "new_in_612",
+      "cfile": "age.c",
+      "match_515_name": null,
+      "ref_files": [
+        "age.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 10,
+      "name": "showageupdate",
+      "vaddr": "0xA0021BB4",
+      "start_off": "0x11BB4",
+      "end_off": "0x11F3E",
+      "size": 906,
+      "total_size": 922,
+      "classification": "new_in_612",
+      "cfile": "age.c",
+      "match_515_name": null,
+      "ref_files": [
+        "age.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 11,
+      "name": "applyage",
+      "vaddr": "0xA0021F4E",
+      "start_off": "0x11F4E",
+      "end_off": "0x12108",
+      "size": 442,
+      "total_size": 454,
+      "classification": "new_in_612",
+      "cfile": "age.c",
+      "match_515_name": null,
+      "ref_files": [
+        "age.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 12,
+      "name": "attack",
+      "vaddr": "0xA0022114",
+      "start_off": "0x12114",
+      "end_off": "0x13188",
+      "size": 4212,
+      "total_size": 4222,
+      "classification": "matched_515",
+      "cfile": "attack_seg02.c",
+      "match_515_name": "attack",
+      "ref_files": [
+        "attack.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 13,
+      "name": "attack2",
+      "vaddr": "0xA0023192",
+      "start_off": "0x13192",
+      "end_off": "0x15732",
+      "size": 9632,
+      "total_size": 9642,
+      "classification": "matched_515",
+      "cfile": "attack.c",
+      "match_515_name": "attack2",
+      "ref_files": [
+        "attack.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 14,
+      "name": "beast",
+      "vaddr": "0xA002573C",
+      "start_off": "0x1573C",
+      "end_off": "0x160E2",
+      "size": 2470,
+      "total_size": 2478,
+      "classification": "matched_515",
+      "cfile": "beast.c",
+      "match_515_name": "beast",
+      "ref_files": [
+        "beast.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 15,
+      "name": "bodycount",
+      "vaddr": "0xA00260EA",
+      "start_off": "0x160EA",
+      "end_off": "0x16A32",
+      "size": 2376,
+      "total_size": 2388,
+      "classification": "matched_515",
+      "cfile": "bodycount.c",
+      "match_515_name": "bodycount",
+      "ref_files": [
+        "bodycount.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 16,
+      "name": "monsterupdate",
+      "vaddr": "0xA0026A3E",
+      "start_off": "0x16A3E",
+      "end_off": "0x16C02",
+      "size": 452,
+      "total_size": 468,
+      "classification": "matched_515",
+      "cfile": "bodycount.c",
+      "match_515_name": "monsterupdate",
+      "ref_files": [
+        "bodycount.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 17,
+      "name": "updatenpcmenu",
+      "vaddr": "0xA0026C12",
+      "start_off": "0x16C12",
+      "end_off": "0x16D44",
+      "size": 306,
+      "total_size": 322,
+      "classification": "matched_515",
+      "cfile": "bodycount.c",
+      "match_515_name": "updatenpcmenu",
+      "ref_files": [
+        "bodycount.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 18,
+      "name": "bodyfield",
+      "vaddr": "0xA0026D54",
+      "start_off": "0x16D54",
+      "end_off": "0x16F40",
+      "size": 492,
+      "total_size": 504,
+      "classification": "matched_515",
+      "cfile": "bodyfield.c",
+      "match_515_name": "bodyfield",
+      "ref_files": [
+        "bodyfield.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 19,
+      "name": "bodyground",
+      "vaddr": "0xA0026F4C",
+      "start_off": "0x16F4C",
+      "end_off": "0x17088",
+      "size": 316,
+      "total_size": 330,
+      "classification": "matched_515",
+      "cfile": "bodyground.c",
+      "match_515_name": "bodyground",
+      "ref_files": [
+        "bodyground.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 20,
+      "name": "updatebootymoney",
+      "vaddr": "0xA0027096",
+      "start_off": "0x17096",
+      "end_off": "0x171A4",
+      "size": 270,
+      "total_size": 290,
+      "classification": "matched_515",
+      "cfile": "booty.c",
+      "match_515_name": "updatebootymoney",
+      "ref_files": [
+        "booty.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 21,
+      "name": "booty",
+      "vaddr": "0xA00271B8",
+      "start_off": "0x171B8",
+      "end_off": "0x1AB4C",
+      "size": 14740,
+      "total_size": 14748,
+      "classification": "matched_515",
+      "cfile": "booty.c",
+      "match_515_name": "booty",
+      "ref_files": [
+        "booty.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 22,
+      "name": "buildmonster",
+      "vaddr": "0xA002AB54",
+      "start_off": "0x1AB54",
+      "end_off": "0x1AE52",
+      "size": 766,
+      "total_size": 782,
+      "classification": "matched_515",
+      "cfile": "buildmonster.c",
+      "match_515_name": "buildmonster",
+      "ref_files": [
+        "buildmonster.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 23,
+      "name": "buttonchoice",
+      "vaddr": "0xA002AE62",
+      "start_off": "0x1AE62",
+      "end_off": "0x1C782",
+      "size": 6432,
+      "total_size": 6448,
+      "classification": "matched_515",
+      "cfile": "buttonchoice.c",
+      "match_515_name": "buttonchoice",
+      "ref_files": [
+        "buttonchoice.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 24,
+      "name": "cansee",
+      "vaddr": "0xA002C792",
+      "start_off": "0x1C792",
+      "end_off": "0x1CA48",
+      "size": 694,
+      "total_size": 704,
+      "classification": "matched_515",
+      "cfile": "cansee.c",
+      "match_515_name": "cansee",
+      "ref_files": [
+        "cansee.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 25,
+      "name": "cansee2",
+      "vaddr": "0xA002CA52",
+      "start_off": "0x1CA52",
+      "end_off": "0x1CD14",
+      "size": 706,
+      "total_size": 716,
+      "classification": "matched_515",
+      "cfile": "cansee.c",
+      "match_515_name": "cansee2",
+      "ref_files": [],
+      "in_ref_orig": false
+    },
+    {
+      "index": 26,
+      "name": "castspell",
+      "vaddr": "0xA002CD1E",
+      "start_off": "0x1CD1E",
+      "end_off": "0x1E97A",
+      "size": 7260,
+      "total_size": 7272,
+      "classification": "matched_515",
+      "cfile": "castspell.c",
+      "match_515_name": "castspell",
+      "ref_files": [
+        "castspell.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 27,
+      "name": "showspelllist",
+      "vaddr": "0xA002E986",
+      "start_off": "0x1E986",
+      "end_off": "0x1EAE8",
+      "size": 354,
+      "total_size": 370,
+      "classification": "matched_515",
+      "cfile": "showspelllist.c",
+      "match_515_name": "showspelllist",
+      "ref_files": [
+        "showspelllist.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 28,
+      "name": "updatetier",
+      "vaddr": "0xA002EAF8",
+      "start_off": "0x1EAF8",
+      "end_off": "0x1EB72",
+      "size": 122,
+      "total_size": 136,
+      "classification": "mapped_515_file",
+      "cfile": "castspell.c",
+      "match_515_name": null,
+      "ref_files": [
+        "castspell.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 29,
+      "name": "cast",
+      "vaddr": "0xA002EB80",
+      "start_off": "0x1EB80",
+      "end_off": "0x1F6C0",
+      "size": 2880,
+      "total_size": 2888,
+      "classification": "mapped_515_file",
+      "cfile": "castspell.c",
+      "match_515_name": null,
+      "ref_files": [
+        "cast.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 30,
+      "name": "centerfield",
+      "vaddr": "0xA002F6C8",
+      "start_off": "0x1F6C8",
+      "end_off": "0x1FA72",
+      "size": 938,
+      "total_size": 952,
+      "classification": "matched_515",
+      "cfile": "centerfield.c",
+      "match_515_name": "centerfield",
+      "ref_files": [
+        "centerfield.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 31,
+      "name": "centerpict",
+      "vaddr": "0xA002FA80",
+      "start_off": "0x1FA80",
+      "end_off": "0x2032A",
+      "size": 2218,
+      "total_size": 2232,
+      "classification": "matched_515",
+      "cfile": "centerpict.c",
+      "match_515_name": "centerpict",
+      "ref_files": [
+        "centerpict.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 32,
+      "name": "centerstage",
+      "vaddr": "0xA0030338",
+      "start_off": "0x20338",
+      "end_off": "0x2049E",
+      "size": 358,
+      "total_size": 372,
+      "classification": "new_in_612",
+      "cfile": "centerstage.c",
+      "match_515_name": null,
+      "ref_files": [
+        "centerstage.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 33,
+      "name": "change",
+      "vaddr": "0xA00304AC",
+      "start_off": "0x204AC",
+      "end_off": "0x208FC",
+      "size": 1104,
+      "total_size": 1114,
+      "classification": "matched_515",
+      "cfile": "change.c",
+      "match_515_name": "change",
+      "ref_files": [
+        "change.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 34,
+      "name": "checkforenemy",
+      "vaddr": "0xA0030906",
+      "start_off": "0x20906",
+      "end_off": "0x210BE",
+      "size": 1976,
+      "total_size": 1992,
+      "classification": "matched_515",
+      "cfile": "checkforenemy.c",
+      "match_515_name": "checkforenemy",
+      "ref_files": [
+        "checkforenemy.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 35,
+      "name": "checkforsecret",
+      "vaddr": "0xA00310CE",
+      "start_off": "0x210CE",
+      "end_off": "0x213B0",
+      "size": 738,
+      "total_size": 756,
+      "classification": "matched_515",
+      "cfile": "checkforsecret.c",
+      "match_515_name": "checkforsecret",
+      "ref_files": [
+        "checkforsecret.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 36,
+      "name": "checkfortype",
+      "vaddr": "0xA00313C2",
+      "start_off": "0x213C2",
+      "end_off": "0x2144C",
+      "size": 138,
+      "total_size": 154,
+      "classification": "matched_515",
+      "cfile": "checkfortype.c",
+      "match_515_name": "checkfortype",
+      "ref_files": [
+        "checkfortype.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 37,
+      "name": "checklayout",
+      "vaddr": "0xA003145C",
+      "start_off": "0x2145C",
+      "end_off": "0x215A4",
+      "size": 328,
+      "total_size": 342,
+      "classification": "mapped_515_file",
+      "cfile": "checkkeypad.c",
+      "match_515_name": null,
+      "ref_files": [
+        "checkkeypad.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 38,
+      "name": "checkkeypad",
+      "vaddr": "0xA00315B2",
+      "start_off": "0x215B2",
+      "end_off": "0x21EFA",
+      "size": 2376,
+      "total_size": 2390,
+      "classification": "matched_515",
+      "cfile": "checkkeypad.c",
+      "match_515_name": "checkkeypad",
+      "ref_files": [
+        "checkkeypad.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 39,
+      "name": "checkmoneypool",
+      "vaddr": "0xA0031F08",
+      "start_off": "0x21F08",
+      "end_off": "0x21FAC",
+      "size": 164,
+      "total_size": 182,
+      "classification": "mapped_515_file",
+      "cfile": "checkmoneypool.c",
+      "match_515_name": null,
+      "ref_files": [
+        "checkmoneypool.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 40,
+      "name": "checkrange",
+      "vaddr": "0xA0031FBE",
+      "start_off": "0x21FBE",
+      "end_off": "0x2214E",
+      "size": 400,
+      "total_size": 414,
+      "classification": "matched_515",
+      "cfile": "checkrange-checkforitem.c",
+      "match_515_name": "checkrange",
+      "ref_files": [
+        "checkrange-checkforitem.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 41,
+      "name": "checkforitem",
+      "vaddr": "0xA003215C",
+      "start_off": "0x2215C",
+      "end_off": "0x22294",
+      "size": 312,
+      "total_size": 328,
+      "classification": "matched_515",
+      "cfile": "checkrange-checkforitem.c",
+      "match_515_name": "checkforitem",
+      "ref_files": [
+        "checkrange-checkforitem.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 42,
+      "name": "checkforcharge",
+      "vaddr": "0xA00322A4",
+      "start_off": "0x222A4",
+      "end_off": "0x22318",
+      "size": 116,
+      "total_size": 134,
+      "classification": "mapped_515_file",
+      "cfile": "checkrange-checkforitem.c",
+      "match_515_name": null,
+      "ref_files": [
+        "checkrange-checkforitem.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 43,
+      "name": "choice",
+      "vaddr": "0xA003232A",
+      "start_off": "0x2232A",
+      "end_off": "0x23506",
+      "size": 4572,
+      "total_size": 4582,
+      "classification": "mapped_515_file",
+      "cfile": "getchoice.c",
+      "match_515_name": null,
+      "ref_files": [
+        "choice.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 44,
+      "name": "Caste",
+      "vaddr": "0xA0033510",
+      "start_off": "0x23510",
+      "end_off": "0x23D10",
+      "size": 2048,
+      "total_size": 2056,
+      "classification": "mapped_515_file",
+      "cfile": "class.c",
+      "match_515_name": null,
+      "ref_files": [
+        "class.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 45,
+      "name": "collide",
+      "vaddr": "0xA0033D18",
+      "start_off": "0x23D18",
+      "end_off": "0x23FBE",
+      "size": 678,
+      "total_size": 688,
+      "classification": "matched_515",
+      "cfile": "collide.c",
+      "match_515_name": "collide",
+      "ref_files": [
+        "collide.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 46,
+      "name": "combat",
+      "vaddr": "0xA0033FC8",
+      "start_off": "0x23FC8",
+      "end_off": "0x26C98",
+      "size": 11472,
+      "total_size": 11482,
+      "classification": "matched_515",
+      "cfile": "combat.c",
+      "match_515_name": "combat",
+      "ref_files": [
+        "combat.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 47,
+      "name": "combaterrors",
+      "vaddr": "0xA0036CA2",
+      "start_off": "0x26CA2",
+      "end_off": "0x26D86",
+      "size": 228,
+      "total_size": 244,
+      "classification": "mapped_515_file",
+      "cfile": "combaterrors.c",
+      "match_515_name": null,
+      "ref_files": [
+        "combaterrors.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 48,
+      "name": "combatinfo",
+      "vaddr": "0xA0036D96",
+      "start_off": "0x26D96",
+      "end_off": "0x26F10",
+      "size": 378,
+      "total_size": 392,
+      "classification": "matched_515",
+      "cfile": "combatinfo-combatchoice_seg04.c",
+      "match_515_name": "combatinfo",
+      "ref_files": [
+        "combatinfo-combatchoice.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 49,
+      "name": "checkdelay",
+      "vaddr": "0xA0036F1E",
+      "start_off": "0x26F1E",
+      "end_off": "0x26F5C",
+      "size": 62,
+      "total_size": 76,
+      "classification": "matched_515",
+      "cfile": "combatinfo-combatchoice_seg04.c",
+      "match_515_name": "checkdelay",
+      "ref_files": [
+        "combatinfo-combatchoice.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 50,
+      "name": "combatchoice",
+      "vaddr": "0xA0036F6A",
+      "start_off": "0x26F6A",
+      "end_off": "0x2C3CC",
+      "size": 21602,
+      "total_size": 21618,
+      "classification": "matched_515",
+      "cfile": "combatinfo-combatchoice.c",
+      "match_515_name": "combatchoice",
+      "ref_files": [
+        "combatinfo-combatchoice.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 51,
+      "name": "combatmap",
+      "vaddr": "0xA003C3DC",
+      "start_off": "0x2C3DC",
+      "end_off": "0x2CF3C",
+      "size": 2912,
+      "total_size": 2924,
+      "classification": "matched_515",
+      "cfile": "combatmap.c",
+      "match_515_name": "combatmap",
+      "ref_files": [
+        "combatmap.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 52,
+      "name": "combatsetup",
+      "vaddr": "0xA003CF48",
+      "start_off": "0x2CF48",
+      "end_off": "0x2E7E2",
+      "size": 6298,
+      "total_size": 6312,
+      "classification": "matched_515",
+      "cfile": "combatsetup.c",
+      "match_515_name": "combatsetup",
+      "ref_files": [
+        "combatsetup.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 53,
+      "name": "combatupdate",
+      "vaddr": "0xA003E7F0",
+      "start_off": "0x2E7F0",
+      "end_off": "0x2E962",
+      "size": 370,
+      "total_size": 386,
+      "classification": "matched_515",
+      "cfile": "combatupdate-2.c",
+      "match_515_name": "combatupdate",
+      "ref_files": [
+        "combatupdate-2.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 54,
+      "name": "combatupdate2",
+      "vaddr": "0xA003E972",
+      "start_off": "0x2E972",
+      "end_off": "0x2F3D4",
+      "size": 2658,
+      "total_size": 2674,
+      "classification": "matched_515",
+      "cfile": "combatupdate-2.c",
+      "match_515_name": "combatupdate2",
+      "ref_files": [
+        "combatupdate-2.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 55,
+      "name": "compactitems",
+      "vaddr": "0xA003F3E4",
+      "start_off": "0x2F3E4",
+      "end_off": "0x2F57E",
+      "size": 410,
+      "total_size": 426,
+      "classification": "matched_515",
+      "cfile": "compactitems.c",
+      "match_515_name": "compactitems",
+      "ref_files": [
+        "compactitems.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 56,
+      "name": "showcontactinfo",
+      "vaddr": "0xA003F58E",
+      "start_off": "0x2F58E",
+      "end_off": "0x2F5E8",
+      "size": 90,
+      "total_size": 108,
+      "classification": "new_in_612",
+      "cfile": "contactinfo.c",
+      "match_515_name": null,
+      "ref_files": [
+        "contactinfo.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 57,
+      "name": "showcontact",
+      "vaddr": "0xA003F5FA",
+      "start_off": "0x2F5FA",
+      "end_off": "0x2F764",
+      "size": 362,
+      "total_size": 376,
+      "classification": "new_in_612",
+      "cfile": "contactinfo.c",
+      "match_515_name": null,
+      "ref_files": [
+        "contactinfo.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 58,
+      "name": "loadcontact",
+      "vaddr": "0xA003F772",
+      "start_off": "0x2F772",
+      "end_off": "0x2F7CE",
+      "size": 92,
+      "total_size": 106,
+      "classification": "new_in_612",
+      "cfile": "contactinfo.c",
+      "match_515_name": null,
+      "ref_files": [
+        "contactinfo.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 59,
+      "name": "delay",
+      "vaddr": "0xA003F7DC",
+      "start_off": "0x2F7DC",
+      "end_off": "0x2F818",
+      "size": 60,
+      "total_size": 68,
+      "classification": "matched_515",
+      "cfile": "delay.c",
+      "match_515_name": "delay",
+      "ref_files": [
+        "delay.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 60,
+      "name": "destroymonster",
+      "vaddr": "0xA003F820",
+      "start_off": "0x2F820",
+      "end_off": "0x2F9F6",
+      "size": 470,
+      "total_size": 488,
+      "classification": "matched_515",
+      "cfile": "destroymonster.c",
+      "match_515_name": "destroymonster",
+      "ref_files": [
+        "destroymonster.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 61,
+      "name": "Display",
+      "vaddr": "0xA003FA08",
+      "start_off": "0x2FA08",
+      "end_off": "0x2FC98",
+      "size": 656,
+      "total_size": 666,
+      "classification": "matched_515",
+      "cfile": "Display.c",
+      "match_515_name": "Display",
+      "ref_files": [
+        "Display.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 62,
+      "name": "drawbody",
+      "vaddr": "0xA003FCA2",
+      "start_off": "0x2FCA2",
+      "end_off": "0x3001E",
+      "size": 892,
+      "total_size": 904,
+      "classification": "matched_515",
+      "cfile": "drawbody.c",
+      "match_515_name": "drawbody",
+      "ref_files": [
+        "drawbody.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 63,
+      "name": "dropitem",
+      "vaddr": "0xA004002A",
+      "start_off": "0x3002A",
+      "end_off": "0x3018E",
+      "size": 356,
+      "total_size": 368,
+      "classification": "matched_515",
+      "cfile": "dropitem.c",
+      "match_515_name": "dropitem",
+      "ref_files": [
+        "dropitem.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 64,
+      "name": "SetIndString",
+      "vaddr": "0xA004019A",
+      "start_off": "0x3019A",
+      "end_off": "0x302B8",
+      "size": 286,
+      "total_size": 302,
+      "classification": "matched_515",
+      "cfile": "charconvert_412.c",
+      "match_515_name": "SetIndString",
+      "ref_files": [
+        "editspellnames.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 65,
+      "name": "editspellnames",
+      "vaddr": "0xA00402C8",
+      "start_off": "0x302C8",
+      "end_off": "0x30914",
+      "size": 1612,
+      "total_size": 1630,
+      "classification": "matched_515",
+      "cfile": "charconvert_412.c",
+      "match_515_name": "editspellnames",
+      "ref_files": [
+        "editspellnames.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 66,
+      "name": "editracecaste",
+      "vaddr": "0xA0040926",
+      "start_off": "0x30926",
+      "end_off": "0x30BD0",
+      "size": 682,
+      "total_size": 698,
+      "classification": "new_in_612",
+      "cfile": "editspellnames.c",
+      "match_515_name": null,
+      "ref_files": [
+        "editspellnames.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 67,
+      "name": "emptyque",
+      "vaddr": "0xA0040BE0",
+      "start_off": "0x30BE0",
+      "end_off": "0x30C44",
+      "size": 100,
+      "total_size": 112,
+      "classification": "matched_515",
+      "cfile": "emptyque.c",
+      "match_515_name": "emptyque",
+      "ref_files": [
+        "emptyque.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 68,
+      "name": "thiefenc",
+      "vaddr": "0xA0040C50",
+      "start_off": "0x30C50",
+      "end_off": "0x317EE",
+      "size": 2974,
+      "total_size": 2986,
+      "classification": "matched_515",
+      "cfile": "encounters_seg16.c",
+      "match_515_name": "thiefenc",
+      "ref_files": [
+        "encounters.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 69,
+      "name": "encounter",
+      "vaddr": "0xA00417FA",
+      "start_off": "0x317FA",
+      "end_off": "0x31AB2",
+      "size": 696,
+      "total_size": 708,
+      "classification": "matched_515",
+      "cfile": "encounters_seg16.c",
+      "match_515_name": "encounter",
+      "ref_files": [
+        "encounters.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 70,
+      "name": "encounter2",
+      "vaddr": "0xA0041ABE",
+      "start_off": "0x31ABE",
+      "end_off": "0x3323C",
+      "size": 6014,
+      "total_size": 6028,
+      "classification": "matched_515",
+      "cfile": "encounters.c",
+      "match_515_name": "encounter2",
+      "ref_files": [
+        "encounters.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 71,
+      "name": "fastplot",
+      "vaddr": "0xA004324A",
+      "start_off": "0x3324A",
+      "end_off": "0x3333A",
+      "size": 240,
+      "total_size": 252,
+      "classification": "matched_515",
+      "cfile": "fastplot.c",
+      "match_515_name": "fastplot",
+      "ref_files": [
+        "fastplot.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 72,
+      "name": "fileprep",
+      "vaddr": "0xA0043346",
+      "start_off": "0x33346",
+      "end_off": "0x33BCE",
+      "size": 2184,
+      "total_size": 2196,
+      "classification": "matched_515",
+      "cfile": "fileprep.c",
+      "match_515_name": "fileprep",
+      "ref_files": [
+        "fileprep.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 73,
+      "name": "flashrange",
+      "vaddr": "0xA0043BDA",
+      "start_off": "0x33BDA",
+      "end_off": "0x33CCE",
+      "size": 244,
+      "total_size": 258,
+      "classification": "matched_515",
+      "cfile": "flashrange-loaddoor.c",
+      "match_515_name": "flashrange",
+      "ref_files": [
+        "flashrange-loaddoor.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 74,
+      "name": "loaddoor2",
+      "vaddr": "0xA0043CDC",
+      "start_off": "0x33CDC",
+      "end_off": "0x33D8A",
+      "size": 174,
+      "total_size": 186,
+      "classification": "matched_515",
+      "cfile": "flashrange-loaddoor.c",
+      "match_515_name": "loaddoor2",
+      "ref_files": [
+        "flashrange-loaddoor.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 75,
+      "name": "flashmessage",
+      "vaddr": "0xA0043D96",
+      "start_off": "0x33D96",
+      "end_off": "0x33FBC",
+      "size": 550,
+      "total_size": 566,
+      "classification": "matched_515",
+      "cfile": "flashmessage.c",
+      "match_515_name": "flashmessage",
+      "ref_files": [
+        "flashmessage.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 76,
+      "name": "ISCOLORGAMMAAVAILABLE",
+      "vaddr": "0xA0043FCC",
+      "start_off": "0x33FCC",
+      "end_off": "0x34012",
+      "size": 70,
+      "total_size": 94,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 77,
+      "name": "STARTFADING",
+      "vaddr": "0xA004402A",
+      "start_off": "0x3402A",
+      "end_off": "0x3404C",
+      "size": 34,
+      "total_size": 48,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 78,
+      "name": "STOPFADING",
+      "vaddr": "0xA004405A",
+      "start_off": "0x3405A",
+      "end_off": "0x34086",
+      "size": 44,
+      "total_size": 58,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 79,
+      "name": "GETMONITORSTATE",
+      "vaddr": "0xA0044094",
+      "start_off": "0x34094",
+      "end_off": "0x3410E",
+      "size": 122,
+      "total_size": 140,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 80,
+      "name": "GET1MONITORSTATE",
+      "vaddr": "0xA0044120",
+      "start_off": "0x34120",
+      "end_off": "0x3437A",
+      "size": 602,
+      "total_size": 622,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 81,
+      "name": "SETMONITORSTATE",
+      "vaddr": "0xA004438E",
+      "start_off": "0x3438E",
+      "end_off": "0x343D2",
+      "size": 68,
+      "total_size": 86,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 82,
+      "name": "DISPOSEGAMMAREF",
+      "vaddr": "0xA00443E4",
+      "start_off": "0x343E4",
+      "end_off": "0x34438",
+      "size": 84,
+      "total_size": 102,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 83,
+      "name": "FADETOGAMMA",
+      "vaddr": "0xA004444A",
+      "start_off": "0x3444A",
+      "end_off": "0x34470",
+      "size": 38,
+      "total_size": 52,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 84,
+      "name": "FADETOBLACK",
+      "vaddr": "0xA004447E",
+      "start_off": "0x3447E",
+      "end_off": "0x344B2",
+      "size": 52,
+      "total_size": 66,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 85,
+      "name": "XHighLevelFade",
+      "vaddr": "0xA00444C0",
+      "start_off": "0x344C0",
+      "end_off": "0x345D2",
+      "size": 274,
+      "total_size": 292,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 86,
+      "name": "FADEFROMGAMMATOCOLOR",
+      "vaddr": "0xA00445E4",
+      "start_off": "0x345E4",
+      "end_off": "0x3465E",
+      "size": 122,
+      "total_size": 146,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 87,
+      "name": "FADEFROMGAMMATOGAMMA",
+      "vaddr": "0xA0044676",
+      "start_off": "0x34676",
+      "end_off": "0x346F0",
+      "size": 122,
+      "total_size": 146,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 88,
+      "name": "XCalcFadeToColor",
+      "vaddr": "0xA0044708",
+      "start_off": "0x34708",
+      "end_off": "0x34848",
+      "size": 320,
+      "total_size": 340,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 89,
+      "name": "XCalcFadeToGamma",
+      "vaddr": "0xA004485C",
+      "start_off": "0x3485C",
+      "end_off": "0x349BE",
+      "size": 354,
+      "total_size": 374,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 90,
+      "name": "GetDeviceGammaTable",
+      "vaddr": "0xA00449D2",
+      "start_off": "0x349D2",
+      "end_off": "0x34A1A",
+      "size": 72,
+      "total_size": 94,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 91,
+      "name": "SetDeviceGammaTable",
+      "vaddr": "0xA0044A30",
+      "start_off": "0x34A30",
+      "end_off": "0x34AA4",
+      "size": 116,
+      "total_size": 138,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [
+        "gammafade.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 92,
+      "name": "ColorGamma_TrapAvailable",
+      "vaddr": "0xA0044ABA",
+      "start_off": "0x34ABA",
+      "end_off": "0x34B00",
+      "size": 70,
+      "total_size": 98,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [],
+      "in_ref_orig": false
+    },
+    {
+      "index": 93,
+      "name": "ColorGamma_memset",
+      "vaddr": "0xA0044B1C",
+      "start_off": "0x34B1C",
+      "end_off": "0x34BA2",
+      "size": 134,
+      "total_size": 154,
+      "classification": "new_in_612",
+      "cfile": "gammafade.c",
+      "match_515_name": null,
+      "ref_files": [],
+      "in_ref_orig": false
+    },
+    {
+      "index": 94,
+      "name": "getbattleorder",
+      "vaddr": "0xA0044BB6",
+      "start_off": "0x34BB6",
+      "end_off": "0x34F3E",
+      "size": 904,
+      "total_size": 922,
+      "classification": "matched_515",
+      "cfile": "getbattleorder.c",
+      "match_515_name": "getbattleorder",
+      "ref_files": [
+        "getbattleorder.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 95,
+      "name": "getchoice",
+      "vaddr": "0xA0044F50",
+      "start_off": "0x34F50",
+      "end_off": "0x3536C",
+      "size": 1052,
+      "total_size": 1064,
+      "classification": "matched_515",
+      "cfile": "getchoice.c",
+      "match_515_name": "getchoice",
+      "ref_files": [
+        "getchoice.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 96,
+      "name": "getnumspells",
+      "vaddr": "0xA0045378",
+      "start_off": "0x35378",
+      "end_off": "0x35410",
+      "size": 152,
+      "total_size": 168,
+      "classification": "matched_515",
+      "cfile": "getnumspells.c",
+      "match_515_name": "getnumspells",
+      "ref_files": [
+        "getnumspells.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 97,
+      "name": "getrange",
+      "vaddr": "0xA0045420",
+      "start_off": "0x35420",
+      "end_off": "0x357E8",
+      "size": 968,
+      "total_size": 980,
+      "classification": "matched_515",
+      "cfile": "getrange.c",
+      "match_515_name": "getrange",
+      "ref_files": [
+        "getrange.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 98,
+      "name": "getscroll",
+      "vaddr": "0xA00457F4",
+      "start_off": "0x357F4",
+      "end_off": "0x36084",
+      "size": 2192,
+      "total_size": 2204,
+      "classification": "matched_515",
+      "cfile": "getscroll.c",
+      "match_515_name": "getscroll",
+      "ref_files": [
+        "getscroll.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 99,
+      "name": "getselection",
+      "vaddr": "0xA0046090",
+      "start_off": "0x36090",
+      "end_off": "0x360B2",
+      "size": 34,
+      "total_size": 50,
+      "classification": "matched_515",
+      "cfile": "getselection.c",
+      "match_515_name": "getselection",
+      "ref_files": [
+        "getselection.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 100,
+      "name": "getup",
+      "vaddr": "0xA00460C2",
+      "start_off": "0x360C2",
+      "end_off": "0x375BE",
+      "size": 5372,
+      "total_size": 5380,
+      "classification": "matched_515",
+      "cfile": "getup.c",
+      "match_515_name": "getup",
+      "ref_files": [
+        "getup.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 101,
+      "name": "GetVersStr",
+      "vaddr": "0xA00475C6",
+      "start_off": "0x375C6",
+      "end_off": "0x3762A",
+      "size": 100,
+      "total_size": 114,
+      "classification": "mapped_515_file",
+      "cfile": "GetVersStr.c",
+      "match_515_name": null,
+      "ref_files": [
+        "GetVersStr.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 102,
+      "name": "getword",
+      "vaddr": "0xA0047638",
+      "start_off": "0x37638",
+      "end_off": "0x3773E",
+      "size": 262,
+      "total_size": 272,
+      "classification": "matched_515",
+      "cfile": "getword-gender.c",
+      "match_515_name": "getword",
+      "ref_files": [
+        "getword-gender.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 103,
+      "name": "Gender",
+      "vaddr": "0xA0047748",
+      "start_off": "0x37748",
+      "end_off": "0x379D2",
+      "size": 650,
+      "total_size": 660,
+      "classification": "matched_515",
+      "cfile": "getword-gender.c",
+      "match_515_name": "Gender",
+      "ref_files": [
+        "getword-gender.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 104,
+      "name": "GWorldInit",
+      "vaddr": "0xA00479DC",
+      "start_off": "0x379DC",
+      "end_off": "0x38492",
+      "size": 2742,
+      "total_size": 2756,
+      "classification": "matched_515",
+      "cfile": "GWorldInit_seg14_2.c",
+      "match_515_name": "GWorldInit",
+      "ref_files": [
+        "GWorldInit.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 105,
+      "name": "HandleMenuChoice",
+      "vaddr": "0xA00484A0",
+      "start_off": "0x384A0",
+      "end_off": "0x3A300",
+      "size": 7776,
+      "total_size": 7796,
+      "classification": "matched_515",
+      "cfile": "handlemenuchoice.c",
+      "match_515_name": "HandleMenuChoice",
+      "ref_files": [
+        "handlemenuchoice.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 106,
+      "name": "heal",
+      "vaddr": "0xA004A314",
+      "start_off": "0x3A314",
+      "end_off": "0x3A526",
+      "size": 530,
+      "total_size": 538,
+      "classification": "matched_515",
+      "cfile": "heal.c",
+      "match_515_name": "heal",
+      "ref_files": [
+        "heal.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 107,
+      "name": "iconpicture",
+      "vaddr": "0xA004A52E",
+      "start_off": "0x3A52E",
+      "end_off": "0x3AF78",
+      "size": 2634,
+      "total_size": 2648,
+      "classification": "new_in_612",
+      "cfile": "iconpicture.c",
+      "match_515_name": null,
+      "ref_files": [],
+      "in_ref_orig": false
+    },
+    {
+      "index": 108,
+      "name": "inwindow",
+      "vaddr": "0xA004AF86",
+      "start_off": "0x3AF86",
+      "end_off": "0x3B014",
+      "size": 142,
+      "total_size": 154,
+      "classification": "matched_515",
+      "cfile": "inwindow.c",
+      "match_515_name": "inwindow",
+      "ref_files": [
+        "inwindow.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 109,
+      "name": "items",
+      "vaddr": "0xA004B020",
+      "start_off": "0x3B020",
+      "end_off": "0x3DA9A",
+      "size": 10874,
+      "total_size": 10882,
+      "classification": "matched_515",
+      "cfile": "items.c",
+      "match_515_name": "items",
+      "ref_files": [
+        "items.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 110,
+      "name": "killbody",
+      "vaddr": "0xA004DAA2",
+      "start_off": "0x3DAA2",
+      "end_off": "0x3E2B0",
+      "size": 2062,
+      "total_size": 2074,
+      "classification": "matched_515",
+      "cfile": "killbody.c",
+      "match_515_name": "killbody",
+      "ref_files": [
+        "killbody.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 111,
+      "name": "levelup",
+      "vaddr": "0xA004E2BC",
+      "start_off": "0x3E2BC",
+      "end_off": "0x3E920",
+      "size": 1636,
+      "total_size": 1646,
+      "classification": "matched_515",
+      "cfile": "levelup.c",
+      "match_515_name": "levelup",
+      "ref_files": [
+        "levelup.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 112,
+      "name": "load",
+      "vaddr": "0xA004E92A",
+      "start_off": "0x3E92A",
+      "end_off": "0x3FD24",
+      "size": 5114,
+      "total_size": 5122,
+      "classification": "mapped_515_file",
+      "cfile": "loadsavedgame.c",
+      "match_515_name": null,
+      "ref_files": [
+        "loadsavedgame.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 113,
+      "name": "loadshop",
+      "vaddr": "0xA004FD2C",
+      "start_off": "0x3FD2C",
+      "end_off": "0x3FDD6",
+      "size": 170,
+      "total_size": 182,
+      "classification": "mapped_515_file",
+      "cfile": "saveshop.c",
+      "match_515_name": null,
+      "ref_files": [],
+      "in_ref_orig": false
+    },
+    {
+      "index": 114,
+      "name": "saveshop",
+      "vaddr": "0xA004FDE2",
+      "start_off": "0x3FDE2",
+      "end_off": "0x3FF2E",
+      "size": 332,
+      "total_size": 344,
+      "classification": "mapped_515_file",
+      "cfile": "saveshop.c",
+      "match_515_name": null,
+      "ref_files": [],
+      "in_ref_orig": false
+    },
+    {
+      "index": 115,
+      "name": "loaditem",
+      "vaddr": "0xA004FF3A",
+      "start_off": "0x3FF3A",
+      "end_off": "0x4003C",
+      "size": 258,
+      "total_size": 270,
+      "classification": "matched_515",
+      "cfile": "loaditem.c",
+      "match_515_name": "loaditem",
+      "ref_files": [
+        "loaditem.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 116,
+      "name": "loaditemnotype",
+      "vaddr": "0xA0050048",
+      "start_off": "0x40048",
+      "end_off": "0x40136",
+      "size": 238,
+      "total_size": 256,
+      "classification": "mapped_515_file",
+      "cfile": "loaditem.c",
+      "match_515_name": null,
+      "ref_files": [
+        "loaditem.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 117,
+      "name": "loadland",
+      "vaddr": "0xA0050148",
+      "start_off": "0x40148",
+      "end_off": "0x40276",
+      "size": 302,
+      "total_size": 314,
+      "classification": "matched_515",
+      "cfile": "loadland-loadpixmap.c",
+      "match_515_name": "loadland",
+      "ref_files": [
+        "loadland-loadpixmap.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 118,
+      "name": "loadpixmap",
+      "vaddr": "0xA0050282",
+      "start_off": "0x40282",
+      "end_off": "0x40576",
+      "size": 756,
+      "total_size": 770,
+      "classification": "matched_515",
+      "cfile": "loadland-loadpixmap.c",
+      "match_515_name": "loadpixmap",
+      "ref_files": [
+        "loadland-loadpixmap.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 119,
+      "name": "loadspell2",
+      "vaddr": "0xA0050584",
+      "start_off": "0x40584",
+      "end_off": "0x4062A",
+      "size": 166,
+      "total_size": 180,
+      "classification": "matched_515",
+      "cfile": "loadspell.c",
+      "match_515_name": "loadspell2",
+      "ref_files": [
+        "loadspell.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 120,
+      "name": "loadspell",
+      "vaddr": "0xA0050638",
+      "start_off": "0x40638",
+      "end_off": "0x40672",
+      "size": 58,
+      "total_size": 70,
+      "classification": "matched_515",
+      "cfile": "loadspell.c",
+      "match_515_name": "loadspell",
+      "ref_files": [
+        "loadspell.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 121,
+      "name": "lookupicon",
+      "vaddr": "0xA005067E",
+      "start_off": "0x4067E",
+      "end_off": "0x406E2",
+      "size": 100,
+      "total_size": 114,
+      "classification": "matched_515",
+      "cfile": "lookupicon.c",
+      "match_515_name": "lookupicon",
+      "ref_files": [
+        "lookupicon.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 122,
+      "name": "updatecompass",
+      "vaddr": "0xA00506F0",
+      "start_off": "0x406F0",
+      "end_off": "0x407C2",
+      "size": 210,
+      "total_size": 226,
+      "classification": "matched_515",
+      "cfile": "MacrocosmMain.c",
+      "match_515_name": "updatecompass",
+      "ref_files": [
+        "MacrocosmMain.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 123,
+      "name": "UpdateWindow",
+      "vaddr": "0xA00507D2",
+      "start_off": "0x407D2",
+      "end_off": "0x409E6",
+      "size": 532,
+      "total_size": 548,
+      "classification": "matched_515",
+      "cfile": "MacrocosmMain.c",
+      "match_515_name": "UpdateWindow",
+      "ref_files": [
+        "MacrocosmMain.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 124,
+      "name": "SetViewVariables",
+      "vaddr": "0xA00509F6",
+      "start_off": "0x409F6",
+      "end_off": "0x41AFC",
+      "size": 4358,
+      "total_size": 4378,
+      "classification": "matched_515",
+      "cfile": "MacrocosmMain_seg14.c",
+      "match_515_name": "SetViewVariables",
+      "ref_files": [
+        "MacrocosmMain.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 125,
+      "name": "centercursor",
+      "vaddr": "0xA0051B10",
+      "start_off": "0x41B10",
+      "end_off": "0x41B3C",
+      "size": 44,
+      "total_size": 60,
+      "classification": "matched_515",
+      "cfile": "centercursor.c",
+      "match_515_name": "centercursor",
+      "ref_files": [
+        "main.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 126,
+      "name": "ToolBoxInit",
+      "vaddr": "0xA0051B4C",
+      "start_off": "0x41B4C",
+      "end_off": "0x42BAA",
+      "size": 4190,
+      "total_size": 4204,
+      "classification": "matched_515",
+      "cfile": "centercursor.c",
+      "match_515_name": "ToolBoxInit",
+      "ref_files": [
+        "main.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 127,
+      "name": "MainLoop",
+      "vaddr": "0xA0052BB8",
+      "start_off": "0x42BB8",
+      "end_off": "0x42CFA",
+      "size": 322,
+      "total_size": 334,
+      "classification": "matched_515",
+      "cfile": "centercursor.c",
+      "match_515_name": "MainLoop",
+      "ref_files": [
+        "main.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 128,
+      "name": "main",
+      "vaddr": "0xA0052D06",
+      "start_off": "0x42D06",
+      "end_off": "0x42DB0",
+      "size": 170,
+      "total_size": 178,
+      "classification": "matched_515",
+      "cfile": "globals_1.c",
+      "match_515_name": "main",
+      "ref_files": [
+        "main.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 129,
+      "name": "checkforerrors",
+      "vaddr": "0xA0052DB8",
+      "start_off": "0x42DB8",
+      "end_off": "0x42E50",
+      "size": 152,
+      "total_size": 170,
+      "classification": "mapped_515_file",
+      "cfile": "main.c",
+      "match_515_name": null,
+      "ref_files": [
+        "main.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 130,
+      "name": "compactheap",
+      "vaddr": "0xA0052E62",
+      "start_off": "0x42E62",
+      "end_off": "0x430A6",
+      "size": 580,
+      "total_size": 594,
+      "classification": "mapped_515_file",
+      "cfile": "main.c",
+      "match_515_name": null,
+      "ref_files": [
+        "main.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 131,
+      "name": "fadeinout",
+      "vaddr": "0xA00530B4",
+      "start_off": "0x430B4",
+      "end_off": "0x43150",
+      "size": 156,
+      "total_size": 168,
+      "classification": "mapped_515_file",
+      "cfile": "main.c",
+      "match_515_name": null,
+      "ref_files": [
+        "main.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 132,
+      "name": "regscen",
+      "vaddr": "0xA005315C",
+      "start_off": "0x4315C",
+      "end_off": "0x43ECA",
+      "size": 3438,
+      "total_size": 3448,
+      "classification": "mapped_515_file",
+      "cfile": "main.c",
+      "match_515_name": null,
+      "ref_files": [
+        "main.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 133,
+      "name": "specailabs",
+      "vaddr": "0xA0053ED4",
+      "start_off": "0x43ED4",
+      "end_off": "0x43EEC",
+      "size": 24,
+      "total_size": 38,
+      "classification": "mapped_515_file",
+      "cfile": "main.c",
+      "match_515_name": null,
+      "ref_files": [
+        "main.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 134,
+      "name": "makescroll",
+      "vaddr": "0xA0053EFA",
+      "start_off": "0x43EFA",
+      "end_off": "0x4480A",
+      "size": 2320,
+      "total_size": 2334,
+      "classification": "matched_515",
+      "cfile": "makescroll.c",
+      "match_515_name": "makescroll",
+      "ref_files": [
+        "makescroll.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 135,
+      "name": "fastplotmap",
+      "vaddr": "0xA0054818",
+      "start_off": "0x44818",
+      "end_off": "0x4498C",
+      "size": 372,
+      "total_size": 386,
+      "classification": "matched_515",
+      "cfile": "mapstuff.c",
+      "match_515_name": "fastplotmap",
+      "ref_files": [
+        "mapstuff.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 136,
+      "name": "showmap",
+      "vaddr": "0xA005499A",
+      "start_off": "0x4499A",
+      "end_off": "0x44FCA",
+      "size": 1584,
+      "total_size": 1594,
+      "classification": "matched_515",
+      "cfile": "mapstuff.c",
+      "match_515_name": "showmap",
+      "ref_files": [
+        "mapstuff.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 137,
+      "name": "MenuInit",
+      "vaddr": "0xA0054FD4",
+      "start_off": "0x44FD4",
+      "end_off": "0x45802",
+      "size": 2094,
+      "total_size": 2106,
+      "classification": "matched_515",
+      "cfile": "menuinit.c",
+      "match_515_name": "MenuInit",
+      "ref_files": [
+        "menuinit.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 138,
+      "name": "updatemonstermenu",
+      "vaddr": "0xA005580E",
+      "start_off": "0x4580E",
+      "end_off": "0x45C2C",
+      "size": 1054,
+      "total_size": 1074,
+      "classification": "matched_515",
+      "cfile": "menuinit.c",
+      "match_515_name": "updatemonstermenu",
+      "ref_files": [
+        "menuinit.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 139,
+      "name": "doreg4",
+      "vaddr": "0xA0055C40",
+      "start_off": "0x45C40",
+      "end_off": "0x45C8E",
+      "size": 78,
+      "total_size": 88,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 140,
+      "name": "drawspell",
+      "vaddr": "0xA0055C98",
+      "start_off": "0x45C98",
+      "end_off": "0x45D3E",
+      "size": 166,
+      "total_size": 178,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 141,
+      "name": "movecalc",
+      "vaddr": "0xA0055D4A",
+      "start_off": "0x45D4A",
+      "end_off": "0x46088",
+      "size": 830,
+      "total_size": 842,
+      "classification": "matched_515",
+      "cfile": "misc_seg11.c",
+      "match_515_name": "movecalc",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 142,
+      "name": "mainscreeninit",
+      "vaddr": "0xA0056094",
+      "start_off": "0x46094",
+      "end_off": "0x4647C",
+      "size": 1000,
+      "total_size": 1018,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 143,
+      "name": "getexp",
+      "vaddr": "0xA005648E",
+      "start_off": "0x4648E",
+      "end_off": "0x464F6",
+      "size": 104,
+      "total_size": 114,
+      "classification": "matched_515",
+      "cfile": "misc_seg11.c",
+      "match_515_name": "getexp",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 144,
+      "name": "cleartarget",
+      "vaddr": "0xA0056500",
+      "start_off": "0x46500",
+      "end_off": "0x46548",
+      "size": 72,
+      "total_size": 86,
+      "classification": "matched_515",
+      "cfile": "misc_seg11.c",
+      "match_515_name": "cleartarget",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 145,
+      "name": "pict",
+      "vaddr": "0xA0056556",
+      "start_off": "0x46556",
+      "end_off": "0x4657C",
+      "size": 38,
+      "total_size": 46,
+      "classification": "matched_515",
+      "cfile": "misc_seg11.c",
+      "match_515_name": "pict",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 146,
+      "name": "string",
+      "vaddr": "0xA0056584",
+      "start_off": "0x46584",
+      "end_off": "0x465A6",
+      "size": 34,
+      "total_size": 44,
+      "classification": "matched_515",
+      "cfile": "misc_seg11.c",
+      "match_515_name": "string",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 147,
+      "name": "loadextracode",
+      "vaddr": "0xA00565B0",
+      "start_off": "0x465B0",
+      "end_off": "0x46626",
+      "size": 118,
+      "total_size": 134,
+      "classification": "matched_515",
+      "cfile": "misc_seg11.c",
+      "match_515_name": "loadextracode",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 148,
+      "name": "twixt",
+      "vaddr": "0xA0056636",
+      "start_off": "0x46636",
+      "end_off": "0x46658",
+      "size": 34,
+      "total_size": 42,
+      "classification": "matched_515",
+      "cfile": "misc_seg11.c",
+      "match_515_name": "twixt",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 149,
+      "name": "randrange",
+      "vaddr": "0xA0056660",
+      "start_off": "0x46660",
+      "end_off": "0x46680",
+      "size": 32,
+      "total_size": 44,
+      "classification": "matched_515",
+      "cfile": "misc_seg11.c",
+      "match_515_name": "randrange",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 150,
+      "name": "updateprep",
+      "vaddr": "0xA005668C",
+      "start_off": "0x4668C",
+      "end_off": "0x46790",
+      "size": 260,
+      "total_size": 274,
+      "classification": "matched_515",
+      "cfile": "misc_seg11.c",
+      "match_515_name": "updateprep",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 151,
+      "name": "strength",
+      "vaddr": "0xA005679E",
+      "start_off": "0x4679E",
+      "end_off": "0x4690A",
+      "size": 364,
+      "total_size": 376,
+      "classification": "matched_515",
+      "cfile": "misc_seg11.c",
+      "match_515_name": "strength",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 152,
+      "name": "GetDialogNum",
+      "vaddr": "0xA0056916",
+      "start_off": "0x46916",
+      "end_off": "0x46962",
+      "size": 76,
+      "total_size": 92,
+      "classification": "matched_515",
+      "cfile": "misc_seg11.c",
+      "match_515_name": "GetDialogNum",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 153,
+      "name": "xy",
+      "vaddr": "0xA0056972",
+      "start_off": "0x46972",
+      "end_off": "0x46B16",
+      "size": 420,
+      "total_size": 426,
+      "classification": "matched_515",
+      "cfile": "misc_seg11.c",
+      "match_515_name": "xy",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 154,
+      "name": "scratch",
+      "vaddr": "0xA0056B1C",
+      "start_off": "0x46B1C",
+      "end_off": "0x46E36",
+      "size": 794,
+      "total_size": 804,
+      "classification": "matched_515",
+      "cfile": "misc_seg11.c",
+      "match_515_name": "scratch",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 155,
+      "name": "scratch2",
+      "vaddr": "0xA0056E40",
+      "start_off": "0x46E40",
+      "end_off": "0x470D6",
+      "size": 662,
+      "total_size": 674,
+      "classification": "matched_515",
+      "cfile": "misc_seg11.c",
+      "match_515_name": "scratch2",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 156,
+      "name": "savecharacter",
+      "vaddr": "0xA00570E2",
+      "start_off": "0x470E2",
+      "end_off": "0x47362",
+      "size": 640,
+      "total_size": 656,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 157,
+      "name": "setfileinfo",
+      "vaddr": "0xA0057372",
+      "start_off": "0x47372",
+      "end_off": "0x473DC",
+      "size": 106,
+      "total_size": 120,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 158,
+      "name": "calcw",
+      "vaddr": "0xA00573EA",
+      "start_off": "0x473EA",
+      "end_off": "0x47500",
+      "size": 278,
+      "total_size": 286,
+      "classification": "matched_515",
+      "cfile": "calcw.c",
+      "match_515_name": "calcw",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 159,
+      "name": "SCROLLPROC",
+      "vaddr": "0xA0057508",
+      "start_off": "0x47508",
+      "end_off": "0x47E34",
+      "size": 2348,
+      "total_size": 2362,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 160,
+      "name": "updateshop",
+      "vaddr": "0xA0057E42",
+      "start_off": "0x47E42",
+      "end_off": "0x47F20",
+      "size": 222,
+      "total_size": 236,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 161,
+      "name": "eraseshopstats",
+      "vaddr": "0xA0057F2E",
+      "start_off": "0x47F2E",
+      "end_off": "0x47FA8",
+      "size": 122,
+      "total_size": 140,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 162,
+      "name": "eraseshopname",
+      "vaddr": "0xA0057FBA",
+      "start_off": "0x47FBA",
+      "end_off": "0x48026",
+      "size": 108,
+      "total_size": 124,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 163,
+      "name": "shortupdate",
+      "vaddr": "0xA0058036",
+      "start_off": "0x48036",
+      "end_off": "0x4807E",
+      "size": 72,
+      "total_size": 86,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 164,
+      "name": "selectupdate",
+      "vaddr": "0xA005808C",
+      "start_off": "0x4808C",
+      "end_off": "0x4810A",
+      "size": 126,
+      "total_size": 142,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 165,
+      "name": "center",
+      "vaddr": "0xA005811A",
+      "start_off": "0x4811A",
+      "end_off": "0x4820A",
+      "size": 240,
+      "total_size": 250,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 166,
+      "name": "savevs",
+      "vaddr": "0xA0058214",
+      "start_off": "0x48214",
+      "end_off": "0x48368",
+      "size": 340,
+      "total_size": 350,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 167,
+      "name": "savevsattr",
+      "vaddr": "0xA0058372",
+      "start_off": "0x48372",
+      "end_off": "0x4848A",
+      "size": 280,
+      "total_size": 294,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 168,
+      "name": "adddelscen",
+      "vaddr": "0xA0058498",
+      "start_off": "0x48498",
+      "end_off": "0x488AA",
+      "size": 1042,
+      "total_size": 1056,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 169,
+      "name": "getfilename",
+      "vaddr": "0xA00588B8",
+      "start_off": "0x488B8",
+      "end_off": "0x488E2",
+      "size": 42,
+      "total_size": 56,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 170,
+      "name": "in",
+      "vaddr": "0xA00588F0",
+      "start_off": "0x488F0",
+      "end_off": "0x48964",
+      "size": 116,
+      "total_size": 122,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 171,
+      "name": "out",
+      "vaddr": "0xA005896A",
+      "start_off": "0x4896A",
+      "end_off": "0x489FC",
+      "size": 146,
+      "total_size": 152,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 172,
+      "name": "downbutton",
+      "vaddr": "0xA0058A02",
+      "start_off": "0x48A02",
+      "end_off": "0x48A7A",
+      "size": 120,
+      "total_size": 134,
+      "classification": "matched_515",
+      "cfile": "misc.c",
+      "match_515_name": "downbutton",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 173,
+      "name": "checkfordoauto",
+      "vaddr": "0xA0058A88",
+      "start_off": "0x48A88",
+      "end_off": "0x48BCE",
+      "size": 326,
+      "total_size": 344,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 174,
+      "name": "doreg",
+      "vaddr": "0xA0058BE0",
+      "start_off": "0x48BE0",
+      "end_off": "0x48C2E",
+      "size": 78,
+      "total_size": 86,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 175,
+      "name": "DialogNumNZ",
+      "vaddr": "0xA0058C36",
+      "start_off": "0x48C36",
+      "end_off": "0x48CBE",
+      "size": 136,
+      "total_size": 150,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 176,
+      "name": "quitgame",
+      "vaddr": "0xA0058CCC",
+      "start_off": "0x48CCC",
+      "end_off": "0x48ED6",
+      "size": 522,
+      "total_size": 534,
+      "classification": "matched_515",
+      "cfile": "quitgame.c",
+      "match_515_name": "quitgame",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 177,
+      "name": "loadprofile",
+      "vaddr": "0xA0058EE2",
+      "start_off": "0x48EE2",
+      "end_off": "0x48F8A",
+      "size": 168,
+      "total_size": 182,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 178,
+      "name": "bandaid",
+      "vaddr": "0xA0058F98",
+      "start_off": "0x48F98",
+      "end_off": "0x49198",
+      "size": 512,
+      "total_size": 522,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 179,
+      "name": "setverify",
+      "vaddr": "0xA00591A2",
+      "start_off": "0x491A2",
+      "end_off": "0x493DE",
+      "size": 572,
+      "total_size": 584,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 180,
+      "name": "checkverify",
+      "vaddr": "0xA00593EA",
+      "start_off": "0x493EA",
+      "end_off": "0x49510",
+      "size": 294,
+      "total_size": 308,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 181,
+      "name": "updatemapmenu",
+      "vaddr": "0xA005951E",
+      "start_off": "0x4951E",
+      "end_off": "0x4962E",
+      "size": 272,
+      "total_size": 288,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 182,
+      "name": "Startlevel",
+      "vaddr": "0xA005963E",
+      "start_off": "0x4963E",
+      "end_off": "0x49838",
+      "size": 506,
+      "total_size": 520,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 183,
+      "name": "quiet",
+      "vaddr": "0xA0059846",
+      "start_off": "0x49846",
+      "end_off": "0x4989C",
+      "size": 86,
+      "total_size": 94,
+      "classification": "matched_515",
+      "cfile": "quiet.c",
+      "match_515_name": "quiet",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 184,
+      "name": "updatemusic",
+      "vaddr": "0xA00598A4",
+      "start_off": "0x498A4",
+      "end_off": "0x49998",
+      "size": 244,
+      "total_size": 258,
+      "classification": "mapped_515_file",
+      "cfile": "centerpict.c",
+      "match_515_name": null,
+      "ref_files": [
+        "centerpict.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 185,
+      "name": "sound",
+      "vaddr": "0xA00599A6",
+      "start_off": "0x499A6",
+      "end_off": "0x49AF6",
+      "size": 336,
+      "total_size": 344,
+      "classification": "matched_515",
+      "cfile": "sound.c",
+      "match_515_name": "sound",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 186,
+      "name": "updatemain",
+      "vaddr": "0xA0059AFE",
+      "start_off": "0x49AFE",
+      "end_off": "0x49BD0",
+      "size": 210,
+      "total_size": 224,
+      "classification": "matched_515",
+      "cfile": "main_seg12.c",
+      "match_515_name": "updatemain",
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 187,
+      "name": "mainscreen",
+      "vaddr": "0xA0059BDE",
+      "start_off": "0x49BDE",
+      "end_off": "0x4A05A",
+      "size": 1148,
+      "total_size": 1162,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 188,
+      "name": "openrace",
+      "vaddr": "0xA005A068",
+      "start_off": "0x4A068",
+      "end_off": "0x4A0DA",
+      "size": 114,
+      "total_size": 126,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [
+        "misc.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 189,
+      "name": "opencaste",
+      "vaddr": "0xA005A0E6",
+      "start_off": "0x4A0E6",
+      "end_off": "0x4A158",
+      "size": 114,
+      "total_size": 126,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [],
+      "in_ref_orig": false
+    },
+    {
+      "index": 190,
+      "name": "usercheck2",
+      "vaddr": "0xA005A164",
+      "start_off": "0x4A164",
+      "end_off": "0x4A16E",
+      "size": 10,
+      "total_size": 24,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [],
+      "in_ref_orig": false
+    },
+    {
+      "index": 191,
+      "name": "updatescenarioavail",
+      "vaddr": "0xA005A17C",
+      "start_off": "0x4A17C",
+      "end_off": "0x4A2C8",
+      "size": 332,
+      "total_size": 354,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [],
+      "in_ref_orig": false
+    },
+    {
+      "index": 192,
+      "name": "selectscenario",
+      "vaddr": "0xA005A2DE",
+      "start_off": "0x4A2DE",
+      "end_off": "0x4A646",
+      "size": 872,
+      "total_size": 890,
+      "classification": "mapped_515_file",
+      "cfile": "misc.c",
+      "match_515_name": null,
+      "ref_files": [],
+      "in_ref_orig": false
+    },
+    {
+      "index": 193,
+      "name": "modify",
+      "vaddr": "0xA005A658",
+      "start_off": "0x4A658",
+      "end_off": "0x4A7E0",
+      "size": 392,
+      "total_size": 402,
+      "classification": "matched_515",
+      "cfile": "modify-cancast.c",
+      "match_515_name": "modify",
+      "ref_files": [
+        "modify-cancast.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 194,
+      "name": "cancast",
+      "vaddr": "0xA005A7EA",
+      "start_off": "0x4A7EA",
+      "end_off": "0x4A90E",
+      "size": 292,
+      "total_size": 302,
+      "classification": "matched_515",
+      "cfile": "modify-cancast.c",
+      "match_515_name": "cancast",
+      "ref_files": [
+        "modify-cancast.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 195,
+      "name": "itemcost",
+      "vaddr": "0xA005A918",
+      "start_off": "0x4A918",
+      "end_off": "0x4AAC6",
+      "size": 430,
+      "total_size": 442,
+      "classification": "matched_515",
+      "cfile": "items_seg07.c",
+      "match_515_name": "itemcost",
+      "ref_files": [
+        "moveicon.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 196,
+      "name": "moveicon",
+      "vaddr": "0xA005AAD2",
+      "start_off": "0x4AAD2",
+      "end_off": "0x4C3B2",
+      "size": 6368,
+      "total_size": 6380,
+      "classification": "matched_515",
+      "cfile": "moveicon.c",
+      "match_515_name": "moveicon",
+      "ref_files": [
+        "moveicon.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 197,
+      "name": "movemonster",
+      "vaddr": "0xA005C3BE",
+      "start_off": "0x4C3BE",
+      "end_off": "0x4CB42",
+      "size": 1924,
+      "total_size": 1938,
+      "classification": "matched_515",
+      "cfile": "movemonster.c",
+      "match_515_name": "movemonster",
+      "ref_files": [
+        "movemonster.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 198,
+      "name": "moveparty",
+      "vaddr": "0xA005CB50",
+      "start_off": "0x4CB50",
+      "end_off": "0x4CDD4",
+      "size": 644,
+      "total_size": 656,
+      "classification": "matched_515",
+      "cfile": "moveparty.c",
+      "match_515_name": "moveparty",
+      "ref_files": [
+        "moveparty.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 199,
+      "name": "movie",
+      "vaddr": "0xA005CDE0",
+      "start_off": "0x4CDE0",
+      "end_off": "0x4D0E6",
+      "size": 774,
+      "total_size": 782,
+      "classification": "new_in_612",
+      "cfile": "movie.c",
+      "match_515_name": null,
+      "ref_files": [
+        "movie.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 200,
+      "name": "music",
+      "vaddr": "0xA005D0EE",
+      "start_off": "0x4D0EE",
+      "end_off": "0x4D45A",
+      "size": 876,
+      "total_size": 884,
+      "classification": "matched_515",
+      "cfile": "music.c",
+      "match_515_name": "music",
+      "ref_files": [
+        "music.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 201,
+      "name": "Name",
+      "vaddr": "0xA005D462",
+      "start_off": "0x4D462",
+      "end_off": "0x4D898",
+      "size": 1078,
+      "total_size": 1086,
+      "classification": "matched_515",
+      "cfile": "name.c",
+      "match_515_name": "Name",
+      "ref_files": [
+        "name.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 202,
+      "name": "pin",
+      "vaddr": "0xA005D8A0",
+      "start_off": "0x4D8A0",
+      "end_off": "0x4D8C0",
+      "size": 32,
+      "total_size": 38,
+      "classification": "mapped_515_file",
+      "cfile": "newcharacter.c",
+      "match_515_name": null,
+      "ref_files": [
+        "newcharacter.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 203,
+      "name": "addinitialitems",
+      "vaddr": "0xA005D8C6",
+      "start_off": "0x4D8C6",
+      "end_off": "0x4DA0C",
+      "size": 326,
+      "total_size": 344,
+      "classification": "mapped_515_file",
+      "cfile": "newcharacter.c",
+      "match_515_name": null,
+      "ref_files": [
+        "newcharacter.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 204,
+      "name": "NewCharacter",
+      "vaddr": "0xA005DA1E",
+      "start_off": "0x4DA1E",
+      "end_off": "0x4E900",
+      "size": 3810,
+      "total_size": 3826,
+      "classification": "matched_515_ci",
+      "cfile": "newcharacter.c",
+      "match_515_name": "newcharacter",
+      "ref_files": [
+        "newcharacter.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 205,
+      "name": "HandleEvent",
+      "vaddr": "0xA005E910",
+      "start_off": "0x4E910",
+      "end_off": "0x4EB14",
+      "size": 516,
+      "total_size": 530,
+      "classification": "matched_515",
+      "cfile": "centercursor.c",
+      "match_515_name": "HandleEvent",
+      "ref_files": [
+        "newcharacter.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 206,
+      "name": "CharacterGen",
+      "vaddr": "0xA005EB22",
+      "start_off": "0x4EB22",
+      "end_off": "0x4EC8C",
+      "size": 362,
+      "total_size": 378,
+      "classification": "matched_515",
+      "cfile": "newcharacter_seg12.c",
+      "match_515_name": "CharacterGen",
+      "ref_files": [
+        "newcharacter.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 207,
+      "name": "newland",
+      "vaddr": "0xA005EC9C",
+      "start_off": "0x4EC9C",
+      "end_off": "0x557DE",
+      "size": 27458,
+      "total_size": 27468,
+      "classification": "matched_515",
+      "cfile": "newland.c",
+      "match_515_name": "newland",
+      "ref_files": [
+        "newland.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 208,
+      "name": "number",
+      "vaddr": "0xA00657E8",
+      "start_off": "0x557E8",
+      "end_off": "0x55844",
+      "size": 92,
+      "total_size": 102,
+      "classification": "matched_515",
+      "cfile": "number.c",
+      "match_515_name": "number",
+      "ref_files": [
+        "number.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 209,
+      "name": "doreg3",
+      "vaddr": "0xA006584E",
+      "start_off": "0x5584E",
+      "end_off": "0x5589C",
+      "size": 78,
+      "total_size": 88,
+      "classification": "mapped_515_file",
+      "cfile": "orderform.c",
+      "match_515_name": null,
+      "ref_files": [
+        "orderform.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 210,
+      "name": "Copy_Part_Of_String",
+      "vaddr": "0xA00658A6",
+      "start_off": "0x558A6",
+      "end_off": "0x558E2",
+      "size": 60,
+      "total_size": 82,
+      "classification": "matched_515",
+      "cfile": "orderform.c",
+      "match_515_name": "Copy_Part_Of_String",
+      "ref_files": [
+        "orderform.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 211,
+      "name": "printstat",
+      "vaddr": "0xA00658F8",
+      "start_off": "0x558F8",
+      "end_off": "0x559B4",
+      "size": 188,
+      "total_size": 200,
+      "classification": "matched_515",
+      "cfile": "orderform.c",
+      "match_515_name": "printstat",
+      "ref_files": [
+        "orderform.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 212,
+      "name": "orderform",
+      "vaddr": "0xA00659C0",
+      "start_off": "0x559C0",
+      "end_off": "0x564F8",
+      "size": 2872,
+      "total_size": 2884,
+      "classification": "matched_515",
+      "cfile": "orderform.c",
+      "match_515_name": "orderform",
+      "ref_files": [
+        "orderform.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 213,
+      "name": "partyselect",
+      "vaddr": "0xA0066504",
+      "start_off": "0x56504",
+      "end_off": "0x58180",
+      "size": 7292,
+      "total_size": 7306,
+      "classification": "matched_515",
+      "cfile": "partyselect_seg08.c",
+      "match_515_name": "partyselect",
+      "ref_files": [
+        "partyselect.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 214,
+      "name": "viewrestrictions",
+      "vaddr": "0xA006818E",
+      "start_off": "0x5818E",
+      "end_off": "0x58318",
+      "size": 394,
+      "total_size": 414,
+      "classification": "mapped_515_file",
+      "cfile": "partyselect.c",
+      "match_515_name": null,
+      "ref_files": [
+        "partyselect.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 215,
+      "name": "partyloss",
+      "vaddr": "0xA006832C",
+      "start_off": "0x5832C",
+      "end_off": "0x58674",
+      "size": 840,
+      "total_size": 852,
+      "classification": "matched_515",
+      "cfile": "partyloss.c",
+      "match_515_name": "partyloss",
+      "ref_files": [
+        "partyloss.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 216,
+      "name": "placemonster",
+      "vaddr": "0xA0068680",
+      "start_off": "0x58680",
+      "end_off": "0x58810",
+      "size": 400,
+      "total_size": 416,
+      "classification": "matched_515",
+      "cfile": "placemonster.c",
+      "match_515_name": "placemonster",
+      "ref_files": [
+        "placemonster.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 217,
+      "name": "ploticon2",
+      "vaddr": "0xA0068820",
+      "start_off": "0x58820",
+      "end_off": "0x58878",
+      "size": 88,
+      "total_size": 100,
+      "classification": "mapped_515_file",
+      "cfile": "ploticon.c",
+      "match_515_name": null,
+      "ref_files": [
+        "ploticon.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 218,
+      "name": "ploticon3",
+      "vaddr": "0xA0068884",
+      "start_off": "0x58884",
+      "end_off": "0x588BE",
+      "size": 58,
+      "total_size": 70,
+      "classification": "matched_515",
+      "cfile": "ploticon.c",
+      "match_515_name": "ploticon3",
+      "ref_files": [
+        "ploticon.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 219,
+      "name": "ploticon",
+      "vaddr": "0xA00688CA",
+      "start_off": "0x588CA",
+      "end_off": "0x58AC4",
+      "size": 506,
+      "total_size": 518,
+      "classification": "matched_515",
+      "cfile": "ploticon.c",
+      "match_515_name": "ploticon",
+      "ref_files": [
+        "ploticon.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 220,
+      "name": "updateport",
+      "vaddr": "0xA0068AD0",
+      "start_off": "0x58AD0",
+      "end_off": "0x58BFC",
+      "size": 300,
+      "total_size": 314,
+      "classification": "matched_515",
+      "cfile": "ploticon.c",
+      "match_515_name": "updateport",
+      "ref_files": [
+        "ploticon.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 221,
+      "name": "plotportrait",
+      "vaddr": "0xA0068C0A",
+      "start_off": "0x58C0A",
+      "end_off": "0x590B6",
+      "size": 1196,
+      "total_size": 1212,
+      "classification": "matched_515",
+      "cfile": "race.c",
+      "match_515_name": "plotportrait",
+      "ref_files": [
+        "ploticon.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 222,
+      "name": "plus",
+      "vaddr": "0xA00690C6",
+      "start_off": "0x590C6",
+      "end_off": "0x591C8",
+      "size": 258,
+      "total_size": 266,
+      "classification": "new_in_612",
+      "cfile": "plus-minus.c",
+      "match_515_name": null,
+      "ref_files": [
+        "plus-minus.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 223,
+      "name": "minus",
+      "vaddr": "0xA00691D0",
+      "start_off": "0x591D0",
+      "end_off": "0x59346",
+      "size": 374,
+      "total_size": 382,
+      "classification": "new_in_612",
+      "cfile": "plus-minus.c",
+      "match_515_name": null,
+      "ref_files": [
+        "plus-minus.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 224,
+      "name": "pool",
+      "vaddr": "0xA006934E",
+      "start_off": "0x5934E",
+      "end_off": "0x594D2",
+      "size": 388,
+      "total_size": 396,
+      "classification": "mapped_515_file",
+      "cfile": "pool.c",
+      "match_515_name": null,
+      "ref_files": [
+        "pool.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 225,
+      "name": "portrait",
+      "vaddr": "0xA00694DA",
+      "start_off": "0x594DA",
+      "end_off": "0x59F88",
+      "size": 2734,
+      "total_size": 2746,
+      "classification": "mapped_515_file",
+      "cfile": "portrait-picklock.c",
+      "match_515_name": null,
+      "ref_files": [
+        "portrait-picklock.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 226,
+      "name": "picklock",
+      "vaddr": "0xA0069F94",
+      "start_off": "0x59F94",
+      "end_off": "0x5A376",
+      "size": 994,
+      "total_size": 1006,
+      "classification": "matched_515",
+      "cfile": "portrait-picklock.c",
+      "match_515_name": "picklock",
+      "ref_files": [
+        "portrait-picklock.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 227,
+      "name": "getappname",
+      "vaddr": "0xA006A382",
+      "start_off": "0x5A382",
+      "end_off": "0x5A3A6",
+      "size": 36,
+      "total_size": 50,
+      "classification": "matched_515",
+      "cfile": "getappname.c",
+      "match_515_name": "getappname",
+      "ref_files": [],
+      "in_ref_orig": false
+    },
+    {
+      "index": 228,
+      "name": "savepref",
+      "vaddr": "0xA006A3B4",
+      "start_off": "0x5A3B4",
+      "end_off": "0x5A624",
+      "size": 624,
+      "total_size": 636,
+      "classification": "matched_515",
+      "cfile": "pref.c",
+      "match_515_name": "savepref",
+      "ref_files": [
+        "pref.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 229,
+      "name": "getpref",
+      "vaddr": "0xA006A630",
+      "start_off": "0x5A630",
+      "end_off": "0x5A954",
+      "size": 804,
+      "total_size": 814,
+      "classification": "matched_515",
+      "cfile": "pref.c",
+      "match_515_name": "getpref",
+      "ref_files": [
+        "pref.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 230,
+      "name": "checkformismatch",
+      "vaddr": "0xA006A95E",
+      "start_off": "0x5A95E",
+      "end_off": "0x5AA90",
+      "size": 306,
+      "total_size": 326,
+      "classification": "mapped_515_file",
+      "cfile": "portrait-picklock.c",
+      "match_515_name": null,
+      "ref_files": [],
+      "in_ref_orig": false
+    },
+    {
+      "index": 231,
+      "name": "createpref",
+      "vaddr": "0xA006AAA4",
+      "start_off": "0x5AAA4",
+      "end_off": "0x5AB68",
+      "size": 196,
+      "total_size": 210,
+      "classification": "matched_515",
+      "cfile": "pref_seg14.c",
+      "match_515_name": "createpref",
+      "ref_files": [],
+      "in_ref_orig": false
+    },
+    {
+      "index": 232,
+      "name": "openpref",
+      "vaddr": "0xA006AB76",
+      "start_off": "0x5AB76",
+      "end_off": "0x5AC7E",
+      "size": 264,
+      "total_size": 276,
+      "classification": "matched_515",
+      "cfile": "pref_seg14.c",
+      "match_515_name": "openpref",
+      "ref_files": [
+        "pref.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 233,
+      "name": "preference",
+      "vaddr": "0xA006AC8A",
+      "start_off": "0x5AC8A",
+      "end_off": "0x5B90A",
+      "size": 3200,
+      "total_size": 3214,
+      "classification": "mapped_515_file",
+      "cfile": "pref.c",
+      "match_515_name": null,
+      "ref_files": [
+        "pref.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 234,
+      "name": "question",
+      "vaddr": "0xA006B918",
+      "start_off": "0x5B918",
+      "end_off": "0x5BB0E",
+      "size": 502,
+      "total_size": 514,
+      "classification": "mapped_515_file",
+      "cfile": "question.c",
+      "match_515_name": null,
+      "ref_files": [
+        "question.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 235,
+      "name": "question2",
+      "vaddr": "0xA006BB1A",
+      "start_off": "0x5BB1A",
+      "end_off": "0x5BE64",
+      "size": 842,
+      "total_size": 854,
+      "classification": "mapped_515_file",
+      "cfile": "question.c",
+      "match_515_name": null,
+      "ref_files": [
+        "question.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 236,
+      "name": "question3",
+      "vaddr": "0xA006BE70",
+      "start_off": "0x5BE70",
+      "end_off": "0x5C07A",
+      "size": 522,
+      "total_size": 534,
+      "classification": "mapped_515_file",
+      "cfile": "question.c",
+      "match_515_name": null,
+      "ref_files": [],
+      "in_ref_orig": false
+    },
+    {
+      "index": 237,
+      "name": "Race",
+      "vaddr": "0xA006C086",
+      "start_off": "0x5C086",
+      "end_off": "0x5C93E",
+      "size": 2232,
+      "total_size": 2240,
+      "classification": "mapped_515_file",
+      "cfile": "race.c",
+      "match_515_name": null,
+      "ref_files": [
+        "race.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 238,
+      "name": "reduce",
+      "vaddr": "0xA006C946",
+      "start_off": "0x5C946",
+      "end_off": "0x5CFBE",
+      "size": 1656,
+      "total_size": 1666,
+      "classification": "matched_515",
+      "cfile": "reduce.c",
+      "match_515_name": "reduce",
+      "ref_files": [
+        "reduce.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 239,
+      "name": "removeitem",
+      "vaddr": "0xA006CFC8",
+      "start_off": "0x5CFC8",
+      "end_off": "0x5D58E",
+      "size": 1478,
+      "total_size": 1492,
+      "classification": "matched_515",
+      "cfile": "removeitem.c",
+      "match_515_name": "removeitem",
+      "ref_files": [
+        "removeitem.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 240,
+      "name": "resist",
+      "vaddr": "0xA006D59C",
+      "start_off": "0x5D59C",
+      "end_off": "0x5DA04",
+      "size": 1128,
+      "total_size": 1138,
+      "classification": "matched_515",
+      "cfile": "resist.c",
+      "match_515_name": "resist",
+      "ref_files": [
+        "resist.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 241,
+      "name": "resolvespell",
+      "vaddr": "0xA006DA0E",
+      "start_off": "0x5DA0E",
+      "end_off": "0x5F0EC",
+      "size": 5854,
+      "total_size": 5870,
+      "classification": "matched_515",
+      "cfile": "resolvespell.c",
+      "match_515_name": "resolvespell",
+      "ref_files": [
+        "resolvespell.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 242,
+      "name": "save",
+      "vaddr": "0xA006F0FC",
+      "start_off": "0x5F0FC",
+      "end_off": "0x5FE28",
+      "size": 3372,
+      "total_size": 3380,
+      "classification": "mapped_515_file",
+      "cfile": "save-direction-order.c",
+      "match_515_name": null,
+      "ref_files": [
+        "save-direction-order.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 243,
+      "name": "saveland",
+      "vaddr": "0xA006FE30",
+      "start_off": "0x5FE30",
+      "end_off": "0x5FF5E",
+      "size": 302,
+      "total_size": 314,
+      "classification": "matched_515",
+      "cfile": "save-direction-order.c",
+      "match_515_name": "saveland",
+      "ref_files": [
+        "save-direction-order.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 244,
+      "name": "direction",
+      "vaddr": "0xA006FF6A",
+      "start_off": "0x5FF6A",
+      "end_off": "0x6018A",
+      "size": 544,
+      "total_size": 556,
+      "classification": "matched_515",
+      "cfile": "save-direction-order.c",
+      "match_515_name": "direction",
+      "ref_files": [
+        "save-direction-order.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 245,
+      "name": "order",
+      "vaddr": "0xA0070196",
+      "start_off": "0x60196",
+      "end_off": "0x60386",
+      "size": 496,
+      "total_size": 504,
+      "classification": "matched_515",
+      "cfile": "save-direction-order.c",
+      "match_515_name": "order",
+      "ref_files": [
+        "save-direction-order.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 246,
+      "name": "seeshop",
+      "vaddr": "0xA007038E",
+      "start_off": "0x6038E",
+      "end_off": "0x60672",
+      "size": 740,
+      "total_size": 750,
+      "classification": "mapped_515_file",
+      "cfile": "save-direction-order.c",
+      "match_515_name": null,
+      "ref_files": [
+        "save-direction-order.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 247,
+      "name": "saveencounter",
+      "vaddr": "0xA007067C",
+      "start_off": "0x6067C",
+      "end_off": "0x6074C",
+      "size": 208,
+      "total_size": 224,
+      "classification": "mapped_515_file",
+      "cfile": "saveshop.c",
+      "match_515_name": null,
+      "ref_files": [
+        "saveshop.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 248,
+      "name": "setfree",
+      "vaddr": "0xA007075C",
+      "start_off": "0x6075C",
+      "end_off": "0x6080E",
+      "size": 178,
+      "total_size": 188,
+      "classification": "new_in_612",
+      "cfile": "setfree.c",
+      "match_515_name": null,
+      "ref_files": [
+        "setfree.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 249,
+      "name": "setfree2",
+      "vaddr": "0xA0070818",
+      "start_off": "0x60818",
+      "end_off": "0x60E70",
+      "size": 1624,
+      "total_size": 1636,
+      "classification": "new_in_612",
+      "cfile": "setfree.c",
+      "match_515_name": null,
+      "ref_files": [
+        "setfree.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 250,
+      "name": "setupnewgame",
+      "vaddr": "0xA0070E7C",
+      "start_off": "0x60E7C",
+      "end_off": "0x61B3E",
+      "size": 3266,
+      "total_size": 3282,
+      "classification": "mapped_515_file",
+      "cfile": "setupnewgame.c",
+      "match_515_name": null,
+      "ref_files": [
+        "setupnewgame.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 251,
+      "name": "share",
+      "vaddr": "0xA0071B4E",
+      "start_off": "0x61B4E",
+      "end_off": "0x61CE8",
+      "size": 410,
+      "total_size": 418,
+      "classification": "mapped_515_file",
+      "cfile": "share-movecost-dialog.c",
+      "match_515_name": null,
+      "ref_files": [
+        "share-movecost-dialog.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 252,
+      "name": "Rand",
+      "vaddr": "0xA0071CF0",
+      "start_off": "0x61CF0",
+      "end_off": "0x61D32",
+      "size": 66,
+      "total_size": 74,
+      "classification": "matched_515",
+      "cfile": "share-movecost-dialog_seg09.c",
+      "match_515_name": "Rand",
+      "ref_files": [
+        "share-movecost-dialog.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 253,
+      "name": "DialogNumLong",
+      "vaddr": "0xA0071D3A",
+      "start_off": "0x61D3A",
+      "end_off": "0x61D7E",
+      "size": 68,
+      "total_size": 84,
+      "classification": "matched_515",
+      "cfile": "share-movecost-dialog_seg09.c",
+      "match_515_name": "DialogNumLong",
+      "ref_files": [
+        "share-movecost-dialog.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 254,
+      "name": "DialogNum",
+      "vaddr": "0xA0071D8E",
+      "start_off": "0x61D8E",
+      "end_off": "0x61DD4",
+      "size": 70,
+      "total_size": 82,
+      "classification": "matched_515",
+      "cfile": "share-movecost-dialog_seg09.c",
+      "match_515_name": "DialogNum",
+      "ref_files": [
+        "share-movecost-dialog.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 255,
+      "name": "DiStr",
+      "vaddr": "0xA0071DE0",
+      "start_off": "0x61DE0",
+      "end_off": "0x61E12",
+      "size": 50,
+      "total_size": 58,
+      "classification": "mapped_515_file",
+      "cfile": "share-movecost-dialog.c",
+      "match_515_name": null,
+      "ref_files": [],
+      "in_ref_orig": false
+    },
+    {
+      "index": 256,
+      "name": "getmovecost",
+      "vaddr": "0xA0071E1A",
+      "start_off": "0x61E1A",
+      "end_off": "0x61E6A",
+      "size": 80,
+      "total_size": 94,
+      "classification": "mapped_515_file",
+      "cfile": "share-movecost-dialog.c",
+      "match_515_name": null,
+      "ref_files": [
+        "share-movecost-dialog.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 257,
+      "name": "shift",
+      "vaddr": "0xA0071E78",
+      "start_off": "0x61E78",
+      "end_off": "0x6202A",
+      "size": 434,
+      "total_size": 442,
+      "classification": "new_in_612",
+      "cfile": "shift.c",
+      "match_515_name": null,
+      "ref_files": [
+        "shift.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 258,
+      "name": "aboutrealmz",
+      "vaddr": "0xA0072032",
+      "start_off": "0x62032",
+      "end_off": "0x62766",
+      "size": 1844,
+      "total_size": 1858,
+      "classification": "mapped_515_file",
+      "cfile": "main.c",
+      "match_515_name": null,
+      "ref_files": [
+        "main.c",
+        "showabout.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 259,
+      "name": "showcharge2",
+      "vaddr": "0xA0072774",
+      "start_off": "0x62774",
+      "end_off": "0x627B2",
+      "size": 62,
+      "total_size": 76,
+      "classification": "matched_515",
+      "cfile": "showcharge.c",
+      "match_515_name": "showcharge2",
+      "ref_files": [
+        "showcharge.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 260,
+      "name": "showcondition",
+      "vaddr": "0xA00727C0",
+      "start_off": "0x627C0",
+      "end_off": "0x62EA6",
+      "size": 1766,
+      "total_size": 1782,
+      "classification": "new_in_612",
+      "cfile": "showcondition.c",
+      "match_515_name": null,
+      "ref_files": [
+        "showcondition.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 261,
+      "name": "showcondition2",
+      "vaddr": "0xA0072EB6",
+      "start_off": "0x62EB6",
+      "end_off": "0x630C0",
+      "size": 522,
+      "total_size": 540,
+      "classification": "new_in_612",
+      "cfile": "showcondition2.c",
+      "match_515_name": null,
+      "ref_files": [
+        "showcondition2.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 262,
+      "name": "showdamage",
+      "vaddr": "0xA00730D2",
+      "start_off": "0x630D2",
+      "end_off": "0x632D4",
+      "size": 514,
+      "total_size": 528,
+      "classification": "mapped_515_file",
+      "cfile": "cansee.c",
+      "match_515_name": null,
+      "ref_files": [
+        "showdamage-loaddark-cansee.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 263,
+      "name": "loaddark",
+      "vaddr": "0xA00732E2",
+      "start_off": "0x632E2",
+      "end_off": "0x6337A",
+      "size": 152,
+      "total_size": 164,
+      "classification": "mapped_515_file",
+      "cfile": "cansee.c",
+      "match_515_name": null,
+      "ref_files": [
+        "showdamage-loaddark-cansee.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 264,
+      "name": "Showitems",
+      "vaddr": "0xA0073386",
+      "start_off": "0x63386",
+      "end_off": "0x6375A",
+      "size": 980,
+      "total_size": 992,
+      "classification": "mapped_515_file",
+      "cfile": "showitems-showspecial.c",
+      "match_515_name": null,
+      "ref_files": [
+        "showitems-showspecial.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 265,
+      "name": "showitemstats",
+      "vaddr": "0xA0073766",
+      "start_off": "0x63766",
+      "end_off": "0x63906",
+      "size": 416,
+      "total_size": 432,
+      "classification": "matched_515",
+      "cfile": "showitems-showspecial_seg12.c",
+      "match_515_name": "showitemstats",
+      "ref_files": [
+        "showitems-showspecial.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 266,
+      "name": "showspecial",
+      "vaddr": "0xA0073916",
+      "start_off": "0x63916",
+      "end_off": "0x63A6A",
+      "size": 340,
+      "total_size": 354,
+      "classification": "matched_515",
+      "cfile": "showitems-showspecial.c",
+      "match_515_name": "showspecial",
+      "ref_files": [
+        "showitems-showspecial.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 267,
+      "name": "canuse",
+      "vaddr": "0xA0073A78",
+      "start_off": "0x63A78",
+      "end_off": "0x63C40",
+      "size": 456,
+      "total_size": 466,
+      "classification": "mapped_515_file",
+      "cfile": "showitems-showspecial.c",
+      "match_515_name": null,
+      "ref_files": [
+        "showitems-showspecial.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 268,
+      "name": "showiteminfo",
+      "vaddr": "0xA0073C4A",
+      "start_off": "0x63C4A",
+      "end_off": "0x64DF0",
+      "size": 4518,
+      "total_size": 4534,
+      "classification": "matched_515",
+      "cfile": "items_seg09.c",
+      "match_515_name": "showiteminfo",
+      "ref_files": [
+        "showitems-showspecial.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 269,
+      "name": "showlogo",
+      "vaddr": "0xA0074E00",
+      "start_off": "0x64E00",
+      "end_off": "0x64F6A",
+      "size": 362,
+      "total_size": 374,
+      "classification": "mapped_515_file",
+      "cfile": "showlogo.c",
+      "match_515_name": null,
+      "ref_files": [
+        "showlogo.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 270,
+      "name": "delay2",
+      "vaddr": "0xA0074F76",
+      "start_off": "0x64F76",
+      "end_off": "0x64FBA",
+      "size": 68,
+      "total_size": 78,
+      "classification": "mapped_515_file",
+      "cfile": "showlogo.c",
+      "match_515_name": null,
+      "ref_files": [
+        "showlogo.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 271,
+      "name": "hideMenuBar",
+      "vaddr": "0xA0074FC4",
+      "start_off": "0x64FC4",
+      "end_off": "0x6504C",
+      "size": 136,
+      "total_size": 150,
+      "classification": "matched_515_ci",
+      "cfile": "showlogo.c",
+      "match_515_name": "HideMenuBar",
+      "ref_files": [
+        "showlogo.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 272,
+      "name": "showMenuBar",
+      "vaddr": "0xA007505A",
+      "start_off": "0x6505A",
+      "end_off": "0x6508A",
+      "size": 48,
+      "total_size": 62,
+      "classification": "matched_515_ci",
+      "cfile": "showlogo.c",
+      "match_515_name": "ShowMenuBar",
+      "ref_files": [
+        "showlogo.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 273,
+      "name": "showque",
+      "vaddr": "0xA0075098",
+      "start_off": "0x65098",
+      "end_off": "0x65212",
+      "size": 378,
+      "total_size": 388,
+      "classification": "new_in_612",
+      "cfile": "showque.c",
+      "match_515_name": null,
+      "ref_files": [
+        "showque.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 274,
+      "name": "showrange",
+      "vaddr": "0xA007521C",
+      "start_off": "0x6521C",
+      "end_off": "0x65536",
+      "size": 794,
+      "total_size": 806,
+      "classification": "new_in_612",
+      "cfile": "showrange.c",
+      "match_515_name": null,
+      "ref_files": [
+        "showrange.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 275,
+      "name": "showresults",
+      "vaddr": "0xA0075542",
+      "start_off": "0x65542",
+      "end_off": "0x6640A",
+      "size": 3784,
+      "total_size": 3798,
+      "classification": "matched_515",
+      "cfile": "showresults_seg10.c",
+      "match_515_name": "showresults",
+      "ref_files": [
+        "showresults.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 276,
+      "name": "showspellinfo",
+      "vaddr": "0xA0076418",
+      "start_off": "0x66418",
+      "end_off": "0x66638",
+      "size": 544,
+      "total_size": 560,
+      "classification": "matched_515",
+      "cfile": "showspellinfo.c",
+      "match_515_name": "showspellinfo",
+      "ref_files": [
+        "showspellinfo.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 277,
+      "name": "spellinfoupdate",
+      "vaddr": "0xA0076648",
+      "start_off": "0x66648",
+      "end_off": "0x669C4",
+      "size": 892,
+      "total_size": 910,
+      "classification": "matched_515",
+      "cfile": "showspellinfo.c",
+      "match_515_name": "spellinfoupdate",
+      "ref_files": [
+        "showspellinfo.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 278,
+      "name": "ShowStats",
+      "vaddr": "0xA00769D6",
+      "start_off": "0x669D6",
+      "end_off": "0x67348",
+      "size": 2418,
+      "total_size": 2430,
+      "classification": "matched_515",
+      "cfile": "showstats.c",
+      "match_515_name": "ShowStats",
+      "ref_files": [
+        "showstats.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 279,
+      "name": "showtargets",
+      "vaddr": "0xA0077354",
+      "start_off": "0x67354",
+      "end_off": "0x6759A",
+      "size": 582,
+      "total_size": 596,
+      "classification": "matched_515",
+      "cfile": "showtargets.c",
+      "match_515_name": "showtargets",
+      "ref_files": [
+        "showtargets.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 280,
+      "name": "Spellselect",
+      "vaddr": "0xA00775A8",
+      "start_off": "0x675A8",
+      "end_off": "0x67EC8",
+      "size": 2336,
+      "total_size": 2350,
+      "classification": "matched_515",
+      "cfile": "spellselect.c",
+      "match_515_name": "Spellselect",
+      "ref_files": [
+        "spellselect.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 281,
+      "name": "spelleffect",
+      "vaddr": "0xA0077ED6",
+      "start_off": "0x67ED6",
+      "end_off": "0x683FC",
+      "size": 1318,
+      "total_size": 1332,
+      "classification": "matched_515",
+      "cfile": "spelleffect.c",
+      "match_515_name": "spelleffect",
+      "ref_files": [
+        "spelleffect.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 282,
+      "name": "spelllist",
+      "vaddr": "0xA007840A",
+      "start_off": "0x6840A",
+      "end_off": "0x6A252",
+      "size": 7752,
+      "total_size": 7764,
+      "classification": "matched_515",
+      "cfile": "spelllist.c",
+      "match_515_name": "spelllist",
+      "ref_files": [
+        "spelllist.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 283,
+      "name": "spelltargets",
+      "vaddr": "0xA007A25E",
+      "start_off": "0x6A25E",
+      "end_off": "0x6A8C4",
+      "size": 1638,
+      "total_size": 1654,
+      "classification": "matched_515",
+      "cfile": "spelltargets.c",
+      "match_515_name": "spelltargets",
+      "ref_files": [
+        "spelltargets.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 284,
+      "name": "swap",
+      "vaddr": "0xA007A8D4",
+      "start_off": "0x6A8D4",
+      "end_off": "0x6B38E",
+      "size": 2746,
+      "total_size": 2754,
+      "classification": "matched_515",
+      "cfile": "swap.c",
+      "match_515_name": "swap",
+      "ref_files": [
+        "swap.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 285,
+      "name": "takegold",
+      "vaddr": "0xA007B396",
+      "start_off": "0x6B396",
+      "end_off": "0x6B4BC",
+      "size": 294,
+      "total_size": 306,
+      "classification": "matched_515",
+      "cfile": "takegold.c",
+      "match_515_name": "takegold",
+      "ref_files": [
+        "takegold.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 286,
+      "name": "temple",
+      "vaddr": "0xA007B4C8",
+      "start_off": "0x6B4C8",
+      "end_off": "0x6C074",
+      "size": 2988,
+      "total_size": 2998,
+      "classification": "matched_515",
+      "cfile": "temple.c",
+      "match_515_name": "temple",
+      "ref_files": [
+        "temple.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 287,
+      "name": "textbox",
+      "vaddr": "0xA007C07E",
+      "start_off": "0x6C07E",
+      "end_off": "0x6C340",
+      "size": 706,
+      "total_size": 716,
+      "classification": "matched_515",
+      "cfile": "textbox-time.c",
+      "match_515_name": "textbox",
+      "ref_files": [
+        "textbox-time.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 288,
+      "name": "timeclick",
+      "vaddr": "0xA007C34A",
+      "start_off": "0x6C34A",
+      "end_off": "0x6CECC",
+      "size": 2946,
+      "total_size": 2958,
+      "classification": "matched_515",
+      "cfile": "textbox-time.c",
+      "match_515_name": "timeclick",
+      "ref_files": [
+        "textbox-time.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 289,
+      "name": "threed",
+      "vaddr": "0xA007CED8",
+      "start_off": "0x6CED8",
+      "end_off": "0x6DD3C",
+      "size": 3684,
+      "total_size": 3694,
+      "classification": "matched_515",
+      "cfile": "threed.c",
+      "match_515_name": "threed",
+      "ref_files": [
+        "threed.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 290,
+      "name": "Render",
+      "vaddr": "0xA007DD46",
+      "start_off": "0x6DD46",
+      "end_off": "0x6E39A",
+      "size": 1620,
+      "total_size": 1630,
+      "classification": "matched_515",
+      "cfile": "GWorldInit_seg14.c",
+      "match_515_name": "Render",
+      "ref_files": [
+        "threed.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 291,
+      "name": "updatewalls",
+      "vaddr": "0xA007E3A4",
+      "start_off": "0x6E3A4",
+      "end_off": "0x6E5E6",
+      "size": 578,
+      "total_size": 592,
+      "classification": "matched_515",
+      "cfile": "threed.c",
+      "match_515_name": "updatewalls",
+      "ref_files": [
+        "threed.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 292,
+      "name": "plotwall",
+      "vaddr": "0xA007E5F4",
+      "start_off": "0x6E5F4",
+      "end_off": "0x6E676",
+      "size": 130,
+      "total_size": 142,
+      "classification": "matched_515",
+      "cfile": "threed.c",
+      "match_515_name": "plotwall",
+      "ref_files": [
+        "threed.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 293,
+      "name": "tickcheck",
+      "vaddr": "0xA007E682",
+      "start_off": "0x6E682",
+      "end_off": "0x6E7F0",
+      "size": 366,
+      "total_size": 378,
+      "classification": "matched_515",
+      "cfile": "tickcheck.c-updatetorch_seg10.c",
+      "match_515_name": "tickcheck",
+      "ref_files": [
+        "tickcheck.c-updatetorch.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 294,
+      "name": "updatetorch",
+      "vaddr": "0xA007E7FC",
+      "start_off": "0x6E7FC",
+      "end_off": "0x6E922",
+      "size": 294,
+      "total_size": 308,
+      "classification": "matched_515",
+      "cfile": "tickcheck.c-updatetorch_seg10.c",
+      "match_515_name": "updatetorch",
+      "ref_files": [
+        "tickcheck.c-updatetorch.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 295,
+      "name": "upbutton",
+      "vaddr": "0xA007E930",
+      "start_off": "0x6E930",
+      "end_off": "0x6E9B6",
+      "size": 134,
+      "total_size": 146,
+      "classification": "matched_515",
+      "cfile": "tickcheck.c-updatetorch.c",
+      "match_515_name": "upbutton",
+      "ref_files": [
+        "tickcheck.c-updatetorch.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 296,
+      "name": "finddxdy",
+      "vaddr": "0xA007E9C2",
+      "start_off": "0x6E9C2",
+      "end_off": "0x6EAB6",
+      "size": 244,
+      "total_size": 256,
+      "classification": "matched_515",
+      "cfile": "tomissle-weap.c",
+      "match_515_name": "finddxdy",
+      "ref_files": [
+        "tomissle-weap.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 297,
+      "name": "toweap",
+      "vaddr": "0xA007EAC2",
+      "start_off": "0x6EAC2",
+      "end_off": "0x6EC00",
+      "size": 318,
+      "total_size": 328,
+      "classification": "matched_515",
+      "cfile": "tomissle-weap.c",
+      "match_515_name": "toweap",
+      "ref_files": [
+        "tomissle-weap.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 298,
+      "name": "tomissle",
+      "vaddr": "0xA007EC0A",
+      "start_off": "0x6EC0A",
+      "end_off": "0x6EC90",
+      "size": 134,
+      "total_size": 146,
+      "classification": "matched_515",
+      "cfile": "tomissle-weap.c",
+      "match_515_name": "tomissle",
+      "ref_files": [
+        "tomissle-weap.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 299,
+      "name": "missileset",
+      "vaddr": "0xA007EC9C",
+      "start_off": "0x6EC9C",
+      "end_off": "0x6EDA2",
+      "size": 262,
+      "total_size": 276,
+      "classification": "matched_515",
+      "cfile": "tomissle-weap.c",
+      "match_515_name": "missileset",
+      "ref_files": [
+        "tomissle-weap.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 300,
+      "name": "updatemoney",
+      "vaddr": "0xA007EDB0",
+      "start_off": "0x6EDB0",
+      "end_off": "0x6EEEC",
+      "size": 316,
+      "total_size": 330,
+      "classification": "matched_515",
+      "cfile": "updatemoney.c",
+      "match_515_name": "updatemoney",
+      "ref_files": [
+        "updatemoney.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 301,
+      "name": "updatearrow",
+      "vaddr": "0xA007EEFA",
+      "start_off": "0x6EEFA",
+      "end_off": "0x6F04E",
+      "size": 340,
+      "total_size": 354,
+      "classification": "matched_515",
+      "cfile": "updatearrow.c",
+      "match_515_name": "updatearrow",
+      "ref_files": [
+        "updatearrow.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 302,
+      "name": "updatebooty",
+      "vaddr": "0xA007F05C",
+      "start_off": "0x6F05C",
+      "end_off": "0x6F1D8",
+      "size": 380,
+      "total_size": 394,
+      "classification": "matched_515",
+      "cfile": "updatebooty.c",
+      "match_515_name": "updatebooty",
+      "ref_files": [
+        "updatebooty.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 303,
+      "name": "updatechar",
+      "vaddr": "0xA007F1E6",
+      "start_off": "0x6F1E6",
+      "end_off": "0x6F62E",
+      "size": 1096,
+      "total_size": 1110,
+      "classification": "matched_515",
+      "cfile": "updatechar.c",
+      "match_515_name": "updatechar",
+      "ref_files": [
+        "updatechar.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 304,
+      "name": "updatecharinfo",
+      "vaddr": "0xA007F63C",
+      "start_off": "0x6F63C",
+      "end_off": "0x6FB68",
+      "size": 1324,
+      "total_size": 1342,
+      "classification": "matched_515",
+      "cfile": "updatecharinfo.c",
+      "match_515_name": "updatecharinfo",
+      "ref_files": [
+        "updatecharinfo.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 305,
+      "name": "updatecharshort",
+      "vaddr": "0xA007FB7A",
+      "start_off": "0x6FB7A",
+      "end_off": "0x6FE20",
+      "size": 678,
+      "total_size": 696,
+      "classification": "matched_515",
+      "cfile": "updatecharshort.c",
+      "match_515_name": "updatecharshort",
+      "ref_files": [
+        "updatecharshort.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 306,
+      "name": "updatecontrols",
+      "vaddr": "0xA007FE32",
+      "start_off": "0x6FE32",
+      "end_off": "0x701D6",
+      "size": 932,
+      "total_size": 950,
+      "classification": "matched_515",
+      "cfile": "updatecontrols.c",
+      "match_515_name": "updatecontrols",
+      "ref_files": [
+        "updatecontrols.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 307,
+      "name": "updatefat",
+      "vaddr": "0xA00801E8",
+      "start_off": "0x701E8",
+      "end_off": "0x7038A",
+      "size": 418,
+      "total_size": 430,
+      "classification": "matched_515",
+      "cfile": "updatefat.c",
+      "match_515_name": "updatefat",
+      "ref_files": [
+        "updatefat.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 308,
+      "name": "updateitems",
+      "vaddr": "0xA0080396",
+      "start_off": "0x70396",
+      "end_off": "0x705B4",
+      "size": 542,
+      "total_size": 556,
+      "classification": "matched_515",
+      "cfile": "updateitems.c",
+      "match_515_name": "updateitems",
+      "ref_files": [
+        "updateitems.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 309,
+      "name": "updatelight",
+      "vaddr": "0xA00805C2",
+      "start_off": "0x705C2",
+      "end_off": "0x70670",
+      "size": 174,
+      "total_size": 188,
+      "classification": "matched_515",
+      "cfile": "updatelight.c",
+      "match_515_name": "updatelight",
+      "ref_files": [
+        "updatelight.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 310,
+      "name": "updatepictbox",
+      "vaddr": "0xA008067E",
+      "start_off": "0x7067E",
+      "end_off": "0x70844",
+      "size": 454,
+      "total_size": 470,
+      "classification": "matched_515",
+      "cfile": "updatepictbox.c",
+      "match_515_name": "updatepictbox",
+      "ref_files": [
+        "updatepictbox.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 311,
+      "name": "updatespec",
+      "vaddr": "0xA0080854",
+      "start_off": "0x70854",
+      "end_off": "0x70B68",
+      "size": 788,
+      "total_size": 802,
+      "classification": "matched_515",
+      "cfile": "updatespec.c",
+      "match_515_name": "updatespec",
+      "ref_files": [
+        "updatespec.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 312,
+      "name": "updatespell",
+      "vaddr": "0xA0080B76",
+      "start_off": "0x70B76",
+      "end_off": "0x70CBA",
+      "size": 324,
+      "total_size": 338,
+      "classification": "matched_515",
+      "cfile": "updatespell.c",
+      "match_515_name": "updatespell",
+      "ref_files": [
+        "updatespell.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 313,
+      "name": "viewcharacter",
+      "vaddr": "0xA0080CC8",
+      "start_off": "0x70CC8",
+      "end_off": "0x71F36",
+      "size": 4718,
+      "total_size": 4734,
+      "classification": "matched_515",
+      "cfile": "new_515_seg11.c",
+      "match_515_name": "viewcharacter",
+      "ref_files": [
+        "viewcharacter.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 314,
+      "name": "warn",
+      "vaddr": "0xA0081F46",
+      "start_off": "0x71F46",
+      "end_off": "0x721E2",
+      "size": 668,
+      "total_size": 676,
+      "classification": "matched_515",
+      "cfile": "warn.c",
+      "match_515_name": "warn",
+      "ref_files": [
+        "warn.c"
+      ],
+      "in_ref_orig": true
+    },
+    {
+      "index": 315,
+      "name": "wear",
+      "vaddr": "0xA00821EA",
+      "start_off": "0x721EA",
+      "end_off": "0x72BBC",
+      "size": 2514,
+      "total_size": 2522,
+      "classification": "matched_515",
+      "cfile": "wear.c",
+      "match_515_name": "wear",
+      "ref_files": [
+        "wear.c"
+      ],
+      "in_ref_orig": true
+    }
+  ]
+}

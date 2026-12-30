@@ -1,0 +1,448 @@
+/* Realmz 5.1.5 -- new_515_seg02.c */
+/* Brand-new CODE 02 functions introduced in Realmz 5.1.5 */
+
+static OSErr set_ind_string_515(StringPtr theString, short strListID, short index)
+{
+	Handle h;
+	short count, i;
+	long offset, oldSize, newSize;
+	unsigned char *p;
+
+	h = GetResource('STR#', strListID);
+	if (ResError() != noErr) return ResError();
+	if (!h || !*h) return resNotFound;
+
+	HLock(h);
+	HNoPurge(h);
+	BlockMove(*h, &count, 2L);
+	if (index > count) return resNotFound;
+
+	offset = 2L;
+	p = (unsigned char *)(*h) + 2;
+	for (i = 1; i < index; i++) {
+		offset += (long)(*p) + 1L;
+		p += (*p) + 1;
+	}
+
+	oldSize = GetHandleSize(h);
+	newSize = oldSize - (long)(*p) + (long)theString[0];
+	HUnlock(h);
+	SetHandleSize(h, newSize);
+	if (MemError() != noErr) {
+		ReleaseResource(h);
+		return -1;
+	}
+
+	HLock(h);
+	p = (unsigned char *)(*h) + offset;
+	BlockMove(p + (*p) + 1,
+	          p + theString[0] + 1,
+	          oldSize - offset - (long)(*p) - 1L);
+	BlockMove(theString, p, (long)theString[0] + 1L);
+	ChangedResource(h);
+	WriteResource(h);
+	HPurge(h);
+	ReleaseResource(h);
+	return ResError();
+}
+
+/****************************** NEW_515_seg02_0C4E (CODE 02 + 0x0C4E, 914B) ******************/
+/* Install (mode != 0) or uninstall (mode == 0) a scenario in STR# -6003 (0xE88D) & gGame. */
+short NEW_515_seg02_0C4E(short mode)
+{
+	DialogPtr dlg;
+	Str255 nameBuf;
+	Boolean gotEvt;
+	short res;
+
+	if (mode == 0) {
+		ParamText("\pEnter the name of the scenario you wish to uninstall and click OK.",
+		          "\p", "\p", "\p");
+	} else {
+		ParamText("\pEnter the name of the scenario you wish to install and click OK.",
+		          "\p", "\p", "\p");
+	}
+
+	dlg = GetNewDialog(405, 0L, (WindowPtr)-1L);
+	gCurrent = dlg;
+	SetPort(dlg);
+	BackPixPat(greyPat);
+	TextFont(font);
+	ForeColor(yellowColor);
+	MoveWindow(dlg, GlobalLeft + 132, GlobalTop + 125, FALSE);
+	ShowWindow(dlg);
+	EraseRect(&thePort->portRect);
+	sound(30005);
+	DrawDialog(dlg);
+	FlushEvents(everyEvent, 0);
+
+	do {
+		do {
+			SystemTask();
+			gotEvt = GetNextEvent(everyEvent, &gTheEvent);
+		} while (!IsDialogEvent(&gTheEvent));
+
+		if (gTheEvent.what == keyDown && (gTheEvent.message & 0xFFL) == 13) {
+			itemHit = 1;
+			FlushEvents(everyEvent, 0);
+			gTheEvent.what = 0;
+			gTheEvent.message = 0;
+			gTheEvent.when = 0;
+		} else {
+			gotEvt = DialogSelect(&gTheEvent, &dummy_dlg, &itemHit);
+		}
+		t = (short)gotEvt;
+	} while (itemHit != 1);
+
+	GetIndString(nameBuf, 3, 1);
+	GetDItem(dlg, 4, &itemType, &itemHandle, &itemRect);
+	GetIText(itemHandle, nameBuf);
+	temp = StringWidth(nameBuf);
+
+	if (temp != 0) {
+		if (mode == 0) {
+			for (t = 1; t < 101; t++) {
+				GetIndString(tempstr, 3, 1);
+				GetIndString(tempstr, -6003, t);
+				GetDItem(dlg, 4, &itemType, &itemHandle, &itemRect);
+				GetIText(itemHandle, nameBuf);
+				PtoCstr(tempstr);
+				PtoCstr(nameBuf);
+				if (strcmp((char *)tempstr, (char *)nameBuf) == 0) {
+					set_ind_string_515((StringPtr)"\p ", -6003, t);
+					flashmessage("\pScenario has been removed, Note: It will still appear in the menu until the next time you play.",
+					             135, 132, 0, 6000);
+					goto done;
+				}
+			}
+			flashmessage("\pThere is no scenario by that name so nothing has changed.",
+			             135, 80, 0, 6000);
+		} else {
+			for (t = 1; t < 101; t++) {
+				GetIndString(tempstr, 3, 1);
+				GetIndString(tempstr, -6003, t);
+				temp = StringWidth(tempstr);
+				if (temp == 0) {
+					GetDItem(dlg, 4, &itemType, &itemHandle, &itemRect);
+					GetIText(itemHandle, tempstr);
+					strcpy(filename, (char *)tempstr);
+					PtoCstr((unsigned char *)filename);
+					res = openscenario(filename, 0);
+					if (res != 0) {
+						set_ind_string_515(tempstr, -6003, t);
+						flashmessage("\pScenario has been added.", 135, 80, 180, 5000);
+						AppendMenu(gGame, tempstr);
+					}
+					goto done;
+				}
+			}
+			flashmessage("\pMaximum of 100 scenarios can be installed. You will have to remove one before you can add another.",
+			             135, 132, 0, 6000);
+		}
+	}
+
+done:
+	DisposDialog(dlg);
+	return 0;
+}
+
+/****************************** NEW_515_seg02_1348 (CODE 02 + 0x1348, 88B) *******************/
+/* Set or adjust character XP requirement from caste_rec_515 XP table (replaces getexp). */
+short NEW_515_seg02_1348(short lvl, short casteId, short who)
+{
+	long xp;
+
+	NEW_515_seg02_355C(0, casteId);
+	if (lvl > 30) lvl = 30;
+	xp = -(*(long *)(&caste_rec_515[0x104] + lvl * 4));
+	if (who == -1) {
+		characterl.exp = xp;
+	} else {
+		c[who].exp += xp;
+	}
+	return 0;
+}
+
+/****************************** NEW_515_seg02_3256 (CODE 02 + 0x3256, 70B) *******************/
+/* Check whether copy is registered (Bit 6 of reg_serial_33 clear and non-zero). */
+short NEW_515_seg02_3256(void)
+{
+	if (BitTst(&reg_serial_33, 6L) || reg_serial_33 == 0)
+		return 0;
+	if (!BitTst(&reg_serial_33, 6L) && reg_serial_33 != 0)
+		return 1;
+	exit(0);
+	return 0;
+}
+
+/****************************** NEW_515_seg02_329C (CODE 02 + 0x329C, 132B) ******************/
+/* Set dialog item text to signed integer ("+N", "-N", or "" for 0). */
+void NEW_515_seg02_329C(short itemNum, short val)
+{
+	GetDItem(gCurrent, itemNum, &itemType, &itemHandle, &itemRect);
+	if (val == 0) {
+		SetIText(itemHandle, "\p");
+	} else {
+		if (val > 0) {
+			NumToString((long)(-val), tempstr);
+			tempstr[1] = '+';
+		} else {
+			NumToString((long)val, tempstr);
+		}
+		SetIText(itemHandle, tempstr);
+	}
+}
+
+/****************************** NEW_515_seg02_3502 (CODE 02 + 0x3502, 90B) *******************/
+/* Remove resource (rtype, resId) from resFile if present, else SysBeep(20). */
+short NEW_515_seg02_3502(short resFile, ResType rtype, short resId)
+{
+	Handle h = 0L;
+	short savedRes, id;
+	ResType type;
+	Str255 name;
+
+	savedRes = CurResFile();
+	UseResFile(resFile);
+	h = Get1Resource(rtype, resId);
+	if (h != 0L) {
+		GetResInfo(h, &id, &type, name);
+		RmveResource(h);
+		DisposHandle(h);
+		UpdateResFile(resFile);
+	} else {
+		SysBeep(20);
+	}
+	UseResFile(savedRes);
+	return 0;
+}
+
+/****************************** NEW_515_seg02_3472 (CODE 02 + 0x3472, 144B) ******************/
+/* Copy resource (rtype, srcId) from srcRes to dstRes as (rtype, dstId). */
+short NEW_515_seg02_3472(short srcRes, short dstRes, ResType rtype, short dstId, short srcId)
+{
+	Handle srcH, existingH;
+	short savedRes, attrs, id;
+	ResType type;
+	Str255 name;
+
+	savedRes = CurResFile();
+	UseResFile(srcRes);
+	srcH = Get1Resource(rtype, srcId);
+	GetResInfo(srcH, &id, &type, name);
+	attrs = GetResAttrs(srcH);
+	DetachResource(srcH);
+
+	UseResFile(dstRes);
+	existingH = Get1Resource(rtype, dstId);
+	if (existingH != 0L) {
+		NEW_515_seg02_3502(dstRes, rtype, dstId);
+	}
+	AddResource(srcH, rtype, dstId, name);
+	SetResAttrs(srcH, attrs);
+	ChangedResource(srcH);
+	WriteResource(srcH);
+	ReleaseResource(srcH);
+	UseResFile(savedRes);
+	return 0;
+}
+
+/****************************** NEW_515_seg02_3320 (CODE 02 + 0x3320, 338B) ******************/
+/* Drag-and-drop custom portrait/tactical icon in dialog gCurrent and copy 'cicn' resource. */
+short NEW_515_seg02_3320(short id, short mode)
+{
+	Rect limitR;
+	RgnHandle rgn;
+	short s, slot = 0;
+
+	SetRect(&limitR, -32000, -32000, 32000, 32000);
+	rgn = NewRgn();
+	GetDItem(gCurrent, itemHit, &itemType, &itemHandle, &itemRect);
+	RectRgn(rgn, &itemRect);
+	point.v = itemRect.top + 25;
+	point.h = itemRect.left + 25;
+	while (StillDown()) {
+		DragGrayRgn(rgn, point, &limitR, &limitR, 0, 0L);
+	}
+	GetMouse(&point);
+	for (s = 3; s <= 63; s++) {
+		GetDItem(gCurrent, s, &itemType, &itemHandle, &itemRect);
+		if (PtInRect(point, &itemRect)) {
+			slot = s - 2;
+			if (mode == 0) {
+				NEW_515_seg02_3472(res_file_403a, res_file_4052, 'cicn', s + 254, id);
+			} else {
+				NEW_515_seg02_3472(res_file_403c, res_file_4054, 'cicn', s + 8997, id);
+			}
+			break;
+		}
+	}
+	DisposeRgn(rgn);
+	if (slot < 1) return 0;
+	if (mode == 0) return slot + 257;
+	return slot + 8999;
+}
+
+/****************************** NEW_515_seg02_4D1A (CODE 02 + 0x4D1A, 62B) *******************/
+/* Open scenario or default Data Race file into race_caste_fp. */
+short NEW_515_seg02_4D1A(void)
+{
+	makepath("Data Race");
+	race_caste_fp = fopen(filename, "rb");
+	if (race_caste_fp == NULL) {
+		race_caste_fp = fopen(":Data Files:Data Race", "rb");
+	}
+	return 0;
+}
+
+/****************************** NEW_515_seg02_4D58 (CODE 02 + 0x4D58, 62B) *******************/
+/* Open scenario or default Data Caste file into race_caste_fp. */
+short NEW_515_seg02_4D58(void)
+{
+	makepath("Data Caste");
+	race_caste_fp = fopen(filename, "rb");
+	if (race_caste_fp == NULL) {
+		race_caste_fp = fopen(":Data Files:Data Caste", "rb");
+	}
+	return 0;
+}
+
+/****************************** NEW_515_seg02_355C (CODE 02 + 0x355C, 152B) ******************/
+/* Load 0x198-byte race record and/or 0x240-byte caste record into race_rec_515/caste_rec_515. */
+short NEW_515_seg02_355C(short raceId, short casteId)
+{
+	if (raceId != 0) {
+		NEW_515_seg02_4D1A();
+		if (race_caste_fp != NULL) {
+			fseek(race_caste_fp, (long)(raceId - 1) * 0x198L, SEEK_SET);
+			fread(race_rec_515, 0x198, 1, race_caste_fp);
+			fclose(race_caste_fp);
+		}
+	}
+	if (casteId != 0) {
+		NEW_515_seg02_4D58();
+		if (race_caste_fp != NULL) {
+			fseek(race_caste_fp, (long)(casteId - 1) * 0x240L, SEEK_SET);
+			fread(caste_rec_515, 0x240, 1, race_caste_fp);
+			fclose(race_caste_fp);
+		}
+	}
+	return 0;
+}
+
+/****************************** NEW_515_seg02_388C (CODE 02 + 0x388C, 130B) ******************/
+/* Verify character integrity checksums on c[who]; returns 0 if valid, 1 if mismatch. */
+short NEW_515_seg02_388C(short who)
+{
+	short bad = 0;
+
+	if ((short)(c[who].level + c[who].staminamax + c[who].magco) != c[who].pad6a2)
+		bad = 1;
+	if ((short)(c[who].tohit + c[who].spellpointsmax + c[who].st + c[who].in) != c[who].weaponnum)
+		bad = 1;
+	if ((short)(c[who].magres + c[who].de + c[who].staminamax * 2 + c[who].ac) != c[who].pad_515_align)
+		bad = 1;
+	return bad;
+}
+
+/****************************** NEW_515_seg02_373A (CODE 02 + 0x373A, 338B) ******************/
+/* Compute character checksums and copy quickspells into c[who].quickspell[0..9]. */
+short NEW_515_seg02_373A(short who)
+{
+	short i;
+
+	if (who == -1) {
+		characterl.pad6a2 = characterl.level + characterl.staminamax + characterl.magco;
+		characterl.weaponnum = characterl.tohit + characterl.spellpointsmax + characterl.st + characterl.in;
+		characterl.pad_515_align = characterl.magres + characterl.de + characterl.staminamax * 2 + characterl.ac;
+	} else {
+		c[who].pad6a2 = c[who].level + c[who].staminamax + c[who].magco;
+		c[who].weaponnum = c[who].tohit + c[who].spellpointsmax + c[who].st + c[who].in;
+		c[who].pad_515_align = c[who].magres + c[who].de + c[who].staminamax * 2 + c[who].ac;
+		for (i = 0; i < 10; i++) {
+			short *qs = (short *)((char *)(char_extra_1e0) + who * 80 + i * 8);
+			c[who].quickspell_515[i][0] = qs[0];
+			c[who].quickspell_515[i][1] = qs[1];
+			c[who].quickspell_515[i][2] = qs[2];
+			c[who].quickspell_515[i][3] = qs[3];
+		}
+	}
+	return 0;
+}
+
+/****************************** NEW_515_seg02_35F4 (CODE 02 + 0x35F4, 326B) ******************/
+/* Validate loaded party characters (items, turn_pct, spellcaste, format check). */
+short NEW_515_seg02_35F4(void)
+{
+	Boolean badItems;
+	Boolean oldFormat;
+	short s, i;
+
+	badItems = FALSE;
+	oldFormat = FALSE;
+
+	if (charnum >= 0) {
+		setspellsmenu();
+		for (s = 0; s <= charnum; s++) {
+			NEW_515_seg02_388C(s);
+			NEW_515_seg02_355C(c[s].race, c[s].caste);
+			temp = *(short *)(&caste_rec_515[0x1A]) +
+			       *(short *)(&race_rec_515[0x2A]) +
+			       (c[s].level - 1) * (*(short *)(&caste_rec_515[0x36]));
+			if (c[s].turn_pct < temp) {
+				c[s].turn_pct = temp;
+			}
+			for (i = c[s].numitems - 1; i >= 0; i--) {
+				if (c[s].items[i].id != 0) {
+					NEW_515_seg06_6478(c[s].items[i].id);
+					if (item.icon == 0) {
+						badItems = TRUE;
+						dropitem(s, c[s].items[i].id, i, 0);
+					}
+				}
+			}
+			if ((short)(*(short *)(&caste_rec_515[0x62]) +
+			            *(short *)(&caste_rec_515[0x5C]) +
+			            *(short *)(&caste_rec_515[0x56])) == 0) {
+				c[s].spellcaste = 0;
+				c[s].spellpoints = 0;
+				c[s].spellpointsmax = 0;
+			}
+			if (*(short *)&c[s] > -3) {
+				oldFormat = TRUE;
+			}
+		}
+		if (badItems) {
+			flashmessage("\pSome of these characters have invalid items.  Those items have been deleted. (Click)",
+			             40, 0, 0, 5000);
+		}
+		if (oldFormat) {
+			flashmessage("\pSome of these characters are of the old format and are not compatible with this version. (Click)",
+			             40, 0, 0, 6000);
+			flashmessage("\pYou will have to create new characters.  This program must now quit. (Click)",
+			             40, 50, 0, 6000);
+			exit(0);
+		}
+	}
+	return 0;
+}
+
+/****************************** NEW_515_seg02_3F00 (CODE 02 + 0x3F00, 192B) ******************/
+/* Select overland/dungeon/boat music track (5.1.5 replacement for selectmusic in CODE 02). */
+void NEW_515_seg02_3F00(void)
+{
+	if (inboat) {
+		music(-2, 9);
+	} else if (indung && !incombat) {
+		music(-2, 2);
+	} else if (!incombat) {
+		switch (land_type_515) {
+			case 0:  music(-2, 1);  break;
+			case 3:  music(-2, 4);  break;
+			case 4:  music(-2, 3);  break;
+			case 5:  music(-2, 12); break;
+			case 9:  music(-2, 13); break;
+			case 10: music(-2, 14); break;
+		}
+	}
+}

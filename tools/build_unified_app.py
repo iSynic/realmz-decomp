@@ -80,6 +80,19 @@ SLOT_ASSIGNMENT_515 = {
     "seg03_a2.c": 9,     # Move from Slot 2 (00s03.c) -> Slot 9 (00s10.c)
 }
 
+SLOT_ASSIGNMENT_612 = {
+    **SLOT_ASSIGNMENT_515,
+    "seg08_b_p2.c": 11,  # Move from Slot 12 (windowUtils.c, was 32.2 KB) -> Slot 11 (LearnOOPShapes.c)
+    "seg14_b.c": 1,      # Move from Slot 4 (00s05.c) -> Slot 1 (00s02.c)
+    "seg16_d.c": 1,      # Move from Slot 9 (00s10.c) -> Slot 1 (00s02.c, freed 6.6KB)
+    "seg03_a2.c": 12,    # Move from Slot 9 (00s10.c) -> Slot 12 (windowUtils.c, 26.6 KB)
+    "seg16_b.c": 7,      # Move from Slot 9 (00s10.c) -> Slot 7 (00s08.c)
+    "seg16_e.c": 9,      # Move from Slot 6 (00s07.c, loadsavedgame.c +9.4KB) -> Slot 9 (00s10.c)
+    "seg11_b.c": 2,      # Move from Slot 3 (00s04.c, newland grew) -> Slot 2 (00s03.c)
+    "seg07_a.c": 7,      # Move from Slot 2 (00s03.c) -> Slot 7 (00s08.c, 29.4KB)
+    "seg04_c.c": 11,     # Move from Slot 1 (00s02.c) -> Slot 11 (LearnOOPShapes.c, 29.1KB)
+}
+
 CLEAN_C_SLOTS = [
     "00s3.c",            # Slot 0 (Seg 1, CODE 2):  globals_1.c (main) + mactraps_glue.c + CODE 2a
     "00s4.c",            # Slot 1 (Seg 3, CODE 4):  globals_2.c + CODE 2b
@@ -431,7 +444,12 @@ def build_13_slot_wrappers_33(ver_dir: Path, thinkc_dir: Path = build_thinkc5.DE
     buckets[0].append("globals_1.c")
     buckets[1].append("globals_2.c")
     buckets[2].append("globals_3.c")
-    slot_map = SLOT_ASSIGNMENT_515 if ver_dir.name == "5.1.5" else SLOT_ASSIGNMENT_33
+    if ver_dir.name == "6.1.2":
+        slot_map = SLOT_ASSIGNMENT_612
+    elif ver_dir.name == "5.1.5":
+        slot_map = SLOT_ASSIGNMENT_515
+    else:
+        slot_map = SLOT_ASSIGNMENT_33
     for seg in segments:
         fname = seg["file"]
         if fname not in slot_map:
@@ -571,9 +589,9 @@ def build_unified_app(
     work_dir = Path(f"build/_unified_{ver}")
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    is_33 = ver in ("3.3", "4.1.2", "5.1.5")
+    is_33 = ver in ("3.3", "4.1.2", "5.1.5", "6.1.2")
     slot_wrappers = build_13_slot_wrappers_33(ver_dir, thinkc_dir) if is_33 else build_10_slot_wrappers(ver_dir, thinkc_dir)
-    cfg = build_thinkc5.CompilerConfig(separate_strs=(ver in ("2.0.4", "3.3", "4.1.2", "5.1.5")))
+    cfg = build_thinkc5.CompilerConfig(separate_strs=(ver in ("2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2")))
     proj_rsrc = build_clean_appl_project_rsrc(thinkc_dir, cfg)
     n_segs = len(slot_wrappers) + 1
     print(f"[{ver}] Building {n_segs}-segment unified app ({len(slot_wrappers)} game CODE segments + ANSI)...")
