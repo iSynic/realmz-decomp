@@ -5175,7 +5175,7 @@ extern RealmzState *gS_ptr;
 #define flag_5198 (gS.flag_5198)
 #define flag_51a8 (gS.flag_51a8)
 #define flag_67d2 (gS.flag_67d2)
-#define flag_e700 (gS.flag_e700)
+#define flag_e700 seenit
 #define flag_e74c (gS.flag_e74c)
 #define flag_e74d (gS.flag_e74d)
 #define flamestage (gS.flamestage)
@@ -5253,7 +5253,7 @@ extern RealmzState *gS_ptr;
 #define gMenu145 (gS.gMenu145)
 #define gMenu146 (gS.gMenu146)
 #define gMenu2 gSpeed
-#define gMenu2216 (gS.gMenu2216)
+#define gMenu2216 gOptions
 #define gMenuBar myMenuBar
 #define gMixBuf16 (gS.gMixBuf16)
 #define gMixBuf8 (gS.gMixBuf8)
@@ -5287,8 +5287,8 @@ extern RealmzState *gS_ptr;
 #define gRepeatMusic (gS.gRepeatMusic)
 #define gRightCtrl (gS.gRightCtrl)
 #define gSampleRateDiv gFreqBase
-#define gScenMenu (gS.gScenMenu)
-#define gScenMenu_33 (gS.gScenMenu_33)
+#define gScenMenu gGame
+#define gScenMenu_33 gGame
 #define gScenRes (gS.gScenRes)
 #define gScenario (gS.gScenario)
 #define gShadow (gS.gShadow)
