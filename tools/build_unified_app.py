@@ -40,57 +40,51 @@ KEY_RETURN = (36, 13)
 KEY_DOWN = (125, 31)
 
 CLEAN_C_SLOTS_33 = [
-    "00s01.c",          # Slot 0:  globals_1 + mactraps_glue + 11c+08c (~22.2 KB)
-    "00s02.c",          # Slot 1:  globals_2 + 04b+03a1+04c (~28.7 KB)
-    "00s03.c",          # Slot 2:  globals_3 + 10a+07a+03a2 (~29.9 KB)
-    "00s04.c",          # Slot 3:  07b+03b+11b (~30.5 KB)
-    "00s05.c",          # Slot 4:  09+14b+16d (~29.7 KB)
-    "00s06.c",          # Slot 5:  02a+16a+05c (~28.3 KB)
-    "00s07.c",          # Slot 6:  06b+15a+16e (~28.2 KB)
-    "00s08.c",          # Slot 7:  02b+05b+16b (~29.3 KB)
-    "00s09.c",          # Slot 8:  10b+11a+15b (~29.7 KB)
-    "00s10.c",          # Slot 9:  16c+15c (~7.5 KB)
-    "LearnOOP.c",       # Slot 10: 08a+05d+05a (~29.5 KB)
-    "LearnOOPShapes.c", # Slot 11: 12+04a+03c (~29.7 KB)
-    "windowUtils.c",    # Slot 12: 06a+14a+08b (~30.2 KB)
+    "00s01.c",          # Slot 0:  globals_1 + mactraps_glue + 11c+08c
+    "00s02.c",          # Slot 1:  globals_2 + 04b+03a1
+    "00s03.c",          # Slot 2:  globals_3 + 10a+07a
+    "00s04.c",          # Slot 3:  07b+03b
+    "00s05.c",          # Slot 4:  09+14b
+    "00s06.c",          # Slot 5:  02a+16a
+    "00s07.c",          # Slot 6:  06b+15a
+    "00s08.c",          # Slot 7:  02b+05b
+    "00s09.c",          # Slot 8:  10b+11a
+    "00s10.c",          # Slot 9:  16c+15c+16d
+    "00s11.c",          # Slot 10: 04c+03a2+11b+05c
+    "00s12.c",          # Slot 11: 15b+16b+16e
+    "LearnOOP.c",       # Slot 12: 08a+05d+05a
+    "LearnOOPShapes.c", # Slot 13: 12+04a+03c
+    "windowUtils.c",    # Slot 14: 06a+14a+08b
 ]
 
 SLOT_ASSIGNMENT_33 = {
     "seg11_c.c": 0, "seg11_c_p2.c": 0, "seg08_c.c": 0, "seg08_c_p2.c": 0,
-    "seg04_b.c": 1, "seg03_a1.c": 1, "seg04_c.c": 1,
-    "seg10_a.c": 2, "seg10_a_p2.c": 2, "seg07_a.c": 2, "seg07_a_p2.c": 2, "seg03_a2.c": 2,
-    "seg07_b.c": 3, "seg03_b.c": 3, "seg11_b.c": 3,
-    "seg09.c": 4, "seg09_p2.c": 4, "seg14_b.c": 4, "seg14_b_p2.c": 4, "seg16_d.c": 4,
-    "seg02_a.c": 5, "seg02_a_p2.c": 5, "seg16_a.c": 5, "seg16_a_p2.c": 5, "seg05_c.c": 5,
-    "seg06_b.c": 6, "seg06_b_p2.c": 6, "seg15_a.c": 6, "seg15_a_p2.c": 6, "seg16_e.c": 6,
-    "seg02_b.c": 7, "seg02_b_p2.c": 7, "seg05_b.c": 7, "seg16_b.c": 7, "seg16_b_p2.c": 7,
-    "seg10_b.c": 8, "seg10_b_p2.c": 8, "seg11_a.c": 8, "seg11_a_p2.c": 8, "seg15_b.c": 8, "seg15_b_p2.c": 8,
-    "seg16_c.c": 9, "seg15_c.c": 9,
-    "seg08_a.c": 10, "seg08_a_p2.c": 10, "seg05_d.c": 10, "seg05_a.c": 10,
-    "seg12.c": 11, "seg12_p2.c": 11, "seg04_a.c": 11, "seg03_c.c": 11,
-    "seg06_a.c": 12, "seg14_a.c": 12, "seg14_a_p2.c": 12, "seg08_b.c": 12, "seg08_b_p2.c": 12,
+    "seg04_b.c": 1, "seg03_a1.c": 1,
+    "seg10_a.c": 2, "seg10_a_p2.c": 2, "seg07_a.c": 2, "seg07_a_p2.c": 2,
+    "seg07_b.c": 3, "seg03_b.c": 3,
+    "seg09.c": 4, "seg09_p2.c": 4, "seg14_b.c": 4, "seg14_b_p2.c": 4,
+    "seg02_a.c": 5, "seg02_a_p2.c": 5, "seg16_a.c": 5, "seg16_a_p2.c": 5,
+    "seg06_b.c": 6, "seg06_b_p2.c": 6, "seg15_a.c": 6, "seg15_a_p2.c": 6,
+    "seg02_b.c": 7, "seg02_b_p2.c": 7, "seg05_b.c": 7,
+    "seg10_b.c": 8, "seg10_b_p2.c": 8, "seg11_a.c": 8, "seg11_a_p2.c": 8,
+    "seg16_c.c": 9, "seg15_c.c": 9, "seg16_d.c": 9,
+    "seg04_c.c": 10, "seg03_a2.c": 10, "seg11_b.c": 10, "seg05_c.c": 10,
+    "seg15_b.c": 11, "seg15_b_p2.c": 11, "seg16_b.c": 11, "seg16_b_p2.c": 11, "seg16_e.c": 11,
+    "seg08_a.c": 12, "seg08_a_p2.c": 12, "seg05_d.c": 12, "seg05_a.c": 12,
+    "seg12.c": 13, "seg12_p2.c": 13, "seg04_a.c": 13, "seg03_c.c": 13,
+    "seg06_a.c": 14, "seg14_a.c": 14, "seg14_a_p2.c": 14, "seg08_b.c": 14, "seg08_b_p2.c": 14,
 }
 
 SLOT_ASSIGNMENT_515 = {
     **SLOT_ASSIGNMENT_33,
-    "seg03_c.c": 9,      # Move from Slot 11 (LearnOOPShapes.c) -> Slot 9 (00s10.c)
-    "seg16_d.c": 9,      # Move from Slot 4 (00s05.c) -> Slot 9 (00s10.c)
-    "seg16_b_p2.c": 9,   # Move from Slot 7 (00s08.c) -> Slot 9 (00s10.c)
-    "seg16_b.c": 9,      # Move from Slot 7 (00s08.c) -> Slot 9 (00s10.c)
-    "seg03_a2.c": 9,     # Move from Slot 2 (00s03.c) -> Slot 9 (00s10.c)
+    "seg03_c.c": 9,      # Move from Slot 13 -> Slot 9 (00s10.c)
+    "seg08_b_p2.c": 9,   # Move from Slot 14 (windowUtils.c) -> Slot 9 (00s10.c)
 }
 
 SLOT_ASSIGNMENT_612 = {
     **SLOT_ASSIGNMENT_515,
-    "seg08_b_p2.c": 11,  # Move from Slot 12 (windowUtils.c, was 32.2 KB) -> Slot 11 (LearnOOPShapes.c)
-    "seg14_b.c": 1,      # Move from Slot 4 (00s05.c) -> Slot 1 (00s02.c)
-    "seg16_d.c": 1,      # Move from Slot 9 (00s10.c) -> Slot 1 (00s02.c, freed 6.6KB)
-    "seg03_a2.c": 12,    # Move from Slot 9 (00s10.c) -> Slot 12 (windowUtils.c, 26.6 KB)
-    "seg16_b.c": 7,      # Move from Slot 9 (00s10.c) -> Slot 7 (00s08.c)
-    "seg16_e.c": 9,      # Move from Slot 6 (00s07.c, loadsavedgame.c +9.4KB) -> Slot 9 (00s10.c)
-    "seg11_b.c": 2,      # Move from Slot 3 (00s04.c, newland grew) -> Slot 2 (00s03.c)
-    "seg07_a.c": 7,      # Move from Slot 2 (00s03.c) -> Slot 7 (00s08.c, 29.4KB)
-    "seg04_c.c": 11,     # Move from Slot 1 (00s02.c) -> Slot 11 (LearnOOPShapes.c, 29.1KB)
+    "seg16_e.c": 9,      # Move from Slot 11 -> Slot 9 (00s10.c)
+    "seg14_b.c": 1,      # Move from Slot 4 -> Slot 1 (00s02.c)
 }
 
 CLEAN_C_SLOTS = [
@@ -591,7 +585,15 @@ def build_unified_app(
 
     is_33 = ver in ("3.3", "4.1.2", "5.1.5", "6.1.2")
     slot_wrappers = build_13_slot_wrappers_33(ver_dir, thinkc_dir) if is_33 else build_10_slot_wrappers(ver_dir, thinkc_dir)
-    cfg = build_thinkc5.CompilerConfig(separate_strs=(ver in ("2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2")))
+    # IMPORTANT: m68020=False is required for unified builds! THINK C 5.0.1's 68020
+    # emitter has a compiler bug where &(*gS_ptr).array[i] computes the index in a3
+    # then emits `4870 89b6` (pea.l ([gS_ptr], a0.l, offset)) using garbage a0 instead
+    # of a3 (~25 silent memory-corruption sites per binary in 3.3..6.1.2). Pure 68000
+    # codegen avoids 68020 memory-indirect addressing completely and is 100% clean.
+    cfg = build_thinkc5.CompilerConfig(
+        m68020=False,
+        separate_strs=(ver in ("2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2")),
+    )
     proj_rsrc = build_clean_appl_project_rsrc(thinkc_dir, cfg)
     n_segs = len(slot_wrappers) + 1
     print(f"[{ver}] Building {n_segs}-segment unified app ({len(slot_wrappers)} game CODE segments + ANSI)...")
@@ -618,7 +620,7 @@ def build_unified_app(
     steps.append({"op": "click", "x": 500, "y": 62, "hold_ticks": 3, "wait_ticks": 15})
 
     if is_33:
-        for i in range(10):
+        for i in range(12):
             steps.append({"op": "key_chord", "modifier_key": 55, "mac_key": 31, "character": 111, "hold_ticks": 3, "wait_ticks": 35})
             if i < len(row_ys):
                 steps.append({"op": "click", "x": 220, "y": row_ys[i], "hold_ticks": 3, "wait_ticks": 12})
@@ -631,10 +633,10 @@ def build_unified_app(
                 {"op": "key_chord", "modifier_key": 55, "mac_key": 14, "character": 101, "hold_ticks": 3, "wait_ticks": 25},
                 {"op": "key_chord", "modifier_key": 55, "mac_key": 13, "character": 119, "hold_ticks": 3, "wait_ticks": 25},
             ])
-        for _ in range(12):
-            steps.append({"op": "drag_click", "x1": 500, "y1": 76, "x2": 500, "y2": 355, "wait_ticks": 18})
+        for _ in range(14):
+            steps.append({"op": "drag_click", "x1": 500, "y1": 76, "x2": 500, "y2": 385, "wait_ticks": 18})
         steps.append({"op": "screenshot", "path": str(png_open)})
-        compile_rows = [244, 230, 216, 202, 188, 174, 160, 146, 132, 118, 104, 90, 62]
+        compile_rows = [272, 258, 244, 230, 216, 202, 188, 174, 160, 146, 132, 118, 104, 90, 62]
     else:
         for y in row_ys:
             steps.extend([
