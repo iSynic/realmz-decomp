@@ -1,28 +1,30 @@
 # Realmz Decompilation (`realmz-decomp`)
 
-A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeline for Classic 68020 Macintosh **Realmz** by Tim Phillips / Fantasoft, covering **3 complete versions** (**845 / 845 functions total**) under `versions/`:
+A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeline for Classic 68020 Macintosh **Realmz** by Tim Phillips / Fantasoft, covering **4 complete versions** (**1,227 / 1,227 functions total**) under `versions/`:
 
-- **`versions/1.2.2/`** — **Realmz 1.2.2** (1994): all **227 / 227 (100.0%)** game functions across all 11 game `CODE` segments (`CODE 2..11, 15`) are decompiled, renamed in Ghidra, compiled cleanly with headless **THINK C 5.0.1** inside [Systemless](https://github.com/benletchford/systemless), and regression-tested.
-- **`versions/2.0.4/`** — **Realmz 2.0.4**: all **241 / 241 (100.0%)** game functions across all 12 game `CODE` segments (`CODE 2..12, 17`, including the new `CODE 17` offscreen `GWorld` 3D dungeon renderer) are decompiled, compiled cleanly with headless **THINK C 5.0.1**, and regression-tested.
-- **`versions/3.3/`** — **Realmz 3.3**: all **377 / 377 (100.0%)** game functions across all 14 game `CODE` segments (`CODE 2..12, 14, 15, 16`, including the PlayerPRO / MADLibrary MOD music engine in `CODE 16`, expanded 3D `GWorld` + preferences/orderform in `CODE 14`, `scrolltext` + 16.7 KB `newland` in `CODE 7`, and fog-of-war land maps) are decompiled, compiled cleanly with headless **THINK C 5.0.1**, and regression-tested.
+- **`versions/1.2.2/`** — **Realmz 1.2.2** (1994): all **227 / 227 (100.0%)** game functions across all 11 game `CODE` segments (`CODE 2..11, 15`) are decompiled, renamed in Ghidra, compiled cleanly as a bootable unified Classic Mac app with headless **THINK C 5.0.1** inside [Systemless](https://github.com/benletchford/systemless), oracle-verified, and regression-tested.
+- **`versions/2.0.4/`** — **Realmz 2.0.4**: all **241 / 241 (100.0%)** game functions across all 12 game `CODE` segments (`CODE 2..12, 17`, including the new `CODE 17` offscreen `GWorld` 3D dungeon renderer) are decompiled, compiled as a bootable unified app, oracle-verified, and regression-tested.
+- **`versions/3.3/`** — **Realmz 3.3**: all **377 / 377 (100.0%)** game functions across all 14 game `CODE` segments (`CODE 2..12, 14, 15, 16`, including the PlayerPRO / MADLibrary MOD music engine in `CODE 16`, expanded 3D `GWorld` + preferences/orderform in `CODE 14`, `scrolltext` + 16.7 KB `newland` in `CODE 7`, and fog-of-war land maps) are decompiled, compiled as a bootable unified app, oracle-verified (11-checkpoint *City of Bywater* playthrough), and regression-tested.
+- **`versions/4.1.2/`** — **Realmz 4.1.2**: all **382 / 382 (100.0%)** game functions across all 14 game `CODE` segments (`CODE 2..12, 14, 15, 16` — **311 identical**, **66 modified**, and **5 brand-new** vs `3.3`, introducing the 6-attribute system, ascending AC, point-buy spell selection, `:Data Files:Custom Names` spell/race editors, old-format character converter, and *Realmz of Arcana* / PC Editor 4.0 support) are reconstructed, compiled cleanly into a bootable unified Classic Mac app, and Systemless oracle-verified (`0.000%` exact title match).
 - **`libs/playerpro4/`** — **Standalone 68k PlayerPRO 4 / MADLibrary**: isolated, zero-dependency C89 reconstruction of Antoine Rosset's lost 68k tracker music engine (**94 functions**, 8 modular `.c` files + `include/PlayerPRO4.h`), preserved for **THINK C**, **CodeWarrior 68k**, and **Retro68K**.
 
-> **Want to build or verify from source?** See **[`BUILD.md`](BUILD.md)** for the <1-second host C89 pre-checker, headless THINK C 5.0.1 unified application builder, Systemless boot-tester, manual Classic Mac IDE instructions, and the 52-test regression suite.
+> **Want to build or verify from source?** See **[`BUILD.md`](BUILD.md)** for the <1-second host C89 pre-checker, headless THINK C 5.0.1 unified application builder, Systemless boot-tester & oracle differ, binary-truth verifier, manual Classic Mac IDE instructions, and the 52-test regression suite.
 
 ---
 
-## Multi-Version Match Summary (**845 / 845 Functions**)
+## Multi-Version Match Summary (**1,227 / 1,227 Functions**)
 
-| Metric | Realmz 1.2.2 (`versions/1.2.2/`) | Realmz 2.0.4 (`versions/2.0.4/`) | Realmz 3.3 (`versions/3.3/`) |
-|---|---|---|---|
-| **Total Game Functions Decompiled** | **227 / 227 (100.0%)** (11 `CODE` segs) | **241 / 241 (100.0%)** (12 `CODE` segs) | **377 / 377 (100.0%)** (14 `CODE` segs) |
-| **Original Game Code Size** | **208,256 B** | **258,888 B** | **334,912 B** |
-| **Exact 100.00% Non-CREL/JT Byte Parity** | **131 / 227** (**57.7%**) + `CODE 1` | **148 / 241** (**61.4%**) + `CODE 1` | **139 / 377** (**36.9%**) |
-| **100% Instruction Parity (incl. PC-rel / SANE)** | **158 / 227** (**69.6%**) | **167 / 241** (**69.3%**) | **181 / 377** (**48.0%**) |
-| **Semantically Exact Compiling Matches** | **69 / 227** (**0 pending**) | **74 / 241** (**0 pending**) | **196 / 377** (**0 pending**) |
-| **Runtime Libraries Identified** | `CODE 1` (1,214 B), `CODE 13` (`MacTraps`), `CODE 16` (`ANSI`) | `CODE 1` (1,214 B), `CODE 13` (`ANSI`), `CODE 14` (`MacTraps`) | `CODE 1` (1,234 B, THINK C 6/7), `CODE 13` (`ANSI`, 26,872 B) |
-| **`belowA5` Globals Block** | 72,292 B (162 verified globals) | 179,248 B (item cache, 210B monsters, 3D tables) | 234,658 B (fog-of-war `seen`, 60 spellfields, PlayerPRO state) |
-| **Automated Regression Suite** | `tools/test_pipeline.py` (22 tests) | `tools/test_v204.py` (14 tests) | `tools/test_v33.py` (16 tests, all 14 segs) |
+| Metric | Realmz 1.2.2 (`versions/1.2.2/`) | Realmz 2.0.4 (`versions/2.0.4/`) | Realmz 3.3 (`versions/3.3/`) | Realmz 4.1.2 (`versions/4.1.2/`) |
+|---|---|---|---|---|
+| **Total Game Functions** | **227 / 227 (100.0%)** (11 `CODE` segs) | **241 / 241 (100.0%)** (12 `CODE` segs) | **377 / 377 (100.0%)** (14 `CODE` segs) | **382 / 382 (100.0%)** (14 `CODE` segs) |
+| **Original Game Code Size** | **208,256 B** | **258,888 B** | **334,912 B** | **339,134 B** (+4,222 B vs 3.3) |
+| **Exact 100.00% Non-CREL/JT Byte Parity** | **131 / 227** (**57.7%**) + `CODE 1` | **148 / 241** (**61.4%**) + `CODE 1` | **139 / 377** (**36.9%**) | **311 / 382** identical to 3.3 (**81.4%**) |
+| **100% Instruction Parity (incl. PC-rel / SANE)** | **158 / 227** (**69.6%**) | **167 / 241** (**69.3%**) | **181 / 377** (**48.0%**) | **66** modified + **5** new reconstructed |
+| **Semantically Exact Compiling Matches** | **69 / 227** (**0 pending**) | **74 / 241** (**0 pending**) | **196 / 377** (**0 pending**) | **382 / 382** (**0 pending**, 60/60 TUs clean) |
+| **Runtime Libraries Identified** | `CODE 1` (1,214 B), `CODE 13` (`MacTraps`), `CODE 16` (`ANSI`) | `CODE 1` (1,214 B), `CODE 13` (`ANSI`), `CODE 14` (`MacTraps`) | `CODE 1` (1,234 B, THINK C 6/7), `CODE 13` (`ANSI`, 26,872 B) | `CODE 1` (1,234 B, THINK C 6/7), `CODE 13` (`ANSI`, 26,872 B) |
+| **`belowA5` Globals Block** | 72,292 B (162 verified globals) | 179,248 B (item cache, 210B monsters, 3D tables) | 234,658 B (fog-of-war `seen`, 60 spellfields, PlayerPRO state) | 234,480 B (-178 B vs 3.3; `customnames_ref`, `collide_skip[61]`) |
+| **Unified Build & Systemless Oracle** | **PASS** (3.41 MB, `02_title` 0.000% exact) | **PASS** (3.95 MB, `02_title` 0.000% exact) | **PASS** (5.27 MB, 11-step Bywater oracle) | **PASS** (5.33 MB, `02_title` 0.000% exact) |
+| **Automated Regression Suite** | `tools/test_pipeline.py` (22 tests) | `tools/test_v204.py` (14 tests) | `tools/test_v33.py` (16 tests, all 14 segs) | `tools/oracle_diff.py 4.1.2` + `check_c89_host.py` |
 
 ---
 
@@ -89,6 +91,10 @@ A C89 source reconstruction and automated **THINK C 5.0.1** byte-matching pipeli
 - **[`BUILD.md`](BUILD.md)** — Complete build & verification guide: <1s host C89 pre-check (`check_c89_host.py`), headless THINK C 5.0.1 unified app builds (`build_unified_app.py`), Systemless boot-testing (`boot_realmz.py`), manual Classic Mac IDE builds (THINK C 5/6/7, CodeWarrior Pro, Retro68K), and the 52-test byte-matching suite.
 - **[`libs/playerpro4/README.md`](libs/playerpro4/README.md)** — Standalone 68k **PlayerPRO 4 / MADLibrary** C89 library (94 functions, 8 modular `.c` files + `include/PlayerPRO4.h`, zero Realmz dependencies) for THINK C, CodeWarrior 68k, and Retro68K.
 
+### Realmz 4.1.2
+- **[`versions/4.1.2/DIFF_VS_33.md`](versions/4.1.2/DIFF_VS_33.md)** & **[`versions/4.1.2/docs/diff_vs_33.json`](versions/4.1.2/docs/diff_vs_33.json)** — Complete Realmz 4.1.2 vs 3.3 function diff (311 identical, 66 modified, 5 brand-new functions; 6-attribute system, ascending AC, point-buy spell selection, `:Data Files:Custom Names` editors, old-format character converter, and *Realmz of Arcana* support).
+- **[`versions/4.1.2/docs/function_map.md`](versions/4.1.2/docs/function_map.md)**, **[`versions/4.1.2/docs/jt_symbol_map.txt`](versions/4.1.2/docs/jt_symbol_map.txt)**, & **[`versions/4.1.2/docs/compiler_fingerprint.json`](versions/4.1.2/docs/compiler_fingerprint.json)**.
+
 ### Realmz 3.3
 - **[`versions/3.3/docs/diff_33_vs_204.md`](versions/3.3/docs/diff_33_vs_204.md)** — Complete Realmz 3.3 architecture (17 `CODE` resources, 234,658-byte `belowA5` globals, PlayerPRO / MADLibrary MOD music engine, expanded `CODE 14` 3D `GWorld` + preferences/orderform, `scrolltext` + 16.7 KB `newland`) and **1.2.2 → 2.0.4 → 3.3 → 8.x (Classic) → `realmz-main`** evolution.
 - **[`versions/3.3/docs/match_progress.md`](versions/3.3/docs/match_progress.md)** & **[`versions/3.3/docs/match_progress.json`](versions/3.3/docs/match_progress.json)** — Full 377/377 per-segment and per-function byte-matching ledger.
@@ -133,10 +139,19 @@ versions/
     resources/                Build-ready Classic Mac UI/art/audio .rsrc (1,750 resources, CC BY-NC-SA 4.0) + manifest.json
     harness/                  THINK C 5.0.1 segment #include drivers, stubs, and specs
     docs/                     3.3 architecture & 1.2.2->2.0.4->3.3->8.x (Classic)->realmz-main diff, 377/377 ledger
+  4.1.2/
+    src/                      Clean 8.x-named C89 files + charconvert_412.c, variables.h, prototypes.h, globals_1..3.c (382/382 funcs)
+    project/                  Unified multi-segment seg*.c wrappers + segments.json
+    resources/                Build-ready Classic Mac UI/art/audio .rsrc (1,746 resources, CC BY-NC-SA 4.0) + manifest.json
+    DIFF_VS_33.md             Complete 4.1.2 vs 3.3 function classification & slice guide
+    docs/                     4.1.2 function map, JT symbol map, compiler fingerprint & diff JSON
 tools/
   check_c89_host.py           Fast (<1s) host C89 syntax, type & cross-TU symbol pre-checker (MSVC/clang/gcc)
-  build_unified_app.py        Headless unified 11-segment Classic Mac app builder (THINK C 5.0.1 + Systemless)
+  build_unified_app.py        Headless unified multi-segment Classic Mac app builder (1.2.2, 2.0.4, 3.3, 4.1.2)
   boot_realmz.py              Headless Systemless boot-tester & PNG screenshot capture for built .rsrc apps
+  oracle_diff.py              Automated side-by-side Systemless oracle playthrough & pixel/state differ (orig vs rebuilt)
+  verify_binary_truth.py      Binary-truth auditor (Checks A–G: paths, buffer sizes, arity across all 410 funcs, split heap buffers)
+  audit_unified.py            Cross-version unified-build static auditor (duplicate pointers, Pascal strings, row decays)
   mac_stubs/                  Lightweight Classic Mac Toolbox headers for host C89 pre-checking
   build_thinkc5.py            Headless THINK C 5.0.1 multi-segment build driver via Systemless
   match_segment.py            Per-function non-CREL/JT byte matcher (handles switch JTs & SANE pools)
@@ -167,16 +182,19 @@ This repository (including the reconstructed C89 source code and Classic Mac non
 See **[`BUILD.md`](BUILD.md)** for full instructions, including manual Classic Mac IDE setup (THINK C 5.0.1/6/7, CodeWarrior Pro on Mac OS 9, and Retro68K) and the standalone `libs/playerpro4/` music engine.
 
 ```bash
-# 1. Fast (<1s) host C89 syntax & cross-TU symbol pre-check (Windows/macOS/Linux, no THINK C needed)
+# 1. Fast (<1s) host C89 syntax & cross-TU symbol pre-check across all 4 versions (no THINK C needed)
 python tools/check_c89_host.py --all
 
-# 2. Build a unified, bootable Classic Mac 68k app headlessly (THINK C 5.0.1 + Systemless)
-python tools/build_unified_app.py 1.2.2
+# 2. Build a unified, bootable Classic Mac 68k app headlessly (1.2.2, 2.0.4, 3.3, or 4.1.2)
+python tools/build_unified_app.py 4.1.2
 
-# 3. Boot-test the rebuilt .rsrc headlessly in Systemless & capture a PNG screenshot
-python tools/boot_realmz.py build/Realmz_1.2.2_rebuilt.rsrc --data-dir "Ref/Realmz 1.2.2"
+# 3. Run automated side-by-side Systemless oracle verification (original vs rebuilt)
+python tools/oracle_diff.py 4.1.2
 
-# 4. Run the full 52-test byte-matching regression suite (requires reference binaries + THINK C 5.0.1)
+# 4. Run the binary-truth static auditor (paths, buffer sizes, split heap buffers, all-function arity)
+python tools/verify_binary_truth.py
+
+# 5. Run the full 52-test byte-matching regression suite (requires reference binaries + THINK C 5.0.1)
 python tools/thinkc_unpack.py
 python -m unittest discover -s tools -p "test_*.py" -v
 ```
