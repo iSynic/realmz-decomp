@@ -7,9 +7,9 @@ void MADChangeTracks(short numTracks)
 	gVolTable = 0L;
 	gNumTracks = numTracks;
 	if (gDriverMode == 9)
-		InitVolTable(1, gOutBits, false);
+		InitVolTable(1L, (long)gOutBits, false);
 	else
-		InitVolTable(gNumTracks, gOutBits, gStereo);
+		InitVolTable((long)gNumTracks, (long)gOutBits, gStereo);
 	gMixTracks = gNumTracks;
 	if (gStereo)
 		gMixTracks /= 2;

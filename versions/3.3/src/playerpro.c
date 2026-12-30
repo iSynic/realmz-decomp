@@ -21,6 +21,9 @@ short RInitMusic(short mode, short tracks, Boolean useSysHeap)
 	gBaseOffset = 0;
 	gNumTracks = tracks;
 	gLoopMusic = 1;
+#ifdef REALMZ_UNIFIED_BUILD
+	gPlayMode = 1;
+#endif
 	gUseFilter = 1;
 
 	if (tracks > 32) return -1;

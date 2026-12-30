@@ -408,22 +408,22 @@ extern void xy(); /* misc_seg11.c */
 extern short yesno(); /* question.c */
 
 /* Cross-segment symbol aliases verified against Realmz 3.3 A5 jump table & CODE reloc JSRs */
-#define CheckSoundManager InitVBLTask0
-#define CreateNoteTable InitFreqTable
-#define CreateVolumeTable InitVolTable
+#define CheckSoundManager LoadPeriodTable
+#define CreateNoteTable(a, b) InitFreqTable((long)(a), (long)(b))
+#define CreateVolumeTable(a, b, c) InitVolTable((long)(a), (long)(b), (Boolean)(c))
 #define CtoPstr_s CtoPstr_glue
 #define DoMenu HandleMenuChoice
 #define GetVersStr getversion
 #define InitCase8 InitVBLTask
 #define InitDirectSound OpenSndChannel
-#define InstallDBRoutine OpenSndChannel
+#define InstallDBRoutine InitVBLTask
 #define MADClearChannels CleanDriver
 #define MADConvertMOD ConvertMODToMAD
 #define MADDoEffect SetUpEffect
 #define MADDoTickEffect DoEffect
 #define MADInitDriver RInitMusic
-#define MADLoadMADF MADAttachDriver
-#define MADLoadSpec MADLoadMusicFile
+#define MADLoadMADF MADLoadMusicFile
+#define MADLoadSpec MADAttachDriver
 #define MADSetPeriod CheckPeriod
 #define MADSetTracks MADChangeTracks
 #define MADStart MADStartDriver

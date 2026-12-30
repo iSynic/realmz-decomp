@@ -774,7 +774,7 @@ extern Rect PILLAR_RECT_SOURCE[4];
 #ifdef REALMZ_UNIFIED_BUILD
 typedef short HB_PeriodTable_T[84][16];
 extern HB_PeriodTable_T *PeriodTable_ptr;
-#define PeriodTable (*PeriodTable_ptr)
+#define PeriodTable gPeriodTable
 #else
 extern short PeriodTable[84][16];
 #endif
@@ -1104,7 +1104,7 @@ extern ControlHandle castspellsbut;
 #ifdef REALMZ_UNIFIED_BUILD
 typedef Channel HB_chan_T[32];
 extern HB_chan_T *chan_ptr;
-#define chan (*chan_ptr)
+#define chan gChan
 #else
 extern Channel chan[32];
 #endif
@@ -4938,7 +4938,7 @@ typedef struct {
 extern RealmzState *gS_ptr;
 #define gS (*gS_ptr)
 #define Appl_Rsrc_Fork_Ref_Num (gS.Appl_Rsrc_Fork_Ref_Num)
-#define CurHeader (gS.CurHeader)
+#define CurHeader gCurMusic
 #define GlobalLeft (gS.GlobalLeft)
 #define GlobalTop (gS.GlobalTop)
 #define LEFT_PILLAR_RECT (gS.LEFT_PILLAR_RECT)
@@ -5195,32 +5195,32 @@ extern RealmzState *gS_ptr;
 #define fumble_loop (gS.fumble_loop)
 #define fumque (gS.fumque)
 #define fumtotal (gS.fumtotal)
-#define gAntiAliasing (gS.gAntiAliasing)
+#define gAntiAliasing gUseFilter
 #define gApple (gS.gApple)
-#define gAutoRepeat (gS.gAutoRepeat)
+#define gAutoRepeat gSysHeap
 #define gBackPat (gS.gBackPat)
 #define gBackPat2 (gS.gBackPat2)
 #define gBackPix (gS.gBackPix)
 #define gBackPixPat (gS.gBackPixPat)
 #define gBackWorld (gS.gBackWorld)
-#define gBaseOffset (gS.gBaseOffset)
+#define gBaseOffset gSpeedCounter
 #define gBeast (gS.gBeast)
-#define gBits (gS.gBits)
-#define gBufBytes (gS.gBufBytes)
-#define gBufCounter (gS.gBufCounter)
+#define gBits gOutBits
+#define gBufBytes gTickDiv
+#define gBufCounter gCurTick
 #define gBufSize (gS.gBufSize)
-#define gBufSizeW (gS.gBufSizeW)
-#define gChanVol (gS.gChanVol)
+#define gBufSizeW ((short)gBufSize)
+#define gChanVol gTrackVol
 #define gClipTab (gS.gClipTab)
 #define gColorTable (gS.gColorTable)
 #define gCurCtrl (gS.gCurCtrl)
 #define gCurMusic (gS.gCurMusic)
 #define gCurTick (gS.gCurTick)
 #define gCurTime (gS.gCurTime)
-#define gCurTrackCount (gS.gCurTrackCount)
+#define gCurTrackCount gMixTracks
 #define gDBHeader (gS.gDBHeader)
-#define gDriverMode (gS.gDriverMode)
-#define gEndReached (gS.gEndReached)
+#define gDriverMode gMode
+#define gEndReached gMusicEnd
 #define gFInfo (gS.gFInfo)
 #define gFile (gS.gFile)
 #define gFloorPix (gS.gFloorPix)
@@ -5233,9 +5233,9 @@ extern RealmzState *gS_ptr;
 #define gHilite (gS.gHilite)
 #define gInsChan (gS.gInsChan)
 #define gInsVol (gS.gInsVol)
-#define gIntDataPtr (gS.gIntDataPtr)
-#define gIntDataPtr2 (gS.gIntDataPtr2)
-#define gLoopMusic (gS.gLoopMusic)
+#define gIntDataPtr gMixOutBuf
+#define gIntDataPtr2 gMixOutBuf2
+#define gLoopMusic gRepeatMusic
 #define gMIDIIns (gS.gMIDIIns)
 #define gMIDINote (gS.gMIDINote)
 #define gMIDIRefNum (gS.gMIDIRefNum)
@@ -5246,7 +5246,7 @@ extern RealmzState *gS_ptr;
 #define gMainPic1 (gS.gMainPic1)
 #define gMainPic2 (gS.gMainPic2)
 #define gMapMenu (gS.gMapMenu)
-#define gMasterVol1 (gS.gMasterVol1)
+#define gMasterVol1 gTempoDiv
 #define gMasterVol2 (gS.gMasterVol2)
 #define gMaxTick (gS.gMaxTick)
 #define gMenu1 gSound
@@ -5261,32 +5261,32 @@ extern RealmzState *gS_ptr;
 #define gMixOutBuf2 (gS.gMixOutBuf2)
 #define gMixTracks (gS.gMixTracks)
 #define gMode (gS.gMode)
-#define gMusic (gS.gMusic)
+#define gMusic gMenu145
 #define gMusicEnd (gS.gMusicEnd)
 #define gNPC (gS.gNPC)
 #define gNeutral (gS.gNeutral)
 #define gNumTracks (gS.gNumTracks)
 #define gOptions (gS.gOptions)
 #define gOptionsMenu (gS.gOptionsMenu)
-#define gOrderPos (gS.gOrderPos)
+#define gOrderPos gPL
 #define gOutBits (gS.gOutBits)
 #define gPL (gS.gPL)
 #define gPartitionReader (gS.gPartitionReader)
 #define gParty (gS.gParty)
 #define gPartyMenu (gS.gPartyMenu)
 #define gPat (gS.gPat)
-#define gPatIdx (gS.gPatIdx)
-#define gPatPos (gS.gPatPos)
+#define gPatIdx gPat
+#define gPatPos gPartitionReader
 #define gPillarsPix (gS.gPillarsPix)
 #define gPillarsWorld (gS.gPillarsWorld)
 #define gPlayMode (gS.gPlayMode)
 #define gPlayer (gS.gPlayer)
-#define gPlaying (gS.gPlaying)
+#define gPlaying gReading
 #define gQuit33 (gS.gQuit33)
 #define gReading (gS.gReading)
 #define gRepeatMusic (gS.gRepeatMusic)
 #define gRightCtrl (gS.gRightCtrl)
-#define gSampleRateDiv (gS.gSampleRateDiv)
+#define gSampleRateDiv gFreqBase
 #define gScenMenu (gS.gScenMenu)
 #define gScenMenu_33 (gS.gScenMenu_33)
 #define gScenRes (gS.gScenRes)
@@ -5309,12 +5309,12 @@ extern RealmzState *gS_ptr;
 #define gSysHeap (gS.gSysHeap)
 #define gTempo (gS.gTempo)
 #define gTempoDiv (gS.gTempoDiv)
-#define gTickCounter (gS.gTickCounter)
+#define gTickCounter gMaxTick
 #define gTickDiv (gS.gTickDiv)
 #define gTrackPan (gS.gTrackPan)
 #define gTrackVol (gS.gTrackVol)
 #define gUseFilter (gS.gUseFilter)
-#define gUseSysHeap (gS.gUseSysHeap)
+#define gUseSysHeap gSysHeap
 #define gVBLStubPtr (gS.gVBLStubPtr)
 #define gVBLTask (gS.gVBLTask)
 #define gVWallsPix (gS.gVWallsPix)
@@ -5470,7 +5470,7 @@ extern RealmzState *gS_ptr;
 #define lowdiskspace (gS.lowdiskspace)
 #define lr_party (gS.lr_party)
 #define macro (gS.macro)
-#define madHeaderPtr (gS.madHeaderPtr)
+#define madHeaderPtr ((char *)gCurMusic)
 #define magic (gS.magic)
 #define map_e808 (gS.map_e808)
 #define map_e812 (gS.map_e812)

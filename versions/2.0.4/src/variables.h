@@ -759,10 +759,10 @@ extern GDHandle gMainDevice;
 extern PicHandle gMainPic;
 extern PicHandle gMainPic1;
 extern PicHandle gMainPic2;
-extern MenuHandle gMenu1;
-extern MenuHandle gMenu2;
+#define gMenu1 gSound
+#define gMenu2 gSpeed
 extern MenuHandle gMenu2216;
-extern Handle gMenuBar;
+#define gMenuBar myMenuBar
 extern MenuHandle gOptions;
 extern MenuHandle gParty;
 extern MenuHandle gPartyMenu;
@@ -774,7 +774,7 @@ extern ControlHandle gRightCtrl;
 extern short gScenRes;
 extern MenuHandle gScenario;
 extern Rect gScreenRect;
-extern Handle gShopMenuBar;
+#define gShopMenuBar copywright
 extern MenuHandle gSound;
 extern MenuHandle gSpeed;
 extern short gStop204;
