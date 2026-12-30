@@ -297,6 +297,83 @@ def check_e_readonly_handles(files: list[Path]):
         print(f"  {ty:14s} {sym:22s} ({len(flist)} files): {', '.join(flist[:5])}")
 
 
+def check_f_split_heap_buffers(files):
+    print("\n=== CHECK F: Split Heap Buffers (*_ptr Read-Only / Write-Only) ===")
+    g1 = (SRC / "globals_1.c").read_text(encoding="latin-1", errors="ignore")
+    # Find heap buffers allocated independently via NewPtrClear (not aliased)
+    allocs = set(re.findall(r"\b([A-Za-z_]\w*)_ptr\s*=\s*\([^)]+\)\s*NewPtrClear\b", g1))
+    # Map alias -> canonical base from globals_1.c
+    alias_of = {}
+    for m in re.finditer(r"\b([A-Za-z_]\w*)_ptr\s*=\s*\([^)]+\)\s*&?([A-Za-z_]\w*)", g1):
+        lhs, rhs = m.group(1), m.group(2)
+        if rhs.endswith("_ptr"):
+            rhs = rhs[:-4]
+        if rhs != "NewPtrClear":
+            alias_of[lhs] = rhs
+    # Also include #define alias -> target from variables.h
+    vh = (SRC / "variables.h").read_text(encoding="latin-1", errors="ignore")
+    for m in re.finditer(r"^#define\s+([A-Za-z_]\w*)\s+([A-Za-z_]\w*)\s*$", vh, re.M):
+        lhs, rhs = m.group(1), m.group(2)
+        if rhs in allocs:
+            alias_of[lhs] = rhs
+
+    def canon(sym):
+        seen_s = set()
+        while sym in alias_of and sym not in seen_s:
+            seen_s.add(sym)
+            sym = alias_of[sym]
+        return sym
+
+    all_names = set(allocs) | set(alias_of.keys())
+    reads, writes = defaultdict(set), defaultdict(set)
+    tok_re = re.compile(r"\b([A-Za-z_]\w*)\b")
+    for p in files:
+        if p.name.startswith("globals_"):
+            continue
+        clean = strip_comments(p.read_text(encoding="latin-1", errors="ignore"))
+        for m in tok_re.finditer(clean):
+            sym = m.group(1)
+            if sym not in all_names:
+                continue
+            pre = clean[max(0, m.start() - 3):m.start()].rstrip()
+            if pre.endswith(".") or pre.endswith("->"):
+                continue
+            c_sym = canon(sym)
+            before = clean[max(0, m.start() - 30):m.start()].rstrip()
+            after = clean[m.end():min(len(clean), m.end() + 50)]
+            if re.search(r"\b(fread|BlockMove|memcpy|strcpy|strncpy|sprintf)\s*\(\s*&?$", before):
+                writes[c_sym].add(p.name)
+                continue
+            # Check for assignment to element/field
+            j = 0
+            while j < len(after) and after[j] in " \t[0123456789]abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_.->":
+                if after[j] in " \t": j += 1
+                elif after[j] == "[":
+                    d = 1; j += 1
+                    while j < len(after) and d > 0:
+                        if after[j] == "[": d += 1
+                        elif after[j] == "]": d -= 1
+                        j += 1
+                elif after[j] == ".":
+                    j += 1
+                    while j < len(after) and (after[j].isalnum() or after[j] == "_"): j += 1
+                else:
+                    break
+            rest = after[j:].lstrip()
+            if re.match(r"^=(?!=)|^\+=|^-=|\+\+|--", rest):
+                writes[c_sym].add(p.name)
+            else:
+                reads[c_sym].add(p.name)
+
+    ro = sorted(s for s in allocs if reads[s] and not writes[s])
+    wo = sorted(s for s in allocs if writes[s] and not reads[s])
+    print(f"Independent heap buffers: {len(allocs)} | Read-only: {len(ro)} | Write-only: {len(wo)}")
+    for s in ro:
+        print(f"  READ-ONLY  {s:22s}: {', '.join(sorted(reads[s])[:5])}")
+    for s in wo:
+        print(f"  WRITE-ONLY {s:22s}: {', '.join(sorted(writes[s])[:5])}")
+
+
 def main():
     orig = load_orig_bytes()
     files = active_files()
@@ -305,6 +382,7 @@ def main():
     check_b_arrays(files)
     check_c_arity(files)
     check_e_readonly_handles(files)
+    check_f_split_heap_buffers(files)
 
 
 if __name__ == "__main__":

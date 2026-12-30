@@ -5410,7 +5410,7 @@ extern RealmzState *gS_ptr;
 #define inspell204 (gS.inspell204)
 #define inspell33 (gS.inspell33)
 #define inspell_33 (gS.inspell_33)
-#define inspell_s (gS.inspell_s)
+#define inspell_s inspell
 #define inspell_w (gS.inspell_w)
 #define isbeta (gS.isbeta)
 #define ischar (gS.ischar)
@@ -5694,7 +5694,7 @@ extern RealmzState *gS_ptr;
 #define shareshop (gS.shareshop)
 #define shop (gS.shop)
 #define shop_flag_a9f0 (gS.shop_flag_a9f0)
-#define shop_inflation (gS.shop_inflation)
+#define shop_inflation (*(short *)&logdata[3000])
 #define shop_s (gS.shop_s)
 #define shop_step (gS.shop_step)
 #define shopbgpat base
@@ -5738,8 +5738,8 @@ extern RealmzState *gS_ptr;
 #define spell_flag (gS.spell_flag)
 #define spell_lvl_idx (gS.spell_lvl_idx)
 #define spell_num_idx (gS.spell_num_idx)
-#define spellinfo_queicon (gS.spellinfo_queicon)
-#define spellinfo_s (gS.spellinfo_s)
+#define spellinfo_queicon (spellinfo[2])
+#define spellinfo_s (*(SpellRec *)spellinfo)
 #define spelllook1 (gS.spelllook1)
 #define spellmask (gS.spellmask)
 #define spellrect2 (gS.spellrect2)
