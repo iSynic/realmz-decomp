@@ -874,7 +874,7 @@ extern ControlHandle leftarrow;
 extern ControlHandle leftarrowr;
 extern ControlHandle leftcharacter;
 extern short leftscroll;
-extern short leftshift;
+#define leftshift GlobalLeft
 extern char levitate_flag;
 extern char levitate_redraw;
 extern short lg204;
@@ -1123,7 +1123,7 @@ extern char soundchan[4];
 extern char soundchan_cur;
 extern char soundoff;
 extern short soundon;
-extern short soundvol;
+#define soundvol volume
 extern short specdamage;
 extern Rect spell;
 extern char spell_bonus;
@@ -1196,7 +1196,7 @@ extern short tile_spec2[20][3][3];
 #endif
 extern short tile_spec3[5][3][3];
 extern Rect tiny[24];
-extern short topshift;
+#define topshift GlobalTop
 extern ControlHandle torch;
 extern ControlHandle torchbut;
 extern long totalexp;
