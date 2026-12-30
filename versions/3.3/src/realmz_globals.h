@@ -245,9 +245,7 @@ extern char tyme[18];
 extern char treasure_buf[0x76];
 extern char enc_buf[0x6A];
 #ifdef REALMZ_UNIFIED_BUILD
-typedef char HB_str_buf_T[9][256];
-extern HB_str_buf_T *str_buf_ptr;
-#define str_buf (*str_buf_ptr)
+extern char *str_buf[9];
 #else
 extern char str_buf[9][256];
 #endif

@@ -1009,7 +1009,11 @@ void main(void)
 	doorlist_ptr = (HB_doorlist_T *)NewPtrClear(sizeof(HB_doorlist_T));
 	logdata_ptr = (HB_logdata_T *)NewPtrClear(sizeof(HB_logdata_T));
 	save_buf_3000_ptr = (HB_save_buf_3000_T *)NewPtrClear(sizeof(HB_save_buf_3000_T));
-	str_buf_ptr = (HB_str_buf_T *)NewPtrClear(sizeof(HB_str_buf_T));
+	{
+		char *sb = NewPtrClear(9L * 256L);
+		short sbi;
+		for (sbi = 0; sbi < 9; sbi++) str_buf[sbi] = sb + (long)sbi * 256L;
+	}
 	shopitems_ptr = (HB_shopitems_T *)NewPtrClear(sizeof(HB_shopitems_T));
 	shop_items_ptr = (HB_shop_items_T *)NewPtrClear(sizeof(HB_shop_items_T));
 	theshop_num_ptr = (HB_theshop_num_T *)NewPtrClear(sizeof(HB_theshop_num_T));

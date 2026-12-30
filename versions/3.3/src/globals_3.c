@@ -98,7 +98,7 @@ HB_spelldata33_T *spelldata33_ptr;
 char spelldata33[12600];
 #endif
 #ifdef REALMZ_UNIFIED_BUILD
-HB_str_buf_T *str_buf_ptr;
+char *str_buf[9];
 #else
 char str_buf[9][256];
 #endif
