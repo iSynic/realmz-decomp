@@ -162,7 +162,11 @@ HB_gPeriodTable_T *gPeriodTable_ptr;
 short gPeriodTable[88][16];
 #endif
 char gQuit;
+#ifndef REALMZ_UNIFIED_BUILD
 MenuHandle gSpellMenu;
+#else
+HB_tempfield_T *tempfield_ptr;
+#endif
 char gStop;
 Handle gTempHandle;
 EventRecord gTheEvent;
@@ -975,6 +979,8 @@ void main(void)
 	field_ptr = (HB_field_T *)NewPtrClear(sizeof(HB_field_T));
 	landmap_ptr = (HB_landmap_T *)NewPtrClear(sizeof(HB_landmap_T));
 	explored_ptr = (HB_explored_T *)NewPtrClear(sizeof(HB_explored_T));
+	tempfield_ptr = (HB_tempfield_T *)NewPtrClear(sizeof(HB_tempfield_T));
+	buf_ed1c = NewPtrClear(0x2880L);
 	c33_ptr = (HB_c33_T *)NewPtrClear(sizeof(HB_c33_T));
 	theshop_id_ptr = (HB_theshop_id_T *)NewPtrClear(sizeof(HB_theshop_id_T));
 	spellfield204_ptr = (HB_spellfield204_T *)NewPtrClear(sizeof(HB_spellfield204_T));

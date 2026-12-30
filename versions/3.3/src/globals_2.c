@@ -97,7 +97,9 @@ unsigned char scenario_title[256];
 #endif
 char scribing;
 DialogPtr scroll;
+#ifndef REALMZ_UNIFIED_BUILD
 char seen[2][90];
+#endif
 char select[10];
 Rect selectrect;
 long serial;

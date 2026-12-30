@@ -3343,7 +3343,14 @@ extern char secret_abort_98c9;
 #ifndef REALMZ_UNIFIED_BUILD
 extern char seemless;
 #endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define seen explored
+#define gSpellMenu gScenario
+typedef short HB_tempfield_T[90][90];
+extern HB_tempfield_T *tempfield_ptr;
+#else
 extern char seen[2][90];
+#endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern char seenit;
 #endif
@@ -5198,10 +5205,10 @@ extern RealmzState *gS_ptr;
 #define gAntiAliasing gUseFilter
 #define gApple (gS.gApple)
 #define gAutoRepeat gSysHeap
-#define gBackPat (gS.gBackPat)
-#define gBackPat2 (gS.gBackPat2)
+#define gBackPat base
+#define gBackPat2 base
 #define gBackPix (gS.gBackPix)
-#define gBackPixPat (gS.gBackPixPat)
+#define gBackPixPat base
 #define gBackWorld (gS.gBackWorld)
 #define gBaseOffset gSpeedCounter
 #define gBeast (gS.gBeast)
@@ -5700,7 +5707,7 @@ extern RealmzState *gS_ptr;
 #define showserial (gS.showserial)
 #define showspell (gS.showspell)
 #define showspellhelp_a4a8 (gS.showspellhelp_a4a8)
-#define site_buf (gS.site_buf)
+#define site_buf explored
 #define sizestore (gS.sizestore)
 #define skip_s (gS.skip_s)
 #define sndchan (gS.sndchan)
@@ -5750,7 +5757,7 @@ extern RealmzState *gS_ptr;
 #define target_g (gS.target_g)
 #define tarindex (gS.tarindex)
 #define temp_mon (gS.temp_mon)
-#define tempfield (gS.tempfield)
+#define tempfield (*tempfield_ptr)
 #define temple_id (gS.temple_id)
 #define templecost (gS.templecost)
 #define tempmon (gS.tempmon)
