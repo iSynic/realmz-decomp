@@ -1579,7 +1579,7 @@ extern FInfo fileinfo;
 #ifdef REALMZ_UNIFIED_BUILD
 typedef char HB_filename_33_T[256];
 extern HB_filename_33_T *filename_33_ptr;
-#define filename_33 (*filename_33_ptr)
+#define filename_33 filename
 #else
 extern char filename_33[256];
 #endif
@@ -4979,7 +4979,7 @@ extern RealmzState *gS_ptr;
 #define backrect (gS.backrect)
 #define bankmoney (gS.bankmoney)
 #define barbut (gS.barbut)
-#define basepath (gS.basepath)
+#define basepath scenarioname
 #define battlenum (gS.battlenum)
 #define behind (gS.behind)
 #define bigspellrect (gS.bigspellrect)
@@ -5336,7 +5336,7 @@ extern RealmzState *gS_ptr;
 #define goitems (gS.goitems)
 #define gold_bonus (gS.gold_bonus)
 #define goldcolor (gS.goldcolor)
-#define gotword_33 (gS.gotword_33)
+#define gotword_33 gotword
 #define greencolor (gS.greencolor)
 #define greyPat (gS.greyPat)
 #define grey_ppat (gS.grey_ppat)
@@ -5732,7 +5732,7 @@ extern RealmzState *gS_ptr;
 #define spellmask (gS.spellmask)
 #define spellrect2 (gS.spellrect2)
 #define splash_rect_33 (gS.splash_rect_33)
-#define splash_win_33 (gS.splash_win_33)
+#define splash_win_33 background
 #define startinfo (gS.startinfo)
 #define stepdx (gS.stepdx)
 #define stepdy (gS.stepdy)
