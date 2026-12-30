@@ -83,8 +83,9 @@ SLOT_ASSIGNMENT_515 = {
 
 SLOT_ASSIGNMENT_612 = {
     **SLOT_ASSIGNMENT_515,
-    "seg16_e.c": 9,      # Move from Slot 11 -> Slot 9 (00s10.c)
     "seg14_b.c": 1,      # Move from Slot 4 -> Slot 1 (00s02.c)
+    "seg08_b.c": 10,     # Move from Slot 14 (windowUtils.c) -> Slot 10 (00s11.c)
+    "seg08_b_p2.c": 11,  # Move from Slot 9 (00s10.c) -> Slot 11 (00s12.c)
 }
 
 CLEAN_C_SLOTS = [
@@ -694,10 +695,18 @@ def build_unified_app(
     merged = thinkc_unpack.parse_resource_fork(er.unwrap_appledouble(base_res_path.read_bytes()))
 
     code_count = 0
+    bad_020_hits = 0
     for (rtype, rid), entry in code_res.items():
         if rtype in (b"CODE", b"CREL", b"DATA", b"DREL", b"ZERO", b"STRS"):
+            if rtype == b"CODE" and rid != 0:
+                bad_020_hits += entry["data"].count(b"\x48\x70\x89\xb6")
             merged[(rtype, rid)] = entry
             code_count += 1
+    if bad_020_hits:
+        raise RuntimeError(
+            f"[{ver}] Found {bad_020_hits} THINK C 5.0.1 68020 mem-indirect bug(s) (4870 89b6) in CODE! "
+            f"Ensure m68020=False."
+        )
 
     out_rsrc.parent.mkdir(parents=True, exist_ok=True)
     out_rsrc.write_bytes(er.build_resource_fork(merged))
