@@ -47,9 +47,13 @@ void partyselect(short mode)
 bigupdate:
 	SetPort(party);
 	BackPixPat(gBackPat);
+	TextFont(font);
+	ForeColor(yellowColor);
 	TextSize(17);
 	TextFace(bold);
 	gCurrent = party;
+	EraseRect(&thePort->portRect);
+	DrawDialog(party);
 	for (i = 85; i < 88; i++) {
 		GetDItem(party, i, &itemType, &itemHandle, &buttonrect);
 		downbutton(0);

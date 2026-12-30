@@ -25,17 +25,17 @@ void quitgame(void)
 	{
 		for (t = 0; t <= charnum; t++) savechar(t);
 	}
-	remove(":Current:CTD2");
-	remove(":Current:CTD3");
-	remove(":Current:CE");
-	remove(":Current:CLD");
-	remove(":Current:CE2");
-	remove(":Current:CL");
-	remove(":Current:DN");
-	remove(":Current:WN");
-	remove(":Current:CD");
-	remove(":Current:CT");
-	remove(":Current:CS");
+	remove(":Data Files:CTD2");
+	remove(":Data Files:CTD3");
+	remove(":Data Files:CE");
+	remove(":Data Files:CLD");
+	remove(":Data Files:CE2");
+	remove(":Data Files:CL");
+	remove(":Data Files:DN");
+	remove(":Data Files:WN");
+	remove(":Data Files:CD");
+	remove(":Data Files:CT");
+	remove(":Data Files:CS");
 	temp = origvol;
 	SetSoundVol(temp);
 	FlushEvents(everyEvent, 0);

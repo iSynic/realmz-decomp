@@ -1,6 +1,6 @@
 /* Realmz 3.3 -- setupnewgame.c */
 /****************************** initscenario (CODE 9 + 0x1166, 2492B) ************************/
-/* Stages fresh scenario map/shop/treasure/encounter files into :Current: and resets state */
+/* Stages fresh scenario map/shop/treasure/encounter files into :Data Files: and resets state */
 void initscenario(void)
 {
 	FILE *fp1 = NULL, *fp2 = NULL, *fp3 = NULL, *fp4 = NULL;
@@ -35,13 +35,13 @@ void initscenario(void)
 	seg09_2396(0);
 	loadpixmap();
 
-	if ((fp1 = fopen(":Current:DN", "w+b")) == NULL) scratch2(156);
+	if ((fp1 = fopen(":Data Files:DN", "w+b")) == NULL) scratch2(156);
 	fclose(fp1);
-	if ((fp1 = fopen(":Current:WN", "w+b")) == NULL) scratch(157);
+	if ((fp1 = fopen(":Data Files:WN", "w+b")) == NULL) scratch(157);
 	fclose(fp1);
 
 	/* Merge scenario land (DD+LD+RD -> CL, plus 90x90 seen map) and dungeon (DDD+DL+RDD -> CD) */
-	if ((fp2 = fopen(":Current:CL", "w+b")) == NULL) scratch(158);
+	if ((fp2 = fopen(":Data Files:CL", "w+b")) == NULL) scratch(158);
 	getfilename("Data DD");
 	if ((fp1 = fopen(filename, "rb")) == NULL) scratch(159);
 	getfilename("Data LD");
@@ -61,7 +61,7 @@ void initscenario(void)
 	fclose(fp4);
 	fclose(fp2);
 
-	if ((fp2 = fopen(":Current:CD", "w+b")) == NULL) scratch(165);
+	if ((fp2 = fopen(":Data Files:CD", "w+b")) == NULL) scratch(165);
 	getfilename("Data DDD");
 	if ((fp1 = fopen(filename, "rb")) == NULL) scratch(166);
 	getfilename("Data DL");
@@ -83,7 +83,7 @@ void initscenario(void)
 	/* Copy scenario shops (SD->CS), treasure (TD2->CT), timed enc (TD3->CTD3), enc (ED/ED2) */
 	getfilename("Data SD");
 	if ((fp1 = fopen(filename, "rb")) == NULL) scratch(172);
-	if ((fp2 = fopen(":Current:CS", "w+b")) == NULL) scratch(173);
+	if ((fp2 = fopen(":Data Files:CS", "w+b")) == NULL) scratch(173);
 	while (fread(&logdata, 3002, 1, fp1) == 1) {
 		if (!fwrite(&logdata, 3002, 1, fp2)) scratch(174);
 	}
@@ -92,7 +92,7 @@ void initscenario(void)
 
 	getfilename("Data TD2");
 	if ((fp1 = fopen(filename, "rb")) == NULL) scratch(175);
-	if ((fp2 = fopen(":Current:CT", "w+b")) == NULL) scratch(176);
+	if ((fp2 = fopen(":Data Files:CT", "w+b")) == NULL) scratch(176);
 	while (fread(&treasure_buf, sizeof(treasure_buf), 1, fp1) == 1) {
 		if (!fwrite(&treasure_buf, sizeof(treasure_buf), 1, fp2)) scratch(177);
 	}
@@ -101,7 +101,7 @@ void initscenario(void)
 
 	getfilename("Data TD3");
 	if ((fp1 = fopen(filename, "rb")) == NULL) scratch(178);
-	if ((fp2 = fopen(":Current:CTD3", "w+b")) == NULL) scratch(179);
+	if ((fp2 = fopen(":Data Files:CTD3", "w+b")) == NULL) scratch(179);
 	while (fread(&dotime_buf, sizeof(dotime_buf), 1, fp1) == 1) {
 		if (!fwrite(&dotime_buf, sizeof(dotime_buf), 1, fp2)) scratch(180);
 	}
@@ -110,7 +110,7 @@ void initscenario(void)
 
 	getfilename("Data ED");
 	if ((fp1 = fopen(filename, "rb")) == NULL) scratch(181);
-	if ((fp2 = fopen(":Current:CE", "w+b")) == NULL) scratch(182);
+	if ((fp2 = fopen(":Data Files:CE", "w+b")) == NULL) scratch(182);
 	while (fread(&enc_buf, sizeof(enc_buf), 1, fp1) == 1) {
 		for (tt = 0; tt < 4; tt++) {
 			GetIndString((unsigned char *)str_buf[tt], 3, 1);
@@ -126,7 +126,7 @@ void initscenario(void)
 
 	getfilename("Data ED2");
 	if ((fp1 = fopen(filename, "rb")) == NULL) scratch(185);
-	if ((fp2 = fopen(":Current:CE2", "w+b")) == NULL) scratch(186);
+	if ((fp2 = fopen(":Data Files:CE2", "w+b")) == NULL) scratch(186);
 	while (fread(&enc2_buf, sizeof(enc2_buf), 1, fp1)) {
 		for (t = 0; t < 9; t++) fread(str_buf[t], 40, 1, fp1);
 		if (!fwrite(&enc2_buf, sizeof(enc2_buf), 1, fp2)) scratch(187);
