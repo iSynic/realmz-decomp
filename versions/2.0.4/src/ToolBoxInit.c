@@ -162,7 +162,11 @@ void ToolBoxInit(void)
 	CtoPstr((char *)regname);
 	TextSize(32);
 	TextFont(font);
+#ifdef REALMZ_UNIFIED_BUILD
+	DialogStr(2, "\pLoading......Please wait.");
+#else
 	DialogStr(2, "Loading......Please wait.");
+#endif
 
 	notecursor = GetCCursor(133);
 	HLock((Handle)notecursor);
@@ -189,7 +193,11 @@ void ToolBoxInit(void)
 	{
 		showreg = TRUE;
 		ParamText("\pFantasoft, LLC", "\p", "\p", "\p");
+#ifdef REALMZ_UNIFIED_BUILD
+		flashmessage("\pThis is a registered copy.", 15, 60, -1, 0);
+#else
 		flashmessage("This is a registered copy.", 15, 60, -1, 0);
+#endif
 	}
 
 	FadeScreen(128, 1);

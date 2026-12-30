@@ -91,12 +91,20 @@ char checkkeypad(short opt_mode)
 		castlevel = quickspells[charselectnew][quickslot_b].level;
 		castnum = quickspells[charselectnew][quickslot_b].num;
 		powerlevel = quickspells[charselectnew][quickslot_b].power;
+#ifdef REALMZ_UNIFIED_BUILD
+		loadspell(castcaste, castlevel, castnum);
+#else
 		loadspell(castlevel);
+#endif
 		if (c[charselectnew].spellpoints < abs(spell_cost)) {
 			SetPort(mainwin);
 			BackPixPat(gBackPixPat);
 			flag_5105 = 1;
+#ifdef REALMZ_UNIFIED_BUILD
+			textbox(1, 0, 0, 0, textrect);
+#else
 			textbox(1, 0);
+#endif
 			flag_5105 = 0;
 			TextMode(srcOr);
 			TextSize(18);

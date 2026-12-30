@@ -49,14 +49,59 @@ def strip_comments(code: str) -> str:
     return code
 
 
+def filter_unified_lines(text: str) -> list[str]:
+    """Return lines with non-REALMZ_UNIFIED_BUILD preprocessor branches blanked out,
+    preserving 1-based line numbers."""
+    out = []
+    # Stack entries: (is_unified_cond, currently_active)
+    stack = []
+    for line in text.splitlines():
+        st = line.strip()
+        if st.startswith("#ifdef REALMZ_UNIFIED_BUILD") or st.startswith("#if defined(REALMZ_UNIFIED_BUILD)"):
+            parent_active = all(a for _, a in stack)
+            stack.append((True, parent_active))
+            out.append("")
+            continue
+        if st.startswith("#ifndef REALMZ_UNIFIED_BUILD"):
+            parent_active = all(a for _, a in stack)
+            stack.append((True, False if parent_active else False))
+            out.append("")
+            continue
+        if st.startswith("#if"):
+            parent_active = all(a for _, a in stack)
+            stack.append((False, parent_active))
+            out.append("")
+            continue
+        if st.startswith("#else"):
+            if stack:
+                is_u, was_active = stack.pop()
+                parent_active = all(a for _, a in stack)
+                if is_u:
+                    stack.append((True, parent_active and not was_active))
+                else:
+                    stack.append((False, parent_active))
+            out.append("")
+            continue
+        if st.startswith("#endif"):
+            if stack:
+                stack.pop()
+            out.append("")
+            continue
+        if all(a for _, a in stack):
+            out.append(line)
+        else:
+            out.append("")
+    return out
+
+
 def check_a_paths(orig: bytes, files: list[Path]):
     print("\n=== [A] File Paths Not Found in Original Realmz 3.3 Binary ===")
     path_re = re.compile(r'"((?:\\p)?(?::[^"]{2,}|Data [A-Za-z0-9 _]+))"')
     seen = set()
     hits = []
     for p in files:
-        text = strip_comments(p.read_text(encoding="latin-1", errors="ignore"))
-        for ln, line in enumerate(text.splitlines(), 1):
+        lines = filter_unified_lines(strip_comments(p.read_text(encoding="latin-1", errors="ignore")))
+        for ln, line in enumerate(lines, 1):
             for m in path_re.finditer(line):
                 raw = m.group(1)
                 clean = raw[2:] if raw.startswith("\\p") else raw
@@ -105,8 +150,8 @@ def check_b_arrays(files: list[Path]):
     io_hits = []
     io_re = re.compile(r"\b(fread|fwrite)\s*\(\s*&?([A-Za-z_]\w*)\s*,\s*(0x[0-9A-Fa-f]+|\d+)\s*,\s*(0x[0-9A-Fa-f]+|\d+)")
     for p in files:
-        text = strip_comments(p.read_text(encoding="latin-1", errors="ignore"))
-        for ln, line in enumerate(text.splitlines(), 1):
+        lines = filter_unified_lines(strip_comments(p.read_text(encoding="latin-1", errors="ignore")))
+        for ln, line in enumerate(lines, 1):
             for m in io_re.finditer(line):
                 fn, sym, s1, s2 = m.group(1), m.group(2), int(m.group(3), 0), int(m.group(4), 0)
                 nbytes = s1 * s2
@@ -189,20 +234,10 @@ def check_c_arity(files: list[Path]):
     call_re = re.compile(r"\b(" + "|".join(expected.keys()) + r")\s*\(")
     hits = []
     for p in files:
-        lines = strip_comments(p.read_text(encoding="latin-1", errors="ignore")).splitlines()
-        in_else_non_unified = False
+        lines = filter_unified_lines(strip_comments(p.read_text(encoding="latin-1", errors="ignore")))
         for ln, line in enumerate(lines, 1):
             st = line.strip()
-            if st.startswith("#ifndef REALMZ_UNIFIED_BUILD"):
-                in_else_non_unified = True
-                continue
-            if st.startswith("#else") and not in_else_non_unified:
-                # could be #ifdef REALMZ_UNIFIED_BUILD ... #else
-                pass
-            if st.startswith("#endif"):
-                in_else_non_unified = False
-                continue
-            if in_else_non_unified:
+            if not st:
                 continue
             # Skip function definitions
             if re.match(r"^(?:void|short|long|char|Boolean|int)\s+\w+\s*\(", st):
@@ -374,6 +409,118 @@ def check_f_split_heap_buffers(files):
         print(f"  WRITE-ONLY {s:22s}: {', '.join(sorted(writes[s])[:5])}")
 
 
+def parse_function_defs(files: list[Path]) -> dict[str, set[int]]:
+    """Scan all active source files for C function definitions (ANSI & K&R)
+    and return mapping func_name -> set of parameter counts."""
+    defs = defaultdict(set)
+    # Match top-level function definitions:
+    # Optional storage/return type at column 0, func name, paren param list,
+    # followed by either '{' or K&R param declarations ending in '{'.
+    ret_types = (
+        r"(?:static\s+|pascal\s+|extern\s+)*"
+        r"(?:unsigned\s+|signed\s+)?"
+        r"(?:void|short|long|int|char|Boolean|OSErr|OSType|Ptr|Handle|WindowPtr|DialogPtr|PicHandle|ControlHandle|Fixed|Size|StringPtr|GrafPtr|RgnHandle|MenuHandle|CCrsrHandle|GWorldPtr|PixMapHandle|CTabHandle|SndChannelPtr|FILE)"
+        r"(?:\s*\*+|\s+)"
+    )
+    def_re = re.compile(
+        r"^" + ret_types + r"([A-Za-z_]\w*)\s*\(([^)]*)\)\s*([\s\S]{0,400}?)\{",
+        re.M
+    )
+    for p in files:
+        lines = filter_unified_lines(strip_comments(p.read_text(encoding="latin-1", errors="ignore")))
+        text = "\n".join(lines)
+        for m in def_re.finditer(text):
+            name = m.group(1)
+            params = m.group(2).strip()
+            between = m.group(3).strip()
+            # Reject prototypes (semicolon before brace without K&R decls) or control flow
+            if name in ("if", "while", "for", "switch", "return", "sizeof"):
+                continue
+            # If 'between' contains '=' or a second '{' or 'return', it's not a function header
+            if "=" in between or "{" in between or "return" in between:
+                continue
+            # Count parameters
+            if not params or params == "void":
+                arity = 0
+            elif "..." in params:
+                continue  # skip variadic functions
+            else:
+                arity = count_args(params)
+            defs[name].add(arity)
+    return defs
+
+
+def check_g_all_arity(files: list[Path]):
+    print("\n=== [G] All-Function Arity Mismatch Audit ===")
+    defs = parse_function_defs(files)
+    # Exclude functions with ambiguous/multiple arities or C/Mac stdlib collisions
+    known_defs = {k: v for k, v in defs.items() if len(v) == 1}
+    ambig = {k: sorted(v) for k, v in defs.items() if len(v) > 1}
+    if ambig:
+        print(f"Functions with multiple defined arities ({len(ambig)}): " +
+              ", ".join(f"{k}{v}" for k, v in sorted(ambig.items())[:15]))
+    if not known_defs:
+        print("No function definitions found.")
+        return
+
+    call_re = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
+    hits = []
+    for p in files:
+        lines = filter_unified_lines(strip_comments(p.read_text(encoding="latin-1", errors="ignore")))
+        for ln, line in enumerate(lines, 1):
+            st = line.strip()
+            if not st or st.startswith("#"):
+                continue
+            # Skip function definitions and prototypes
+            if re.match(
+                r"^(?:static\s+|extern\s+|pascal\s+)?(?:unsigned\s+|signed\s+)?"
+                r"(?:void|short|long|int|char|Boolean|OSErr|OSType|Ptr|Handle|WindowPtr|DialogPtr|PicHandle|ControlHandle|Fixed|Size|StringPtr|GrafPtr|RgnHandle|MenuHandle|CCrsrHandle|GWorldPtr|PixMapHandle|CTabHandle|SndChannelPtr|FILE)\b",
+                st
+            ):
+                continue
+            for m in call_re.finditer(line):
+                fn = m.group(1)
+                if fn not in known_defs:
+                    continue
+                # Skip member access (.fn( or ->fn()
+                pre = line[:m.start()].rstrip()
+                if pre.endswith(".") or pre.endswith("->"):
+                    continue
+                # Extract balanced parens (single-line)
+                pos = m.end()
+                depth = 1
+                in_str = None
+                j = pos
+                while j < len(line) and depth > 0:
+                    c = line[j]
+                    if in_str:
+                        if c == "\\":
+                            j += 2
+                            continue
+                        if c == in_str:
+                            in_str = None
+                    else:
+                        if c in ('"', "'"):
+                            in_str = c
+                        elif c == "(":
+                            depth += 1
+                        elif c == ")":
+                            depth -= 1
+                    j += 1
+                if depth != 0:
+                    continue
+                nargs = count_args(line[pos:j - 1])
+                if nargs not in known_defs[fn]:
+                    hits.append((p.name, ln, fn, nargs, sorted(known_defs[fn]), st[:95]))
+    too_few = [h for h in hits if h[3] < min(h[4])]
+    too_many = [h for h in hits if h[3] > max(h[4])]
+    print(f"Scanned {len(known_defs)} uniquely-defined functions | Missing-arg (CRITICAL): {len(too_few)} | Extra-arg (benign cdecl): {len(too_many)}")
+    for fn, ln, callee, got, exp, snippet in too_few:
+        print(f"  [TOO FEW] {fn}:{ln}  {callee}() got {got} args, expected {exp}: {snippet}")
+    for fn, ln, callee, got, exp, snippet in too_many:
+        print(f"  [EXTRA]   {fn}:{ln}  {callee}() got {got} args, expected {exp}: {snippet}")
+
+
 def main():
     orig = load_orig_bytes()
     files = active_files()
@@ -383,6 +530,7 @@ def main():
     check_c_arity(files)
     check_e_readonly_handles(files)
     check_f_split_heap_buffers(files)
+    check_g_all_arity(files)
 
 
 if __name__ == "__main__":

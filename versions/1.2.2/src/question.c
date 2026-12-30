@@ -14,7 +14,11 @@ short yesno(short id)
 	DialogPtr unused;
 
 	GetPort(&oldport);
+#ifdef REALMZ_UNIFIED_BUILD
 	SetCCursor(ask);
+#else
+	SetCCursor(mouse);
+#endif
 	sound(20005);
 	if (FrontWindow() == look) saveback();
 	dlg = GetNewDialog(137, 0L, (WindowPtr)-1L);
@@ -61,7 +65,11 @@ short choice2(short id1, short id2)
 
 	sound(20005);
 	GetPort(&oldport);
+#ifdef REALMZ_UNIFIED_BUILD
 	SetCCursor(ask);
+#else
+	SetCCursor(mouse);
+#endif
 	if (id1) {
 		GetIndString(s1, 3, 1);
 		GetIndString(s2, 3, 1);

@@ -14,7 +14,11 @@ short yesno(short id)
 	DialogPtr unused2, dlg, unused;
 
 	GetPort(&oldport);
+#ifdef REALMZ_UNIFIED_BUILD
 	SetCCursor(ask);
+#else
+	SetCCursor(mouse);
+#endif
 	for (t = 0; t <= maxsnd; t++) stopsound(t);
 	templong = MaxMem(&grow);
 	sound(20005);
@@ -72,7 +76,11 @@ short choice2(short id1, short id2)
 	templong = MaxMem(&grow);
 	sound(20005);
 	GetPort(&oldport);
+#ifdef REALMZ_UNIFIED_BUILD
 	SetCCursor(ask);
+#else
+	SetCCursor(mouse);
+#endif
 	if (id1) {
 		GetIndString(s1, 3, 1);
 		GetIndString(s2, 3, 1);

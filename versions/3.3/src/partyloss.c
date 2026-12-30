@@ -49,7 +49,11 @@ void partyloss(short mode)
 	DisableItem(gFile, 4);
 	DisableItem(gFile, 2);
 	DrawMenuBar();
+#ifdef REALMZ_UNIFIED_BUILD
 	SetCCursor(sword);
+#else
+	SetCCursor(mouse);
+#endif
 	if (!demo && !mode) sound(26260);
 	charselectnew = incombat = initems = intemple = inbooty = inscroll = inswap = indung = editon = incamp = inspell = killparty = extra_loss_flag = killmon = logloaded = campavail = canshop = 0;
 	charnum = -1;

@@ -133,7 +133,11 @@ for(t=0; t<=charnum; t++)
 {
 if(C[t].bleeding)
 {
+#ifdef REALMZ_UNIFIED_BUILD
+flashmessage("\pBandaging wounded character.", 30, 100, 120, 10105);
+#else
 flashmessage("Bandaging wounded character.", 30, 100, 120, 10105);
+#endif
 C[t].bleeding=FALSE;
 SetPort(mainwin);
 updatepictbox(t,TRUE);
@@ -154,7 +158,11 @@ ploticon3(135,buttonrect);
 C[charup].hasturned=TRUE;
 temptemp=C[charup].level;
 if(C[charup].caste==3) temptemp-=3;
+#ifdef REALMZ_UNIFIED_BUILD
+flashmessage("\pAttempting to turn any undead.", 30, 100, 120, 659);
+#else
 flashmessage("Attempting to turn any undead.", 30, 100, 120, 659);
+#endif
 for(t=0; t<nummon204; t++)
 {
 if(((M[t].m.type1)||(M[t].m.pad2a_0[0])) &&
@@ -1192,7 +1200,11 @@ deltax=deltay=0;
 if((pos[charup][0]+deltax+fieldx<1)||(pos[charup][1]+deltay+fieldy<1) ||
 (pos[charup][0]+deltax+fieldx>88)||(pos[charup][1]+deltay+fieldy>88))
 {
+#ifdef REALMZ_UNIFIED_BUILD
+flashmessage("\pSoory...This PCs position forces him to flee from battle.", 100, 100, 0, 6000);
+#else
 flashmessage("Soory...This PCs position forces him to flee from battle.", 100, 100, 0, 6000);
+#endif
 goto forceflee;
 }
 if(question(5,6))

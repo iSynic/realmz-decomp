@@ -292,9 +292,15 @@ moveon:
 		}
 	}
 
+#ifdef REALMZ_UNIFIED_BUILD
+	if ((gCurCtrl == tradebut) && (charnum)) {
+		sound(141);
+		ploticon3(129, (**tradebut).contrlRect);
+#else
 	if ((gCurCtrl == swapbut) && (charnum)) {
 		sound(141);
 		ploticon3(129, (**swapbut).contrlRect);
+#endif
 		if (!skipin) in_func();
 		characterl = c[charselectnew];
 		cl = charselectnew;

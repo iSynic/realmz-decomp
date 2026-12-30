@@ -35,10 +35,18 @@ void combat(short suprise, short mode)
 
 	switch (suprise) {
 		case 1:
+#ifdef REALMZ_UNIFIED_BUILD
 			flashmessage5("\pYou have suprise on your side!            You move first.  (Click Mouse)", 30, 100, -1, 6001);
+#else
+			flashmessage5("You have suprise on your side!            You move first.  (Click Mouse)", 30, 100, -1, 6001);
+#endif
 			break;
 		case -1:
+#ifdef REALMZ_UNIFIED_BUILD
 			flashmessage5("\pThey have suprised you!                   They move first. (Click Mouse)", 30, 100, -1, 6001);
+#else
+			flashmessage5("They have suprised you!                   They move first. (Click Mouse)", 30, 100, -1, 6001);
+#endif
 			break;
 	}
 
@@ -392,7 +400,11 @@ gotkey:
 								buttonrect.bottom = 404;
 								buttonrect.right = 424;
 								downbutton(1);
+#ifdef REALMZ_UNIFIED_BUILD
 								flashmessage5("\pSelect character to bandage.", 30, 100, -1, 10105);
+#else
+								flashmessage5("Select character to bandage.", 30, 100, -1, 10105);
+#endif
 								SetPort(mainwin);
 								getchoice(0, 0, 1);
 								SetPort(look);

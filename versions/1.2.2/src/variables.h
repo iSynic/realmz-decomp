@@ -192,10 +192,10 @@ extern char *buf_ed1c;
 extern Rect buttons;
 extern ControlHandle campbut;
 extern char canundo;
-extern ControlHandle castbut;
+#define castbut castspellsbut
 extern char caster_d58;
 extern ControlHandle castspellsbut;
-extern ControlHandle charbut;
+#define charbut charmainbut
 extern ControlHandle charitemsvert;
 extern ControlHandle charmainbut;
 extern Rect charselectrect;
@@ -213,24 +213,24 @@ extern ControlHandle condition;
 extern Handle copywright;
 extern char coward;
 extern char cr;
-extern ControlHandle ctrl_213a;
-extern ControlHandle ctrl_213e;
-extern ControlHandle ctrl_2142;
-extern ControlHandle ctrl_2146;
-extern ControlHandle ctrl_214e;
-extern ControlHandle ctrl_2152;
-extern ControlHandle ctrl_2156;
-extern ControlHandle ctrl_215a;
-extern ControlHandle ctrl_215e;
-extern ControlHandle ctrl_217a;
-extern ControlHandle ctrl_217e;
-extern ControlHandle ctrl_2182;
-extern ControlHandle ctrl_2186;
-extern ControlHandle ctrl_2192;
-extern ControlHandle ctrl_21b6;
-extern ControlHandle ctrl_21ba;
-extern ControlHandle ctrl_21be;
-extern ControlHandle ctrl_21c2;
+#define ctrl_213a leftarrowr
+#define ctrl_213e rightarrowr
+#define ctrl_2142 shopitemsvert
+#define ctrl_2146 charitemsvert
+#define ctrl_214e weapons
+#define ctrl_2152 armor
+#define ctrl_2156 helms
+#define ctrl_215a supplies
+#define ctrl_215e magic
+#define ctrl_217a leftarrow
+#define ctrl_217e rightarrow
+#define ctrl_2182 rightcharacter
+#define ctrl_2186 leftcharacter
+#define ctrl_2192 moneybut
+#define ctrl_21b6 goitems
+#define ctrl_21ba departshop
+#define ctrl_21be poolshop
+#define ctrl_21c2 shareshop
 extern short curControlValue;
 extern char curchan;
 extern DoorRec curdoor;
@@ -263,7 +263,7 @@ extern char enc_left;
 extern char enc_mode;
 extern char encountflag;
 extern char enemy[12];
-extern ControlHandle equipbut;
+#define equipbut swapbut
 extern Rect errrect;
 extern short extracode[5];
 extern unsigned char f70d_solid2;
@@ -303,7 +303,7 @@ extern ControlHandle gCurCtrl;
 extern FInfo gFInfo;
 extern MenuHandle gFile;
 extern GDHandle gMainDevice;
-extern PicHandle gMainPic;
+#define gMainPic gMainPic2
 extern PicHandle gMainPic1;
 extern PicHandle gMainPic2;
 /* Menu bar / submenu aliases unified with MenuInit() */
@@ -315,7 +315,7 @@ extern MenuHandle gMonMenu;
 extern MenuHandle gOptions;
 extern MenuHandle gParty;
 extern MenuHandle gPartyMenu;
-extern ControlHandle gRightCtrl;
+#define gRightCtrl shopitemsvert
 extern short gScenRes;
 extern MenuHandle gScenario;
 #define gShopMenuBar copywright
@@ -342,7 +342,7 @@ extern char head;
 extern ControlHandle helms;
 extern char hide;
 extern short howhard;
-extern char identified;
+#define identified lg
 extern char inboat;
 extern Rect info;
 extern DialogPtr info2;
@@ -440,7 +440,7 @@ extern char oldspellx;
 extern char oldspelly;
 extern long oldtime;
 extern PicHandle on;
-extern ControlHandle orderbut;
+#define orderbut itemsbut
 extern char orderlist[10];
 extern short origvol;
 extern DialogPtr party;
@@ -486,16 +486,16 @@ extern ControlHandle rightcharacter;
 extern char rotate;
 extern BitMap screenBits;
 extern ControlHandle search;
-extern ControlHandle searchbut;
+#define searchbut search
 extern ControlHandle shareshop;
 extern char shop;
-extern char shop_counts[1000];
-extern short shop_inflation;
-extern short shop_items[1000];
+#define shop_counts ((char *)&logdata[2000])
+#define shop_inflation (*(short *)&logdata[3000])
+#define shop_items ((short *)&logdata[0])
 extern short shop_mode;
 extern short shop_step;
-extern ControlHandle shopbtn1;
-extern ControlHandle shopbtn2;
+#define shopbtn1 leftarrowr
+#define shopbtn2 rightarrowr
 extern RGBColor shopcolor;
 extern char shopdir;
 extern char shopflag;
@@ -521,7 +521,7 @@ extern Rect spell;
 extern char spell_e18;
 extern char spell_e1b;
 extern char spell_e1c;
-extern char spellinfo_queicon;
+#define spellinfo_queicon (spellinfo[2])
 extern char spelllook1;
 extern char spelllook2;
 extern Rect spellrect2;
@@ -547,8 +547,8 @@ extern short theItem;
 extern short theMenu;
 extern short thePart;
 extern GrafPtr thePort;
-extern short theshop_id[2];
-extern char theshop_num[2];
+#define theshop_id ((short *)&logdata[0])
+#define theshop_num ((char *)&logdata[2000])
 extern char thief_mod[8];
 extern short thief_tumblers;
 extern short tile_base[1][3][3];
@@ -557,7 +557,7 @@ extern short tile_spec1[1][3][3];
 extern short tile_spec2[1][3][3];
 extern Rect tiny[24];
 extern ControlHandle torch;
-extern ControlHandle torchbut;
+#define torchbut torch
 extern long totalexp;
 extern char trace[3][60];
 extern char track[60];

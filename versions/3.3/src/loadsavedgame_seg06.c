@@ -59,7 +59,11 @@ short loadsavedgame(void)
 	} else {
 		if (!incombat_w) centerpict();
 		else centerfield(5, 5);
+#ifdef REALMZ_UNIFIED_BUILD
 		flashmessage("\pReverting to a previously saved game, please wait...", 25, 350, -1, 0);
+#else
+		flashmessage("Reverting to a previously saved game, please wait...", 25, 350, -1, 0);
+#endif
 		showing = 1;
 		partyloss(1);
 	}

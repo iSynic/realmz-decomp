@@ -67,7 +67,11 @@ char who;
 	if (!c[who].armor[15]) return (FALSE);
 	loaditem(c[who].armor[15]);
 	/* Changed in 3.3: check spellinfo[23] via loadspell(item.sp2) */
+#ifdef REALMZ_UNIFIED_BUILD
+	loadspell2(item.sp2);
+#else
 	loadspell(item.sp2);
+#endif
 	if (spellinfo[23] != 1) return (0);
 	return (1);
 }

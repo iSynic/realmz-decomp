@@ -139,7 +139,11 @@ moveon:
 					sound(149);
 					sound(630);
 					dropped_items_33[numdropped_33++] = c[chare].items[fumble_idx_33].id;
+#ifdef REALMZ_UNIFIED_BUILD
+					dropitem(chare, c[chare].items[fumble_idx_33].id, fumble_idx_33, 1);
+#else
 					dropitem(chare, c[chare].items[fumble_idx_33].id, 1);
+#endif
 					c[chare].weaponnum = 0;
 					c[chare].armor[2] = 0;
 					warn(72);

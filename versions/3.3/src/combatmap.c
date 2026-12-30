@@ -1,5 +1,7 @@
 /* Realmz 3.3 -- combatmap.c */
+#ifdef REALMZ_UNIFIED_BUILD
 #include "combat_tile_tables.h"
+#endif
 /********************************* combatmap (CODE 05 + 0x0004, 3514B) *******/
 /* Changed in 3.3: added land_tileset == 4 custom 3x3 tile expansion path. */
 void combatmap(void)

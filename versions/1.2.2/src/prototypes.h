@@ -298,7 +298,7 @@ extern pascal OSErr realmz_DIBadMount(Point where, long evtMessage);
 #define compactheap compactitems
 #define confirm yesno
 #define do_equip swap
-#define do_order order
+#define do_order items
 #define do_scroll getscroll
 #define doreg checkdemo
 #define drawborder pict

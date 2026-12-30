@@ -146,6 +146,19 @@ char mode;
 		DialogNum(6, spellpoints);
 		DialogNum(7, magres);
 		DialogNum(8, 5);
+#ifdef REALMZ_UNIFIED_BUILD
+		switch (characterl.normattacks) {
+			case 0: DialogStr(9, "\p0 / 1"); break;
+			case 1: DialogStr(9, "\p1 / 2"); break;
+			case 2: DialogStr(9, "\p1 / 1"); break;
+			case 3: DialogStr(9, "\p3 / 2"); break;
+			case 4: DialogStr(9, "\p2 / 1"); break;
+			case 5: DialogStr(9, "\p5 / 2"); break;
+			case 6: DialogStr(9, "\p3 / 1"); break;
+			case 7: DialogStr(9, "\p7 / 2"); break;
+			case 8: DialogStr(9, "\p4 / 1"); break;
+		}
+#else
 		switch (characterl.normattacks) {
 			case 0: DialogStr(9, "0 / 1"); break;
 			case 1: DialogStr(9, "1 / 2"); break;
@@ -157,6 +170,7 @@ char mode;
 			case 7: DialogStr(9, "7 / 2"); break;
 			case 8: DialogStr(9, "4 / 1"); break;
 		}
+#endif
 	}
 
 	characterl.dodge++;
@@ -164,7 +178,11 @@ char mode;
 
 	if (!mode) {
 		FlushEvents(everyEvent, 0);
+#ifdef REALMZ_UNIFIED_BUILD
+		if (!alive) flashmessage("\pThis character has died of old age!", 30, 100, 0, 612);
+#else
 		if (!alive) flashmessage("This character has died of old age!", 30, 100, 0, 612);
+#endif
 		else ModalDialog(0L, &itemHit);
 		DisposDialog(levelup);
 	}

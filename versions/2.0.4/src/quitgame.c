@@ -6,7 +6,11 @@ void quitgame(void)
 {
 	WindowPtr w;
 
+#ifdef REALMZ_UNIFIED_BUILD
+	flashmessage("\pThank you for playing Realmz", 190, 200, -1, 26260);
+#else
 	flashmessage("Thank you for playing Realmz", 190, 200, -1, 26260);
+#endif
 	delay(120);
 	if (charnum > -1)
 	{

@@ -323,7 +323,11 @@ tryagain:
 		if (spell < 1101) goto backup;
 
 		updatecontrols();
+#ifdef REALMZ_UNIFIED_BUILD
+		updatecharshort(charselectnew, 0);
+#else
 		updatecharshort(charselectnew);
+#endif
 		cleartarget();
 		sound(spellinfo2.sound2 + 600);
 

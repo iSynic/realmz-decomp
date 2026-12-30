@@ -1,4 +1,7 @@
 /* Realmz 3.3 -- newland.c */
+#ifndef REALMZ_UNIFIED_BUILD
+#define loaddoor2 loaddoor
+#endif
 /****************************** newland (0xA0071DB6, 16680B) ***************************/
 /* Executes overland/dungeon/combat encounter scripts, special tiles, and opcodes. */
 short newland(long px, long py, short mode, short flag, short flag2)

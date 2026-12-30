@@ -32,7 +32,11 @@ char b;
 		updatetorch();
 		tickcheck();
 		updatecontrols(charselectnew);
+#ifdef REALMZ_UNIFIED_BUILD
+		timeclick(0, FALSE);
+#else
 		timeclick(0L);
+#endif
 		if (revertgame) return;
 	}
 	SetPort(mainwin);

@@ -48,7 +48,11 @@ void iteminfo(short id, short ident, short charge, short flag)
 			DialogStr(23, tempstr);
 		}
 		if (item.sp1 < 9) {
+#ifdef REALMZ_UNIFIED_BUILD
+			loadspell2(item.pad60[1]);
+#else
 			loadspell(item.pad60[1]);
+#endif
 			GetIndString(tempstr, (spell_caste_idx + 1) * 1000 + spell_lvl_idx, spell_num_idx + 1);
 			DialogStr(23, tempstr);
 		}

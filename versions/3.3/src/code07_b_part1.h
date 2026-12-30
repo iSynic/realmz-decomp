@@ -291,7 +291,11 @@ do_enc2_loop:
 
 			case 17:
 				loadextracode(i);
+#ifdef REALMZ_UNIFIED_BUILD
+				loadspell2(extracode[0]);
+#else
 				loadspell(extracode[0]);
+#endif
 				powerlevel = (char)extracode[1];
 				spell_bonus += (char)extracode[2];
 				if (extracode[3]) spell_flag = 3;
@@ -315,7 +319,11 @@ do_enc2_loop:
 				loadextracode(i);
 				for (r = 0; r < 110; r++) track[r] = 0;
 				for (r = 0; r <= charnum; r++) track[r] = 1;
+#ifdef REALMZ_UNIFIED_BUILD
+				loadspell2(extracode[0]);
+#else
 				loadspell(extracode[0]);
+#endif
 				powerlevel = (char)extracode[1];
 				spell_bonus += (char)extracode[2];
 				if (extracode[3]) spell_flag = 3;

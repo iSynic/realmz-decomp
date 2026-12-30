@@ -9,7 +9,11 @@ void swap(void)
 	char direction, wieght, times;
 
 	whichchar = charselectnew;
+#ifdef REALMZ_UNIFIED_BUILD
 	SetCCursor(sword);
+#else
+	SetCCursor(mouse);
+#endif
 	for (t = 0; t <= numsound; t++)
 		stopsound(t);
 	templong = MaxMem(&grow);

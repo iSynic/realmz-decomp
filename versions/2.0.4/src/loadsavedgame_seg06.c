@@ -51,7 +51,11 @@ short loadsavedgame(void)
 		DialogStr(2, (char *)"\pLoading......Please wait.");
 	} else {
 		centerpict();
+#ifdef REALMZ_UNIFIED_BUILD
+		flashmessage("\pReverting to a previously saved game, please wait...", 25, 350, -1, 0);
+#else
 		flashmessage("Reverting to a previously saved game, please wait...", 25, 350, -1, 0);
+#endif
 		showing = 1;
 		partyloss(1);
 	}
@@ -80,9 +84,17 @@ short loadsavedgame(void)
 	if (reg_flag == 'B') {
 		if (showing) flashmessage("", 25, 350, -1, 0);
 		if (background)
+#ifdef REALMZ_UNIFIED_BUILD
+			flashmessage("\pThis is a registered saved game.", 10, 10, -1, 0);
+#else
 			flashmessage("This is a registered saved game.", 10, 10, -1, 0);
+#endif
 		else
+#ifdef REALMZ_UNIFIED_BUILD
+			flashmessage("\pThis is a registered saved game.", 25, 350, -1, 0);
+#else
 			flashmessage("This is a registered saved game.", 25, 350, -1, 0);
+#endif
 		showing = 1;
 	}
 

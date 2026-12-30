@@ -282,7 +282,9 @@ NpcRecord33 npc33[6];
 unsigned char nummon;
 char numoftar;
 short oldvolume;
+#ifndef REALMZ_UNIFIED_BUILD
 PicHandle on;
+#endif
 ControlHandle overviewbut;
 DialogPtr party;
 PicHandle picLightGreen;

@@ -94,7 +94,11 @@ backup:
 		if (loc_hit == 13) {
 			ploticon3(129, buttonrect);
 			sound(141);
+#ifdef REALMZ_UNIFIED_BUILD
+			viewcharacter(charselectnew, 0);
+#else
 			viewcharacter(charselectnew);
+#endif
 			updatemain(FALSE, 0);
 			if (incombat204) {
 				centerstage(0);

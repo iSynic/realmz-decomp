@@ -139,7 +139,11 @@ void showmap(short mapnumber)
 	if (!indung) loadland(landlevel, 1);
 	else loadland(dunglevel, 1);
 
+#ifdef REALMZ_UNIFIED_BUILD
+	flashmessage("\pClick Mouse", 350, 100, 0, 30005);
+#else
 	flashmessage("Click Mouse", 350, 100, 0, 30005);
+#endif
 	xy(0);
 	DisposeDialog(show);
 	SetPort(look);

@@ -40,7 +40,11 @@ if(G==monsterbut)
 {
 B=(*monsterbut)->contrlRect;
 in(); downbutton(TRUE);
+#ifdef REALMZ_UNIFIED_BUILD
+if(lastshown>9) beast(lastshown,2,0);
+#else
 if(lastshown>9) beast(lastshown,2);
+#endif
 else viewcharacter(lastshown,0);
 out(); centerstage(0); combatupdate2(lastshown); updatecontrols();
 FlushEvents(everyEvent,0);
@@ -67,7 +71,11 @@ if(G==attacks)
 if(lastshown>9)
 {
 B=(*attacks)->contrlRect;
+#ifdef REALMZ_UNIFIED_BUILD
+downbutton(TRUE); beast(lastshown,0,0);
+#else
 downbutton(TRUE); beast(lastshown,0);
+#endif
 if(inwindow(charup)) combatupdate2(lastshown);
 }
 else sound(6000);
@@ -107,7 +115,11 @@ for(t=0;t<=charnum;t++)
 {
 if(C[t].bleeding)
 {
+#ifdef REALMZ_UNIFIED_BUILD
 flashmessage("\pBandaging wounded character.",30,100,120,10105);
+#else
+flashmessage("Bandaging wounded character.",30,100,120,10105);
+#endif
 C[t].bleeding=FALSE; SetPort(mainwin); updatepictbox(t,TRUE);
 C[charup].pad3b_odd=0; return;
 }
@@ -121,7 +133,11 @@ B.top=333; B.bottom=B.top+50; B.left=526; B.right=B.left+33;
 ploticon3(135,B); C[charup].hasturned=TRUE;
 temptemp=C[charup].level;
 if(C[charup].caste==3) temptemp-=3;
+#ifdef REALMZ_UNIFIED_BUILD
 flashmessage("\pAttempting to turn any undead.",30,100,120,659);
+#else
+flashmessage("Attempting to turn any undead.",30,100,120,659);
+#endif
 for(t=0;t<nummon33;t++)
 {
 if(((M[t].m.type1)||(M[t].m.pad2a_0[0]))&&(M[t].m.traiter)&&(M[t].m.attacks[5][3])&&(M[t].m.stamina>0))
@@ -133,7 +149,11 @@ if(temp>0)
 if(temp<30)
 {
 undead33--; C[charup].exp+=75*(unsigned char)M[t].m.pad0_0;
+#ifdef REALMZ_UNIFIED_BUILD
 M[t].m.stamina=0; killbody(t+10,0);
+#else
+M[t].m.stamina=0; killbody(t+10);
+#endif
 }
 else
 {
@@ -266,7 +286,11 @@ if(!quickcast_flag) { scribing33=1; castspell(); FlushEvents(everyEvent,0); }
 else { inspell33=1; quickcast_flag=0; in(); }
 wand:
 spellrange=abs(SP[0]+powerlevel*SP[1]);
+#ifdef REALMZ_UNIFIED_BUILD
+if(!skipload) { updatemain(TRUE,-1); updatecharshort(charup,0); combatupdate2(charup); updatecontrols(); }
+#else
 if(!skipload) { updatemain(TRUE,-1); updatecharshort(charup); combatupdate2(charup); updatecontrols(); }
+#endif
 if(castnum<0) return;
 if(SP[25]==58)
 {
@@ -502,7 +526,11 @@ if(!SP[23]) numoftar--;
 spellrange=abs(SP[0]+SP[1]*powerlevel);
 updatespell(TRUE);
 compassnew=GetCCursor(147+numoftar-targetnum); SetCCursor(compassnew); DisposeCCursor(compassnew);
+#ifdef REALMZ_UNIFIED_BUILD
+C[charup].spellpoints+=SP[10]; updatecharshort(charup,0); delay(5);
+#else
 C[charup].spellpoints+=SP[10]; updatecharshort(charup); delay(5);
+#endif
 combatupdate2(charup); showspellinfo(); updatespell(TRUE); drawspell();
 }
 else sound(142);
@@ -516,7 +544,11 @@ powerlevel++;
 if(!SP[23]) numoftar++;
 spellrange=abs(SP[0]+SP[1]*powerlevel);
 compassnew=GetCCursor(147+numoftar-targetnum); SetCCursor(compassnew); DisposeCCursor(compassnew);
+#ifdef REALMZ_UNIFIED_BUILD
+C[charup].spellpoints-=SP[10]; updatecharshort(charup,0);
+#else
 C[charup].spellpoints-=SP[10]; updatecharshort(charup);
+#endif
 combatupdate2(charup); showspellinfo(); updatespell(TRUE); drawspell();
 }
 else sound(142);
@@ -600,10 +632,17 @@ if(!SP[24]) { bodyground(temptarget,0); drawbody(temptarget,0,0); }
 else
 {
 TR.top=32*spelly; TR.left=32*spellx; TR.bottom=TR.top+32; TR.right=TR.left+32;
+#ifdef REALMZ_UNIFIED_BUILD
 fastplot(temptarget,TR,0,0,0);
 if((MP.m.size==1)||(MP.m.size==3)) { TR.top-=32; TR.bottom-=32; fastplot(field[fieldx+spellx][fieldy+spelly-1],TR,0,0,0); }
 if(MP.m.size>1) { TR.left-=32; TR.right-=32; TR.top+=32; TR.bottom+=32; fastplot(field[fieldx+spellx-1][fieldy+spelly],TR,0,0,0); }
 if(MP.m.size==3) { TR.top-=32; TR.bottom-=32; fastplot(field[fieldx+spellx-1][fieldy+spelly-1],TR,0,0,0); }
+#else
+fastplot(temptarget,TR,0,0);
+if((MP.m.size==1)||(MP.m.size==3)) { TR.top-=32; TR.bottom-=32; fastplot(field[fieldx+spellx][fieldy+spelly-1],TR,0,0); }
+if(MP.m.size>1) { TR.left-=32; TR.right-=32; TR.top+=32; TR.bottom+=32; fastplot(field[fieldx+spellx-1][fieldy+spelly],TR,0,0); }
+if(MP.m.size==3) { TR.top-=32; TR.bottom-=32; fastplot(field[fieldx+spellx-1][fieldy+spelly-1],TR,0,0); }
+#endif
 }
 for(tt=t;tt<6;tt++) { target[tt][0]=target[tt+1][0]; target[tt][1]=target[tt+1][1]; }
 target[6][0]=-1; target[6][1]=-1; targetnum--;
@@ -746,7 +785,11 @@ deltax=deltay=0;
 if((pos[charup][0]+deltax+fieldx<1)||(pos[charup][1]+deltay+fieldy<1)||
 (pos[charup][0]+deltax+fieldx>88)||(pos[charup][1]+deltay+fieldy>88))
 {
+#ifdef REALMZ_UNIFIED_BUILD
 flashmessage("\pSorry...This PCs position forces him to flee from battle.",100,100,0,6000);
+#else
+flashmessage("Sorry...This PCs position forces him to flee from battle.",100,100,0,6000);
+#endif
 goto forceflee;
 }
 #ifdef REALMZ_UNIFIED_BUILD

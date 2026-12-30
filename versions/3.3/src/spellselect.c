@@ -48,7 +48,11 @@ short Spellselect(short who, short special)
 
 	/* Added in 3.3: disarm / fumble weapon (67) */
 	if ((special == 67) && (!fumble_disabled)) {
+#ifdef REALMZ_UNIFIED_BUILD
+		if (checksave(7, who))
+#else
 		if (checksave(who))
+#endif
 			return (0);
 		if ((who < 9) && ((c[who].armor[2]) || (c[who].armor[15]))) {
 			temp = c[who].armor[2];
@@ -60,7 +64,11 @@ short Spellselect(short who, short special)
 					sound(651);
 					sound(651);
 					dropped_items[dropped_count++] = c[who].items[fumble_loop].id;
+#ifdef REALMZ_UNIFIED_BUILD
+					dropitem(who, c[who].items[fumble_loop].id, fumble_loop, 1);
+#else
 					dropitem(c[who].items[fumble_loop].id, 1);
+#endif
 					c[who].missilenum = 0;
 					c[who].armor[2] = 0;
 					break;
@@ -249,7 +257,11 @@ short Spellselect(short who, short special)
 						for (loop2 = 109; loop2 > 0; loop2--) {
 							if (q[loop2] == -1) {
 								q[loop2] = loop1 + 10;
+#ifdef REALMZ_UNIFIED_BUILD
+								showresults(loop1 + 10, -12, 0);
+#else
 								showresults(loop1 + 10, -12);
+#endif
 								break;
 							}
 						}
@@ -298,7 +310,11 @@ short Spellselect(short who, short special)
 				}
 			}
 			sound(133);
+#ifdef REALMZ_UNIFIED_BUILD
+			showresults(q[lightthresh], -9, 0);
+#else
 			showresults(q[lightthresh], -9);
+#endif
 			return (0);
 		}
 	}
@@ -315,7 +331,11 @@ short Spellselect(short who, short special)
 					sound(133);
 					bodyground(who, 0);
 					drawbody(who, 0, 0);
+#ifdef REALMZ_UNIFIED_BUILD
+					showresults(who, -4, 0);
+#else
 					showresults(who, -4);
+#endif
 					return (0);
 				}
 				if (monster[who - 10].traiter) {
@@ -343,7 +363,11 @@ short Spellselect(short who, short special)
 					sound(133);
 					bodyground(who, 0);
 					drawbody(who, 0, 0);
+#ifdef REALMZ_UNIFIED_BUILD
+					showresults(who, -4, 0);
+#else
 					showresults(who, -4);
+#endif
 					return (0);
 				}
 				if (!monster[who - 10].traiter)

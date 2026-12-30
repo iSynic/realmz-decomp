@@ -117,7 +117,11 @@ bypass:
 				if (check_43a(newhit, f70e_a, f70f_b)) {
 					sound(-10082);
 					if (target_g[loop_g][1] < 3) {
+#ifdef REALMZ_UNIFIED_BUILD
 						bodyground(target_g[loop_g][0], 0);
+#else
+						bodyground(target_g[loop_g][0]);
+#endif
 						drawbody(target_g[loop_g][0], 0, 0);
 					}
 					target_g[loop_g][0] = target_g[loop_g][1] = -1;

@@ -2949,7 +2949,9 @@ extern char oldspelly;
 extern long oldtime;
 #endif
 extern short oldvolume;
+#ifndef REALMZ_UNIFIED_BUILD
 extern PicHandle on;
+#endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern char onlynpcs;
 #endif
@@ -5014,7 +5016,7 @@ extern RealmzState *gS_ptr;
 #define buf_ed1c (gS.buf_ed1c)
 #define buttons (gS.buttons)
 #define campbut (gS.campbut)
-#define campwindow (gS.campwindow)
+#define campwindow mainwin
 #define canundo (gS.canundo)
 #define canundo204 (gS.canundo204)
 #define canundo_33 (gS.canundo_33)
@@ -5046,7 +5048,7 @@ extern RealmzState *gS_ptr;
 #define combatround (gS.combatround)
 #define commandkey (gS.commandkey)
 #define compactResult (gS.compactResult)
-#define compbut (gS.compbut)
+#define compbut autoone
 #define compcast (gS.compcast)
 #define compctrl (gS.compctrl)
 #define copy_menu (gS.copy_menu)
@@ -5143,7 +5145,7 @@ extern RealmzState *gS_ptr;
 #define equipbut swapbut
 #define errflags (gS.errflags)
 #define errfp (gS.errfp)
-#define errrect (gS.errrect)
+#define errrect infosmall
 #define exp_dummy (gS.exp_dummy)
 #define extra_loss_flag (gS.extra_loss_flag)
 #define extra_save33 (gS.extra_save33)
@@ -5339,7 +5341,7 @@ extern RealmzState *gS_ptr;
 #define gbuff3d (gS.gbuff3d)
 #define gbuff3pm (gS.gbuff3pm)
 #define gdarkPixels ((BitMap **)gthePixels)
-#define gen (gS.gen)
+#define gen picGen
 #define gfp (gS.gfp)
 #define gitems itemswindow
 #define gmaps (gS.gmaps)
@@ -5551,7 +5553,7 @@ extern RealmzState *gS_ptr;
 #define nofade (gS.nofade)
 #define nofumble_33 (gS.nofumble_33)
 #define nokeys stop
-#define non (gS.non)
+#define non picLightYellow
 #define nospell204 (gS.nospell204)
 #define notecursor (gS.notecursor)
 #define nspells (gS.nspells)
@@ -5577,6 +5579,7 @@ extern RealmzState *gS_ptr;
 #define oldspellx (gS.oldspellx)
 #define oldspelly (gS.oldspelly)
 #define oldtime (gS.oldtime)
+#define on picLightGreen
 #define onlynpcs (gS.onlynpcs)
 #define orderbut itemsbut
 #define orderlist (gS.orderlist)
@@ -5590,8 +5593,8 @@ extern RealmzState *gS_ptr;
 #define partyflag (gS.partyflag)
 #define partyflag_2 (gS.partyflag_2)
 #define partyicon (gS.partyicon)
-#define pic203 (gS.pic203)
-#define picButton (gS.picButton)
+#define pic203 gMainPic
+#define picButton picGen
 #define picGen (gS.picGen)
 #define picLightYellow2 picLightYellow
 #define pic_handle (gS.pic_handle)
@@ -5678,7 +5681,7 @@ extern RealmzState *gS_ptr;
 #define scen_key2_33 (gS.scen_key2_33)
 #define scen_num_33 (gS.scen_num_33)
 #define scenario_md_num (gS.scenario_md_num)
-#define screen (gS.screen)
+#define screen mainwin
 #define screenBits (gS.screenBits)
 #define screenHeight (gS.screenHeight)
 #define screenWidth (gS.screenWidth)

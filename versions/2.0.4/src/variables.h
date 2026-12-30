@@ -590,16 +590,16 @@ extern char blankround;
 extern short blankround_204;
 extern BitMap bm288;
 extern Rect bodyrect;
-extern ControlHandle btn_a3ac;
-extern ControlHandle btn_a3bc;
-extern ControlHandle btn_a3c0;
-extern ControlHandle btn_a3c4;
-extern ControlHandle btn_a3cc;
-extern ControlHandle btn_a3d0;
-extern ControlHandle btn_a3e4;
-extern ControlHandle btn_a3e8;
-extern ControlHandle btn_a3ec;
-extern ControlHandle btn_a3f0;
+#define btn_a3ac shopbut
+#define btn_a3bc tradebut
+#define btn_a3c0 overviewbut
+#define btn_a3c4 swapbut
+#define btn_a3cc campbut
+#define btn_a3d0 itemsbut
+#define btn_a3e4 castspellsbut
+#define btn_a3e8 viewspellsbut
+#define btn_a3ec rest
+#define btn_a3f0 barbut
 extern char *buf_ed1c;
 extern Rect buttons;
 extern ControlHandle campbut;
@@ -608,10 +608,10 @@ extern short canundo;
 extern short canundo204;
 extern char canundo_204;
 extern char cast_count_a49b;
-extern ControlHandle castbut;
+#define castbut castspellsbut
 extern char caster_d58;
 extern ControlHandle castspellsbut;
-extern ControlHandle charbut;
+#define charbut charmainbut
 extern ControlHandle charitemsvert;
 extern ControlHandle charmainbut;
 extern Rect charselectrect;
@@ -635,23 +635,23 @@ extern char ctd3_buf[0x28];
 extern short ctd3_rec[20];
 extern ControlHandle ctrl_213a;
 extern ControlHandle ctrl_213e;
-extern ControlHandle ctrl_2142;
-extern ControlHandle ctrl_2146;
-extern ControlHandle ctrl_214e;
-extern ControlHandle ctrl_2152;
-extern ControlHandle ctrl_2156;
-extern ControlHandle ctrl_215a;
-extern ControlHandle ctrl_215e;
-extern ControlHandle ctrl_217a;
-extern ControlHandle ctrl_217e;
-extern ControlHandle ctrl_2182;
-extern ControlHandle ctrl_2186;
-extern ControlHandle ctrl_2192;
-extern ControlHandle ctrl_21b6;
-extern ControlHandle ctrl_21ba;
-extern ControlHandle ctrl_21be;
-extern ControlHandle ctrl_21c2;
-extern ControlHandle ctrl_f17e;
+#define ctrl_2142 shopitemsvert
+#define ctrl_2146 charitemsvert
+#define ctrl_214e weapons
+#define ctrl_2152 armor
+#define ctrl_2156 helms
+#define ctrl_215a supplies
+#define ctrl_215e magic
+#define ctrl_217a leftarrow
+#define ctrl_217e rightarrow
+#define ctrl_2182 rightcharacter
+#define ctrl_2186 leftcharacter
+#define ctrl_2192 moneybut
+#define ctrl_21b6 goitems
+#define ctrl_21ba departshop
+#define ctrl_21be poolshop
+#define ctrl_21c2 shareshop
+#define ctrl_f17e shopctl_f17e
 extern short curControlValue;
 extern char curchan;
 extern DoorRec curdoor;
@@ -699,7 +699,7 @@ extern char enc_left;
 extern char enc_mode;
 extern char encountflag;
 extern char enemy[12];
-extern ControlHandle equipbut;
+#define equipbut swapbut
 extern Rect errrect;
 extern long exp_dummy;
 extern char extra_save[10];
@@ -756,7 +756,7 @@ extern PixPatHandle gNeutral;
 extern PixPatHandle gShadow;
 extern char gHasWaitNextEvent;
 extern GDHandle gMainDevice;
-extern PicHandle gMainPic;
+#define gMainPic gMainPic2
 extern PicHandle gMainPic1;
 extern PicHandle gMainPic2;
 #define gMenu1 gSound
@@ -770,7 +770,7 @@ extern PixMapHandle gPillarsPix;
 extern GWorldPtr gPillarsWorld;
 extern Player3D gPlayer;
 extern short gQuit204;
-extern ControlHandle gRightCtrl;
+#define gRightCtrl shopitemsvert
 extern short gScenRes;
 extern MenuHandle gScenario;
 extern Rect gScreenRect;
@@ -816,7 +816,7 @@ extern short hp1;
 extern short hp2;
 extern short hp3;
 extern short hp4;
-extern short identified;
+#define identified lg
 extern char in_enc2;
 extern char in_scratch;
 extern char inboat;
@@ -827,7 +827,7 @@ extern short incombat_s;
 extern short incombat_w;
 extern char incr204;
 extern short incr_204;
-extern short incr_w;
+#define incr_w incr
 extern Rect info;
 extern DialogPtr info2;
 extern short infocombat;
@@ -835,10 +835,10 @@ extern DoorRecord infodoor;
 extern Rect infosmall;
 extern char innotes;
 extern Boolean inscroll_b;
-extern short inspell204;
+#define inspell204 inspell
 extern short inspell_204;
-extern short inspell_s;
-extern short inspell_w;
+#define inspell_s inspell
+#define inspell_w inspell
 extern short ischar;
 extern short itemidx;
 extern ControlHandle itemsbut;
@@ -973,7 +973,7 @@ extern char oldspellx;
 extern char oldspelly;
 extern long oldtime;
 extern PicHandle on;
-extern ControlHandle orderbut;
+#define orderbut itemsbut
 extern char orderlist[10];
 extern short origvol;
 extern WindowPtr otherwin_a43c;
@@ -1073,7 +1073,7 @@ extern short scribing204;
 extern short scribing_s;
 extern short scribing_w;
 extern ControlHandle search;
-extern ControlHandle searchbut;
+#define searchbut search
 extern char secret_abort_98c9;
 extern char seemless;
 extern char seenit;
@@ -1091,7 +1091,7 @@ extern char shop_counts[1000];
 extern short shop_items[1000];
 #endif
 extern char shop_flag_a9f0;
-extern short shop_inflation;
+#define shop_inflation (*(short *)&logdata[3000])
 extern short shop_mode;
 extern short shop_step;
 extern RGBColor shopcolor;
@@ -1132,7 +1132,7 @@ extern char spell_e1b;
 extern char spell_e1c;
 extern char spell_flag;
 extern SpellField204 spellfield204[20];
-extern char spellinfo_queicon;
+#define spellinfo_queicon (spellinfo[2])
 extern char spelllook1;
 extern Rect spellrect2;
 extern char stepdx;
@@ -1167,12 +1167,12 @@ extern GrafPtr thePort;
 #ifdef REALMZ_UNIFIED_BUILD
 typedef short TheShopArr[1000];
 extern TheShopArr *theshop_id_ptr;
-extern TheShopArr *theshop_num_ptr;
+extern ShopCountsArr *theshop_num_ptr;
 #define theshop_id (*theshop_id_ptr)
 #define theshop_num (*theshop_num_ptr)
 #else
 extern short theshop_id[1000];
-extern short theshop_num[1000];
+extern char theshop_num[1000];
 #endif
 extern char thief_mod[6];
 extern short thief_tumblers;
@@ -1198,7 +1198,7 @@ extern short tile_spec3[5][3][3];
 extern Rect tiny[24];
 #define topshift GlobalTop
 extern ControlHandle torch;
-extern ControlHandle torchbut;
+#define torchbut torch
 extern long totalexp;
 extern char trace[3][60];
 extern char track[60];

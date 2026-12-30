@@ -875,7 +875,11 @@ backup:
 				charselectold = charselectnew;
 				if (!incombat_w && indung) {
 					updatemain(TRUE, -1);
+#ifdef REALMZ_UNIFIED_BUILD
+					threed(-1L, 0, 0, 0);
+#else
 					threed(-1L, 0, 0);
+#endif
 					mainloop2(-1);
 				}
 				return (-3);

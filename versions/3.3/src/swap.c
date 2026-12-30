@@ -16,7 +16,11 @@ short swap(void)
 		moneypool[2] += swap_pending[2];
 		swap_pending[2] = swap_pending[1] = swap_pending[0] = 0;
 	}
+#ifdef REALMZ_UNIFIED_BUILD
 	SetCCursor(sword);
+#else
+	SetCCursor(mouse);
+#endif
 	for (t = 0; t <= numsound; t++)
 		stopsound(t);
 	templong = MaxMem(&grow);
