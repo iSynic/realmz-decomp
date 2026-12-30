@@ -41,7 +41,7 @@ short fileprep(short mode)
 	DrawPicture(on, &itemRect);
 
 update:
-	if ((fp = fopen(":Data Files:Save Game Descriptions", "rb")) != NULL) {
+	if ((fp = fopen(":Save:Game Descriptions", "rb")) != NULL) {
 		fseek(fp, ((oldchoice - 4) * sizeof(descript)) + 40, SEEK_SET);
 		if (fread(&descript, sizeof(descript), 1, fp))
 			DialogStr(41, descript);
@@ -50,9 +50,9 @@ update:
 		fclose(fp);
 	} else {
 		DialogStr(41, "\pNo Game Description");
-		if ((fp = fopen(":Data Files:Save Game Descriptions", "wb")) != NULL) {
+		if ((fp = fopen(":Save:Game Descriptions", "wb")) != NULL) {
 			fclose(fp);
-			setfiletype(":Data Files:Save Game Descriptions", "save");
+			setfiletype(":Save:Game Descriptions", "save");
 			goto update;
 		}
 	}
@@ -100,7 +100,7 @@ update:
 		if (((itemHit > 2) && (itemHit < 14)) || (itemHit == 1)) {
 			GetDItem(savewindow, 41, &itemType, &itemHandle, &itemRect);
 			GetIText(itemHandle, descript);
-			if ((fp = fopen(":Data Files:Save Game Descriptions", "r+b")) != NULL) {
+			if ((fp = fopen(":Save:Game Descriptions", "r+b")) != NULL) {
 				fseek(fp, ((oldchoice - 4) * sizeof(descript)) + 40, SEEK_SET);
 				fwrite(&descript, sizeof(descript), 1, fp);
 				fclose(fp);

@@ -470,7 +470,11 @@ do_teleport:
 
 			case 29:
 				map_known[i] = 1;
+#ifdef REALMZ_UNIFIED_BUILD
+				loadpixmap(randlevel.landlook);
+#else
 				loadpixmap();
+#endif
 				CheckItem(maps_menu, i + 4, TRUE);
 				flashmessage((char *)"\pYou gain a map, to view the map use Maps/Notes in the Menu.", 355, 30, 30005, 0);
 				break;

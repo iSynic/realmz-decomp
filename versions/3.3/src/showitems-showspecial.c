@@ -56,7 +56,7 @@ void drawspellfields(void)
 					r.right += 32;
 					if (spellmask[spellfield[t].shape - 1][y][x]) {
 						if (!check_43a(field[sx + x][sy + y], f70e_a, f70f_b)) {
-							fastplot(spellfield[t].icon, r, 36, 1);
+							fastplot(spellfield[t].icon, r, 36, 1, 0);
 						}
 					}
 				}

@@ -3258,7 +3258,7 @@ extern HB_save_buf_3000_T *save_buf_3000_ptr;
 extern char save_buf_3000[3000];
 #endif
 #ifdef REALMZ_UNIFIED_BUILD
-typedef char HB_save_extra2_T[256];
+typedef char HB_save_extra2_T[0x4EC];
 extern HB_save_extra2_T *save_extra2_ptr;
 #define save_extra2 (*save_extra2_ptr)
 #else
@@ -4971,7 +4971,7 @@ extern RealmzState *gS_ptr;
 #define allowdup (gS.allowdup)
 #define alt_cursor_flag (gS.alt_cursor_flag)
 #define alt_md_num (gS.alt_md_num)
-#define altcursor (gS.altcursor)
+#define altcursor mouse
 #define applResRef Appl_Rsrc_Fork_Ref_Num
 #define appnum (gS.appnum)
 #define appnum33 appnum
@@ -5008,7 +5008,7 @@ extern RealmzState *gS_ptr;
 #define btn_a3e8 torch
 #define btn_a3ec (gS.btn_a3ec)
 #define btn_a3f0 (gS.btn_a3f0)
-#define btn_items (gS.btn_items)
+#define btn_items itemsbut
 #define btn_turn (gS.btn_turn)
 #define btn_weapon (gS.btn_weapon)
 #define buf_ed1c (gS.buf_ed1c)
@@ -5025,7 +5025,7 @@ extern RealmzState *gS_ptr;
 #define castspellsbut (gS.castspellsbut)
 #define char_casted (gS.char_casted)
 #define char_extra6 (gS.char_extra6)
-#define char_extra_1e0 (gS.char_extra_1e0)
+#define char_extra_1e0 charrects
 #define char_ground charunder
 #define charactive (gS.charactive)
 #define charbut charmainbut
@@ -5342,7 +5342,7 @@ extern RealmzState *gS_ptr;
 #define gdarkPixels ((BitMap **)gthePixels)
 #define gen (gS.gen)
 #define gfp (gS.gfp)
-#define gitems (gS.gitems)
+#define gitems itemswindow
 #define gmaps (gS.gmaps)
 #define gmaps_bm (gS.gmaps_bm)
 #define goitems (gS.goitems)
@@ -5551,7 +5551,7 @@ extern RealmzState *gS_ptr;
 #define nodispose (gS.nodispose)
 #define nofade (gS.nofade)
 #define nofumble_33 (gS.nofumble_33)
-#define nokeys (gS.nokeys)
+#define nokeys stop
 #define non (gS.non)
 #define nospell204 (gS.nospell204)
 #define notecursor (gS.notecursor)
@@ -5582,7 +5582,7 @@ extern RealmzState *gS_ptr;
 #define orderbut itemsbut
 #define orderlist (gS.orderlist)
 #define origvol (gS.origvol)
-#define otherwin_a43c (gS.otherwin_a43c)
+#define otherwin_a43c mainwin
 #define party_fled combat_abort
 #define party_icon_9927 (gS.party_icon_9927)
 #define party_lost flag_3f8a
@@ -5594,7 +5594,7 @@ extern RealmzState *gS_ptr;
 #define pic203 (gS.pic203)
 #define picButton (gS.picButton)
 #define picGen (gS.picGen)
-#define picLightYellow2 (gS.picLightYellow2)
+#define picLightYellow2 picLightYellow
 #define pic_handle (gS.pic_handle)
 #define pictbox (gS.pictbox)
 #define poisoned (gS.poisoned)
@@ -5631,7 +5631,7 @@ extern RealmzState *gS_ptr;
 #define reRender (gS.reRender)
 #define rec1_0b38 (gS.rec1_0b38)
 #define rec2_0b38 (gS.rec2_0b38)
-#define redpat (gS.redpat)
+#define redpat gNeutral
 #define reducesound33 reducesound
 #define reg_check_33 (gS.reg_check_33)
 #define reg_flag (gS.reg_flag)
@@ -5698,7 +5698,7 @@ extern RealmzState *gS_ptr;
 #define shop_inflation (gS.shop_inflation)
 #define shop_s (gS.shop_s)
 #define shop_step (gS.shop_step)
-#define shopbgpat (gS.shopbgpat)
+#define shopbgpat base
 #define shopcolor (gS.shopcolor)
 #define shopctl_f17e (gS.shopctl_f17e)
 #define shopdir (gS.shopdir)
@@ -5814,14 +5814,14 @@ extern RealmzState *gS_ptr;
 #define use3d (gS.use3d)
 #define usescroll (gS.usescroll)
 #define var_07d8 (gS.var_07d8)
-#define var_081c (gS.var_081c)
+#define var_081c save_buf_3000
 #define var_20ee (gS.var_20ee)
 #define var_3560 (gS.var_3560)
 #define var_3b48 (gS.var_3b48)
 #define var_41da (gS.var_41da)
 #define var_5196 (gS.var_5196)
 #define var_51a8 (gS.var_51a8)
-#define var_51ba (gS.var_51ba)
+#define var_51ba save_extra2
 #define var_56a6 (gS.var_56a6)
 #define vibtab (gS.vibtab)
 #define viewdung (gS.viewdung)
@@ -5846,7 +5846,7 @@ extern RealmzState *gS_ptr;
 #define winy GlobalTop
 #define winy_a4c6 GlobalTop
 #define yellowcolor_33 (gS.yellowcolor_33)
-#define yellowpat (gS.yellowpat)
+#define yellowpat gHilite
 #define oldmcinfo (gS.oldmcinfo)
 #define newmcinfo (gS.newmcinfo)
 #endif

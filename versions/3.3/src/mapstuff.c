@@ -11,8 +11,8 @@ short fastplotmap(short id, Rect destrect)
 		if (id < -999) id += 1000;
 		if (id < -999) id += 1000;
 		if (id < -999) id += 1000;
-		if (lastpix == 4) fastplot(111, destrect, 0, 0L);
-		else fastplot(155, destrect, 0, 0L);
+		if (lastpix == 4) fastplot(111, destrect, 0, 0, 0);
+		else fastplot(155, destrect, 0, 0, 0);
 		ploticon3(id, destrect);
 		return 0;
 	}
@@ -24,8 +24,8 @@ short fastplotmap(short id, Rect destrect)
 		if (id > 999) id -= 1000;
 	}
 	if (id > 200) {
-		if (lastpix == 4) fastplot(111, destrect, 0, 0L);
-		else fastplot(155, destrect, 0, 0L);
+		if (lastpix == 4) fastplot(111, destrect, 0, 0, 0);
+		else fastplot(155, destrect, 0, 0, 0);
 		return 0;
 	}
 	tempid = (id - 1) / 20;

@@ -133,7 +133,7 @@ if(temp>0)
 if(temp<30)
 {
 undead33--; C[charup].exp+=75*(unsigned char)M[t].m.pad0_0;
-M[t].m.stamina=0; killbody(t+10);
+M[t].m.stamina=0; killbody(t+10,0);
 }
 else
 {
@@ -596,10 +596,10 @@ if(!SP[24]) { bodyground(temptarget,0); drawbody(temptarget,0,0); }
 else
 {
 TR.top=32*spelly; TR.left=32*spellx; TR.bottom=TR.top+32; TR.right=TR.left+32;
-fastplot(temptarget,TR,0,0);
-if((MP.m.size==1)||(MP.m.size==3)) { TR.top-=32; TR.bottom-=32; fastplot(field[fieldx+spellx][fieldy+spelly-1],TR,0,0); }
-if(MP.m.size>1) { TR.left-=32; TR.right-=32; TR.top+=32; TR.bottom+=32; fastplot(field[fieldx+spellx-1][fieldy+spelly],TR,0,0); }
-if(MP.m.size==3) { TR.top-=32; TR.bottom-=32; fastplot(field[fieldx+spellx-1][fieldy+spelly-1],TR,0,0); }
+fastplot(temptarget,TR,0,0,0);
+if((MP.m.size==1)||(MP.m.size==3)) { TR.top-=32; TR.bottom-=32; fastplot(field[fieldx+spellx][fieldy+spelly-1],TR,0,0,0); }
+if(MP.m.size>1) { TR.left-=32; TR.right-=32; TR.top+=32; TR.bottom+=32; fastplot(field[fieldx+spellx-1][fieldy+spelly],TR,0,0,0); }
+if(MP.m.size==3) { TR.top-=32; TR.bottom-=32; fastplot(field[fieldx+spellx-1][fieldy+spelly-1],TR,0,0,0); }
 }
 for(tt=t;tt<6;tt++) { target[tt][0]=target[tt+1][0]; target[tt][1]=target[tt+1][1]; }
 target[6][0]=-1; target[6][1]=-1; targetnum--;

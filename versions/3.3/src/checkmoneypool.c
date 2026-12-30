@@ -16,7 +16,7 @@ short checkmoney(void)
 			saveback();
 			if (confirm(6)) swapmoney();
 			moneypool[0] = moneypool[1] = moneypool[2] = 0;
-			updatemain(0xFFFFL);
+			updatemain(1, 0);
 		}
 	}
 	return 0;

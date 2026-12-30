@@ -117,7 +117,7 @@ bypass:
 				if (check_43a(newhit, f70e_a, f70f_b)) {
 					sound(-10082);
 					if (target_g[loop_g][1] < 3) {
-						bodyground(target_g[loop_g][0]);
+						bodyground(target_g[loop_g][0], 0);
 						drawbody(target_g[loop_g][0], 0, 0);
 					}
 					target_g[loop_g][0] = target_g[loop_g][1] = -1;
