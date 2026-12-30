@@ -49,7 +49,7 @@
 						return 1;
 					}
 					if (extracode[1] == 1) {
-						loaddoor(extracode[2]);
+						loaddoor2(extracode[2]);
 						goto run_ops;
 					} else if (extracode[1] == 2) {
 						for (idx = 0; idx < 8; idx++) {
@@ -166,7 +166,7 @@ do_enc2_loop:
 				if (extracode[3]) indung = (char)(extracode[3] - 1);
 				templong = extracode[0];
 				loadland(templong, 0);
-				loaddoor(extracode[2]);
+				loaddoor2(extracode[2]);
 				for (r = 0; r < 8; r++) {
 					doorlist[extracode[1]].op[r] = curdoor.op[r];
 					doorlist[extracode[1]].val[r] = curdoor.val[r];
@@ -360,7 +360,7 @@ do_teleport:
 				loadextracode(i);
 				if (checkforitem(extracode[0], -1, 0)) {
 					if (extracode[1] == 0) {
-						loaddoor(extracode[3]);
+						loaddoor2(extracode[3]);
 						goto run_ops;
 					} else if (extracode[1] == 1) {
 						i = extracode[3];
@@ -371,7 +371,7 @@ do_teleport:
 					}
 				} else if (!extracode[2]) {
 					if (extracode[1] == 0) {
-						loaddoor(extracode[4]);
+						loaddoor2(extracode[4]);
 						goto run_ops;
 					} else if (extracode[1] == 1) {
 						i = extracode[4];
@@ -499,9 +499,9 @@ do_teleport:
 				pickchar(0, 0, sub_flag);
 				loadextracode(i);
 				if (Rand(100) > extracode[1] + (&c[track[0]].f1f1)[extracode[0]])
-					loaddoor(extracode[4]);
+					loaddoor2(extracode[4]);
 				else
-					loaddoor(extracode[3]);
+					loaddoor2(extracode[3]);
 				idx = -1;
 				break;
 
@@ -586,7 +586,7 @@ do_branch:
 
 			case 39:
 do_load_door:
-				loaddoor(i);
+				loaddoor2(i);
 				goto run_ops;
 
 			case 40:
@@ -595,7 +595,7 @@ do_load_door:
 				cnt = (char)partycondition[extracode[3]];
 				if (((reply == 1) && !cnt) || ((!reply) && cnt)) {
 					if (extracode[1] == 1) {
-						loaddoor(extracode[2]);
+						loaddoor2(extracode[2]);
 						goto run_ops;
 					} else if (extracode[1] == 2) {
 						i = extracode[2];
@@ -824,8 +824,8 @@ do_load_door:
 				} else {
 					if (c[extracode[1] - 1].condition[extracode[0]]) reply = 1;
 				}
-				if (reply) loaddoor(extracode[3]);
-				else loaddoor(extracode[4]);
+				if (reply) loaddoor2(extracode[3]);
+				else loaddoor2(extracode[4]);
 				idx = -1;
 				break;
 
@@ -869,7 +869,7 @@ do_load_door:
 						moveparty(-1);
 						return 1;
 					}
-					loaddoor(flee_door);
+					loaddoor2(flee_door);
 					idx = -1;
 				}
 				for (r = 0; r <= charnum; r++) c[idx].inbattle = 1;

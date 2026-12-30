@@ -5076,7 +5076,7 @@ extern RealmzState *gS_ptr;
 #define curControlValue (gS.curControlValue)
 #define cur_mode (gS.cur_mode)
 #define curchan (gS.curchan)
-#define curdoor (gS.curdoor)
+#define curdoor (*((DoorRec *)&infodoor))
 #define curdoor_idx (gS.curdoor_idx)
 #define curitemswindow (gS.curitemswindow)
 #define currentDepth (gS.currentDepth)

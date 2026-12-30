@@ -17,8 +17,8 @@
 				} else {
 					if (!c[extracode[1]].condition[extracode[0]]) reply = 0;
 				}
-				if (reply == 1) loaddoor(extracode[3]);
-				else loaddoor(extracode[4]);
+				if (reply == 1) loaddoor2(extracode[3]);
+				else loaddoor2(extracode[4]);
 				idx = -1;
 				break;
 
@@ -49,7 +49,7 @@
 				if (extracode[3]) sound(extracode[3]);
 				if (extracode[4]) textmsg(-1, extracode[4], 0, 0);
 				if (extracode[0] == 0) {
-					loaddoor(randrange(extracode[1], extracode[2]));
+					loaddoor2(randrange(extracode[1], extracode[2]));
 					goto run_ops;
 				} else if (extracode[0] == 1) {
 					i = randrange(extracode[1], extracode[2]);
@@ -82,7 +82,7 @@
 				else if (extracode[4]) i = extracode[4];
 				if (i) {
 					if (extracode[2] == 0) {
-						loaddoor(i);
+						loaddoor2(i);
 						goto run_ops;
 					} else if (extracode[2] == 1) {
 						goto do_enc1;
@@ -101,7 +101,7 @@
 				}
 				if (reply) {
 					if (extracode[1] == 0) {
-						loaddoor(extracode[3]);
+						loaddoor2(extracode[3]);
 						goto run_ops;
 					} else if (extracode[1] == 1) {
 						i = extracode[3];
@@ -112,7 +112,7 @@
 					}
 				} else if (!extracode[2]) {
 					if (extracode[1] == 0) {
-						loaddoor(extracode[4]);
+						loaddoor2(extracode[4]);
 						goto run_ops;
 					} else if (extracode[1] == 1) {
 						i = extracode[4];
@@ -336,7 +336,7 @@
 				if (!party_lost) {
 					booty(0);
 				} else {
-					loaddoor(flee_door);
+					loaddoor2(flee_door);
 					idx = -1;
 				}
 				for (r = 0; r <= charnum; r++) c[idx].inbattle = 1;
@@ -521,8 +521,8 @@ summoned_one:
 				}
 				if ((extracode[0] == 0) && (combat_round - 1 != extracode[1])) return 0;
 				if (extracode[2] != 1) round_trigger = 0;
-				if (extracode[2] == 2) loaddoor(randrange(extracode[3], extracode[4]));
-				else loaddoor(extracode[3]);
+				if (extracode[2] == 2) loaddoor2(randrange(extracode[3], extracode[4]));
+				else loaddoor2(extracode[3]);
 				goto run_ops;
 
 			case 127:

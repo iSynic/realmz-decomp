@@ -32,7 +32,7 @@ short newland(long px, long py, short mode, short flag, short flag2)
 			curdoor.x = (char)lookx + (char)partyx;
 			curdoor.y = (char)looky + (char)partyy;
 			curdoor.level = (char)landlevel;
-			loaddoor(flag);
+			loaddoor2(flag);
 			goto run_ops;
 		} else if (mode == 2) {
 			curdoor.x = (char)lookx + (char)partyx;
