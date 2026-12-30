@@ -2,6 +2,8 @@
 #include "variables.h"
 #include "prototypes.h"
 
+#undef enc
+#undef enc2
 #define enc  (*(EncRecord *)enc_buf)
 #define enc2 (*(Enc2Record *)enc2_buf)
 

@@ -241,6 +241,7 @@ short encounter(short id, short mode)
 	ShowWindow(win);
 	BackPixPat(backpat);
 	EraseRect(&thePort->portRect);
+	DrawDialog(win);
 
 	FlushEvents(everyEvent, 0);
 	delay(15);
