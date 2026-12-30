@@ -653,7 +653,13 @@ extern char target[40][2];
 extern char target_g[20][2];
 extern char targettype;
 extern char tarindex;
+#ifdef REALMZ_UNIFIED_BUILD
+typedef short TempFieldGrid90[90][90];
+extern TempFieldGrid90 *tempfield_ptr;
+#define tempfield (*tempfield_ptr)
+#else
 extern short tempfield[1][90];
+#endif
 extern short temple_id;
 extern short templecost;
 extern long tempvalue;
@@ -668,10 +674,24 @@ extern GrafPtr thePort;
 #define theshop_num ((char *)&logdata[2000])
 extern char thief_mod[8];
 extern short thief_tumblers;
+#ifdef REALMZ_UNIFIED_BUILD
+typedef short TileBase60[60][3][3];
+typedef short TileRoad40[40][3][3];
+typedef short TileSpec20[20][3][3];
+extern TileBase60 *tile_base_ptr;
+extern TileRoad40 *tile_road_ptr;
+extern TileSpec20 *tile_spec1_ptr;
+extern TileSpec20 *tile_spec2_ptr;
+#define tile_base  (*tile_base_ptr)
+#define tile_road  (*tile_road_ptr)
+#define tile_spec1 (*tile_spec1_ptr)
+#define tile_spec2 (*tile_spec2_ptr)
+#else
 extern short tile_base[1][3][3];
 extern short tile_road[1][3][3];
 extern short tile_spec1[1][3][3];
 extern short tile_spec2[1][3][3];
+#endif
 extern Rect tiny[24];
 extern ControlHandle torch;
 #define torchbut torch

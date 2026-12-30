@@ -515,7 +515,11 @@ char targetnum;
 char targettype;
 char tarindex;
 short temp;
+#ifdef REALMZ_UNIFIED_BUILD
+TempFieldGrid90 *tempfield_ptr;
+#else
 short tempfield[1][90];
+#endif
 short tempid;
 short temple_id;
 char templeavail;
@@ -537,10 +541,17 @@ RealmzQDGlobals gQD;
 #endif
 char thief_mod[8];
 short thief_tumblers;
+#ifdef REALMZ_UNIFIED_BUILD
+TileBase60 *tile_base_ptr;
+TileRoad40 *tile_road_ptr;
+TileSpec20 *tile_spec1_ptr;
+TileSpec20 *tile_spec2_ptr;
+#else
 short tile_base[1][3][3];
 short tile_road[1][3][3];
 short tile_spec1[1][3][3];
 short tile_spec2[1][3][3];
+#endif
 Rect tiny[24];
 ControlHandle torch;
 long totalexp;
@@ -582,9 +593,14 @@ void main(void)
 {
 #ifdef REALMZ_UNIFIED_BUILD
 	field_ptr = (FieldGrid90 *)NewPtrClear(sizeof(FieldGrid90));
+	tempfield_ptr = (TempFieldGrid90 *)NewPtrClear(sizeof(TempFieldGrid90));
 	monster_ptr = (MonArr40 *)NewPtrClear(sizeof(MonArr40));
 	logdata_ptr = (LogDataBuf *)NewPtrClear(sizeof(LogDataBuf));
 	buf_ed1c = NewPtrClear(0x2880L);
+	tile_base_ptr = (TileBase60 *)buf_ed1c;
+	tile_road_ptr = (TileRoad40 *)(buf_ed1c + sizeof(TileBase60));
+	tile_spec1_ptr = (TileSpec20 *)(buf_ed1c + sizeof(TileBase60) + sizeof(TileRoad40));
+	tile_spec2_ptr = (TileSpec20 *)(buf_ed1c + sizeof(TileBase60) + sizeof(TileRoad40) + sizeof(TileSpec20));
 #endif
 	realmz_main();
 }
