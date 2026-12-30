@@ -40,6 +40,20 @@ VERSION_DEFAULTS = {
         "app_name": "Realmz 1.2.2",
         "scenario": Path(r"tools\oracle_scenarios\realmz_122_boot.json"),
     },
+    "1.5.4": {
+        "orig_rsrc": Path(r"F:\Unarchiver\Realmz 1.5.4\Realmz 1.5.4.rsrc"),
+        "rebuilt_rsrc": Path(r"build\Realmz_1.5.4_rebuilt.rsrc"),
+        "data_dir": Path(r"F:\Unarchiver\Realmz 1.5.4"),
+        "app_name": "Realmz 1.5.4",
+        "scenario": Path(r"tools\oracle_scenarios\realmz_154_boot.json"),
+    },
+    "1.6.2": {
+        "orig_rsrc": Path(r"build\realmz_162_stage\Realmz 1.6.2.rsrc"),
+        "rebuilt_rsrc": Path(r"build\Realmz_1.6.2_rebuilt.rsrc"),
+        "data_dir": Path(r"build\realmz_162_stage"),
+        "app_name": "Realmz 1.6.2",
+        "scenario": Path(r"tools\oracle_scenarios\realmz_162_boot.json"),
+    },
     "2.0.4": {
         "orig_zip": Path(r"build\_boot_test_204_orig\realmz_boot.zip"),
         "rebuilt_rsrc": Path(r"build\Realmz_2.0.4_rebuilt.rsrc"),
@@ -88,7 +102,7 @@ REFNUM_RE = re.compile(r"refnum=\d+")
 ERROR_CODE_RE = re.compile(r"\bEL\d{2,4}\b")
 SCRATCH_RE = re.compile(r"\bscratch\b", re.IGNORECASE)
 
-VERSION_ORDER = ["1.2.2", "2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2"]
+VERSION_ORDER = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2"]
 
 
 def extract_error_dialogs(stdout_text: str, stderr_text: str, state: dict) -> list[str]:
@@ -153,19 +167,22 @@ def expand_scenario(scenario_steps: list[dict], shot_dir: Path) -> tuple[list[di
 
 
 def ensure_save_folders_in_zip(zip_path: Path) -> None:
-    """Ensure Realmz/Save/Game A..Game J exist in the boot ZIP so Fast Save (Cmd+F) works cleanly."""
+    """Ensure Realmz/Current and Realmz/Save/Game A..Game J exist in the boot ZIP."""
     import zipfile
     with zipfile.ZipFile(zip_path, "r") as zf:
         names = set(zf.namelist())
+    need_current = not any(n.startswith("Realmz/Current/") for n in names)
     needed = []
     for letter in "ABCDEFGHIJ":
         prefix = f"Realmz/Save/Game {letter}/"
         if not any(n.startswith(prefix) for n in names):
             needed.append(prefix)
-    if not needed:
+    if not need_current and not needed:
         return
     with zipfile.ZipFile(zip_path, "a", compression=zipfile.ZIP_STORED) as zf:
-        if not any(n.startswith("Realmz/Save/") for n in names):
+        if need_current:
+            zf.writestr("Realmz/Current/Icon_", b"")
+        if needed and not any(n.startswith("Realmz/Save/") for n in names):
             zf.writestr("Realmz/Save/Icon_", b"")
         for prefix in needed:
             zf.writestr(f"{prefix}Icon_", b"")

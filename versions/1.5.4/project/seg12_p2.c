@@ -1,0 +1,16 @@
+/* Realmz 2.0.4 -- seg12_p2.c (CODE 12) */
+#include "variables.h"
+#include "prototypes.h"
+
+#include "GWorldInit.c"
+#include "main_seg12.c"
+#include "partyselect_seg12.c"
+#include "centeronwho.c"
+#include "misc_seg12.c"
+#include "files_seg12.c"
+#include "GWorldInit_seg12.c"
+#include "quitgame.c"
+#include "makepath.c"
+#include "saveback.c"
+#include "openscenario.c"
+#include "quiet.c"

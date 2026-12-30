@@ -200,8 +200,8 @@ def build_10_slot_wrappers(ver_dir: Path, thinkc_dir: Path = build_thinkc5.DEFAU
     for seg in segments:
         fname = seg["file"]
         cid = int(seg["code_id"])
-        if ver_name == "2.0.4":
-            # Balanced 10-slot packing for Realmz 2.0.4 (all slots 23.7 - 27.6 KB, < 32 KB limit)
+        if ver_name in ("1.6.2", "2.0.4"):
+            # Balanced 10-slot packing for Realmz 1.6.2 / 2.0.4 (all slots < 28 KB, < 32 KB limit)
             if cid == 2:
                 if "seg02_a" in fname:
                     buckets[0].append(fname)
@@ -593,7 +593,7 @@ def build_unified_app(
     # codegen avoids 68020 memory-indirect addressing completely and is 100% clean.
     cfg = build_thinkc5.CompilerConfig(
         m68020=False,
-        separate_strs=(ver in ("2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2")),
+        separate_strs=(ver in ("1.5.4", "1.6.2", "2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2")),
     )
     proj_rsrc = build_clean_appl_project_rsrc(thinkc_dir, cfg)
     n_segs = len(slot_wrappers) + 1

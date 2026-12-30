@@ -21,7 +21,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ALL_VERSIONS = ["1.2.2", "2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2"]
+ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2"]
 
 
 def load_orig_bytes(version: str) -> tuple[bytes, list[str]]:
@@ -67,6 +67,7 @@ def load_orig_bytes(version: str) -> tuple[bytes, list[str]]:
     if not rsrc_loaded:
         rsrc_candidates = [
             ROOT / "Ref" / f"Realmz {version}" / f"Realmz {version}.rsrc",
+            Path(r"F:\Unarchiver") / f"Realmz {version}" / f"Realmz {version}.rsrc",
             ROOT / "build" / f"realmz_{vshort}.rsrc",
         ]
         stage_dir = ROOT / "build" / f"realmz_{vshort}_stage"
@@ -77,7 +78,11 @@ def load_orig_bytes(version: str) -> tuple[bytes, list[str]]:
             if cand.exists() and cand.is_file():
                 data = cand.read_bytes()
                 chunks.append(data)
-                sources.append(f"{cand.relative_to(ROOT)} ({len(data):,}B)")
+                try:
+                    lbl = str(cand.relative_to(ROOT))
+                except ValueError:
+                    lbl = str(cand)
+                sources.append(f"{lbl} ({len(data):,}B)")
                 rsrc_loaded = True
                 break
 
@@ -884,13 +889,19 @@ def print_summary_table(results: list[dict]):
 
 def main():
     parser = argparse.ArgumentParser(description="Binary-truth verifier for Realmz 1.2.2..6.1.2.")
+    parser.add_argument("versions", nargs="*", help="Version(s) to audit (e.g. 1.5.4 1.6.2)")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--version", choices=ALL_VERSIONS, help="Audit a single Realmz version.")
-    group.add_argument("--all", action="store_true", help="Audit all 6 Realmz versions.")
+    group.add_argument("--all", action="store_true", help="Audit all registered Realmz versions.")
     parser.add_argument("-o", "--output", type=Path, help="Optional path to also write the full report.")
     args = parser.parse_args()
 
-    versions = ALL_VERSIONS if args.all else [args.version or "3.3"]
+    if args.all:
+        versions = ALL_VERSIONS
+    elif args.versions:
+        versions = args.versions
+    else:
+        versions = [args.version or "3.3"]
 
     buf = io.StringIO()
     orig_stdout = sys.stdout

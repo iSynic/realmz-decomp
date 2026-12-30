@@ -45,8 +45,8 @@ if str(TOOLS_DIR) not in sys.path:
 import cw68k_unpack
 import thinkc_unpack
 
-ALL_VERSIONS = ["1.2.2", "2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2"]
-EARLY_VERSIONS = ["1.2.2", "2.0.4"]
+ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2"]
+EARLY_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4"]
 LATE_VERSIONS = ["3.3", "4.1.2", "5.1.5", "6.1.2"]
 
 # Base C / Mac Toolbox sizes under THINK C 5.0.1 (68k, 16-bit int)
@@ -267,11 +267,16 @@ def load_rsrc_fork(ver: str, rebuilt: bool = False) -> tuple[bytes | None, str]:
             candidates.append(p)
     candidates.extend([
         ROOT / "Ref" / f"Realmz {ver}" / f"Realmz {ver}.rsrc",
+        Path(r"F:\Unarchiver") / f"Realmz {ver}" / f"Realmz {ver}.rsrc",
         ROOT / "build" / f"realmz_{vshort}.rsrc",
     ])
     for cand in candidates:
         if cand.exists() and cand.is_file():
-            return thinkc_unpack.extract_rsrc_fork(cand), str(cand.relative_to(ROOT))
+            try:
+                lbl = str(cand.relative_to(ROOT))
+            except ValueError:
+                lbl = str(cand)
+            return thinkc_unpack.extract_rsrc_fork(cand), lbl
 
     orig_zip = ROOT / "build" / f"_oracle_diff_{ver}" / "orig.zip"
     if orig_zip.exists():

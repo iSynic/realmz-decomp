@@ -1,0 +1,37 @@
+{
+  "name": "Realmz 1.5.4 Full Gameplay Walkthrough",
+  "description": "Boots Realmz 1.5.4, dismisses shareware dialog, starts a new adventure, adds a party member, enters overland, walks, opens Items (I), opens Spells (S), and performs Fast Save (Cmd+F).",
+  "steps": [
+    {"op": "run_ticks", "ticks": 600},
+    {"op": "checkpoint", "name": "01_shareware"},
+
+    {"op": "click", "x": 500, "y": 462, "hold_ticks": 4, "wait_ticks": 240},
+    {"op": "checkpoint", "name": "02_title"},
+
+    {"op": "key_chord", "modifier_key": 55, "mac_key": 11, "character": 98, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "03_party_select"},
+
+    {"op": "click", "x": 150, "y": 240, "hold_ticks": 4, "wait_ticks": 20},
+    {"op": "click", "x": 325, "y": 130, "hold_ticks": 4, "wait_ticks": 60},
+    {"op": "checkpoint", "name": "04_party_added"},
+
+    {"op": "click", "x": 325, "y": 315, "hold_ticks": 4, "wait_ticks": 360},
+    {"op": "checkpoint", "name": "05_overland"},
+
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 30},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 30},
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 60},
+    {"op": "checkpoint", "name": "06_walked"},
+
+    {"op": "click", "x": 415, "y": 465, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "checkpoint", "name": "07_items"},
+
+    {"op": "click", "x": 628, "y": 492, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "click", "x": 415, "y": 515, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "checkpoint", "name": "08_spells"},
+
+    {"op": "click", "x": 676, "y": 514, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "key_chord", "modifier_key": 55, "mac_key": 3, "character": 102, "hold_ticks": 4, "wait_ticks": 300},
+    {"op": "checkpoint", "name": "09_fast_save"}
+  ]
+}

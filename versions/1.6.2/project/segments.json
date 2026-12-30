@@ -1,0 +1,364 @@
+[
+  {
+    "file": "seg02_a_p2.c",
+    "code_id": 2,
+    "includes": [
+      "beast.c",
+      "bodyfield.c",
+      "bodyground.c"
+    ]
+  },
+  {
+    "file": "seg02_a.c",
+    "code_id": 2,
+    "includes": [
+      "actionpicker.c",
+      "attack.c"
+    ]
+  },
+  {
+    "file": "seg02_b_p2.c",
+    "code_id": 2,
+    "includes": [
+      "buttonchoice.c",
+      "cansee.c"
+    ]
+  },
+  {
+    "file": "seg02_b.c",
+    "code_id": 2,
+    "includes": [
+      "booty.c"
+    ]
+  },
+  {
+    "file": "seg03_a.c",
+    "code_id": 3,
+    "includes": [
+      "castspell.c",
+      "showspelllist.c",
+      "centerpict.c",
+      "centerfield.c"
+    ]
+  },
+  {
+    "file": "seg03_b.c",
+    "code_id": 3,
+    "includes": [
+      "centerpict_seg03.c",
+      "change.c",
+      "checkforenemy.c",
+      "checkforsecret.c",
+      "checkfortype.c",
+      "checkkeypad.c",
+      "checkmoneypool.c",
+      "checkrange-checkforitem.c"
+    ]
+  },
+  {
+    "file": "seg03_c.c",
+    "code_id": 3,
+    "includes": [
+      "main.c",
+      "class.c",
+      "collide.c",
+      "combaterrors.c",
+      "combatmap.c"
+    ]
+  },
+  {
+    "file": "seg03_d.c",
+    "code_id": 3,
+    "includes": [
+      "combat.c"
+    ]
+  },
+  {
+    "file": "seg04_a.c",
+    "code_id": 4,
+    "includes": [
+      "combatinfo-combatchoice.c"
+    ]
+  },
+  {
+    "file": "seg04_b_p2.c",
+    "code_id": 4,
+    "includes": [
+      "encounters.c"
+    ]
+  },
+  {
+    "file": "seg04_b.c",
+    "code_id": 4,
+    "includes": [
+      "combatinfo-combatchoice_seg04.c",
+      "combatsetup.c",
+      "combatupdate-2.c",
+      "compactitems.c",
+      "delay.c",
+      "Display.c",
+      "drawbody.c",
+      "dropitem.c"
+    ]
+  },
+  {
+    "file": "seg05_a.c",
+    "code_id": 5,
+    "includes": [
+      "fastplot.c",
+      "fileprep.c",
+      "flashrange-loaddoor.c",
+      "flashmessage.c",
+      "getbattleorder.c",
+      "getchoice.c",
+      "getnumspells.c",
+      "getrange.c",
+      "getscroll.c",
+      "getselection.c"
+    ]
+  },
+  {
+    "file": "seg05_b.c",
+    "code_id": 5,
+    "includes": [
+      "getup.c"
+    ]
+  },
+  {
+    "file": "seg05_c.c",
+    "code_id": 5,
+    "includes": [
+      "getword-gender.c",
+      "handlemenuchoice.c",
+      "heal.c",
+      "partyselect.c",
+      "inwindow.c"
+    ]
+  },
+  {
+    "file": "seg06_a.c",
+    "code_id": 6,
+    "includes": [
+      "items.c"
+    ]
+  },
+  {
+    "file": "seg06_b_p2.c",
+    "code_id": 6,
+    "includes": [
+      "loadsavedgame.c",
+      "loaditem.c",
+      "loadland-loadpixmap.c",
+      "loadspell.c",
+      "makescroll.c",
+      "mapstuff.c"
+    ]
+  },
+  {
+    "file": "seg06_b.c",
+    "code_id": 6,
+    "includes": [
+      "items_seg06.c",
+      "killbody.c",
+      "levelup.c",
+      "loadsavedgame_seg06.c"
+    ]
+  },
+  {
+    "file": "seg07_a.c",
+    "code_id": 7,
+    "includes": [
+      "misc.c",
+      "preferences.c",
+      "files.c",
+      "misc_seg07.c"
+    ]
+  },
+  {
+    "file": "seg07_b_p2.c",
+    "code_id": 7,
+    "includes": [
+      "moveicon.c",
+      "main_seg07.c"
+    ]
+  },
+  {
+    "file": "seg07_b.c",
+    "code_id": 7,
+    "includes": [
+      "scratch.c",
+      "modify-cancast.c",
+      "items_seg07.c",
+      "movemonster.c",
+      "moveparty.c",
+      "name.c"
+    ]
+  },
+  {
+    "file": "seg07_c_p2.c",
+    "code_id": 7,
+    "includes": [
+      "newland.c"
+    ]
+  },
+  {
+    "file": "seg07_c.c",
+    "code_id": 7,
+    "includes": [
+      "newcharacter.c"
+    ]
+  },
+  {
+    "file": "seg08_p2.c",
+    "code_id": 8,
+    "includes": [
+      "question.c",
+      "race.c",
+      "reduce.c",
+      "class_seg08.c",
+      "removeitem.c",
+      "resist.c",
+      "resolvespell.c"
+    ]
+  },
+  {
+    "file": "seg08.c",
+    "code_id": 8,
+    "includes": [
+      "number.c",
+      "partyselect_seg08.c",
+      "partyloss.c",
+      "placemonster.c",
+      "ploticon.c",
+      "addcharlist.c",
+      "pool.c",
+      "portrait-picklock.c"
+    ]
+  },
+  {
+    "file": "seg09_p2.c",
+    "code_id": 9,
+    "includes": [
+      "setupnewgame.c",
+      "share-movecost-dialog.c",
+      "showresults.c",
+      "warn.c"
+    ]
+  },
+  {
+    "file": "seg09.c",
+    "code_id": 9,
+    "includes": [
+      "save-direction-order.c",
+      "shoploop.c",
+      "save-direction-order_seg09.c",
+      "share-movecost-dialog_seg09.c",
+      "warn_seg09.c",
+      "showcharge.c",
+      "showresults_seg09.c",
+      "saveshop.c",
+      "showitems-showspecial.c",
+      "showtargets.c"
+    ]
+  },
+  {
+    "file": "seg10_a_p2.c",
+    "code_id": 10,
+    "includes": [
+      "spellselect.c",
+      "spelltargets.c",
+      "swap.c",
+      "takegold.c"
+    ]
+  },
+  {
+    "file": "seg10_a.c",
+    "code_id": 10,
+    "includes": [
+      "showresults_seg10.c",
+      "showspellinfo.c",
+      "showstats.c",
+      "showtargets_seg10.c",
+      "spelllist.c",
+      "spelleffect.c"
+    ]
+  },
+  {
+    "file": "seg10_b_p2.c",
+    "code_id": 10,
+    "includes": [
+      "tickcheck.c-updatetorch_seg10.c",
+      "downbutton.c",
+      "upbutton.c",
+      "tomissle-weap.c"
+    ]
+  },
+  {
+    "file": "seg10_b.c",
+    "code_id": 10,
+    "includes": [
+      "temple.c",
+      "textbox-time.c",
+      "threed.c"
+    ]
+  },
+  {
+    "file": "seg11_a.c",
+    "code_id": 11,
+    "includes": [
+      "fade.c",
+      "GetVersStr.c",
+      "menuinit.c",
+      "updatemoney.c",
+      "updatearrow.c",
+      "updatebooty.c"
+    ]
+  },
+  {
+    "file": "seg11_b.c",
+    "code_id": 11,
+    "includes": [
+      "updatechar.c",
+      "updatecharinfo.c",
+      "updatecharshort.c",
+      "updatecontrols.c",
+      "updatefat.c",
+      "updateitems.c",
+      "updatelight.c",
+      "updatepictbox.c",
+      "updatespec.c",
+      "updatespell.c",
+      "viewcharacter.c",
+      "wear.c"
+    ]
+  },
+  {
+    "file": "seg12_p2.c",
+    "code_id": 12,
+    "includes": [
+      "GWorldInit.c",
+      "main_seg12.c",
+      "partyselect_seg12.c",
+      "centeronwho.c",
+      "misc_seg12.c",
+      "files_seg12.c",
+      "checkstat.c",
+      "GWorldInit_seg12.c",
+      "quitgame.c",
+      "makepath.c",
+      "saveback.c",
+      "openscenario.c",
+      "quiet.c"
+    ]
+  },
+  {
+    "file": "seg12.c",
+    "code_id": 12,
+    "includes": [
+      "ToolBoxInit.c",
+      "selectportrait.c",
+      "newcharacter_seg12.c",
+      "openmain.c"
+    ]
+  }
+]

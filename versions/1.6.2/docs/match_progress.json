@@ -1,0 +1,2143 @@
+{
+  "runtime_verified": {
+    "CODE_01": {
+      "size": 1214,
+      "library": "THINK C 5.0.x startup loader",
+      "status": "verified_exact"
+    },
+    "CODE_13": {
+      "size": 25206,
+      "library": "THINK C 5.0.x ANSI.rsrc",
+      "status": "library_exact"
+    },
+    "CODE_14": {
+      "size": 350,
+      "library": "THINK C 5.0.x MacTraps.rsrc",
+      "status": "library_exact"
+    }
+  },
+  "segments": [
+    {
+      "segment": 2,
+      "vaddr": "0xA0020000",
+      "size": 26822,
+      "crel_count": 1415,
+      "functions": [
+        {
+          "address": "0xa0020004",
+          "offset": "0x0004",
+          "size": 922,
+          "name": "actionpicker",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code02_a_segment.c + versions/1.6.2/src/code02_a_part2.c",
+          "notes": "vs 2.0.4: 922B vs 922B (sim=1.000)"
+        },
+        {
+          "address": "0xa002039e",
+          "offset": "0x039E",
+          "size": 2502,
+          "name": "attack",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code02_a_segment.c + versions/1.6.2/src/code02_a_part2.c",
+          "notes": "vs 2.0.4: 2502B vs 2520B (sim=0.993)"
+        },
+        {
+          "address": "0xa0020d64",
+          "offset": "0x0D64",
+          "size": 6928,
+          "name": "attack2",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code02_a_segment.c + versions/1.6.2/src/code02_a_part2.c",
+          "notes": "vs 2.0.4: 6928B vs 6996B (sim=0.993)"
+        },
+        {
+          "address": "0xa0022874",
+          "offset": "0x2874",
+          "size": 2028,
+          "name": "beast",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code02_a_segment.c + versions/1.6.2/src/code02_a_part2.c",
+          "notes": "vs 2.0.4: 2028B vs 2036B (sim=0.998)"
+        },
+        {
+          "address": "0xa0023060",
+          "offset": "0x3060",
+          "size": 268,
+          "name": "bodyfield",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code02_a_segment.c + versions/1.6.2/src/code02_a_part2.c",
+          "notes": "vs 2.0.4: 268B vs 256B (sim=0.450)"
+        },
+        {
+          "address": "0xa002316c",
+          "offset": "0x316C",
+          "size": 352,
+          "name": "bodyground",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code02_a_segment.c + versions/1.6.2/src/code02_a_part2.c",
+          "notes": "vs 2.0.4: 352B vs 344B (sim=0.509)"
+        },
+        {
+          "address": "0xa00232cc",
+          "offset": "0x32CC",
+          "size": 8716,
+          "name": "booty",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code02_b_segment.c + versions/1.6.2/src/code02_b_part2.c",
+          "notes": "vs 2.0.4: 8716B vs 8488B (sim=0.978)"
+        },
+        {
+          "address": "0xa00254d8",
+          "offset": "0x54D8",
+          "size": 4486,
+          "name": "buttonchoice",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code02_b_segment.c + versions/1.6.2/src/code02_b_part2.c",
+          "notes": "vs 2.0.4: 4486B vs 4622B (sim=0.963)"
+        },
+        {
+          "address": "0xa002665e",
+          "offset": "0x665E",
+          "size": 616,
+          "name": "cansee",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code02_b_segment.c + versions/1.6.2/src/code02_b_part2.c",
+          "notes": "vs 2.0.4: 616B vs 630B (sim=0.652)"
+        }
+      ]
+    },
+    {
+      "segment": 3,
+      "vaddr": "0xA0030000",
+      "size": 31230,
+      "crel_count": 2310,
+      "functions": [
+        {
+          "address": "0xa0030004",
+          "offset": "0x0004",
+          "size": 5250,
+          "name": "castspell",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code03_a_segment.c",
+          "notes": "vs 2.0.4: 5250B vs 5022B (sim=0.945)"
+        },
+        {
+          "address": "0xa0031486",
+          "offset": "0x1486",
+          "size": 2468,
+          "name": "centerpict",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code03_a_segment.c",
+          "notes": "vs 2.0.4: 2468B vs 2468B (sim=1.000)"
+        },
+        {
+          "address": "0xa0031e2a",
+          "offset": "0x1E2A",
+          "size": 666,
+          "name": "centerfield",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code03_a_segment.c",
+          "notes": "vs 2.0.4: 666B vs 658B (sim=0.728)"
+        },
+        {
+          "address": "0xa00320c4",
+          "offset": "0x20C4",
+          "size": 1672,
+          "name": "centerpict",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code03_b_segment.c",
+          "notes": "vs 2.0.4: 1672B vs 1718B (sim=0.882)"
+        },
+        {
+          "address": "0xa003274c",
+          "offset": "0x274C",
+          "size": 308,
+          "name": "nexttarget",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code03_b_segment.c",
+          "notes": "vs 2.0.4: 308B vs 286B (sim=0.505)"
+        },
+        {
+          "address": "0xa0032880",
+          "offset": "0x2880",
+          "size": 1060,
+          "name": "change",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code03_b_segment.c",
+          "notes": "vs 2.0.4: 1060B vs 1082B (sim=0.898)"
+        },
+        {
+          "address": "0xa0032ca4",
+          "offset": "0x2CA4",
+          "size": 1670,
+          "name": "checkforenemy",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code03_b_segment.c",
+          "notes": "vs 2.0.4: 1670B vs 1670B (sim=1.000)"
+        },
+        {
+          "address": "0xa003332a",
+          "offset": "0x332A",
+          "size": 682,
+          "name": "checkforsecret",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code03_b_segment.c",
+          "notes": "vs 2.0.4: 682B vs 610B (sim=0.664)"
+        },
+        {
+          "address": "0xa00335d4",
+          "offset": "0x35D4",
+          "size": 138,
+          "name": "checkfortype",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code03_b_segment.c",
+          "notes": "vs 2.0.4: 138B vs 128B (sim=0.714)"
+        },
+        {
+          "address": "0xa003365e",
+          "offset": "0x365E",
+          "size": 522,
+          "name": "checkkeypad",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code03_b_segment.c",
+          "notes": "vs 2.0.4: 522B vs 972B (sim=0.578)"
+        },
+        {
+          "address": "0xa0033868",
+          "offset": "0x3868",
+          "size": 78,
+          "name": "checkmoney",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code03_b_segment.c",
+          "notes": "vs 2.0.4: 78B vs 78B (sim=1.000)"
+        },
+        {
+          "address": "0xa00338b6",
+          "offset": "0x38B6",
+          "size": 366,
+          "name": "checkrange",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code03_b_segment.c",
+          "notes": "vs 2.0.4: 366B vs 356B (sim=0.898)"
+        },
+        {
+          "address": "0xa0033a24",
+          "offset": "0x3A24",
+          "size": 280,
+          "name": "checkforitem",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code03_b_segment.c",
+          "notes": "vs 2.0.4: 280B vs 280B (sim=1.000)"
+        },
+        {
+          "address": "0xa0033b3c",
+          "offset": "0x3B3C",
+          "size": 3870,
+          "name": "shopchoice",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code03_c_segment.c",
+          "notes": "vs 2.0.4: 3870B vs 4056B (sim=0.963)"
+        },
+        {
+          "address": "0xa0034a5a",
+          "offset": "0x4A5A",
+          "size": 594,
+          "name": "chooseclass",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code03_c_segment.c",
+          "notes": "vs 2.0.4: 594B vs 594B (sim=1.000)"
+        },
+        {
+          "address": "0xa0034cac",
+          "offset": "0x4CAC",
+          "size": 532,
+          "name": "collide",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code03_c_segment.c",
+          "notes": "vs 2.0.4: 532B vs 476B (sim=0.542)"
+        },
+        {
+          "address": "0xa0034ec0",
+          "offset": "0x4EC0",
+          "size": 7844,
+          "name": "combat",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code03_d_segment.c",
+          "notes": "vs 2.0.4: 7844B vs 8296B (sim=0.948)"
+        },
+        {
+          "address": "0xa0036d64",
+          "offset": "0x6D64",
+          "size": 212,
+          "name": "combaterror",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code03_c_segment.c",
+          "notes": "vs 2.0.4: 212B vs 212B (sim=1.000)"
+        },
+        {
+          "address": "0xa0036e38",
+          "offset": "0x6E38",
+          "size": 3014,
+          "name": "combatmap",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code03_c_segment.c",
+          "notes": "vs 2.0.4: 3014B vs 3014B (sim=1.000)"
+        }
+      ]
+    },
+    {
+      "segment": 4,
+      "vaddr": "0xA0040000",
+      "size": 31504,
+      "crel_count": 2362,
+      "functions": [
+        {
+          "address": "0xa0040004",
+          "offset": "0x0004",
+          "size": 328,
+          "name": "combatinfo",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code04_b_segment.c + versions/1.6.2/src/code04_b_part2.c",
+          "notes": "vs 2.0.4: 328B vs 328B (sim=0.899)"
+        },
+        {
+          "address": "0xa004014c",
+          "offset": "0x014C",
+          "size": 56,
+          "name": "checkdelay",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code04_b_segment.c + versions/1.6.2/src/code04_b_part2.c",
+          "notes": "vs 2.0.4: 56B vs 56B (sim=1.000)"
+        },
+        {
+          "address": "0xa0040184",
+          "offset": "0x0184",
+          "size": 17012,
+          "name": "combatchoice",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code04_a_segment.c",
+          "notes": "vs 2.0.4: 17012B vs 17108B (sim=0.985)"
+        },
+        {
+          "address": "0xa00443f8",
+          "offset": "0x43F8",
+          "size": 3948,
+          "name": "combatsetup",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code04_b_segment.c + versions/1.6.2/src/code04_b_part2.c",
+          "notes": "vs 2.0.4: 3948B vs 3972B (sim=0.992)"
+        },
+        {
+          "address": "0xa0045364",
+          "offset": "0x5364",
+          "size": 212,
+          "name": "combatupdate",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code04_b_segment.c + versions/1.6.2/src/code04_b_part2.c",
+          "notes": "vs 2.0.4: 212B vs 198B (sim=0.815)"
+        },
+        {
+          "address": "0xa0045438",
+          "offset": "0x5438",
+          "size": 2310,
+          "name": "combatupdate2",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code04_b_segment.c + versions/1.6.2/src/code04_b_part2.c",
+          "notes": "vs 2.0.4: 2310B vs 2092B (sim=0.715)"
+        },
+        {
+          "address": "0xa0045d3e",
+          "offset": "0x5D3E",
+          "size": 488,
+          "name": "compactitems",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code04_b_segment.c + versions/1.6.2/src/code04_b_part2.c",
+          "notes": "vs 2.0.4: 488B vs 306B (sim=0.264)"
+        },
+        {
+          "address": "0xa0045f26",
+          "offset": "0x5F26",
+          "size": 48,
+          "name": "delay",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code04_b_segment.c + versions/1.6.2/src/code04_b_part2.c",
+          "notes": "vs 2.0.4: 48B vs 48B (sim=0.979)"
+        },
+        {
+          "address": "0xa0045f56",
+          "offset": "0x5F56",
+          "size": 606,
+          "name": "Display",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code04_b_segment.c + versions/1.6.2/src/code04_b_part2.c",
+          "notes": "vs 2.0.4: 606B vs 518B (sim=0.705)"
+        },
+        {
+          "address": "0xa00461b4",
+          "offset": "0x61B4",
+          "size": 710,
+          "name": "drawbody",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code04_b_segment.c + versions/1.6.2/src/code04_b_part2.c",
+          "notes": "vs 2.0.4: 710B vs 618B (sim=0.765)"
+        },
+        {
+          "address": "0xa004647a",
+          "offset": "0x647A",
+          "size": 326,
+          "name": "dropitem",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code04_b_segment.c + versions/1.6.2/src/code04_b_part2.c",
+          "notes": "vs 2.0.4: 326B vs 234B (sim=0.429)"
+        },
+        {
+          "address": "0xa00465c0",
+          "offset": "0x65C0",
+          "size": 2428,
+          "name": "thiefenc",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code04_b_segment.c + versions/1.6.2/src/code04_b_part2.c",
+          "notes": "vs 2.0.4: 2428B vs 2458B (sim=0.981)"
+        },
+        {
+          "address": "0xa0046f3c",
+          "offset": "0x6F3C",
+          "size": 606,
+          "name": "encounter",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code04_b_segment.c + versions/1.6.2/src/code04_b_part2.c",
+          "notes": "vs 2.0.4: 606B vs 614B (sim=0.989)"
+        },
+        {
+          "address": "0xa004719a",
+          "offset": "0x719A",
+          "size": 2422,
+          "name": "encounter2",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code04_b_segment.c + versions/1.6.2/src/code04_b_part2.c",
+          "notes": "vs 2.0.4: 2422B vs 2596B (sim=0.931)"
+        }
+      ]
+    },
+    {
+      "segment": 5,
+      "vaddr": "0xA0050000",
+      "size": 21010,
+      "crel_count": 1618,
+      "functions": [
+        {
+          "address": "0xa0050004",
+          "offset": "0x0004",
+          "size": 216,
+          "name": "fastplot",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code05_a_segment.c",
+          "notes": "vs 2.0.4: 216B vs 216B (sim=0.991)"
+        },
+        {
+          "address": "0xa00500dc",
+          "offset": "0x00DC",
+          "size": 1982,
+          "name": "fileprep",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code05_a_segment.c",
+          "notes": "vs 2.0.4: 1982B vs 1996B (sim=0.987)"
+        },
+        {
+          "address": "0xa005089a",
+          "offset": "0x089A",
+          "size": 234,
+          "name": "flashrange",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code05_a_segment.c",
+          "notes": "vs 2.0.4: 234B vs 224B (sim=0.769)"
+        },
+        {
+          "address": "0xa0050984",
+          "offset": "0x0984",
+          "size": 150,
+          "name": "loaddoor",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code05_a_segment.c",
+          "notes": "vs 2.0.4: 150B vs 150B (sim=1.000)"
+        },
+        {
+          "address": "0xa0050a1a",
+          "offset": "0x0A1A",
+          "size": 158,
+          "name": "loaddoor2",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code05_a_segment.c",
+          "notes": "vs 2.0.4: 158B vs 158B (sim=1.000)"
+        },
+        {
+          "address": "0xa0050ab8",
+          "offset": "0x0AB8",
+          "size": 102,
+          "name": "savedoor2",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code05_a_segment.c",
+          "notes": "vs 2.0.4: 102B vs 102B (sim=1.000)"
+        },
+        {
+          "address": "0xa0050b1e",
+          "offset": "0x0B1E",
+          "size": 484,
+          "name": "flashmessage",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code05_a_segment.c",
+          "notes": "vs 2.0.4: 484B vs 484B (sim=1.000)"
+        },
+        {
+          "address": "0xa0050d02",
+          "offset": "0x0D02",
+          "size": 752,
+          "name": "getbattleorder",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code05_a_segment.c",
+          "notes": "vs 2.0.4: 752B vs 752B (sim=1.000)"
+        },
+        {
+          "address": "0xa0050ff2",
+          "offset": "0x0FF2",
+          "size": 992,
+          "name": "getchoice",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code05_a_segment.c",
+          "notes": "vs 2.0.4: 992B vs 992B (sim=1.000)"
+        },
+        {
+          "address": "0xa00513d2",
+          "offset": "0x13D2",
+          "size": 774,
+          "name": "getnumspells",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code05_a_segment.c",
+          "notes": "vs 2.0.4: 774B vs 744B (sim=0.372)"
+        },
+        {
+          "address": "0xa00516d8",
+          "offset": "0x16D8",
+          "size": 896,
+          "name": "getrange",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code05_a_segment.c",
+          "notes": "vs 2.0.4: 896B vs 804B (sim=0.524)"
+        },
+        {
+          "address": "0xa0051a58",
+          "offset": "0x1A58",
+          "size": 2150,
+          "name": "getscroll",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code05_a_segment.c",
+          "notes": "vs 2.0.4: 2150B vs 2198B (sim=0.967)"
+        },
+        {
+          "address": "0xa00522be",
+          "offset": "0x22BE",
+          "size": 28,
+          "name": "getselection",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code05_a_segment.c",
+          "notes": "vs 2.0.4: 28B vs 28B (sim=1.000)"
+        },
+        {
+          "address": "0xa00522da",
+          "offset": "0x22DA",
+          "size": 4130,
+          "name": "getup",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code05_b_segment.c",
+          "notes": "vs 2.0.4: 4130B vs 4088B (sim=0.974)"
+        },
+        {
+          "address": "0xa00532fc",
+          "offset": "0x32FC",
+          "size": 228,
+          "name": "getword",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code05_c_segment.c",
+          "notes": "vs 2.0.4: 228B vs 224B (sim=0.960)"
+        },
+        {
+          "address": "0xa00533e0",
+          "offset": "0x33E0",
+          "size": 652,
+          "name": "Gender",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code05_c_segment.c",
+          "notes": "vs 2.0.4: 652B vs 652B (sim=1.000)"
+        },
+        {
+          "address": "0xa005366c",
+          "offset": "0x366C",
+          "size": 4854,
+          "name": "HandleMenuChoice",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code05_c_segment.c",
+          "notes": "vs 2.0.4: 4854B vs 5622B (sim=0.783)"
+        },
+        {
+          "address": "0xa0054962",
+          "offset": "0x4962",
+          "size": 442,
+          "name": "heal",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code05_c_segment.c",
+          "notes": "vs 2.0.4: 442B vs 372B (sim=0.496)"
+        },
+        {
+          "address": "0xa0054b1c",
+          "offset": "0x4B1C",
+          "size": 1644,
+          "name": "iconselect",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code05_c_segment.c",
+          "notes": "vs 2.0.4: 1644B vs 1636B (sim=0.927)"
+        },
+        {
+          "address": "0xa0055188",
+          "offset": "0x5188",
+          "size": 138,
+          "name": "inwindow",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code05_c_segment.c",
+          "notes": "vs 2.0.4: 138B vs 130B (sim=0.739)"
+        }
+      ]
+    },
+    {
+      "segment": 6,
+      "vaddr": "0xA0060000",
+      "size": 23332,
+      "crel_count": 1563,
+      "functions": [
+        {
+          "address": "0xa0060004",
+          "offset": "0x0004",
+          "size": 1156,
+          "name": "killbody",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code06_b_segment.c + versions/1.6.2/src/code06_b_part2.c",
+          "notes": "vs 2.0.4: 1156B vs 1110B (sim=0.288)"
+        },
+        {
+          "address": "0xa0060488",
+          "offset": "0x0488",
+          "size": 2050,
+          "name": "levelup",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code06_b_segment.c + versions/1.6.2/src/code06_b_part2.c",
+          "notes": "vs 2.0.4: 2050B vs 1984B (sim=0.749)"
+        },
+        {
+          "address": "0xa0060c8a",
+          "offset": "0x0C8A",
+          "size": 3354,
+          "name": "loadsavedgame",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code06_b_segment.c + versions/1.6.2/src/code06_b_part2.c",
+          "notes": "vs 2.0.4: 3354B vs 3788B (sim=0.689)"
+        },
+        {
+          "address": "0xa00619a4",
+          "offset": "0x19A4",
+          "size": 156,
+          "name": "loadlog",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code06_b_segment.c + versions/1.6.2/src/code06_b_part2.c",
+          "notes": "vs 2.0.4: 156B vs 156B (sim=1.000)"
+        },
+        {
+          "address": "0xa0061a40",
+          "offset": "0x1A40",
+          "size": 300,
+          "name": "savelog",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code06_b_segment.c + versions/1.6.2/src/code06_b_part2.c",
+          "notes": "vs 2.0.4: 300B vs 300B (sim=1.000)"
+        },
+        {
+          "address": "0xa0061b6c",
+          "offset": "0x1B6C",
+          "size": 252,
+          "name": "loaditem",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code06_b_segment.c + versions/1.6.2/src/code06_b_part2.c",
+          "notes": "vs 2.0.4: 252B vs 252B (sim=1.000)"
+        },
+        {
+          "address": "0xa0061c68",
+          "offset": "0x1C68",
+          "size": 226,
+          "name": "loadland",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code06_b_segment.c + versions/1.6.2/src/code06_b_part2.c",
+          "notes": "vs 2.0.4: 226B vs 226B (sim=1.000)"
+        },
+        {
+          "address": "0xa0061d4a",
+          "offset": "0x1D4A",
+          "size": 316,
+          "name": "loadpixmap",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code06_b_segment.c + versions/1.6.2/src/code06_b_part2.c",
+          "notes": "vs 2.0.4: 316B vs 316B (sim=1.000)"
+        },
+        {
+          "address": "0xa0061e86",
+          "offset": "0x1E86",
+          "size": 210,
+          "name": "loadspell2",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code06_b_segment.c + versions/1.6.2/src/code06_b_part2.c",
+          "notes": "vs 2.0.4: 210B vs 210B (sim=1.000)"
+        },
+        {
+          "address": "0xa0061f58",
+          "offset": "0x1F58",
+          "size": 130,
+          "name": "loadspell",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code06_b_segment.c + versions/1.6.2/src/code06_b_part2.c",
+          "notes": "vs 2.0.4: 130B vs 130B (sim=1.000)"
+        },
+        {
+          "address": "0xa0061fda",
+          "offset": "0x1FDA",
+          "size": 2076,
+          "name": "makescroll",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code06_b_segment.c + versions/1.6.2/src/code06_b_part2.c",
+          "notes": "vs 2.0.4: 2076B vs 2106B (sim=0.972)"
+        },
+        {
+          "address": "0xa00627f6",
+          "offset": "0x27F6",
+          "size": 278,
+          "name": "fastplotmap",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code06_b_segment.c + versions/1.6.2/src/code06_b_part2.c",
+          "notes": "vs 2.0.4: 278B vs 278B (sim=1.000)"
+        },
+        {
+          "address": "0xa006290c",
+          "offset": "0x290C",
+          "size": 280,
+          "name": "setspellsmenu",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code06_b_segment.c + versions/1.6.2/src/code06_b_part2.c",
+          "notes": "vs 2.0.4: 280B vs 268B (sim=0.843)"
+        },
+        {
+          "address": "0xa0062a24",
+          "offset": "0x2A24",
+          "size": 1244,
+          "name": "showmap",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code06_b_segment.c + versions/1.6.2/src/code06_b_part2.c",
+          "notes": "vs 2.0.4: 1244B vs 1296B (sim=0.842)"
+        },
+        {
+          "address": "0xa0062f00",
+          "offset": "0x2F00",
+          "size": 10294,
+          "name": "items",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code06_a_segment.c",
+          "notes": "vs 2.0.4: 10294B vs 10412B (sim=0.972)"
+        },
+        {
+          "address": "0xa0065736",
+          "offset": "0x5736",
+          "size": 1006,
+          "name": "iteminfo",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code06_b_segment.c + versions/1.6.2/src/code06_b_part2.c",
+          "notes": "vs 2.0.4: 1006B vs 1006B (sim=0.996)"
+        }
+      ]
+    },
+    {
+      "segment": 7,
+      "vaddr": "0xA0070000",
+      "size": 30468,
+      "crel_count": 2221,
+      "functions": [
+        {
+          "address": "0xa0070004",
+          "offset": "0x0004",
+          "size": 116,
+          "name": "getexp",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 116B vs 116B (sim=0.983)"
+        },
+        {
+          "address": "0xa0070078",
+          "offset": "0x0078",
+          "size": 74,
+          "name": "cleartarget",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 74B vs 68B (sim=0.648)"
+        },
+        {
+          "address": "0xa00700c2",
+          "offset": "0x00C2",
+          "size": 30,
+          "name": "pict",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 30B vs 30B (sim=1.000)"
+        },
+        {
+          "address": "0xa00700e0",
+          "offset": "0x00E0",
+          "size": 32,
+          "name": "string",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 32B vs 32B (sim=1.000)"
+        },
+        {
+          "address": "0xa0070100",
+          "offset": "0x0100",
+          "size": 102,
+          "name": "loadextracode",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 102B vs 102B (sim=0.980)"
+        },
+        {
+          "address": "0xa0070166",
+          "offset": "0x0166",
+          "size": 30,
+          "name": "tween",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 30B vs 30B (sim=1.000)"
+        },
+        {
+          "address": "0xa0070184",
+          "offset": "0x0184",
+          "size": 48,
+          "name": "twixt",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 48B vs 48B (sim=1.000)"
+        },
+        {
+          "address": "0xa00701b4",
+          "offset": "0x01B4",
+          "size": 30,
+          "name": "randrange",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 30B vs 30B (sim=1.000)"
+        },
+        {
+          "address": "0xa00701d2",
+          "offset": "0x01D2",
+          "size": 250,
+          "name": "updateprep",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 250B vs 236B (sim=0.823)"
+        },
+        {
+          "address": "0xa00702cc",
+          "offset": "0x02CC",
+          "size": 1310,
+          "name": "movecalc",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 1310B vs 752B (sim=0.729)"
+        },
+        {
+          "address": "0xa00707ea",
+          "offset": "0x07EA",
+          "size": 74,
+          "name": "GetDialogNum",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 74B vs 74B (sim=1.000)"
+        },
+        {
+          "address": "0xa0070834",
+          "offset": "0x0834",
+          "size": 326,
+          "name": "xy",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 326B vs 334B (sim=0.988)"
+        },
+        {
+          "address": "0xa007097a",
+          "offset": "0x097A",
+          "size": 1958,
+          "name": "preferences",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 1958B vs 2118B (sim=0.948)"
+        },
+        {
+          "address": "0xa0071120",
+          "offset": "0x1120",
+          "size": 454,
+          "name": "savechar",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 454B vs 414B (sim=0.751)"
+        },
+        {
+          "address": "0xa00712e6",
+          "offset": "0x12E6",
+          "size": 82,
+          "name": "setfiletype",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 82B vs 82B (sim=0.976)"
+        },
+        {
+          "address": "0xa0071338",
+          "offset": "0x1338",
+          "size": 184,
+          "name": "setfilekind",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 184B vs 184B (sim=1.000)"
+        },
+        {
+          "address": "0xa00713f0",
+          "offset": "0x13F0",
+          "size": 238,
+          "name": "calcw",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_a_segment.c",
+          "notes": "vs 2.0.4: 238B vs 146B (sim=0.349)"
+        },
+        {
+          "address": "0xa00714de",
+          "offset": "0x14DE",
+          "size": 2192,
+          "name": "scrollitems",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_b_segment.c + versions/1.6.2/src/code07_b_part2.c",
+          "notes": "vs 2.0.4: 2192B vs 1774B (sim=0.628)"
+        },
+        {
+          "address": "0xa0071d6e",
+          "offset": "0x1D6E",
+          "size": 186,
+          "name": "scratch",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_b_segment.c + versions/1.6.2/src/code07_b_part2.c",
+          "notes": "vs 2.0.4: 186B vs 200B (sim=0.948)"
+        },
+        {
+          "address": "0xa0071e28",
+          "offset": "0x1E28",
+          "size": 346,
+          "name": "modify",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_b_segment.c + versions/1.6.2/src/code07_b_part2.c",
+          "notes": "vs 2.0.4: 346B vs 346B (sim=0.994)"
+        },
+        {
+          "address": "0xa0071f82",
+          "offset": "0x1F82",
+          "size": 216,
+          "name": "cancast",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_b_segment.c + versions/1.6.2/src/code07_b_part2.c",
+          "notes": "vs 2.0.4: 216B vs 156B (sim=0.522)"
+        },
+        {
+          "address": "0xa007205a",
+          "offset": "0x205A",
+          "size": 338,
+          "name": "itemcost",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code07_b_segment.c + versions/1.6.2/src/code07_b_part2.c",
+          "notes": "vs 2.0.4: 338B vs 338B (sim=1.000)"
+        },
+        {
+          "address": "0xa00721ac",
+          "offset": "0x21AC",
+          "size": 5982,
+          "name": "moveicon",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_b_segment.c + versions/1.6.2/src/code07_b_part2.c",
+          "notes": "vs 2.0.4: 5982B vs 6002B (sim=0.993)"
+        },
+        {
+          "address": "0xa007390a",
+          "offset": "0x390A",
+          "size": 1536,
+          "name": "movemonster",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code07_b_segment.c + versions/1.6.2/src/code07_b_part2.c",
+          "notes": "vs 2.0.4: 1536B vs 1536B (sim=1.000)"
+        },
+        {
+          "address": "0xa0073f0a",
+          "offset": "0x3F0A",
+          "size": 288,
+          "name": "moveparty",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_b_segment.c + versions/1.6.2/src/code07_b_part2.c",
+          "notes": "vs 2.0.4: 288B vs 286B (sim=0.794)"
+        },
+        {
+          "address": "0xa007402a",
+          "offset": "0x402A",
+          "size": 982,
+          "name": "Name",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_b_segment.c + versions/1.6.2/src/code07_b_part2.c",
+          "notes": "vs 2.0.4: 982B vs 974B (sim=0.995)"
+        },
+        {
+          "address": "0xa0074400",
+          "offset": "0x4400",
+          "size": 3072,
+          "name": "newcharacter",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_c_segment.c + versions/1.6.2/src/code07_c_part2.c",
+          "notes": "vs 2.0.4: 3072B vs 3082B (sim=0.986)"
+        },
+        {
+          "address": "0xa0075000",
+          "offset": "0x5000",
+          "size": 9988,
+          "name": "newland",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code07_c_segment.c + versions/1.6.2/src/code07_c_part2.c",
+          "notes": "vs 2.0.4: 9988B vs 10708B (sim=0.892)"
+        }
+      ]
+    },
+    {
+      "segment": 8,
+      "vaddr": "0xA0080000",
+      "size": 19728,
+      "crel_count": 1430,
+      "functions": [
+        {
+          "address": "0xa0080004",
+          "offset": "0x0004",
+          "size": 5110,
+          "name": "partyselect",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 5110B vs 5212B (sim=0.921)"
+        },
+        {
+          "address": "0xa00813fa",
+          "offset": "0x13FA",
+          "size": 588,
+          "name": "partyloss",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 588B vs 560B (sim=0.725)"
+        },
+        {
+          "address": "0xa0081646",
+          "offset": "0x1646",
+          "size": 464,
+          "name": "placemonster",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 464B vs 302B (sim=0.363)"
+        },
+        {
+          "address": "0xa0081816",
+          "offset": "0x1816",
+          "size": 86,
+          "name": "ploticon",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 86B vs 86B (sim=1.000)"
+        },
+        {
+          "address": "0xa008186c",
+          "offset": "0x186C",
+          "size": 56,
+          "name": "ploticon3",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 56B vs 56B (sim=1.000)"
+        },
+        {
+          "address": "0xa00818a4",
+          "offset": "0x18A4",
+          "size": 396,
+          "name": "plotitem",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 396B vs 396B (sim=0.995)"
+        },
+        {
+          "address": "0xa0081a30",
+          "offset": "0x1A30",
+          "size": 104,
+          "name": "ploticon3",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 104B vs 56B (sim=0.700)"
+        },
+        {
+          "address": "0xa0081a98",
+          "offset": "0x1A98",
+          "size": 280,
+          "name": "updateport",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 280B vs 280B (sim=0.321)"
+        },
+        {
+          "address": "0xa0081bb0",
+          "offset": "0x1BB0",
+          "size": 202,
+          "name": "addcharlist",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 202B vs 204B (sim=0.941)"
+        },
+        {
+          "address": "0xa0081c7a",
+          "offset": "0x1C7A",
+          "size": 298,
+          "name": "deletechar",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 298B vs 296B (sim=0.939)"
+        },
+        {
+          "address": "0xa0081da4",
+          "offset": "0x1DA4",
+          "size": 332,
+          "name": "poolmoney",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 332B vs 222B (sim=0.455)"
+        },
+        {
+          "address": "0xa0081ef0",
+          "offset": "0x1EF0",
+          "size": 1644,
+          "name": "pickportrait",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 1644B vs 1636B (sim=0.921)"
+        },
+        {
+          "address": "0xa008255c",
+          "offset": "0x255C",
+          "size": 826,
+          "name": "picklock",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 826B vs 826B (sim=1.000)"
+        },
+        {
+          "address": "0xa0082896",
+          "offset": "0x2896",
+          "size": 468,
+          "name": "yesno",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 468B vs 468B (sim=0.991)"
+        },
+        {
+          "address": "0xa0082a6a",
+          "offset": "0x2A6A",
+          "size": 570,
+          "name": "choice2",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 570B vs 570B (sim=1.000)"
+        },
+        {
+          "address": "0xa0082ca4",
+          "offset": "0x2CA4",
+          "size": 736,
+          "name": "pickrace",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 736B vs 736B (sim=0.997)"
+        },
+        {
+          "address": "0xa0082f84",
+          "offset": "0x2F84",
+          "size": 1220,
+          "name": "reduce",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 1220B vs 906B (sim=0.467)"
+        },
+        {
+          "address": "0xa0083448",
+          "offset": "0x3448",
+          "size": 722,
+          "name": "pickclass",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 722B vs 722B (sim=0.997)"
+        },
+        {
+          "address": "0xa008371a",
+          "offset": "0x371A",
+          "size": 1124,
+          "name": "removeitem",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 1124B vs 886B (sim=0.474)"
+        },
+        {
+          "address": "0xa0083b7e",
+          "offset": "0x3B7E",
+          "size": 1024,
+          "name": "resist",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 1024B vs 954B (sim=0.658)"
+        },
+        {
+          "address": "0xa0083f7e",
+          "offset": "0x3F7E",
+          "size": 3388,
+          "name": "resolvespell",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 3388B vs 3424B (sim=0.985)"
+        },
+        {
+          "address": "0xa0084cba",
+          "offset": "0x4CBA",
+          "size": 86,
+          "name": "number",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code08_segment.c + versions/1.6.2/src/code08_part2.c",
+          "notes": "vs 2.0.4: 86B vs 86B (sim=1.000)"
+        }
+      ]
+    },
+    {
+      "segment": 9,
+      "vaddr": "0xA0090000",
+      "size": 15244,
+      "crel_count": 952,
+      "functions": [
+        {
+          "address": "0xa0090004",
+          "offset": "0x0004",
+          "size": 2484,
+          "name": "savegame",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 2484B vs 2718B (sim=0.526)"
+        },
+        {
+          "address": "0xa00909b8",
+          "offset": "0x09B8",
+          "size": 182,
+          "name": "saveland",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 182B vs 182B (sim=1.000)"
+        },
+        {
+          "address": "0xa0090a6e",
+          "offset": "0x0A6E",
+          "size": 488,
+          "name": "direction",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 488B vs 488B (sim=1.000)"
+        },
+        {
+          "address": "0xa0090c56",
+          "offset": "0x0C56",
+          "size": 196,
+          "name": "order",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 196B vs 200B (sim=0.626)"
+        },
+        {
+          "address": "0xa0090d1a",
+          "offset": "0x0D1A",
+          "size": 188,
+          "name": "save_0b38",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 188B vs 188B (sim=1.000)"
+        },
+        {
+          "address": "0xa0090dd6",
+          "offset": "0x0DD6",
+          "size": 670,
+          "name": "shoploop",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 670B vs 674B (sim=0.933)"
+        },
+        {
+          "address": "0xa0091074",
+          "offset": "0x1074",
+          "size": 2530,
+          "name": "initscenario",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 2530B vs 2492B (sim=0.941)"
+        },
+        {
+          "address": "0xa0091a56",
+          "offset": "0x1A56",
+          "size": 378,
+          "name": "dividemoney",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 378B vs 288B (sim=0.306)"
+        },
+        {
+          "address": "0xa0091bd0",
+          "offset": "0x1BD0",
+          "size": 56,
+          "name": "Rand",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 56B vs 56B (sim=1.000)"
+        },
+        {
+          "address": "0xa0091c08",
+          "offset": "0x1C08",
+          "size": 78,
+          "name": "DialogNumLong",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 78B vs 78B (sim=1.000)"
+        },
+        {
+          "address": "0xa0091c56",
+          "offset": "0x1C56",
+          "size": 80,
+          "name": "DialogNum",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 80B vs 80B (sim=1.000)"
+        },
+        {
+          "address": "0xa0091ca6",
+          "offset": "0x1CA6",
+          "size": 50,
+          "name": "DialogStr",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 50B vs 50B (sim=1.000)"
+        },
+        {
+          "address": "0xa0091cd8",
+          "offset": "0x1CD8",
+          "size": 192,
+          "name": "seg09_15ae",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 192B vs 192B (sim=0.932)"
+        },
+        {
+          "address": "0xa0091d98",
+          "offset": "0x1D98",
+          "size": 422,
+          "name": "scatter",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 422B vs 410B (sim=0.666)"
+        },
+        {
+          "address": "0xa0091f3e",
+          "offset": "0x1F3E",
+          "size": 1872,
+          "name": "shareware",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 1872B vs 1872B (sim=0.993)"
+        },
+        {
+          "address": "0xa009268e",
+          "offset": "0x268E",
+          "size": 122,
+          "name": "checkdemo",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 122B vs 122B (sim=1.000)"
+        },
+        {
+          "address": "0xa0092708",
+          "offset": "0x2708",
+          "size": 172,
+          "name": "showcharge",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 172B vs 140B (sim=0.667)"
+        },
+        {
+          "address": "0xa00927b4",
+          "offset": "0x27B4",
+          "size": 56,
+          "name": "showcharge2",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 56B vs 56B (sim=0.964)"
+        },
+        {
+          "address": "0xa00927ec",
+          "offset": "0x27EC",
+          "size": 1202,
+          "name": "showpartyinfo",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 1202B vs 956B (sim=0.414)"
+        },
+        {
+          "address": "0xa0092c9e",
+          "offset": "0x2C9E",
+          "size": 490,
+          "name": "showmoninfo",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 490B vs 466B (sim=0.743)"
+        },
+        {
+          "address": "0xa0092e88",
+          "offset": "0x2E88",
+          "size": 434,
+          "name": "showresult",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 434B vs 434B (sim=1.000)"
+        },
+        {
+          "address": "0xa009303a",
+          "offset": "0x303A",
+          "size": 106,
+          "name": "seg09_2396",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 106B vs 106B (sim=1.000)"
+        },
+        {
+          "address": "0xa00930a4",
+          "offset": "0x30A4",
+          "size": 898,
+          "name": "openshop",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 898B vs 924B (sim=0.974)"
+        },
+        {
+          "address": "0xa0093426",
+          "offset": "0x3426",
+          "size": 268,
+          "name": "showspecial",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 268B vs 268B (sim=0.985)"
+        },
+        {
+          "address": "0xa0093532",
+          "offset": "0x3532",
+          "size": 400,
+          "name": "drawspellfields",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 400B vs 388B (sim=0.503)"
+        },
+        {
+          "address": "0xa00936c2",
+          "offset": "0x36C2",
+          "size": 590,
+          "name": "showtargets",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 590B vs 590B (sim=1.000)"
+        },
+        {
+          "address": "0xa0093910",
+          "offset": "0x3910",
+          "size": 628,
+          "name": "warn",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 628B vs 626B (sim=0.974)"
+        },
+        {
+          "address": "0xa0093b84",
+          "offset": "0x3B84",
+          "size": 8,
+          "name": "DialogStr",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code09_segment.c + versions/1.6.2/src/code09_part2.c",
+          "notes": "vs 2.0.4: 8B vs 50B (sim=0.276)"
+        }
+      ]
+    },
+    {
+      "segment": 10,
+      "vaddr": "0xA00A0000",
+      "size": 26466,
+      "crel_count": 1744,
+      "functions": [
+        {
+          "address": "0xa00a0004",
+          "offset": "0x0004",
+          "size": 2484,
+          "name": "showresults",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_a_segment.c + versions/1.6.2/src/code10_a_part2.c",
+          "notes": "vs 2.0.4: 2484B vs 2548B (sim=0.956)"
+        },
+        {
+          "address": "0xa00a09b8",
+          "offset": "0x09B8",
+          "size": 520,
+          "name": "showspellinfo",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code10_a_segment.c + versions/1.6.2/src/code10_a_part2.c",
+          "notes": "vs 2.0.4: 520B vs 520B (sim=1.000)"
+        },
+        {
+          "address": "0xa00a0bc0",
+          "offset": "0x0BC0",
+          "size": 834,
+          "name": "spellinfoupdate",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code10_a_segment.c + versions/1.6.2/src/code10_a_part2.c",
+          "notes": "vs 2.0.4: 834B vs 834B (sim=1.000)"
+        },
+        {
+          "address": "0xa00a0f02",
+          "offset": "0x0F02",
+          "size": 1332,
+          "name": "ShowStats",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_a_segment.c + versions/1.6.2/src/code10_a_part2.c",
+          "notes": "vs 2.0.4: 1332B vs 1322B (sim=0.984)"
+        },
+        {
+          "address": "0xa00a1436",
+          "offset": "0x1436",
+          "size": 536,
+          "name": "showtargets_10",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_a_segment.c + versions/1.6.2/src/code10_a_part2.c",
+          "notes": "vs 2.0.4: 536B vs 442B (sim=0.626)"
+        },
+        {
+          "address": "0xa00a164e",
+          "offset": "0x164E",
+          "size": 1762,
+          "name": "spelllist",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_a_segment.c + versions/1.6.2/src/code10_a_part2.c",
+          "notes": "vs 2.0.4: 1762B vs 1772B (sim=0.988)"
+        },
+        {
+          "address": "0xa00a1d30",
+          "offset": "0x1D30",
+          "size": 604,
+          "name": "spelleffect",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_a_segment.c + versions/1.6.2/src/code10_a_part2.c",
+          "notes": "vs 2.0.4: 604B vs 604B (sim=0.944)"
+        },
+        {
+          "address": "0xa00a1f8c",
+          "offset": "0x1F8C",
+          "size": 4832,
+          "name": "Spellselect",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_a_segment.c + versions/1.6.2/src/code10_a_part2.c",
+          "notes": "vs 2.0.4: 4832B vs 4832B (sim=0.999)"
+        },
+        {
+          "address": "0xa00a326c",
+          "offset": "0x326C",
+          "size": 1402,
+          "name": "spelltargets",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code10_a_segment.c + versions/1.6.2/src/code10_a_part2.c",
+          "notes": "vs 2.0.4: 1402B vs 1402B (sim=1.000)"
+        },
+        {
+          "address": "0xa00a37e6",
+          "offset": "0x37E6",
+          "size": 2518,
+          "name": "swap",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_a_segment.c + versions/1.6.2/src/code10_a_part2.c",
+          "notes": "vs 2.0.4: 2518B vs 2540B (sim=0.987)"
+        },
+        {
+          "address": "0xa00a41bc",
+          "offset": "0x41BC",
+          "size": 254,
+          "name": "takegold",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_a_segment.c + versions/1.6.2/src/code10_a_part2.c",
+          "notes": "vs 2.0.4: 254B vs 226B (sim=0.433)"
+        },
+        {
+          "address": "0xa00a42ba",
+          "offset": "0x42BA",
+          "size": 2414,
+          "name": "temple",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_b_segment.c + versions/1.6.2/src/code10_b_part2.c",
+          "notes": "vs 2.0.4: 2414B vs 2450B (sim=0.953)"
+        },
+        {
+          "address": "0xa00a4c28",
+          "offset": "0x4C28",
+          "size": 524,
+          "name": "textbox",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_b_segment.c + versions/1.6.2/src/code10_b_part2.c",
+          "notes": "vs 2.0.4: 524B vs 646B (sim=0.885)"
+        },
+        {
+          "address": "0xa00a4e34",
+          "offset": "0x4E34",
+          "size": 1902,
+          "name": "timeclick",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_b_segment.c + versions/1.6.2/src/code10_b_part2.c",
+          "notes": "vs 2.0.4: 1902B vs 1914B (sim=0.987)"
+        },
+        {
+          "address": "0xa00a55a2",
+          "offset": "0x55A2",
+          "size": 2236,
+          "name": "threed",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_b_segment.c + versions/1.6.2/src/code10_b_part2.c",
+          "notes": "vs 2.0.4: 2236B vs 3036B (sim=0.588)"
+        },
+        {
+          "address": "0xa00a5e5e",
+          "offset": "0x5E5E",
+          "size": 342,
+          "name": "updatewalls",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_b_segment.c + versions/1.6.2/src/code10_b_part2.c",
+          "notes": "vs 2.0.4: 342B vs 512B (sim=0.576)"
+        },
+        {
+          "address": "0xa00a5fb4",
+          "offset": "0x5FB4",
+          "size": 122,
+          "name": "plotwall",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_b_segment.c + versions/1.6.2/src/code10_b_part2.c",
+          "notes": "vs 2.0.4: 122B vs 120B (sim=0.860)"
+        },
+        {
+          "address": "0xa00a602e",
+          "offset": "0x602E",
+          "size": 296,
+          "name": "tickcheck",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_b_segment.c + versions/1.6.2/src/code10_b_part2.c",
+          "notes": "vs 2.0.4: 296B vs 298B (sim=0.892)"
+        },
+        {
+          "address": "0xa00a6156",
+          "offset": "0x6156",
+          "size": 284,
+          "name": "updatetorch",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_b_segment.c + versions/1.6.2/src/code10_b_part2.c",
+          "notes": "vs 2.0.4: 284B vs 288B (sim=0.934)"
+        },
+        {
+          "address": "0xa00a6272",
+          "offset": "0x6272",
+          "size": 120,
+          "name": "downbutton",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code10_b_segment.c + versions/1.6.2/src/code10_b_part2.c",
+          "notes": "vs 2.0.4: 120B vs 120B (sim=1.000)"
+        },
+        {
+          "address": "0xa00a62ea",
+          "offset": "0x62EA",
+          "size": 134,
+          "name": "upbutton",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code10_b_segment.c + versions/1.6.2/src/code10_b_part2.c",
+          "notes": "vs 2.0.4: 134B vs 134B (sim=1.000)"
+        },
+        {
+          "address": "0xa00a6370",
+          "offset": "0x6370",
+          "size": 306,
+          "name": "finddxdy",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_b_segment.c + versions/1.6.2/src/code10_b_part2.c",
+          "notes": "vs 2.0.4: 306B vs 274B (sim=0.355)"
+        },
+        {
+          "address": "0xa00a64a2",
+          "offset": "0x64A2",
+          "size": 290,
+          "name": "toweap",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_b_segment.c + versions/1.6.2/src/code10_b_part2.c",
+          "notes": "vs 2.0.4: 290B vs 250B (sim=0.344)"
+        },
+        {
+          "address": "0xa00a65c4",
+          "offset": "0x65C4",
+          "size": 120,
+          "name": "tomissle",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code10_b_segment.c + versions/1.6.2/src/code10_b_part2.c",
+          "notes": "vs 2.0.4: 120B vs 118B (sim=0.731)"
+        },
+        {
+          "address": "0xa00a663c",
+          "offset": "0x663C",
+          "size": 294,
+          "name": "missileset",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code10_b_segment.c + versions/1.6.2/src/code10_b_part2.c",
+          "notes": "vs 2.0.4: 294B vs 294B (sim=1.000)"
+        }
+      ]
+    },
+    {
+      "segment": 11,
+      "vaddr": "0xA00B0000",
+      "size": 12770,
+      "crel_count": 872,
+      "functions": [
+        {
+          "address": "0xa00b0004",
+          "offset": "0x0004",
+          "size": 86,
+          "name": "SetupFade",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_a_segment.c",
+          "notes": "vs 2.0.4: 86B vs 80B (sim=0.831)"
+        },
+        {
+          "address": "0xa00b005a",
+          "offset": "0x005A",
+          "size": 100,
+          "name": "CalcFadeStep",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_a_segment.c",
+          "notes": "vs 2.0.4: 100B vs 114B (sim=0.430)"
+        },
+        {
+          "address": "0xa00b00be",
+          "offset": "0x00BE",
+          "size": 178,
+          "name": "FadeOut",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_a_segment.c",
+          "notes": "vs 2.0.4: 178B vs 184B (sim=0.646)"
+        },
+        {
+          "address": "0xa00b0170",
+          "offset": "0x0170",
+          "size": 398,
+          "name": "CleanupFade",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_a_segment.c",
+          "notes": "vs 2.0.4: 398B vs 130B (sim=0.379)"
+        },
+        {
+          "address": "0xa00b02fe",
+          "offset": "0x02FE",
+          "size": 128,
+          "name": "FadeScreen",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_a_segment.c",
+          "notes": "vs 2.0.4: 128B vs 128B (sim=0.953)"
+        },
+        {
+          "address": "0xa00b037e",
+          "offset": "0x037E",
+          "size": 68,
+          "name": "getversion",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_a_segment.c",
+          "notes": "vs 2.0.4: 68B vs 68B (sim=0.971)"
+        },
+        {
+          "address": "0xa00b03c2",
+          "offset": "0x03C2",
+          "size": 284,
+          "name": "updatemoney",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_a_segment.c",
+          "notes": "vs 2.0.4: 284B vs 238B (sim=0.789)"
+        },
+        {
+          "address": "0xa00b04de",
+          "offset": "0x04DE",
+          "size": 330,
+          "name": "updatearrow",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_a_segment.c",
+          "notes": "vs 2.0.4: 330B vs 274B (sim=0.387)"
+        },
+        {
+          "address": "0xa00b0628",
+          "offset": "0x0628",
+          "size": 356,
+          "name": "updatebooty",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_a_segment.c",
+          "notes": "vs 2.0.4: 356B vs 322B (sim=0.811)"
+        },
+        {
+          "address": "0xa00b078c",
+          "offset": "0x078C",
+          "size": 1120,
+          "name": "updatechar",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_b_segment.c",
+          "notes": "vs 2.0.4: 1120B vs 1120B (sim=0.998)"
+        },
+        {
+          "address": "0xa00b0bec",
+          "offset": "0x0BEC",
+          "size": 924,
+          "name": "updatecharinfo",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code11_b_segment.c",
+          "notes": "vs 2.0.4: 924B vs 924B (sim=1.000)"
+        },
+        {
+          "address": "0xa00b0f88",
+          "offset": "0x0F88",
+          "size": 606,
+          "name": "updatecharshort",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_b_segment.c",
+          "notes": "vs 2.0.4: 606B vs 550B (sim=0.758)"
+        },
+        {
+          "address": "0xa00b11e6",
+          "offset": "0x11E6",
+          "size": 878,
+          "name": "updatecontrols",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_b_segment.c",
+          "notes": "vs 2.0.4: 878B vs 872B (sim=0.957)"
+        },
+        {
+          "address": "0xa00b1554",
+          "offset": "0x1554",
+          "size": 388,
+          "name": "updatefat",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_b_segment.c",
+          "notes": "vs 2.0.4: 388B vs 402B (sim=0.977)"
+        },
+        {
+          "address": "0xa00b16d8",
+          "offset": "0x16D8",
+          "size": 448,
+          "name": "updateitems",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_b_segment.c",
+          "notes": "vs 2.0.4: 448B vs 422B (sim=0.878)"
+        },
+        {
+          "address": "0xa00b1898",
+          "offset": "0x1898",
+          "size": 154,
+          "name": "updatelight",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_b_segment.c",
+          "notes": "vs 2.0.4: 154B vs 142B (sim=0.899)"
+        },
+        {
+          "address": "0xa00b1932",
+          "offset": "0x1932",
+          "size": 348,
+          "name": "updatepictbox",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_b_segment.c",
+          "notes": "vs 2.0.4: 348B vs 338B (sim=0.813)"
+        },
+        {
+          "address": "0xa00b1a8e",
+          "offset": "0x1A8E",
+          "size": 646,
+          "name": "updatespec",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_b_segment.c",
+          "notes": "vs 2.0.4: 646B vs 626B (sim=0.467)"
+        },
+        {
+          "address": "0xa00b1d14",
+          "offset": "0x1D14",
+          "size": 304,
+          "name": "updatespell",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code11_b_segment.c",
+          "notes": "vs 2.0.4: 304B vs 304B (sim=1.000)"
+        },
+        {
+          "address": "0xa00b1e44",
+          "offset": "0x1E44",
+          "size": 1622,
+          "name": "viewcharacter",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_b_segment.c",
+          "notes": "vs 2.0.4: 1622B vs 1688B (sim=0.950)"
+        },
+        {
+          "address": "0xa00b249a",
+          "offset": "0x249A",
+          "size": 1954,
+          "name": "wear",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code11_b_segment.c",
+          "notes": "vs 2.0.4: 1954B vs 1954B (sim=1.000)"
+        },
+        {
+          "address": "0xa00b2c3c",
+          "offset": "0x2C3C",
+          "size": 508,
+          "name": "MenuInit",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code11_a_segment.c",
+          "notes": "vs 2.0.4: 508B vs 510B (sim=0.980)"
+        },
+        {
+          "address": "0xa00b2e38",
+          "offset": "0x2E38",
+          "size": 938,
+          "name": "updatemonstermenu",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code11_a_segment.c",
+          "notes": "vs 2.0.4: 938B vs 938B (sim=1.000)"
+        }
+      ]
+    },
+    {
+      "segment": 12,
+      "vaddr": "0xA00C0000",
+      "size": 10016,
+      "crel_count": 756,
+      "functions": [
+        {
+          "address": "0xa00c0004",
+          "offset": "0x0004",
+          "size": 2878,
+          "name": "ToolBoxInit",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 2878B vs 2908B (sim=0.801)"
+        },
+        {
+          "address": "0xa00c0b42",
+          "offset": "0x0B42",
+          "size": 140,
+          "name": "realmz_main",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 140B vs 190B (sim=0.842)"
+        },
+        {
+          "address": "0xa00c0bce",
+          "offset": "0x0BCE",
+          "size": 60,
+          "name": "MainLoop",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 60B vs 52B (sim=0.929)"
+        },
+        {
+          "address": "0xa00c0c0a",
+          "offset": "0x0C0A",
+          "size": 498,
+          "name": "HandleEvent",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 498B vs 506B (sim=0.918)"
+        },
+        {
+          "address": "0xa00c0dfc",
+          "offset": "0x0DFC",
+          "size": 572,
+          "name": "selectportrait",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 572B vs 402B (sim=0.815)"
+        },
+        {
+          "address": "0xa00c1038",
+          "offset": "0x1038",
+          "size": 378,
+          "name": "newcharacter",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 378B vs 382B (sim=0.900)"
+        },
+        {
+          "address": "0xa00c11b2",
+          "offset": "0x11B2",
+          "size": 714,
+          "name": "openmain",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 714B vs 762B (sim=0.955)"
+        },
+        {
+          "address": "0xa00c147c",
+          "offset": "0x147C",
+          "size": 992,
+          "name": "mainloop2",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 992B vs 1098B (sim=0.852)"
+        },
+        {
+          "address": "0xa00c185c",
+          "offset": "0x185C",
+          "size": 202,
+          "name": "updatemain",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 202B vs 202B (sim=0.891)"
+        },
+        {
+          "address": "0xa00c1926",
+          "offset": "0x1926",
+          "size": 312,
+          "name": "allocbuffers",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 312B vs 308B (sim=0.835)"
+        },
+        {
+          "address": "0xa00c1a5e",
+          "offset": "0x1A5E",
+          "size": 178,
+          "name": "updatepartyselect",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 178B vs 104B (sim=0.660)"
+        },
+        {
+          "address": "0xa00c1b10",
+          "offset": "0x1B10",
+          "size": 286,
+          "name": "drawline",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 286B vs 146B (sim=0.315)"
+        },
+        {
+          "address": "0xa00c1c2e",
+          "offset": "0x1C2E",
+          "size": 296,
+          "name": "checksave",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 296B vs 258B (sim=0.448)"
+        },
+        {
+          "address": "0xa00c1d56",
+          "offset": "0x1D56",
+          "size": 954,
+          "name": "initbuffers",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 954B vs 700B (sim=0.816)"
+        },
+        {
+          "address": "0xa00c2110",
+          "offset": "0x2110",
+          "size": 146,
+          "name": "drawline",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 146B vs 146B (sim=1.000)"
+        },
+        {
+          "address": "0xa00c21a2",
+          "offset": "0x21A2",
+          "size": 318,
+          "name": "quitgame",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 318B vs 324B (sim=0.978)"
+        },
+        {
+          "address": "0xa00c22e0",
+          "offset": "0x22E0",
+          "size": 38,
+          "name": "makepath",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 38B vs 38B (sim=1.000)"
+        },
+        {
+          "address": "0xa00c2306",
+          "offset": "0x2306",
+          "size": 106,
+          "name": "saveback",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 106B vs 106B (sim=1.000)"
+        },
+        {
+          "address": "0xa00c2370",
+          "offset": "0x2370",
+          "size": 106,
+          "name": "restoreback",
+          "status": "exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 106B vs 106B (sim=1.000)"
+        },
+        {
+          "address": "0xa00c23da",
+          "offset": "0x23DA",
+          "size": 488,
+          "name": "openscenario",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 488B vs 496B (sim=0.984)"
+        },
+        {
+          "address": "0xa00c25c2",
+          "offset": "0x25C2",
+          "size": 76,
+          "name": "quiet",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 76B vs 74B (sim=0.813)"
+        },
+        {
+          "address": "0xa00c260e",
+          "offset": "0x260E",
+          "size": 274,
+          "name": "sound",
+          "status": "semantic_exact",
+          "source": "versions/1.6.2/src/code12_segment.c + versions/1.6.2/src/code12_part2.c",
+          "notes": "vs 2.0.4: 274B vs 274B (sim=0.996)"
+        }
+      ]
+    }
+  ]
+}

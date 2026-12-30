@@ -1,0 +1,131 @@
+/* Realmz 2.0.4 -- question.c */
+/****************************** yesno (CODE 8 + 0x28FC, 468B) ********************************/
+/* Modal Yes/No dialog (DLOG 137, STR# 135) with 'y'/'n' keyboard shortcuts. Returns 0=No, 1=Yes. */
+#ifdef REALMZ_UNIFIED_BUILD
+short yesno(id)
+short id;
+#else
+short yesno(short id)
+#endif
+{
+	GrafPtr oldport;
+	long grow;
+	Boolean doin = TRUE;
+	DialogPtr unused2, dlg, unused;
+
+	GetPort(&oldport);
+#ifdef REALMZ_UNIFIED_BUILD
+	SetCCursor(ask);
+#else
+	SetCCursor(mouse);
+#endif
+	for (t = 0; t <= maxsnd; t++) stopsound(t);
+	templong = MaxMem(&grow);
+	sound(20005);
+	if (id < 0) doin = FALSE;
+	if (doin) saveback();
+	id = abs(id);
+	dlg = GetNewDialog(137, 0L, (WindowPtr)-1L);
+	SetPort(dlg);
+	TextFont(font2);
+	ForeColor(yellowColor);
+	GetIndString(tempstr, 135, id);
+	ParamText(tempstr, "\p", "\p", "\p");
+	MoveWindow(dlg, GlobalLeft + 384, GlobalTop + 182, FALSE);
+	ShowWindow(dlg);
+	FlushEvents(everyEvent, 0);
+	for (;;) {
+		WaitNextEvent(everyEvent, &gTheEvent, 0L, 0L);
+		if (IsDialogEvent(&gTheEvent) && DialogSelect(&gTheEvent, &unused, &itemHit)) goto done;
+		if (gTheEvent.what == keyDown) {
+			switch (gTheEvent.message) {
+				case 0x00021079:
+					itemHit = 3;
+					goto done;
+				case 0x00022D6E:
+					itemHit = 2;
+					goto done;
+			}
+		}
+	}
+done:
+	SetCCursor(sword);
+	GetDItem(dlg, itemHit, &itemType, &itemHandle, &buttonrect);
+	ploticon3(133, buttonrect);
+	delay(2);
+	ploticon3(134, buttonrect);
+	DisposDialog(dlg);
+	SetPort(oldport);
+	if (doin) restoreback();
+	return itemHit - 2;
+}
+
+/****************************** choice2 (CODE 8 + 0x2AD0, 570B) ******************************/
+/* Two-option encounter choice dialog (DLOG 136/200) loading 25-byte labels from Data OD. */
+short choice2(short id1, short id2)
+{
+	long grow;
+	FILE *fp = NULL;
+	short dlog = 200;
+	GrafPtr oldport;
+	char keyhit = 0;
+	Str255 s1, s2;
+	char key1 = 'y', key2 = 'n';
+	DialogPtr dlg, unused;
+
+	templong = MaxMem(&grow);
+	sound(20005);
+	GetPort(&oldport);
+#ifdef REALMZ_UNIFIED_BUILD
+	SetCCursor(ask);
+#else
+	SetCCursor(mouse);
+#endif
+	if (id1) {
+		GetIndString(s1, 3, 1);
+		GetIndString(s2, 3, 1);
+		getfilename("Data OD");
+		if ((fp = fopen(filename, "rb")) == NULL) scratch(134);
+		fseek(fp, abs(id1) * 25, SEEK_SET);
+		fread(s1, 25, 1, fp);
+		fseek(fp, abs(id2) * 25, SEEK_SET);
+		fread(s2, 25, 1, fp);
+		fclose(fp);
+		ParamText(s1, s2, "\p", "\p");
+		dlog = 136;
+	}
+	dlg = GetNewDialog(dlog, 0L, (WindowPtr)-1L);
+	SetPort(dlg);
+	TextFont(font2);
+	ForeColor(yellowColor);
+	MoveWindow(dlg, GlobalLeft + 322, GlobalTop + 301, FALSE);
+	ShowWindow(dlg);
+	if (id1) {
+		key1 = tolower(s1[1]);
+		key2 = tolower(s2[1]);
+	}
+	FlushEvents(everyEvent, 0);
+	for (;;) {
+		WaitNextEvent(everyEvent, &gTheEvent, 0L, 0L);
+		if (IsDialogEvent(&gTheEvent) && DialogSelect(&gTheEvent, &unused, &itemHit)) goto done;
+		if (gTheEvent.what == keyDown) {
+			keyhit = BitAnd(gTheEvent.message, charCodeMask);
+			if (keyhit == key2) {
+				itemHit = 1;
+				goto done;
+			}
+			if (keyhit == key1) {
+				itemHit = 2;
+				goto done;
+			}
+		}
+	}
+done:
+	SetCCursor(sword);
+	GetDItem(dlg, itemHit, &itemType, &itemHandle, &buttonrect);
+	downbutton(0);
+	DisposDialog(dlg);
+	SetPort(oldport);
+	if (!incombat) updatechar3(1, 0, 0);
+	return itemHit - 1;
+}

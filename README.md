@@ -2,7 +2,7 @@
 
 C89 source reconstruction, automated Classic Mac 68k build pipeline, and Systemless differential verification for **Realmz** (1994–1999) by Tim Phillips / Fantasoft.
 
-All **6 reconstructed versions** (**1,953 / 1,953 functions**) compile cleanly into bootable Classic Mac applications using headless **THINK C 5.0.1** inside [Systemless](https://github.com/benletchford/systemless) and pass automated side-by-side pixel/state differential oracles against the original binaries.
+All **8 reconstructed versions** (**2,403 / 2,403 functions**) compile cleanly into bootable Classic Mac applications using headless **THINK C 5.0.1** inside [Systemless](https://github.com/benletchford/systemless) and pass automated side-by-side pixel/state differential oracles against the original binaries.
 
 ---
 
@@ -11,6 +11,8 @@ All **6 reconstructed versions** (**1,953 / 1,953 functions**) compile cleanly i
 | Version | Year | Original Compiler | Functions | Highlights | Unified Build & Oracle |
 |---|---|---|---:|---|---|
 | **[1.2.2](versions/1.2.2/docs/diff_122_vs_modern.md)** | 1994 | THINK C 5.0.1 | 227 / 227 | Original shareware release (11 segs) | **PASS** (boot + 26-ckpt combat actions) |
+| **[1.5.4](versions/1.5.4/DIFF_VS_122.md)** | 1994 | THINK C 5.0.1 | 224 / 224 | 210-byte `Monster204`, 32-byte `Realmz Preferences`, `DLOG 167` | **PASS** (`0.060%` overland, `0.107%` items) |
+| **[1.6.2](versions/1.6.2/DIFF_VS_122.md)** | 1995 | THINK C 5.0.1 | 226 / 226 | Expanded `CODE 2..12` engine, `MENU 130` scenarios, Note Keeper | **PASS** (`0.060%` overland, `0.023%` items) |
 | **[2.0.4](versions/2.0.4/docs/diff_204_vs_122_modern.md)** | 1995 | THINK C 5.0.1 | 241 / 241 | Offscreen `GWorld` 3D dungeon renderer | **PASS** (`0.060%` overland, `0.029%` items) |
 | **[3.3](versions/3.3/docs/diff_33_vs_204.md)** | 1996 | THINK C 6 / Symantec 7 | 377 / 377 | PlayerPRO 4 MOD music, fog-of-war, `scrolltext` | **PASS** (Bywater + brothel combat) |
 | **[4.1.2](versions/4.1.2/DIFF_VS_33.md)** | 1997 | THINK C 6 / Symantec 7 | 382 / 382 | 6-attribute system, ascending AC, custom names | **PASS** (`0.061%` overland) |
@@ -26,13 +28,13 @@ All **6 reconstructed versions** (**1,953 / 1,953 functions**) compile cleanly i
 Full build, IDE (THINK C 5/6/7, CodeWarrior Pro, Retro68K), and verification instructions live in **[`BUILD.md`](BUILD.md)**.
 
 ```bash
-# 1. Fast (<1s) host C89 syntax & cross-TU pre-check across all 6 versions
+# 1. Fast (<1s) host C89 syntax & cross-TU pre-check across all 8 versions
 python tools/check_c89_host.py --all
 
-# 2. Build a bootable unified Classic Mac 68k app (1.2.2, 2.0.4, 3.3, 4.1.2, 5.1.5, or 6.1.2)
+# 2. Build a bootable unified Classic Mac 68k app (1.2.2, 1.5.4, 1.6.2, 2.0.4, 3.3, 4.1.2, 5.1.5, or 6.1.2)
 python tools/build_unified_app.py 1.2.2
 
-# 3. Run side-by-side Systemless differential oracles (original vs rebuilt) across all 6 versions
+# 3. Run side-by-side Systemless differential oracles (original vs rebuilt) across all 8 versions
 python tools/oracle_diff.py --all --repackage
 
 # 4. Run the binary-truth static auditors (jump tables, A5 globals, DATA 0, I/O, click coords)

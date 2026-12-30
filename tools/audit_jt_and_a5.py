@@ -52,7 +52,7 @@ if str(TOOLS_DIR) not in sys.path:
 import cw68k_unpack
 import thinkc_unpack
 
-ALL_VERSIONS = ["1.2.2", "2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2"]
+ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2"]
 
 # Priority UI / combat event loop files for Pillar 3
 PRIORITY_UI_FILES = {
@@ -1056,7 +1056,10 @@ def _extract_orig_trap_anchors(insns: list[Insn], is_cw68k: bool) -> list[dict[s
                 if ik.mnemonic in ("pea.l", "pea", "lea.l", "lea"):
                     pre_addr_a5.extend(offs_k)
                 elif ik.mnemonic in ("move.l", "movea.l") and "-(a7)" in ik.op_str:
-                    pre_move_a5.extend(offs_k)
+                    if "#$" in ik.op_str:
+                        pre_addr_a5.extend(offs_k)
+                    else:
+                        pre_move_a5.extend(offs_k)
             imm = extract_imm_from_insn(ik)
             if imm is not None:
                 pre_imms.append(imm)
