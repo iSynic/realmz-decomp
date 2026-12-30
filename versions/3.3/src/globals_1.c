@@ -983,6 +983,7 @@ void main(void)
 	explored_ptr = (HB_explored_T *)NewPtrClear(sizeof(HB_explored_T));
 	tempfield_ptr = (HB_tempfield_T *)NewPtrClear(sizeof(HB_tempfield_T));
 	buf_ed1c = NewPtrClear(0x2880L);
+	lastpix = -1;
 	c33_ptr = (HB_c33_T *)NewPtrClear(sizeof(HB_c33_T));
 	theshop_id_ptr = (HB_theshop_id_T *)NewPtrClear(sizeof(HB_theshop_id_T));
 	spellfield204_ptr = (HB_spellfield204_T *)NewPtrClear(sizeof(HB_spellfield204_T));

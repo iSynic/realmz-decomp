@@ -33,7 +33,9 @@ void initscenario(void)
 	map_e808[0] = 1;
 	var_3b48 = 1;
 	seg09_2396(0);
+#ifndef REALMZ_UNIFIED_BUILD
 	loadpixmap();
+#endif
 
 	if ((fp1 = fopen(":Data Files:DN", "w+b")) == NULL) scratch2(156);
 	fclose(fp1);

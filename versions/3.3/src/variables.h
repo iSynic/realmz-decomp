@@ -5249,7 +5249,7 @@ extern RealmzState *gS_ptr;
 #define gMIDIVel (gS.gMIDIVel)
 #define gMadSpeed (gS.gMadSpeed)
 #define gMainDevice (gS.gMainDevice)
-#define gMainPic gMainPic1
+#define gMainPic gMainPic2
 #define gMainPic1 (gS.gMainPic1)
 #define gMainPic2 (gS.gMainPic2)
 #define gMapMenu (gS.gMapMenu)
@@ -5389,7 +5389,7 @@ extern RealmzState *gS_ptr;
 #define inboat (gS.inboat)
 #define inbooty_33 (gS.inbooty_33)
 #define incombat204 (gS.incombat204)
-#define incombat33 (gS.incombat33)
+#define incombat33 incombat
 #define incombat_33 (gS.incombat_33)
 #define incombat_flag (gS.incombat_flag)
 #define incombat_s (gS.incombat_s)
@@ -5397,7 +5397,7 @@ extern RealmzState *gS_ptr;
 #define incr_33 (gS.incr_33)
 #define incr_w (gS.incr_w)
 #define indeathevent (gS.indeathevent)
-#define indung33 (gS.indung33)
+#define indung33 indung
 #define info2 (gS.info2)
 #define infocombat (gS.infocombat)
 #define infodoor (gS.infodoor)

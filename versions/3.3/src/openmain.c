@@ -199,7 +199,7 @@ char mode;
 						case inContent:
 							point = gTheEvent.where;
 							GlobalToLocal(&point);
-							thePart = FindControl(gTheEvent.where, mainwin, &gCurCtrl);
+							thePart = FindControl(point, mainwin, &gCurCtrl);
 							FlushEvents(everyEvent, 0);
 							reply = 0;
 							for (;;)
