@@ -256,6 +256,9 @@ short encounter(short id, short mode)
 	if (!enc.canbackout) SizeWindow(win, 259, 267, 0);
 	else SizeWindow(win, 259, 320, 0);
 	MoveWindow(win, 20, 20, TRUE);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(win);
+#endif
 
 	FlushEvents(everyEvent, 0);
 	delay(15);

@@ -122,8 +122,10 @@ char drawright_flag;
 DialogPtr dummy;
 short duration;
 char editon;
+#ifndef REALMZ_UNIFIED_BUILD
 Enc1Rec enc1;
 Enc2Rec enc2;
+#endif
 char enc2_group[8];
 char enc_left;
 char enc_mode;

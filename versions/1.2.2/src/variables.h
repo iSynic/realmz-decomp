@@ -260,8 +260,13 @@ extern TimeEncRecord dotime;
 extern char drawright_flag;
 extern DialogPtr dummy;
 extern short duration;
+#ifdef REALMZ_UNIFIED_BUILD
+#define enc1 (*(Enc1Rec *)enc_buf)
+#define enc2 (*(Enc2Rec *)enc2_buf)
+#else
 extern Enc1Rec enc1;
 extern Enc2Rec enc2;
+#endif
 extern char enc2_group[8];
 extern char enc_left;
 extern char enc_mode;
