@@ -4982,7 +4982,7 @@ extern RealmzState *gS_ptr;
 #define autoone (gS.autoone)
 #define autoswitchmelee (gS.autoswitchmelee)
 #define back_saved (gS.back_saved)
-#define backpat (gS.backpat)
+#define backpat base
 #define backrect (gS.backrect)
 #define bankmoney (gS.bankmoney)
 #define barbut (gS.barbut)
@@ -5131,7 +5131,10 @@ extern RealmzState *gS_ptr;
 #define dung_torch (gS.dung_torch)
 #define dungx (gS.dungx)
 #define dungy (gS.dungy)
-#define enc1 (gS.enc1)
+#define enc1 (*((Enc1Rec *)enc_buf))
+#ifndef enc2
+#define enc2 (*((Enc2Rec *)enc2_buf))
+#endif
 #define enc2_group (gS.enc2_group)
 #define enc_left (gS.enc_left)
 #define enc_mode (gS.enc_mode)

@@ -131,7 +131,9 @@ short defaultfont;
 char demodata[40];
 short duration;
 char editon;
+#ifndef REALMZ_UNIFIED_BUILD
 Enc2Rec enc2;
+#endif
 char filename[256];
 #ifdef REALMZ_UNIFIED_BUILD
 HB_filename_33_T *filename_33_ptr;

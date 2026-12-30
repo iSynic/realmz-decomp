@@ -35,7 +35,7 @@ update:
 	SelectWindow(win);
 	SetPort(win);
 	gCurrent = win;
-	TextFont(defaultfont);
+	TextFont(font);
 	ForeColor(yellowColor);
 	TextFont(font);
 	TextSize(14);
@@ -212,7 +212,7 @@ short encounter(short id, short mode)
 	SetCCursor(sword);
 	if (mode) {
 		sound(20005);
-		if ((fp = fopen(":Data Files Data:CE", "rb")) == NULL) scratch(53);
+		if ((fp = fopen(":Data Files:CE", "rb")) == NULL) scratch(53);
 		fseek(fp, id * (sizeof(EncRecord) + 320), SEEK_SET);
 		fread(&enc, sizeof(EncRecord), 1, fp);
 		for (t = 0; t < 4; t++) {
@@ -233,7 +233,7 @@ short encounter(short id, short mode)
 	SetCCursor(sword);
 	win = GetNewDialog(147, 0L, (WindowPtr)-1L);
 	SetPort(win);
-	TextFont(defaultfont);
+	TextFont(font);
 	ForeColor(yellowColor);
 	if (!enc.canbackout) SizeWindow(win, 259, 267, 0);
 	else SizeWindow(win, 259, 320, 0);
