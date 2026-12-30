@@ -322,7 +322,11 @@
 				if (!extracode[1]) mon_group = extracode[0];
 				else mon_group = randrange(extracode[0], extracode[1]);
 				flee_door = extracode[4];
+#ifdef REALMZ_UNIFIED_BUILD
+				combat(1, 0);
+#else
 				combatsetup(1, 0);
+#endif
 				if (party_fled) return 0;
 				lastpix = -1;
 				if (!indung) loadland(landlevel, 1);

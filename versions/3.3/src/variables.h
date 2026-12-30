@@ -5508,7 +5508,7 @@ extern RealmzState *gS_ptr;
 #define midi_vol (gS.midi_vol)
 #define minControlValue (gS.minControlValue)
 #define mon_alive_cnt numenemy
-#define mon_group (gS.mon_group)
+#define mon_group battlenum
 #define mon_target_idx (gS.mon_target_idx)
 #define mon_turn_idx (gS.mon_turn_idx)
 #define moneybut (gS.moneybut)
@@ -5582,7 +5582,7 @@ extern RealmzState *gS_ptr;
 #define orderlist (gS.orderlist)
 #define origvol (gS.origvol)
 #define otherwin_a43c (gS.otherwin_a43c)
-#define party_fled (gS.party_fled)
+#define party_fled combat_abort
 #define party_icon_9927 (gS.party_icon_9927)
 #define party_lost (gS.party_lost)
 #define party_pict (gS.party_pict)
@@ -5613,7 +5613,7 @@ extern RealmzState *gS_ptr;
 #define q33 q
 #define q_idx (gS.q_idx)
 #define quest (gS.quest)
-#define quest_flag (gS.quest_flag)
+#define quest_flag quest
 #define quest_val (gS.quest_val)
 #define questflags (gS.questflags)
 #define quetodo (gS.quetodo)
@@ -5793,11 +5793,11 @@ extern RealmzState *gS_ptr;
 #define tradebut (gS.tradebut)
 #define traitorcount (gS.traitorcount)
 #define treasure_data (gS.treasure_data)
-#define treasure_exp (gS.treasure_exp)
-#define treasure_gems (gS.treasure_gems)
-#define treasure_gold (gS.treasure_gold)
-#define treasure_items (gS.treasure_items)
-#define treasure_jew (gS.treasure_jew)
+#define treasure_exp (treasure_data[20])
+#define treasure_gems (treasure_data[22])
+#define treasure_gold (treasure_data[21])
+#define treasure_items treasure_data
+#define treasure_jew (treasure_data[23])
 #define turn (gS.turn)
 #define turnundead_avail (gS.turnundead_avail)
 #define tyme204 (gS.tyme204)
