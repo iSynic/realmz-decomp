@@ -389,8 +389,8 @@ short NEW_515_seg02_35F4(void)
 			temp = *(short *)(&caste_rec_515[0x1A]) +
 			       *(short *)(&race_rec_515[0x2A]) +
 			       (c[s].level - 1) * (*(short *)(&caste_rec_515[0x36]));
-			if (c[s].turn_pct < temp) {
-				c[s].turn_pct = temp;
+			if (c[s].spec[13] < temp) {
+				c[s].spec[13] = temp;
 			}
 			for (i = c[s].numitems - 1; i >= 0; i--) {
 				if (c[s].items[i].id != 0) {

@@ -298,8 +298,8 @@ void convertchars(void)
 			}
 		}
 
-		if (c[i].lu > 0) {
-			c[i].lu = -1;
+		if (c[i].version > 0) {
+			c[i].version = -1;
 			had_converted = TRUE;
 			for (j = 0; j <= c[i].numitems; j++) {
 				if (c[i].items[j].equip != 0) {

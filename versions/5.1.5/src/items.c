@@ -154,7 +154,7 @@ backup:
 	DialogStr(23, tempstr);
 	GetIndString(tempstr, 129, c[charselectnew].race);
 	DialogStr(24, tempstr);
-	DialogNumLong(21, *(long *)c[charselectnew].pad5_44);
+	DialogNumLong(21, c[charselectnew].exp);
 	if (c[charselectnew].gender == 1) DialogStr(27, "\pMale");
 	else DialogStr(27, "\pFemale");
 	calcw(charselectnew);
@@ -669,7 +669,7 @@ backup:
 						}
 					} else {
 						for (t = 0; t <= charnum; t++) {
-							if (c[t].spellpoints > 24 && cancast(t, 0) && c[t].f1ef) {
+							if (c[t].spellpoints > 24 && cancast(t, 0) && c[t].has_spec_spell[1]) {
 								c[t].spellpoints -= 25;
 								for (tt = 0; tt < c[charselectnew].numitems; tt++)
 									c[charselectnew].items[tt].ident = TRUE;

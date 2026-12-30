@@ -61,12 +61,12 @@ char force;
 	if (item.sp1 == 122) c[character].attackbonus -= item.sp2;
 	if (item.sp3) {
 		if (item.sp3 < 0) c[character].special[abs(item.sp3) - 1] -= item.sp5;
-		else if (item.sp3 < 16) ((char *)&c[character].f1f1)[item.sp3 - 1] -= item.sp5;
+		else if (item.sp3 < 16) c[character].spec[item.sp3 - 1] -= item.sp5;
 		else partycondition[item.sp3 - 30] = 0;
 	}
 	if (item.sp4) {
 		if (item.sp4 < 0) c[character].special[abs(item.sp4) - 1] -= item.sp5;
-		else if (item.sp4 < 16) ((char *)&c[character].f1f1)[item.sp4 - 1] -= item.sp5;
+		else if (item.sp4 < 16) c[character].spec[item.sp4 - 1] -= item.sp5;
 		else partycondition[item.sp4 - 30] = 0;
 	}
 	c[character].items[itemnum].equip = 0;

@@ -500,7 +500,7 @@ do_teleport:
 				}
 				for (cnt = 0; cnt <= charnum; cnt++) {
 					if (track[cnt]) {
-						if (Rand(100) > extracode[1] + (&c[idx].f1f1)[abs(extracode[0])])
+						if (Rand(100) > extracode[1] + c[idx].spec[abs(extracode[0])])
 							track[cnt] = 0;
 					}
 				}
@@ -515,7 +515,7 @@ do_teleport:
 			case 31:
 				pickchar(0, 0, sub_flag);
 				loadextracode(i);
-				if (Rand(100) > extracode[1] + (&c[track[0]].f1f1)[extracode[0]])
+				if (Rand(100) > extracode[1] + c[track[0]].spec[extracode[0]])
 					loaddoor2(extracode[4]);
 				else
 					loaddoor2(extracode[3]);

@@ -160,7 +160,7 @@ void newcharacter(register short level)
 		if (Rand(100) > 90) characterl.special[randrange(0, 7)]++;
 		if (Rand(100) > 95) characterl.special[randrange(0, 7)]++;
 
-		characterl.lu = -3;
+		characterl.version = -3;
 		roll = Rand(c_short[0x6C]);
 		temp = 0;
 		if (characterl.co > 16) {

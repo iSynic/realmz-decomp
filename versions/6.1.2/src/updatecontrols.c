@@ -2,7 +2,7 @@
 
 /****************************** updatecontrols (CODE 11 + 0x28E8, 890B) **********************/
 /* Redraws active character marker and context-sensitive action buttons (cast/shop/camp/turn) */
-/* Changed in 5.1.5: early return on monster turn; c[charup].turn_pct check; 2-arg cancast. */
+/* Changed in 5.1.5: early return on monster turn; c[charup].spec[13] check; 2-arg cancast. */
 void updatecontrols(void)
 {
 	Rect controlrect;
@@ -15,7 +15,7 @@ void updatecontrols(void)
 	if (incombat) {
 		SetRect(&controlrect, 522, 366, 556, 405);
 		charselectnew = charup;
-		if (!inspell && undead && turnundead_avail && c[charup].turn_pct > 0 && !c[charup].hasturned) {
+		if (!inspell && undead && turnundead_avail && c[charup].spec[13] > 0 && !c[charup].hasturned) {
 			pict(181, controlrect);
 		} else if (!inspell) {
 			EraseRect(&controlrect);

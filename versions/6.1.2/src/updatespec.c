@@ -83,5 +83,5 @@ void updatespec(short caste, short mode)
 	characterl.magres = (char)clamp_515((unsigned char)characterl.magres, 0, 100);
 	characterl.pad0c = (char)clamp_515(characterl.pad0c, 0, 100);
 	characterl.damage = (char)clamp_515((unsigned char)characterl.damage, 0, 100);
-	characterl.f1ef = (char)clamp_515(characterl.f1ef, 0, 100);
+	characterl.spec[0] = (char)clamp_515(characterl.spec[0], 0, 100);
 }

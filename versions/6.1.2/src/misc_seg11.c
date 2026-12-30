@@ -13,9 +13,9 @@ char who;
 	if (level > 30) level = 30;
 	val = -(*(long *)(caste_rec_515 + 0x108 + (level - 1) * 4));
 	if (who == -1)
-		*(long *)characterl.pad5_44 = val;
+		characterl.exp = val;
 	else
-		*(long *)c[who].pad5_44 += val;
+		c[who].exp += val;
 }
 
 /****************************** cleartarget (0xA00B0A48, 68B) **************************/

@@ -248,7 +248,7 @@ short NEW_515_seg03_535A(short race, short agegroup, short sign)
 	characterl.wi += (char)(mods[2] * sign);
 	characterl.de += (char)(mods[3] * sign);
 	characterl.co += (char)(mods[4] * sign);
-	characterl.lu += (char)(mods[5] * sign);
+	characterl.ch += (char)(mods[5] * sign);
 	characterl.ch += (char)(mods[6] * sign);
 	characterl.movebonus += (char)(mods[7] * sign);
 	characterl.movementmax += (char)(mods[8] * sign);

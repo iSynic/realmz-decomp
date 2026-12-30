@@ -126,11 +126,11 @@ C[charup].pad3b_odd=0; return;
 }
 }
 forceturn:
-if((undead33)&&(turnundead_avail)&&(!C[charup].traiter)&&(!C[charup].hasturned)&&(C[charup].turn_pct>0))
+if((undead33)&&(turnundead_avail)&&(!C[charup].traiter)&&(!C[charup].hasturned)&&(C[charup].spec[13]>0))
 {
 B.top=366; B.bottom=404; B.left=522; B.right=555;
 downbutton(TRUE); C[charup].hasturned=TRUE;
-temptemp=C[charup].turn_pct;
+temptemp=C[charup].spec[13];
 #ifdef REALMZ_UNIFIED_BUILD
 flashmessage("\pAttempting to turn any undead or nether spawn.",30,100,120,659);
 #else

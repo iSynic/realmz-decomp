@@ -77,13 +77,13 @@ short combatsetup(short mode, short suprise, short combatmode)
 		c[t].pad1b = 0;
 		c[t].traiter = 0;
 		c[t].bleeding = 0;
-		c[t].f1ef = 0;
+		c[t].has_spec_spell[1] = 0;
 
 		if (c[t].armor[2]) {
 			NEW_515_seg06_6478(c[t].armor[2]);
 			c[t].weaponsound = item.sound;
 		} else if (c[t].armor[15]) {
-			c[t].f1ef = 1;
+			c[t].has_spec_spell[1] = 1;
 			c[t].weaponsound = 30 + c[t].gender * 8;
 		} else {
 			c[t].weaponsound = 30 + c[t].gender * 8;

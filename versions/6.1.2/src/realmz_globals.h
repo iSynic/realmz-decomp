@@ -26,106 +26,97 @@ typedef struct {
 	char powerlevel;       /* +0x03 */
 } ScrollSlot;
 
-/* 872-byte (0x368) Realmz 5.1.5 party character record (c[] @ 0x7FFFA7CC)
- * Keeps all 1.2.2/3.3/4.1.2 field names intact while widening condition/spec/caste/race/numitems/traiter
- * to short and adding 5.1.5 fields (iconset, spellcaste, agegroup, turn_pct, has_spec_spell,
- * 13 career-stat longs, quickspell[10][4], max_spells_round, spells_cast_round). */
+/* 872-byte (0x368) Realmz 5.1.5+ on-disk party character record (matches Character Files/* byte-for-byte!) */
 typedef struct {
-	long age;              /* +0x00 .. +0x03 */
-	short tohit;           /* +0x04 .. +0x05 */
-	char dodge;            /* +0x06 */
-	char missile;          /* +0x07 */
-	char pad0c;            /* +0x08 */
-	char normattacks;      /* +0x09 */
-	char pad1a;            /* +0x0A */
-	char pad1b;            /* +0x0B */
-	char target;           /* +0x0C */
-	char weaponsound;      /* +0x0D */
-	short traiter;         /* +0x0E */
-	short numitems;        /* +0x10 */
-	short iconset;         /* +0x12 (5.1.5) */
-	short spellcaste;      /* +0x14 (5.1.5) */
-	short agegroup;        /* +0x16 (5.1.5) */
-	short turn_pct;        /* +0x18 (5.1.5) */
-	char pad2_10;          /* +0x1A */
-	char staminadice;      /* +0x1B */
-	char attackbonus;      /* +0x1C */
-	char magco;            /* +0x1D */
-	char position;         /* +0x1E */
-	char maglu;            /* +0x1F */
-	char pad3_16;          /* +0x20 */
-	char magst;            /* +0x21 */
-	char pad3[2];          /* +0x22 .. +0x23 */
-	char st;               /* +0x24 */
-	char in;               /* +0x25 */
-	char wi;               /* +0x26 */
-	char de;               /* +0x27 */
-	char co;               /* +0x28 */
-	char lu;               /* +0x29 */
-	char ch;               /* +0x2A */
-	char movebonus;        /* +0x2B */
-	char ac;               /* +0x2C */
-	char magres;           /* +0x2D */
-	char damage;           /* +0x2E */
-	char pad3c_b;          /* +0x2F */
-	char gender;           /* +0x30 */
-	char level;            /* +0x31 */
-	char pad3d;            /* +0x32 */
-	char movementmax;      /* +0x33 */
-	short race;            /* +0x34 */
-	short caste;           /* +0x36 */
-	char pad3b_odd;        /* +0x38 */
-	char inbattle;         /* +0x39 */
-	char pad3b[7];         /* +0x3A .. +0x40 */
-	char toggle;           /* +0x41 */
-	unsigned short load;   /* +0x42 */
-	unsigned short loadmax;/* +0x44 */
-	short stamina;         /* +0x46 */
-	short staminamax;      /* +0x48 */
-	short portrait;        /* +0x4A */
-	short iconid;          /* +0x4C */
-	short spellpoints;     /* +0x4E */
-	short spellpointsmax;  /* +0x50 */
-	short pad6a2;          /* +0x52 */
-	long exp;              /* +0x54 .. +0x57 */
-	char pad5_44[4];       /* +0x58 .. +0x5B */
-	char name[30];         /* +0x5C .. +0x79 */
-	unsigned short money[3]; /* +0x7A .. +0x7F */
-	short condition[40];   /* +0x80 .. +0xCF */
-	char spellbook[7][12]; /* +0xD0 .. +0x123 */
-	char special[12];      /* +0x124 .. +0x12F */
-	short nohands;         /* +0x130 .. +0x131 */
-	short armor[20];       /* +0x132 .. +0x159 */
-	short weaponnum;       /* +0x15A .. +0x15B */
-	short missilenum;      /* +0x15C .. +0x15D */
-	ItemSlot items[30];    /* +0x15E .. +0x211 */
-	ScrollSlot scrollcase[5]; /* +0x212 .. +0x225 */
-	char hasturned;        /* +0x226 */
-	char f1ef;             /* +0x227 */
-	char bleeding;         /* +0x228 */
-	char f1f1;             /* +0x229 */
-	short spec[14];        /* +0x22A .. +0x245 */
-	char save[8];          /* +0x246 .. +0x24D */
-	char has_spec_spell[3];/* +0x24E .. +0x250 */
-	char pad_515_1;        /* +0x251 */
-	short pad_515_align;   /* +0x252 .. +0x253 */
-	long stat_damtaken;    /* +0x254 (5.1.5 career stats[0..12]) */
-	long stat_damdealt;    /* +0x258 */
-	long stat_hits;        /* +0x25C */
-	long stat_timeshit;    /* +0x260 */
-	long stat_misses;      /* +0x264 */
-	long stat_dodges;      /* +0x268 */
-	long stat_kills;       /* +0x26C */
-	long stat_deaths;      /* +0x270 */
-	long stat_unconscious; /* +0x274 */
-	long stat_spellscast;  /* +0x278 */
-	long stat_s10;         /* +0x27C */
-	long stat_s11;         /* +0x280 */
-	long stat_s12;         /* +0x284 */
-	short quickspell_515[10][4]; /* +0x288 .. +0x2D7 */
-	short max_spells_round;  /* +0x2D8 */
-	short spells_cast_round; /* +0x2DA */
-	char pad_515_tail[140];  /* +0x2DC .. +0x367 (total 0x368 = 872 B) */
+	short version;         /* +0x00 (-3 in 5.1.5/6.1.2) */
+	short verify1;         /* +0x02 */
+	short tohit;           /* +0x04 */
+	short dodge;           /* +0x06 */
+	short missile;         /* +0x08 */
+	short pad0c;           /* +0x0A (twohand) */
+	short traiter;         /* +0x0C */
+	short normattacks;     /* +0x0E */
+	short pad1a;           /* +0x10 (beenattacked) */
+	short pad1b;           /* +0x12 (guarding) */
+	short target;          /* +0x14 */
+	short numitems;        /* +0x16 */
+	short weaponsound;     /* +0x18 */
+	short pad2_10;         /* +0x1A (underneath) */
+	short iconset;         /* +0x1C (face / iconset) */
+	short attackbonus;     /* +0x1E */
+	short magco;           /* +0x20 */
+	short position;        /* +0x22 */
+	short maglu;           /* +0x24 */
+	short magst;           /* +0x26 */
+	short magres;          /* +0x28 */
+	short movebonus;       /* +0x2A */
+	short ac;              /* +0x2C */
+	short damage;          /* +0x2E */
+	short race;            /* +0x30 */
+	short caste;           /* +0x32 */
+	short spellcaste;      /* +0x34 (spellcastertype) */
+	short gender;          /* +0x36 */
+	short level;           /* +0x38 */
+	short pad3d;           /* +0x3A (movement) */
+	short movementmax;     /* +0x3C */
+	short pad3b_odd;       /* +0x3E (attacks) */
+	short pad3b[7];        /* +0x40 .. +0x4D (nspells[7]) */
+	short stamina;         /* +0x4E */
+	short staminamax;      /* +0x50 */
+	short portrait;        /* +0x52 (pictid) */
+	short iconid;          /* +0x54 */
+	short spellpoints;     /* +0x56 */
+	short spellpointsmax;  /* +0x58 */
+	short nohands;         /* +0x5A */
+	short weaponnum;       /* +0x5C */
+	short missilenum;      /* +0x5E */
+	short pad6a2;          /* +0x60 (handtohand) */
+	short condition[40];   /* +0x62 .. +0xB1 */
+	short special[12];     /* +0xB2 .. +0xC9 */
+	short armor[20];       /* +0xCA .. +0xF1 */
+	short spec[15];        /* +0xF2 .. +0x10F (spec[13] @ +0x10C = turn_pct) */
+	short save[8];         /* +0x110 .. +0x11F */
+	short agegroup;        /* +0x120 (currentagegroup) */
+	short verify2;         /* +0x122 */
+	ItemSlot items[30];    /* +0x124 .. +0x1D7 */
+	ScrollSlot scrollcase[5]; /* +0x1D8 .. +0x1EB */
+	long age;              /* +0x1EC .. +0x1EF */
+	long exp;              /* +0x1F0 .. +0x1F3 */
+	unsigned short load;   /* +0x1F4 */
+	unsigned short loadmax;/* +0x1F6 */
+	unsigned short money[3]; /* +0x1F8 .. +0x1FD */
+	char hasturned;        /* +0x1FE */
+	char has_spec_spell[3];/* +0x1FF .. +0x201 (canheal, canidentify, candetect) */
+	char toggle;           /* +0x202 */
+	char bleeding;         /* +0x203 */
+	char inbattle;         /* +0x204 */
+	char st;               /* +0x205 */
+	char in;               /* +0x206 */
+	char wi;               /* +0x207 */
+	char de;               /* +0x208 */
+	char co;               /* +0x209 */
+	char ch;               /* +0x20A (Luck) */
+	char spellbook[7][12]; /* +0x20B .. +0x25E */
+	char pad_515_1;        /* +0x25F (align pad before name[30]) */
+	char name[30];         /* +0x260 .. +0x27D */
+	short pad_515_align;   /* +0x27E .. +0x27F (verify3) */
+	long stat_damtaken;    /* +0x280 (5.1.5 career stats[0..12]) */
+	long stat_damdealt;    /* +0x284 */
+	long stat_hits;        /* +0x288 */
+	long stat_timeshit;    /* +0x28C */
+	long stat_misses;      /* +0x290 */
+	long stat_dodges;      /* +0x294 */
+	long stat_kills;       /* +0x298 */
+	long stat_deaths;      /* +0x29C */
+	long stat_unconscious; /* +0x2A0 */
+	long stat_spellscast;  /* +0x2A4 */
+	long stat_s10;         /* +0x2A8 */
+	long stat_s11;         /* +0x2AC */
+	long stat_s12;         /* +0x2B0 */
+	short quickspell_515[10][4]; /* +0x2B4 .. +0x303 */
+	short max_spells_round;  /* +0x304 */
+	short spells_cast_round; /* +0x306 */
+	char pad_515_tail[96];   /* +0x308 .. +0x367 (total 0x368 = 872 B) */
 } CharRecord;
 
 #ifndef REALMZ_UNIFIED_BUILD

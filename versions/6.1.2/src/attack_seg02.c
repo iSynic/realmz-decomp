@@ -203,7 +203,7 @@ moveon:
 
 		if (character.condition[21]) damage += 3;
 		if (!character.armor[2]) {
-			damage += Rand(character.f1ef);
+			damage += Rand(character.spec[0]);
 		} else {
 			if (mon > 9) {
 				MON2[mon - 10].pad77 = 1;
@@ -262,7 +262,7 @@ moveon:
 		damage += character.damage;
 		damage += character.condition[32];
 
-		if (Rand(100) <= character.f1f1) {
+		if (Rand(100) <= character.spec[0]) {
 			damage *= 3;
 			behind = -1;
 		}

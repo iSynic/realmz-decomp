@@ -153,7 +153,7 @@ void applyage(short raceid, short agegroup, short direction)
 	characterl.wi += (char)(direction * agechange[agegroup - 1][2]);
 	characterl.de += (char)(direction * agechange[agegroup - 1][3]);
 	characterl.co += (char)(direction * agechange[agegroup - 1][4]);
-	characterl.lu += (char)(direction * agechange[agegroup - 1][5]);
+	characterl.ch += (char)(direction * agechange[agegroup - 1][5]);
 
 	characterl.magres += (char)(direction * agechange[agegroup - 1][6]);
 	characterl.movementmax += (char)(direction * agechange[agegroup - 1][7]);

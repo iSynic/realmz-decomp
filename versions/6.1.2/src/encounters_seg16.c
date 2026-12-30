@@ -127,7 +127,7 @@ update_char:
 					if (thief.codes[type]) {
 						reply33 = thief.codes[type];
 						if (reply33 != 4)
-							*(long *)c[charselectnew].pad5_44 += (300 * thief.tumblers);
+							c[charselectnew].exp += (300 * thief.tumblers);
 						goto out;
 					}
 				} else {

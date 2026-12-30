@@ -47,7 +47,7 @@ char mode;
 	tohit = *(short *)(caste_rec_515 + 0xE6);
 	characterl.tohit += tohit;
 	characterl.dodge += *(short *)(caste_rec_515 + 0xE2);
-	characterl.f1ef += *(short *)(caste_rec_515 + 0xEE);
+	characterl.spec[0] += *(short *)(caste_rec_515 + 0xEE);
 	if (*(short *)(caste_rec_515 + 0xEA) != 0) {
 		characterl.missile += Rand(*(short *)(caste_rec_515 + 0xEA));
 	}

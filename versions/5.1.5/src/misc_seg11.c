@@ -23,9 +23,9 @@ char who;
 	if (level > 16) level = 16;
 	val = table[casteid - 1][level - 1];
 	if (who == -1)
-		*(long *)characterl.pad5_44 = val;
+		characterl.exp = val;
 	else
-		*(long *)c[who].pad5_44 += val;
+		c[who].exp += val;
 }
 
 /****************************** cleartarget (0xA00B0A48, 68B) **************************/

@@ -71,7 +71,7 @@ void ShowStats(short show_score)
 	DialogNum(66, characterl.money[2]);
 
 	TextSize(16);
-	DialogNumLong(45, *(long *)characterl.pad5_44);
+	DialogNumLong(45, characterl.exp);
 	GetIndString(tempstr, 131, characterl.caste);
 	DialogStr(46, tempstr);
 	GetIndString(tempstr, 129, characterl.race);

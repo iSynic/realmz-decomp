@@ -622,9 +622,9 @@ update2:
 
 			for (t = 0; t <= charnum; t++) {
 				flag[t] = 0;
-				if ((*(long *)c[t].pad5_44 > 0) && (c[t].inbattle)) {
+				if ((c[t].exp > 0) && (c[t].inbattle)) {
 					if (!levelup(t, 0)) {
-						for (tt = 0; tt < 15; tt++) (&c[t].f1f1)[tt] = 0;
+						for (tt = 0; tt < 15; tt++) c[t].spec[tt] = 0;
 						for (tt = 0; tt < 40; tt++) c[t].condition[tt] = 0;
 						for (tt = 0; tt < c[t].numitems; tt++) c[t].items[tt].equip = 0;
 						c[t].spellpoints = 0;
