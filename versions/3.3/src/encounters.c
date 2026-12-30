@@ -123,6 +123,13 @@ tryagain:
 			if ((fp = fopen(filename, "rb")) == NULL) scratch(300);
 			fread(startinfo, 4, 5, fp);
 			fclose(fp);
+#ifdef REALMZ_UNIFIED_BUILD
+			reclevel[0] = startinfo[0];
+			maxlevel = startinfo[1];
+			landlevel = startinfo[2];
+			partyx = startinfo[3];
+			partyy = startinfo[4];
+#endif
 			lookx = 0;
 			looky = 0;
 			needupdate_flag = 1;
