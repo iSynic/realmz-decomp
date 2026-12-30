@@ -1,0 +1,32 @@
+{
+  "name": "Realmz 3.3 City of Bywater Walkthrough",
+  "description": "Boots Realmz 3.3, dismisses shareware dialog, starts a new adventure in City of Bywater, adds a party member, enters overland, and triggers the intro Action Point.",
+  "steps": [
+    {"op": "run_ticks", "ticks": 600},
+    {"op": "checkpoint", "name": "01_shareware"},
+
+    {"op": "click", "x": 206, "y": 466, "hold_ticks": 4, "wait_ticks": 300},
+    {"op": "checkpoint", "name": "02_title"},
+
+    {"op": "key_chord", "modifier_key": 55, "mac_key": 11, "character": 98, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "03_party_select"},
+
+    {"op": "click", "x": 150, "y": 160, "hold_ticks": 4, "wait_ticks": 20},
+    {"op": "click", "x": 325, "y": 130, "hold_ticks": 4, "wait_ticks": 60},
+    {"op": "checkpoint", "name": "04_party_added"},
+
+    {"op": "click", "x": 325, "y": 315, "hold_ticks": 4, "wait_ticks": 360},
+    {"op": "checkpoint", "name": "05_bywater_overland"},
+
+    {"op": "click", "x": 176, "y": 175, "hold_ticks": 12, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "06_intro_ap"},
+
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "07_bywater_city"}
+  ]
+}

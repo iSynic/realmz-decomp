@@ -1,0 +1,11 @@
+{
+  "name": "Realmz 2.0.4 Boot & Title Walkthrough",
+  "description": "Boots Realmz 2.0.4, captures shareware dialog, clicks Not Yet, and verifies title screen + active menu bar.",
+  "steps": [
+    {"op": "run_ticks", "ticks": 600},
+    {"op": "checkpoint", "name": "01_shareware"},
+
+    {"op": "click", "x": 206, "y": 466, "hold_ticks": 4, "wait_ticks": 240},
+    {"op": "checkpoint", "name": "02_title"}
+  ]
+}
