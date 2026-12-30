@@ -53,6 +53,9 @@
     {"op": "checkpoint", "name": "09_simple_encounter"},
 
     {"op": "click", "x": 220, "y": 120, "hold_ticks": 4, "wait_ticks": 180},
-    {"op": "checkpoint", "name": "10_after_encounter"}
+    {"op": "checkpoint", "name": "10_after_encounter"},
+
+    {"op": "key_chord", "modifier_key": 55, "mac_key": 3, "character": 102, "hold_ticks": 4, "wait_ticks": 300},
+    {"op": "checkpoint", "name": "11_after_fast_save"}
   ]
 }

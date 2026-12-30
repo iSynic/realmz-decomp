@@ -49,8 +49,7 @@ void partyloss(short mode)
 	DisableItem(gFile, 4);
 	DisableItem(gFile, 2);
 	DrawMenuBar();
-	/* Changed in 3.3: mouse cursor instead of sword */
-	SetCCursor(mouse);
+	SetCCursor(sword);
 	if (!demo && !mode) sound(26260);
 	charselectnew = incombat = initems = intemple = inbooty = inscroll = inswap = indung = editon = incamp = inspell = killparty = extra_loss_flag = killmon = logloaded = campavail = canshop = 0;
 	charnum = -1;

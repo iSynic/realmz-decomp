@@ -16,7 +16,7 @@ short swap(void)
 		moneypool[2] += swap_pending[2];
 		swap_pending[2] = swap_pending[1] = swap_pending[0] = 0;
 	}
-	SetCCursor(mouse);
+	SetCCursor(sword);
 	for (t = 0; t <= numsound; t++)
 		stopsound(t);
 	templong = MaxMem(&grow);

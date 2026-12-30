@@ -15,7 +15,7 @@ void partyselect(short mode)
 	Point where;
 
 	strcpy((char *)types, "APPL");
-	SetCCursor(mouse);
+	SetCCursor(sword);
 	oldcharpick = newcharpick = index = filepick = totallevel = required = 0;
 	needdungeonupdate = 1;
 	party = GetNewDialog(145, 0L, (WindowPtr)-1L);

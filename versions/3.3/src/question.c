@@ -10,7 +10,7 @@ short yesno(short id)
 	DialogPtr dlg, unused;
 
 	GetPort(&oldport);
-	SetCCursor(mouse);
+	SetCCursor(ask);
 	for (t = 0; t <= maxsnd; t++) stopsound(t);
 	templong = MaxMem(&grow);
 	sound(20005);
@@ -71,7 +71,7 @@ short choice2(short id1, short id2)
 	templong = MaxMem(&grow);
 	sound(20005);
 	GetPort(&oldport);
-	SetCCursor(mouse);
+	SetCCursor(ask);
 	if (id1) {
 		GetIndString(s1, 3, 1);
 		GetIndString(s2, 3, 1);

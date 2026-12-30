@@ -6,7 +6,7 @@ void loadlog(short id)
 	FILE *fp = NULL;
 
 	if (id) currentlog = id;
-	if ((fp = fopen(":Data Files:Log", "rb")) == NULL) scratch(99);
+	if ((fp = fopen(":Current:CS", "rb")) == NULL) scratch(99);
 	fseek(fp, currentlog * (long)sizeof(logdata), SEEK_SET);
 	fread(&logdata, sizeof(logdata), 1, fp);
 	fclose(fp);
@@ -26,13 +26,13 @@ char *destname;
 	FILE *fp = NULL, *fp2;
 
 	if (mode == 1) {
-		if ((fp = fopen(":Data Files:Log", "r+b")) == NULL) scratch(100);
+		if ((fp = fopen(":Current:CS", "r+b")) == NULL) scratch(100);
 		fseek(fp, currentlog * (long)sizeof(logdata), SEEK_SET);
 		fwrite(&logdata, sizeof(logdata), 1, fp);
 		fclose(fp);
 	}
 	if (mode == 2) {
-		if ((fp = fopen(":Data Files:Log", "rb")) == NULL) scratch(101);
+		if ((fp = fopen(":Current:CS", "rb")) == NULL) scratch(101);
 		if ((fp2 = fopen(destname, "wb")) == NULL) scratch(102);
 		while (fread(&logdata, sizeof(logdata), 1, fp)) {
 			if (!fwrite(&logdata, sizeof(logdata), 1, fp2)) scratch(103);
