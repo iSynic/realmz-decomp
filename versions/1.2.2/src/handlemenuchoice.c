@@ -90,8 +90,8 @@ void HandleMenuChoice(void)
 			charnum = -1;
 			fat = 4;
 			reply = TRUE;
-			if (currentscenario < 7) currentscenario = 10;
-			if (currentscenario == 10) reply = FALSE;
+			if (currentscenario < 5) currentscenario = 5;
+			if (currentscenario == 5) reply = FALSE;
 			GetItem(gGame, currentscenario, tempstr);
 			PtoCstr(tempstr);
 			strcpy(filename, (char *)tempstr);

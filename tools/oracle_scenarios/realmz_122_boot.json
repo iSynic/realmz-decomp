@@ -5,7 +5,10 @@
     {"op": "run_ticks", "ticks": 600},
     {"op": "checkpoint", "name": "01_shareware"},
 
-    {"op": "click", "x": 206, "y": 466, "hold_ticks": 4, "wait_ticks": 240},
-    {"op": "checkpoint", "name": "02_title"}
+    {"op": "click", "x": 412, "y": 405, "hold_ticks": 4, "wait_ticks": 240},
+    {"op": "checkpoint", "name": "02_title"},
+
+    {"op": "key_chord", "modifier_key": 55, "mac_key": 11, "character": 98, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "03_party_select"}
   ]
 }

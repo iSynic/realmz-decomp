@@ -258,6 +258,7 @@ char mode;
 						checkkeypad(0);
 						checkkeypad(1);
 					}
+					if (!gCurCtrl) break;
 					reply = 0;
 					for (;;)
 					{

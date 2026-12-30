@@ -5428,7 +5428,7 @@ extern RealmzState *gS_ptr;
 #define itemused204 (gS.itemused204)
 #define journal_idx (gS.journal_idx)
 #define journalindex2 (gS.journalindex2)
-#define key_g (gS.key_g)
+#define key_g key
 #define keypad_flag_a89f (gS.keypad_flag_a89f)
 #define keypad_flag_a947 (gS.keypad_flag_a947)
 #define land_base_hi (gS.land_base_hi)
@@ -5455,7 +5455,7 @@ extern RealmzState *gS_ptr;
 #define lastcaste (gS.lastcaste)
 #define lastdeltax (gS.lastdeltax)
 #define lastdeltay (gS.lastdeltay)
-#define lastkey (gS.lastkey)
+#define lastkey key
 #define lastpower (gS.lastpower)
 #define lastshown (gS.lastshown)
 #define leftarrow (gS.leftarrow)
@@ -5768,7 +5768,7 @@ extern RealmzState *gS_ptr;
 #define tempmon (gS.tempmon)
 #define tempvalue (gS.tempvalue)
 #define textfont204 (gS.textfont204)
-#define theControl (gS.theControl)
+#define theControl gCurCtrl
 #define theItem (gS.theItem)
 #define theMenu (gS.theMenu)
 #define thePart (gS.thePart)
