@@ -5461,7 +5461,7 @@ extern RealmzState *gS_ptr;
 #define land_tree_delta ((char)mapstats2[21][1])
 #define land_tree_hi (mapstats2[18][1])
 #define land_tree_lo (mapstats2[18][0])
-#define landtype33 (gS.landtype33)
+#define landtype33 lastpix
 #define last_power (gS.last_power)
 #define last_spell (gS.last_spell)
 #define lastcaste (gS.lastcaste)

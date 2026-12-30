@@ -5512,7 +5512,7 @@ extern RealmzState *gS_ptr;
 #define land_tree_delta ((char)mapstats2[21][1])
 #define land_tree_hi (mapstats2[18][1])
 #define land_tree_lo (mapstats2[18][0])
-#define landtype33 (gS.landtype33)
+#define landtype33 lastpix
 #define last_power (gS.last_power)
 #define last_spell (gS.last_spell)
 #define lastcaste (gS.lastcaste)
@@ -5920,7 +5920,7 @@ extern RealmzState *gS_ptr;
 #define race_rec_515 (gS.race_rec_515)
 #define caste_rec_515 (gS.caste_rec_515)
 #define race_caste_fp (gS.race_caste_fp)
-#define land_type_515 (gS.land_type_515)
+#define land_type_515 lastpix
 #define base_tile_515 (gS.base_tile_515)
 #define tile_base_515 base_tile_515
 #define custom_party_icon_515 (gS.custom_party_icon_515)
