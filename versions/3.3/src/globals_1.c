@@ -397,7 +397,7 @@ char charactive[6];
 ControlHandle charbut;
 ControlHandle charitemsvert;
 ControlHandle charmainbut;
-Rect charrects[2][10];
+Rect charrects[6][10];
 Rect charselectrect;
 short charunder[10];
 Rect chr;

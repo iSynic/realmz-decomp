@@ -65,7 +65,9 @@ void combat(short suprise, short mode)
 
 	/********** main combat turn loop **********/
 	while (incombat_s) {
+#ifndef REALMZ_UNIFIED_BUILD
 		playmusic(-2, 11);
+#endif
 		if (killmon >= numenemy) {
 			incombat_s = 0;
 			if (!indung) loadland(landlevel, 1);

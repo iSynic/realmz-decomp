@@ -745,7 +745,11 @@ if((pos[charup][0]+deltax+fieldx<1)||(pos[charup][1]+deltay+fieldy<1)||
 flashmessage("\pSorry...This PCs position forces him to flee from battle.",100,100,0,6000);
 goto forceflee;
 }
+#ifdef REALMZ_UNIFIED_BUILD
+if(choice2(5,6))
+#else
 if(question(5,6))
+#endif
 {
 forceflee:
 bodyground(charup,0); bodyfield(charup);
@@ -806,7 +810,11 @@ SetPort(mainwin); pict(207,spellrect); return;
 if((poss)||(C[charup].condition[25])) goto loopposs;
 if(hit==Q[lightthresh]) return;
 if(noattackfriend) return;
+#ifdef REALMZ_UNIFIED_BUILD
+if(choice2(2,1))
+#else
 if(question(2,1))
+#endif
 {
 if((hit>10)&&(!M[hit-10].m.traiter)) { M[hit-10].m.traiter++; numenemy++; }
 goto attackfriendhere;
@@ -824,8 +832,13 @@ if(checkforenemy(2)) { getup(FALSE); return; }
 C[charup].pad3d-=cost;
 if(C[charup].pad1a!=beenattacked) updatecontrols();
 bodyground(charup,0);
+#ifdef REALMZ_UNIFIED_BUILD
+field[pos[charup][0]+fieldx][pos[charup][1]+fieldy]=charunder[charup];
+charunder[charup]=field[pos[charup][0]+fieldx+deltax][pos[charup][1]+fieldy+deltay];
+#else
 field[pos[charup][0]+fieldx][pos[charup][1]+fieldy]=(unsigned char)C[charup].pad2_10;
 C[charup].pad2_10=field[pos[charup][0]+fieldx+deltax][pos[charup][1]+fieldy+deltay];
+#endif
 field[pos[charup][0]+fieldx+deltax][pos[charup][1]+fieldy+deltay]=charup;
 pos[charup][0]+=deltax; pos[charup][1]+=deltay;
 drawbody(charup,0,0); sound(-90); collide(charup,FALSE);

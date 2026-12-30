@@ -1140,7 +1140,7 @@ extern ControlHandle charitemsvert;
 extern ControlHandle charmainbut;
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
-extern Rect charrects[2][10];
+extern Rect charrects[6][10];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern Rect charselectrect;
@@ -4129,7 +4129,7 @@ typedef struct {
 	ControlHandle charbut;
 	ControlHandle charitemsvert;
 	ControlHandle charmainbut;
-	Rect charrects[2][10];
+	Rect charrects[6][10];
 	Rect charselectrect;
 	short charunder[10];
 	Rect chr;
