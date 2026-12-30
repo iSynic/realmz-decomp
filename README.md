@@ -48,7 +48,8 @@ python -m unittest discover -s tools -p "test_*.py" -v
 
 ## Standalone Libraries
 
-- **[`libs/playerpro4/`](libs/playerpro4/README.md)** — Standalone, zero-dependency C89 reconstruction of Antoine Rosset's 68k **PlayerPRO 4 / MADLibrary (`MADG`)** tracker music engine (**94 functions**, 8 modular `.c` files + `include/PlayerPRO4.h`), used by Realmz `3.3`–`5.1.5` and portable to THINK C, CodeWarrior 68k, and Retro68K. *(Realmz `6.1.2` upgraded to PlayerPRO 5 / `MADH`, which is a planned future extraction into `libs/playerpro5/`.)*
+- **[`libs/playerpro4/`](libs/playerpro4/README.md)** — Standalone, zero-dependency C89 reconstruction of Antoine Rosset's 68k **PlayerPRO 4 / MADLibrary (`MADG`)** tracker music engine (**94 functions**, 8 modular `.c` files + `include/PlayerPRO4.h`), used by Realmz `3.3`–`5.1.5` and portable to THINK C, CodeWarrior 68k, and Retro68K.
+- **[`libs/playerpro5/`](libs/playerpro5/README.md)** — Standalone, zero-dependency C89 reconstruction of Antoine Rosset's 68k **PlayerPRO 5 / MADLibrary 5 (`MADH`)** tracker music engine (**145 functions**, 8 modular `.c` files + `include/PlayerPRO5.h`), used by Realmz `6.1.2` with multi-sample instruments, envelopes, plug-ins, linear interpolation, MicroDelay, Reverb, Surround, and de-clicking.
 
 ---
 
