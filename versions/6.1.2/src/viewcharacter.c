@@ -63,7 +63,7 @@ recheck:
 					flashmessage("\pThis characters Luck is not valid.  Please enter what it should be.  Between 3 and 25", 30, 330, 0, 6000);
 					break;
 			}
-			getnumber();
+			getword();
 			StringToNum((StringPtr)gotword, &templong);
 			if ((templong > 2) && (templong < 26)) {
 				holdval = *statptr--;

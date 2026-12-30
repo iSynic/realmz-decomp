@@ -403,7 +403,11 @@ update2:
 				break;
 
 			case inContent:
+#ifdef REALMZ_UNIFIED_BUILD
+				thePart = FindControl(point, bootywindow, &gCurCtrl);
+#else
 				thePart = FindControl(gTheEvent.where, bootywindow, &gCurCtrl);
+#endif
 
 		if (gCurCtrl == done) {
 			if (((moneypool[0]) || (moneypool[1]) || (moneypool[2])) && (forgettreasure)) {

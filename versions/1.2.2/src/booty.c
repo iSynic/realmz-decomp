@@ -326,7 +326,11 @@ update2:
 		GlobalToLocal(&point);
 		if (FindWindow(gTheEvent.where, &whichWindow) != inContent) continue;
 
+#ifdef REALMZ_UNIFIED_BUILD
+		thePart = FindControl(point, bootywindow, &gCurCtrl);
+#else
 		thePart = FindControl(gTheEvent.where, bootywindow, &gCurCtrl);
+#endif
 
 		if (gCurCtrl == done) {
 			if (((moneypool[0]) || (moneypool[1]) || (moneypool[2])) && (forgettreasure)) {

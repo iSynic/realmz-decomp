@@ -47,7 +47,9 @@ getnew:
 	if (killmon >= numenemy) return;
 	for (loc_t = 0; loc_t < 60; loc_t++) collidecheck[loc_t] = 0;
 
+#ifndef REALMZ_UNIFIED_BUILD
 	emptyque();
+#endif
 	aimindex = up;
 
 	if (up > 56) {

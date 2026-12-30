@@ -226,6 +226,10 @@ extern short drawline(); /* GWorldInit.c */
 extern void drawparty(); /* drawparty.c */
 extern void drawquickslot(); /* drawquickslot.c */
 extern void drawspellfields(); /* showitems-showspecial.c */
+#ifdef REALMZ_UNIFIED_BUILD
+extern void drawspell(); /* showspellinfo.c */
+extern void ploticon2(); /* ploticon.c */
+#endif
 extern void dropitem(); /* dropitem.c */
 extern void emptyque(); /* emptyque.c */
 extern short encounter(); /* encounters_seg16.c */
@@ -424,7 +428,7 @@ extern short yesno(); /* question.c */
 #define MADConvertMOD ConvertMODToMAD
 #define MADDoEffect SetUpEffect
 #define MADDoTickEffect DoEffect
-#define MADInitDriver RInitMusic
+#define MADInitDriver(a, b) RInitMusic((a), (b), 0)
 #define MADLoadMADF MADLoadMusicFile
 #define MADLoadSpec MADAttachDriver
 #define MADSetPeriod CheckPeriod
@@ -441,7 +445,7 @@ extern short yesno(); /* question.c */
 #define _GetVInfo GetVInfo_glue
 #define addspells getnumspells
 #define buttonchoice204 buttonchoice
-#define canuse modify
+#define canuse canuseitem
 #define cast spellanim
 #define castspell_anim spellanim
 #define center centeronwho
@@ -453,7 +457,7 @@ extern short yesno(); /* question.c */
 #define check_43a twixt
 #define check_combat_hook emptyque
 #define check_registered checkdemo
-#define checkdead partyloss
+#define checkdead() (killparty > charnum)
 #define checkmoneypool checkmoney
 #define checkparty partyloss
 #define checkpref_flag openpref
@@ -464,15 +468,17 @@ extern short yesno(); /* question.c */
 #define confirm yesno
 #define countaoe showtargets_10
 #define dispose_handle_idx quiet
-#define do_enc_macro newland
+#define do_enc_macro(a, b, c, d) newland((a), (b), (c), (d), 0)
 #define do_equip swap
 #define do_order order
 #define doreg checkdemo
 #define draw_dungeon updatewalls
-#define drawbody1 drawbody
+#define drawbody1(b) drawbody((b), 0, 0)
 #define drawmap UpdateWindow
+#ifndef REALMZ_UNIFIED_BUILD
 #define drawspell drawspellfields
-#define drawstr DialogStr
+#endif
+#define drawstr flashmessage
 #define enc1_dialog encounter
 #define enc2_dialog encounter2
 #define eraseshopname clearshoptext
@@ -487,7 +493,7 @@ extern short yesno(); /* question.c */
 #define getmovecost seg09_15ae
 #define getnumber getword
 #define getorder getchoice
-#define getup0 getup
+#define getup0() getup(0)
 #define hide_menubar HideMenuBar
 #define highlightbox downbutton
 #define iconpicture iconselect
@@ -499,23 +505,25 @@ extern short yesno(); /* question.c */
 #define item_icon_lookup lookupicon
 #define items_func items
 #define kill_monster_33 destroymonster
-#define killchar savechar
+#define killchar(x) partyloss(0)
 #define loaddark seg09_2396
 #define loadpref_aux getpref
 #define loadspell3 loadspell2
 #define mainscreeninit openmain
 #define monhasatt twixt
 #define moveparty_hook selectmusic
-#define music_init music
-#define music_play music
-#define music_start music
-#define myexit quitgame
+#define music_init() ((void)0)
+#define music_play() music(-2, 0)
+#define music_start() ((void)0)
+#define myexit ExitToShell
 #define out() restoreback()
 #define out_func restoreback
 #define pan_before centercursor
 #define pickchar partyselect
 #define playmusic music
+#ifndef REALMZ_UNIFIED_BUILD
 #define ploticon2 ploticon
+#endif
 #define pool poolmoney
 #define portrait(x) pickportrait(x)
 #define post_combatchoice emptyque
@@ -530,7 +538,7 @@ extern short yesno(); /* question.c */
 #define register_scenario registergame
 #define regmenu checkscenarios
 #define resolvespell_combat resolvespell
-#define runencounter encounter
+#define runencounter newland
 #define save_game_prompt() openpref(0)
 #define save_prefs_a savepref
 #define save_prefs_b openpref
@@ -538,7 +546,7 @@ extern short yesno(); /* question.c */
 #define saveprefs savepref
 #define saveshop openshop
 #define savevs checksave
-#define seeshop openshop
+#define seeshop shoploop
 #define seg17_219 SetViewVariables
 #define seg17_220 UpdateWindow
 #define seg17_221 Render
@@ -556,20 +564,20 @@ extern short yesno(); /* question.c */
 #define show_shop_name_pos clearshoptext
 #define showcondition2 showmoninfo
 #define showlogo show_splash
-#define showresults2 showresults
+#define showresults2(a, b) showresults((a), (b), 0)
 #define stop_music MADStopDriver
-#define stopmusic quiet
+#define stopmusic music
 #define stopsound quiet
 #define swap_func swap
 #define swap_money dividemoney
 #define swapmoney swap
 #define takedamage reduce
-#define textmsg textbox
-#define unequip_check removeitem
+#define textmsg(a, b, c, d) textbox((a), (b), (c), (d), textrect)
+#define unequip_check(a, b, c) removeitem((a), (b), (c), 0)
 #define upbutton_1 upbutton
 #define update_light updatelight
 #define update_npcs updatenpcmenu
-#define updatecanlist updateitems
+#define updatecanlist() updateitems(0, 10)
 #define updatechar3 updatefat
 #define updatecharshort2 updatecharshort
 #define updatenpcs updatenpcmenu

@@ -665,7 +665,9 @@ backup:
 			    c[charselectnew].numitems) {
 				if (!updatelist) {
 					updatelist = TRUE;
+#ifndef REALMZ_UNIFIED_BUILD
 					updatecanlist();
+#endif
 				}
 			getinfo:
 				ploticon3(129, (**theControl).contrlRect);

@@ -56,7 +56,12 @@ short registergame(short mode)
 	makepath((char *)tempstr);
 	TickCount();
 	if ((fp_global_33 = fopen(filename_33, "rb")) == NULL) scratch(122);
+#ifdef REALMZ_UNIFIED_BUILD
+	fread(&scen_key1_33, 4, 1, fp_global_33);
+	fread(&scen_key2_33, 4, 1, fp_global_33);
+#else
 	fread(&scen_key1_33, 4, 2, fp_global_33);
+#endif
 	fclose(fp_global_33);
 
 	reg_num_33 = scen_key2_33 * (reg_num_33 / scen_key1_33 + 24) - 256;

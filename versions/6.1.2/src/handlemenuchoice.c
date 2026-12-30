@@ -63,9 +63,13 @@ short HandleMenuChoice(void)
 			} else {
 				music_off = FALSE;
 				music_on = TRUE;
+#ifdef REALMZ_UNIFIED_BUILD
+				music(-2, 0);
+#else
 				music_init();
 				music_start();
 				music_play();
+#endif
 			}
 			CheckItem(gMusic, 1, music_on);
 			return (0);

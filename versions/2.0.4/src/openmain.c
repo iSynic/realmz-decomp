@@ -193,7 +193,11 @@ char mode;
 						case inContent:
 							point = gTheEvent.where;
 							GlobalToLocal(&point);
+#ifdef REALMZ_UNIFIED_BUILD
+							thePart = FindControl(point, mainwin, &gCurCtrl);
+#else
 							thePart = FindControl(gTheEvent.where, mainwin, &gCurCtrl);
+#endif
 							FlushEvents(everyEvent, 0);
 							reply = 0;
 							for (;;)

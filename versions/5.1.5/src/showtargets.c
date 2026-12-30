@@ -3,7 +3,11 @@
 /****************************** showtargets (CODE 10 + 0x72FA, 602B) **************************/
 /* Draws red (hostile) / cyan (friendly) targeting lines from active combatant until keypress */
 /* Changed in 5.1.5: skip targeting lines/wait when inspell != 0; wait for mouseDown/keyDown. */
+#ifdef REALMZ_UNIFIED_BUILD
+void showrange(void)
+#else
 void showtargets(void)
+#endif
 {
 	short sx, sy, mx, my;
 	char sz;

@@ -1220,7 +1220,7 @@ flashmessage("Soory...This PCs position forces him to flee from battle.", 100, 1
 goto forceflee;
 }
 #ifdef REALMZ_UNIFIED_BUILD
-if(question(5))
+if(choice2(5,6))
 #else
 if(question(5,6))
 #endif
@@ -1319,7 +1319,7 @@ if((poss)||(C[charup].condition[25])) goto loopposs;
 if(hit==q[lightthresh]) return;
 if(noattackfriend) return;
 #ifdef REALMZ_UNIFIED_BUILD
-if(question(2))
+if(choice2(2,1))
 #else
 if(question(2,1))
 #endif

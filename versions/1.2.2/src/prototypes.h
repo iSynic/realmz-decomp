@@ -288,9 +288,9 @@ extern pascal OSErr realmz_DIBadMount(Point where, long evtMessage);
 #define check_067_seg03 checkmoney
 #define check_43a twixt
 #define checkcaps warn
-#define checkcombatend combatupdate
+#define checkcombatend inwindow
 #define checkcursor updatearrow
-#define checkdead partyloss
+#define checkdead checkdemo
 #define checkmoneypool checkmoney
 #define checkscen openscenario
 #define combataction combatchoice
@@ -303,7 +303,7 @@ extern pascal OSErr realmz_DIBadMount(Point where, long evtMessage);
 #define doreg checkdemo
 #define drawborder pict
 #define drawitemicon plotitem
-#define drawspell drawspellfields
+#define drawspell drawline
 #define drawtext flashmessage
 #define emptyque updatecharshort
 #define enc1_dialog encounter
@@ -315,7 +315,7 @@ extern pascal OSErr realmz_DIBadMount(Point where, long evtMessage);
 #define getitemstr getselection
 #define getmovecost seg09_15ae
 #define getorder getchoice
-#define gettargets spelltargets
+#define gettargets getchoice
 #define handleshopevent shopchoice
 #define iconpicture iconselect
 #define in() saveback()
@@ -328,16 +328,16 @@ extern pascal OSErr realmz_DIBadMount(Point where, long evtMessage);
 #define mainscreeninit openmain
 #define out() restoreback()
 #define out_func restoreback
-#define pickchar partyselect
+#define pickchar getchoice
 #define ploticon2 ploticon
-#define plotportrait selectportrait
+#define plotportrait(id, r, caste, who) ploticon3((id), (r))
 #define pool poolmoney
 #define portrait() pickportrait()
-#define prep_spell updateprep
+#define prep_spell cleartarget
 #define question yesno
 #define question2 choice2
 #define redrawshop openshop
-#define refreshright updateitems
+#define refreshright Display
 #define refreshshop showgold
 #define savecharacter savechar
 #define saveshop openshop
@@ -355,12 +355,16 @@ extern pascal OSErr realmz_DIBadMount(Point where, long evtMessage);
 #define showdialogtext DialogStr
 #define showiteminfo iteminfo
 #define showque drawspellfields
+#ifdef REALMZ_UNIFIED_BUILD
+extern void showrange(void); /* showtargets.c */
+#else
 #define showrange showtargets_10
-#define showresults2 showresults
+#endif
+#define showresults2(a, b) showresults((a), (b), 0)
 #define swap_money dividemoney
 #define swapmoney swap
-#define takedamage reduce
-#define textmsg textbox
+#define takedamage heal
+#define textmsg(a, b, c, d) textbox((a), (b), (c), (d), 0)
 #define upbutton1 upbutton
 #define updatecanlist updateitems
 #define updatechar3 updatefat

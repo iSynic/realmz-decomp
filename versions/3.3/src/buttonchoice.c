@@ -451,7 +451,7 @@ godooritem:
 	} else {
 		if (!usedscroll) updatemain(1, -1);
 		updatecharshort(charselectnew, 0);
-		prep_spell();
+		updateprep();
 		t = 0;
 		if (spellinfo[23] > 2) t = charnum;
 		if (spellinfo[23] == 0) t = powerlevel - 1;

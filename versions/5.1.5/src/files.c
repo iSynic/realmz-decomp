@@ -15,7 +15,11 @@ char who;
 	} else {
 		tempsave = c[who];
 		for (t = c[who].numitems - 1; t >= 0; t--) {
+#ifdef REALMZ_UNIFIED_BUILD
+			loaditem(c[who].items[t].id);
+#else
 			loaditem_515(c[who].items[t].id);
+#endif
 			if (item.type == 25 || item.type == 23 || item.type < 0) {
 				item.type = abs(item.type);
 				dropitem(who, c[who].items[t].id, t, 0);

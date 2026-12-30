@@ -2,7 +2,11 @@
 
 /****************************** showtargets (CODE 9 + 0x2978, 594B) **************************/
 /* Draws red (hostile) / cyan (friendly) targeting lines from active combatant until keypress */
+#ifdef REALMZ_UNIFIED_BUILD
+void showrange(void)
+#else
 void showtargets(void)
+#endif
 {
 	short sx, sy, mx, my;
 	char sz;

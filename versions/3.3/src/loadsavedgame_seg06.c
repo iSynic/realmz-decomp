@@ -79,10 +79,45 @@ short loadsavedgame(void)
 		return 0;
 	}
 
+#ifdef REALMZ_UNIFIED_BUILD
+	{
+		char save_pad[142];
+		fread(&currentscenario, 2, 1, fp);
+		fread(&howhard, 2, 1, fp);
+		fread(&fat, 2, 1, fp);
+		fread(partycondition, 2, 10, fp);
+		fread(&percent, 4, 1, fp);
+		fread(&hardpercent, 4, 1, fp);
+		fread(&deltax, 1, 1, fp);
+		fread(&deltay, 1, 1, fp);
+		fread(scenarioname, 1, 50, fp);
+		fread(&indung, 1, 1, fp);
+		fread(&charnum, 1, 1, fp);
+		fread(&currentlog, 1, 1, fp);
+		fread(&logloaded, 1, 1, fp);
+		fread(haveitem, 1, 32, fp);
+		fread(select, 1, 10, fp);
+		fread(save_pad, 1, 142, fp);
+		fread(&x, 4, 1, fp);
+		fread(&dunglevel, 4, 1, fp);
+		fread(&partyx, 4, 1, fp);
+		fread(&partyy, 4, 1, fp);
+		fread(reclevel, 4, 5, fp);
+		fread(&landlevel, 4, 1, fp);
+		fread(&lookx, 4, 1, fp);
+		fread(&looky, 4, 1, fp);
+		fread(&fieldx, 4, 1, fp);
+		fread(&fieldy, 4, 1, fp);
+		fread(&floorx, 4, 1, fp);
+		fread(&floory, 4, 1, fp);
+		fread(moneypool, 4, 3, fp);
+	}
+#else
 	fread(&currentscenario, 2, 13, fp);
 	fread(&percent, 4, 2, fp);
 	fread(&deltax, 1, 240, fp);
 	fread(&x, 4, 19, fp);
+#endif
 	fread(&tyme, 18, 1, fp);
 	fread(c, 0xC30, 1, fp);
 	/* Changed in 3.3: expanded Data I1 state blocks */

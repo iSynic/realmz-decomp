@@ -317,7 +317,7 @@ void scratch(short location)
 	ForeColor(yellowColor);
 	FlushEvents(everyEvent, 0);
 	ModalDialog(0L, &itemHit);
-	myexit();
+	ExitToShell();
 }
 
 /****************************** scratch2 (0xA0056E40, 662B) ****************************/
@@ -376,5 +376,5 @@ void scratch2(short location)
 	ForeColor(yellowColor);
 	FlushEvents(everyEvent, 0);
 	ModalDialog(0L, &itemHit);
-	myexit();
+	ExitToShell();
 }

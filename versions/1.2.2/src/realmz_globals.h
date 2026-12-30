@@ -265,7 +265,9 @@ extern DialogPtr spellwindow;
 extern DialogPtr templewindow;
 extern MapRecord themap;
 extern Rect buttonrect;
+#ifndef REALMZ_UNIFIED_BUILD
 extern char mapstats[0x2C];
+#endif
 extern WindowPtr itemswindow;
 extern RandLevelRecord randlevel;
 extern BitMap **gbuff2;
@@ -313,7 +315,9 @@ extern MonArr40 *monster_ptr;
 #else
 extern MonsterRecord monster[];
 #endif
+#ifndef REALMZ_UNIFIED_BUILD
 extern short delayspeed;
+#endif
 extern char q[60];
 extern char lightthresh;
 extern unsigned char incr;
@@ -335,7 +339,9 @@ extern ControlHandle shopbut;
 extern ControlHandle overviewbut;
 extern ControlHandle viewspellsbut;
 extern ControlHandle rest;
+#ifndef REALMZ_UNIFIED_BUILD
 extern MenuHandle gSpellMenu;
+#endif
 extern short tempselection;
 extern char reply;
 extern Boolean inspell;

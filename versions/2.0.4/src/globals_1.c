@@ -2,6 +2,9 @@
 #include "variables.h"
 #include "prototypes.h"
 
+#ifdef REALMZ_UNIFIED_BUILD
+RealmzPrefs204 gPrefs204;
+#else
 short delayspeed;
 short oldspeed;
 short volume;
@@ -9,6 +12,11 @@ char defaultspell;
 char showcast;
 char numchannel;
 char lastgame;
+#endif
+#ifdef REALMZ_UNIFIED_BUILD
+char defaultspell;
+char showcast;
+#endif
 char dropitemprotection;
 char forgettreasure;
 char autocash;
@@ -65,7 +73,9 @@ ControlHandle armor;
 CCrsrHandle ask;
 char attackloop;
 ControlHandle attacks;
+#ifndef REALMZ_UNIFIED_BUILD
 char auto256;
+#endif
 char autoswitchmelee;
 DialogPtr background;
 Rect backrect;
@@ -97,7 +107,9 @@ char canshop;
 short canundo;
 short canundo204;
 char canundo_204;
+#ifndef REALMZ_UNIFIED_BUILD
 char cast_count_a49b;
+#endif
 char castcaste;
 char caster_d58;
 char castlevel;
@@ -119,7 +131,9 @@ char cleanage;
 char colormenus;
 char combat_abort_98c9;
 char combat_flag_2242;
+#ifndef REALMZ_UNIFIED_BUILD
 Rect combatbtnrect;
+#endif
 ControlHandle combatitem;
 char combatround;
 char commandkey;
@@ -140,7 +154,9 @@ ControlHandle ctrl_213e;
 short curControlValue;
 char curchan;
 char curdir;
+#ifndef REALMZ_UNIFIED_BUILD
 DoorRec curdoor;
+#endif
 short curdoor_idx;
 WindowPtr curitemswindow;
 double currange;
@@ -150,7 +166,9 @@ RGBColor cyancolor;
 short dam_type;
 short damage;
 RGBColor darkgrey;
+#ifndef REALMZ_UNIFIED_BUILD
 short defaultfont;
+#endif
 char delaywho;
 char demo;
 char demodata[40];
@@ -197,11 +215,10 @@ Rect errrect;
 long exp_dummy;
 char extra_save[10];
 char extra_save_a9d2[10];
-unsigned char f70d_solid2;
 #ifndef REALMZ_UNIFIED_BUILD
+unsigned char f70d_solid2;
 unsigned char f70e_a;
 unsigned char f70f_b;
-#endif
 unsigned char f70f_solid;
 unsigned char f710_base;
 unsigned char f712_a;
@@ -213,6 +230,7 @@ unsigned char f716_b;
 unsigned char f718_a;
 unsigned char f718_b;
 char f721_off;
+#endif
 FInfo fileinfo;
 char filename[256];
 short first_s;
@@ -232,16 +250,16 @@ short font;
 short font2;
 #endif
 FILE *fp;
+#ifndef REALMZ_UNIFIED_BUILD
 long freemem;
+#endif
 MenuHandle gApple;
 PixMapHandle gBackPix;
 GWorldPtr gBackWorld;
 MenuHandle gBeast;
 CTabHandle gClut;
 CTabHandle gColorTable;
-#ifndef REALMZ_UNIFIED_BUILD
 ControlHandle gCurCtrl;
-#endif
 #ifndef REALMZ_UNIFIED_BUILD
 short gCurTime;
 #endif
@@ -284,8 +302,10 @@ MenuHandle gSpeed;
 MenuHandle gSpellMenu;
 #endif
 char gStop;
+#ifndef REALMZ_UNIFIED_BUILD
 short gStop204;
 short gStop_s;
+#endif
 short gStop_w;
 Handle gTempHandle;
 EventRecord gTheEvent;
@@ -298,7 +318,9 @@ BitMap **gbuff1;
 BitMap **gbuff2;
 #endif
 PixMapHandle gbuff2pm;
+#ifndef REALMZ_UNIFIED_BUILD
 BitMap **gbuff3d;
+#endif
 PixMapHandle gbuff3pm;
 #ifndef REALMZ_UNIFIED_BUILD
 PicHandle gen;
@@ -350,8 +372,12 @@ char incombat;
 #ifndef REALMZ_UNIFIED_BUILD
 short incombat204;
 #endif
+#ifndef REALMZ_UNIFIED_BUILD
 short incombat_204;
+#endif
+#ifndef REALMZ_UNIFIED_BUILD
 short incombat_s;
+#endif
 #ifndef REALMZ_UNIFIED_BUILD
 short incombat_w;
 #endif
@@ -367,10 +393,14 @@ Rect infosmall;
 char initems;
 char innotes;
 char inscroll;
+#ifndef REALMZ_UNIFIED_BUILD
 Boolean inscroll_b;
+#endif
 char inshop;
 Boolean inspell;
+#ifndef REALMZ_UNIFIED_BUILD
 short inspell_204;
+#endif
 char inswap;
 char intemple;
 short ischar;
@@ -394,6 +424,7 @@ char keypad_flag_a89f;
 char keypad_flag_a947;
 char killmon;
 char killparty;
+#ifndef REALMZ_UNIFIED_BUILD
 unsigned char land_base_hi;
 unsigned char land_base_lo;
 char land_chance[8];
@@ -402,16 +433,15 @@ unsigned char land_min_wall;
 unsigned char land_pair[8][2];
 unsigned char land_rubble_hi;
 unsigned char land_rubble_lo;
-#ifndef REALMZ_UNIFIED_BUILD
 unsigned char land_solid_max;
 unsigned char land_solid_min;
-#endif
 unsigned char land_spec_hi;
 unsigned char land_spec_lo;
 char land_tree_chance;
 char land_tree_delta;
 unsigned char land_tree_hi;
 unsigned char land_tree_lo;
+#endif
 char lastcaste;
 char lastdir;
 #ifndef REALMZ_UNIFIED_BUILD
@@ -451,17 +481,19 @@ char map_known[20];
 Rect maprect;
 short mapshiftx;
 short mapshifty;
-char mapstats[0x2C];
 #ifndef REALMZ_UNIFIED_BUILD
-unsigned char mapstats2[22][2];
+char mapstats[0x2C];
 #endif
+unsigned char mapstats2[22][2];
 PicHandle marker;
 #ifndef REALMZ_UNIFIED_BUILD
 BitMap maskbits;
 #endif
 WindowPtr mat;
 short maxControlValue;
+#ifndef REALMZ_UNIFIED_BUILD
 char maxchan;
+#endif
 short maxmonsters;
 #ifndef REALMZ_UNIFIED_BUILD
 char maxsnd;
@@ -523,8 +555,10 @@ char nspells[7];
 char numchannel_204;
 #endif
 char numenemy;
+#ifndef REALMZ_UNIFIED_BUILD
 short numfoes;
 char numhandles_a49b;
+#endif
 short numitems_g;
 unsigned char nummon;
 #ifndef REALMZ_UNIFIED_BUILD
@@ -576,9 +610,10 @@ short poss;
 #endif
 short poss204;
 char powerlevel;
+char pref_active;
+#ifndef REALMZ_UNIFIED_BUILD
 char pref[40];
 char pref_a49d;
-char pref_active;
 char pref_auto256;
 char pref_autocash;
 char pref_autoid;
@@ -602,13 +637,16 @@ char pref_shownextroundmessage;
 char pref_usedefaultfont;
 char pref_usehashmarks;
 char prefdata[40];
+#endif
 MenuHandle prefer;
 char putup;
 char q[60];
 QueRecord que[20];
 QueRecord204 que204[20];
 char quest[128];
+#ifndef REALMZ_UNIFIED_BUILD
 char quest_flag[128];
+#endif
 char quest_val;
 char quitbuf[16];
 #ifndef REALMZ_UNIFIED_BUILD
@@ -655,7 +693,9 @@ short reply_w;
 short resetvolume;
 #endif
 ControlHandle rest;
+#ifndef REALMZ_UNIFIED_BUILD
 Rect resultrect;
+#endif
 char revertgame;
 ControlHandle rightarrow;
 ControlHandle rightarrowr;
@@ -676,7 +716,9 @@ short scribing204;
 #ifndef REALMZ_UNIFIED_BUILD
 short scribing_s;
 #endif
+#ifndef REALMZ_UNIFIED_BUILD
 short scribing_w;
+#endif
 DialogPtr scroll;
 ControlHandle search;
 char secret_abort_98c9;
@@ -709,7 +751,9 @@ short shopselection;
 WindowPtr shopwindow;
 #endif
 char showbleedmessage;
+#ifndef REALMZ_UNIFIED_BUILD
 char showcaste;
+#endif
 ControlHandle showconditionbut;
 ControlHandle showitembut;
 ControlHandle showitems;
@@ -770,7 +814,9 @@ short t;
 char target[40][2];
 char target_g[20][2];
 char targetnum;
+#ifndef REALMZ_UNIFIED_BUILD
 char tarindex;
+#endif
 short temp;
 short tempid;
 short temple_id;
@@ -785,7 +831,9 @@ long tempvalue;
 short textfont204;
 #endif
 Rect textrect;
+#ifndef REALMZ_UNIFIED_BUILD
 ControlHandle theControl;
+#endif
 short theItem;
 short theMenu;
 short thePart;
@@ -890,11 +938,11 @@ short winy_a4c6;
 void in(void) { saveback(); }
 void out(void) { restoreback(); }
 void portrait(mode) short mode; { pickportrait(mode); }
-short checkdead(void) { partyloss(0); return 0; }
+short checkdead(void) { return checkdemo(); }
 short seeshop(mode) short mode; { openshop(mode); return 0; }
 short do_order(void) { return items(); }
-short checkcombatend(body) short body; { combatupdate(body); return 0; }
-short canuse(a, b, c_arg) short a, b, c_arg; { modify(a); return 0; }
+short checkcombatend(body) short body; { return inwindow(body); }
+short canuse(a, b, c_arg) short a, b, c_arg; { return item.caste[c_arg]; }
 short toweap_ret(who) char who; { toweap(who); return 0; }
 short spelllist_ret(a, b) short a, b; { spelllist((Boolean)a); return 0; }
 short moveparty_ret(dir) short dir; { moveparty(dir); return 0; }

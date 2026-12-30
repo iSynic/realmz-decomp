@@ -16,7 +16,9 @@ void HandleMenuChoice(void)
 
 	switch (theMenu) {
 	case 128: /* Apple menu */
+#ifndef REALMZ_UNIFIED_BUILD
 		in_func();
+#endif
 		if (theItem == 1) {
 			aboutrealmz();
 		} else {

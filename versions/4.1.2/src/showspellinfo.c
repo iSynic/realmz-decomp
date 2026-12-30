@@ -160,3 +160,16 @@ void spellinfoupdate(void)
 		DisposeCIcon(iconhand);
 	}
 }
+
+#ifdef REALMZ_UNIFIED_BUILD
+void drawspell(void)
+{
+	if (spellinfo[23] == 5 || !incombat) return;
+	SetPort(look);
+	MoveTo(pos[charup][0] * 32 + 16, pos[charup][1] * 32 + 16);
+	LineTo(oldspellx * 32 + 16, oldspelly * 32 + 16);
+	if (gmaps.baseAddr) {
+		CopyBits(&gmaps, &look->portBits, &bigspellrect, &showspell, srcXor, 0L);
+	}
+}
+#endif

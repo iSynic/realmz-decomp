@@ -114,7 +114,7 @@ bypass:
 			newhit = abs(field[fieldx + (orig.left + 16) / 32][fieldy + (orig.top + 16) / 32]);
 
 			if ((spellinfo[23] == 6) && (spellinfo[0] + spellinfo[1] > 0)) {
-				if (check_43a(newhit, f70e_a, f70f_b)) {
+				if (twixt(newhit, f70e_a, f70f_b)) {
 					sound(-10082);
 					if (target_g[loop_g][1] < 3) {
 #ifdef REALMZ_UNIFIED_BUILD

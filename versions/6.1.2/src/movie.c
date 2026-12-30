@@ -32,7 +32,11 @@ void movie(short textid, short patid, short align)
 	if (FrontWindow() != (WindowPtr)background)
 		MoveWindow(win, GlobalLeft, GlobalTop, TRUE);
 	ShowWindow(win);
+#ifdef REALMZ_UNIFIED_BUILD
+	EraseRect(&backrect);
+#else
 	EraseRect(&box);
+#endif
 
 	GetGWorld(&savedPort33, &savedDevice33);
 	NewGWorld(&gw, 8, &box, 0L, 0L, 0L);
@@ -43,7 +47,11 @@ void movie(short textid, short patid, short align)
 	ForeColor(blackColor);
 	BackColor(whiteColor);
 	TextMode(srcOr);
+#ifdef REALMZ_UNIFIED_BUILD
+	EraseRect(&backrect);
+#else
 	EraseRect(&box);
+#endif
 
 	te = TEStylNew(&r, &r);
 	textH = GetResource('TEXT', textid);

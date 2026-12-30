@@ -2,6 +2,9 @@
 #include "variables.h"
 #include "prototypes.h"
 
+#ifdef REALMZ_UNIFIED_BUILD
+RealmzPrefs122 gPrefs122;
+#else
 short delayspeed;
 short oldspeed;
 short volume;
@@ -10,6 +13,7 @@ char showcast;
 char numchannel;
 char lastgame;
 char forgettreasure;
+#endif
 short currentscenario;
 short howhard;
 short fat;
@@ -87,7 +91,9 @@ char cleanage;
 char cleanup;
 char collidecheck[60];
 char combat_flag_2242;
+#ifndef REALMZ_UNIFIED_BUILD
 Rect combatbtnrect;
+#endif
 ControlHandle combatitem;
 char combatround;
 char commandkey;
@@ -98,7 +104,9 @@ char cr;
 short curControlValue;
 char curchan;
 char curdir;
+#ifndef REALMZ_UNIFIED_BUILD
 DoorRec curdoor;
+#endif
 short curdoor_idx;
 double currange;
 char currentlog;
@@ -142,11 +150,10 @@ char enemy[12];
 #ifndef REALMZ_UNIFIED_BUILD
 Rect errrect;
 #endif
-unsigned char f70d_solid2;
 #ifndef REALMZ_UNIFIED_BUILD
+unsigned char f70d_solid2;
 unsigned char f70e_a;
 unsigned char f70f_b;
-#endif
 unsigned char f70f_solid;
 unsigned char f710_base;
 unsigned char f712_a;
@@ -160,6 +167,7 @@ unsigned char f718_b;
 unsigned char f71a_a;
 unsigned char f71a_b;
 char f721_off;
+#endif
 char filename[256];
 char first;
 char flag_2239;
@@ -177,9 +185,7 @@ MenuHandle gApple;
 MenuHandle gBeast;
 CTabHandle gClut;
 CTabHandle gColorTable;
-#ifndef REALMZ_UNIFIED_BUILD
 ControlHandle gCurCtrl;
-#endif
 DialogPtr gCurrent;
 FInfo gFInfo;
 MenuHandle gFile;
@@ -202,12 +208,12 @@ MenuHandle gPartyMenu;
 #endif
 char gQuit;
 short gScenRes;
-#ifndef REALMZ_UNIFIED_BUILD
 MenuHandle gScenario;
-#endif
 MenuHandle gSound;
 MenuHandle gSpeed;
+#ifndef REALMZ_UNIFIED_BUILD
 MenuHandle gSpellMenu;
+#endif
 char gStop;
 Handle gTempHandle;
 EventRecord gTheEvent;
@@ -284,6 +290,7 @@ short key_g;
 #endif
 char killmon;
 char killparty;
+#ifndef REALMZ_UNIFIED_BUILD
 unsigned char land_base_hi;
 unsigned char land_base_lo;
 char land_chance[8];
@@ -292,16 +299,15 @@ unsigned char land_min_wall;
 unsigned char land_pair[8][2];
 unsigned char land_rubble_hi;
 unsigned char land_rubble_lo;
-#ifndef REALMZ_UNIFIED_BUILD
 unsigned char land_solid_max;
 unsigned char land_solid_min;
-#endif
 unsigned char land_spec_hi;
 unsigned char land_spec_lo;
 char land_tree_chance;
 char land_tree_delta;
 unsigned char land_tree_hi;
 unsigned char land_tree_lo;
+#endif
 char lastcaste;
 char lastdir;
 #ifndef REALMZ_UNIFIED_BUILD
@@ -337,16 +343,18 @@ char map_known[20];
 Rect maprect;
 short mapshiftx;
 short mapshifty;
-char mapstats[0x2C];
 #ifndef REALMZ_UNIFIED_BUILD
-unsigned char mapstats2[22][2];
+char mapstats[0x2C];
 #endif
+unsigned char mapstats2[22][2];
 PicHandle marker;
 #ifndef REALMZ_UNIFIED_BUILD
 BitMap maskbits;
 #endif
 short maxControlValue;
+#ifndef REALMZ_UNIFIED_BUILD
 char maxchan;
+#endif
 #ifndef REALMZ_UNIFIED_BUILD
 short maxmon;
 #endif
@@ -384,7 +392,9 @@ PicHandle non;
 char nospell;
 char nspells[7];
 char numenemy;
+#ifndef REALMZ_UNIFIED_BUILD
 char numfoes;
+#endif
 char numitems_g;
 unsigned char nummon;
 char numoftar;
@@ -417,6 +427,7 @@ ControlHandle poolshop;
 char pos[10][2];
 char poss;
 char powerlevel;
+#ifndef REALMZ_UNIFIED_BUILD
 char pref_9a;
 char pref_9b;
 char pref_9c;
@@ -427,6 +438,7 @@ char pref_a2;
 char pref_a3;
 char pref_a4;
 char pref_a5;
+#endif
 MenuHandle prefer;
 char putup;
 char q[60];
@@ -434,7 +446,9 @@ char q[60];
 QueRecord que[20];
 #endif
 char quest[128];
+#ifndef REALMZ_UNIFIED_BUILD
 char quest_flag[128];
+#endif
 char quitbuf[16];
 #ifndef REALMZ_UNIFIED_BUILD
 long randSeed;
@@ -455,7 +469,9 @@ char reply;
 short resetvolume;
 #endif
 ControlHandle rest;
+#ifndef REALMZ_UNIFIED_BUILD
 Rect resultrect;
+#endif
 ControlHandle rightarrow;
 ControlHandle rightarrowr;
 ControlHandle rightcharacter;
@@ -495,7 +511,9 @@ char skip;
 char skip_flag;
 char skiptest;
 SndChannelPtr sndchan[8];
+#ifndef REALMZ_UNIFIED_BUILD
 short soundvol;
+#endif
 short specdamage;
 Rect spell;
 char spell_e18;
@@ -529,7 +547,9 @@ char target[40][2];
 char target_g[20][2];
 char targetnum;
 char targettype;
+#ifndef REALMZ_UNIFIED_BUILD
 char tarindex;
+#endif
 short temp;
 #ifdef REALMZ_UNIFIED_BUILD
 TempFieldGrid90 *tempfield_ptr;
@@ -546,7 +566,9 @@ short tempselection;
 Str255 tempstr;
 long tempvalue;
 Rect textrect;
+#ifndef REALMZ_UNIFIED_BUILD
 ControlHandle theControl;
+#endif
 short theItem;
 short theMenu;
 short thePart;

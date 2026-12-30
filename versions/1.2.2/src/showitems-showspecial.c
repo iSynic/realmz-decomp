@@ -20,7 +20,7 @@ void showspecial(void)
 		}
 	}
 	SizeWindow(dlg, 300, count * 32, false);
-	MoveWindow(dlg, 30, 150, false);
+	MoveWindow(dlg, 150, 30, false);
 	FlushEvents(everyEvent, 0);
 	ModalDialog(0L, &temp);
 	sound(647);

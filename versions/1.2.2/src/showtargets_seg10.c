@@ -1,7 +1,11 @@
 /* Realmz 1.2.2 -- showtargets_seg10.c */
 
 /****************************** showtargets_10 (CODE 10 + 0x06A8, 442B) ****************************/
+#ifdef REALMZ_UNIFIED_BUILD
+void showtargets(where)
+#else
 void showtargets_10(where)
+#endif
 char where;
 {
 	if (spellinfo[23] > 1)

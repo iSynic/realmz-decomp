@@ -332,9 +332,9 @@ extern pascal long realmz_NGetTrapAddress(short trapNum, short tTyp);
 #define do_scroll getscroll
 #define doreg checkdemo
 #define draw_dungeon updatewalls
-#define drawbody1 drawbody
+#define drawbody1(w) drawbody((w), 0, 0)
 #define drawmap UpdateWindow
-#define drawspell drawspellfields
+#define drawspell drawline
 #define enc1_dialog encounter
 #define enc2_dialog encounter2
 #define flashmessage5 flashmessage
@@ -345,8 +345,8 @@ extern pascal long realmz_NGetTrapAddress(short trapNum, short tTyp);
 #define getnumber getword
 #define getorder getchoice
 #define getreginput getword
-#define gettargets spelltargets
-#define getup0 getup
+#define gettargets getchoice
+#define getup0() getup(0)
 #define iconpicture iconselect
 #define in_func saveback
 #define inview twixt
@@ -356,11 +356,11 @@ extern pascal long realmz_NGetTrapAddress(short trapNum, short tTyp);
 #define mainscreeninit openmain
 #define myexit quitgame
 #define out_func restoreback
-#define pickchar partyselect
+#define pickchar getchoice
 #define ploticon2 ploticon
 #define pool poolmoney
 #define preference preferences
-#define prep_spell updateprep
+#define prep_spell cleartarget
 #define question yesno
 #define question2 choice2
 #define quitrealmz quitgame
@@ -384,14 +384,18 @@ extern pascal long realmz_NGetTrapAddress(short trapNum, short tTyp);
 #define showcondition2 showmoninfo
 #define showiteminfo iteminfo
 #define showque drawspellfields
+#ifdef REALMZ_UNIFIED_BUILD
+extern void showrange(void); /* showtargets.c */
+#else
 #define showrange showtargets_10
-#define showresults2 showresults
+#endif
+#define showresults2(a, b) showresults((a), (b), 0)
 #define stopsound quiet
 #define swap_money dividemoney
 #define swapmoney swap
-#define takedamage reduce
+#define takedamage heal
 #define testscenario openscenario
-#define textmsg textbox
+#define textmsg(a, b, c, d) textbox((a), (b), (c), (d), 0)
 #define upbutton1 upbutton
 #define upbutton_1 upbutton
 #define update_cond1 updatecontrols
@@ -401,7 +405,7 @@ extern pascal long realmz_NGetTrapAddress(short trapNum, short tTyp);
 #define updatechar3 updatefat
 #define updatecharshort2 updatecharshort
 #define updateshop showgold
-#define usecombatitem combatchoice
+#define usecombatitem(w) drawbody((w), 0, 0)
 #define viewchar viewcharacter
 
 #endif /* REALMZ_PROTOTYPES_H */

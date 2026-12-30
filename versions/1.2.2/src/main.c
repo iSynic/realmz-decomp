@@ -63,7 +63,11 @@ void ToolBoxInit(void)
 
 	if ((fp = fopen(":Data Files:Realmz Preferences", "rb")) != 0L)
 	{
+#ifdef REALMZ_UNIFIED_BUILD
+		fread(&gPrefs122, sizeof(gPrefs122), 1, fp);
+#else
 		fread(&delayspeed, 20, 1, fp);
+#endif
 		fclose(fp);
 	}
 	else
@@ -481,7 +485,7 @@ void shopchoice(short key)
 		if ((update) && (cr > -1) && (canshop))
 		{
 			gCurCtrl = rightarrow;
-			SetCtlValue(rightarrow, 0);
+			SetCtlValue(gCurCtrl, 0);
 			cr = -1;
 			change(1, 0);
 		}

@@ -6,7 +6,11 @@ void Display(void)
 	short t, charge;
 	short start, stop;
 
+#ifdef REALMZ_UNIFIED_BUILD
+	showgold();
+#else
 	compactheap();
+#endif
 	if (gCurCtrl != charitemsvert) gCurCtrl = shopitemsvert;
 	curControlValue = GetCtlValue(gCurCtrl);
 

@@ -168,7 +168,11 @@ move:
 		case 15:
 			if ((gTheEvent.message >> 24) == 1) {
 				if (suspended) {
+#ifdef REALMZ_UNIFIED_BUILD
+					CompactMem(0);
+#else
 					compactheap();
+#endif
 					needdungeonupdate = TRUE;
 					suspended = FALSE;
 					updatemain(FALSE, 0);
@@ -183,7 +187,11 @@ move:
 			thePart = FindWindow(gTheEvent.where, &whichWindow);
 			switch (thePart) {
 			case inMenuBar:
+#ifdef REALMZ_UNIFIED_BUILD
+				CompactMem(0);
+#else
 				compactheap();
+#endif
 				menuChoice = MenuSelect(gTheEvent.where);
 			gomenu:
 				HandleMenuChoice(0);

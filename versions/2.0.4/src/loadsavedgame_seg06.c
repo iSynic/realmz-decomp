@@ -70,10 +70,72 @@ short loadsavedgame(void)
 		return 0;
 	}
 
+#ifdef REALMZ_UNIFIED_BUILD
+	{
+		SaveShorts204 ss;
+		SaveFloats204 sf;
+		SaveBytes204 sb;
+		SaveLongs204 sl;
+		fread(&ss, sizeof(ss), 1, fp);
+		fread(&sf, sizeof(sf), 1, fp);
+		fread(&sb, sizeof(sb), 1, fp);
+		fread(&sl, sizeof(sl), 1, fp);
+		currentscenario = ss.currentscenario;
+		howhard = ss.howhard;
+		fat = ss.fat;
+		for (t = 0; t < 10; t++) partycondition[t] = ss.partycondition[t];
+		percent = sf.percent;
+		hardpercent = sf.hardpercent;
+		deltax = sb.deltax;
+		deltay = sb.deltay;
+		memcpy(scenarioname, sb.scenarioname, 50);
+		killparty = sb.killparty;
+		charnum = sb.charnum;
+		currentlog = sb.currentlog;
+		memcpy(quest, sb.quest, 128);
+		commandkey = sb.commandkey;
+		cl = sb.cl;
+		cr = sb.cr;
+		charselectnew = sb.charselectnew;
+		memcpy(map_e808, sb.map_e808, 10);
+		memcpy(map_e812, sb.map_e812, 10);
+		inscroll = sb.inscroll;
+		indung = sb.indung;
+		editon = sb.editon;
+		incamp = sb.incamp;
+		initems = sb.initems;
+		inswap = sb.inswap;
+		inbooty = sb.inbooty;
+		logloaded = sb.logloaded;
+		campavail = sb.campavail;
+		intemple = sb.intemple;
+		inshop = sb.inshop;
+		templeavail = sb.templeavail;
+		canshop = sb.canshop;
+		shopequip = sb.shopequip;
+		x = sl.x_save;
+		dunglevel = sl.dunglevel;
+		lookx = sl.lookx;
+		looky = sl.looky;
+		reclevel[0] = sl.reclevel[0];
+		maxlevel = reclevel[1] = sl.reclevel[1];
+		landlevel = reclevel[2] = sl.reclevel[2];
+		partyx = reclevel[3] = sl.reclevel[3];
+		partyy = reclevel[4] = sl.reclevel[4];
+		fieldx = sl.fieldx;
+		fieldy = sl.fieldy;
+		floorx = sl.floorx;
+		floory = sl.floory;
+		moneypool[0] = sl.moneypool[0];
+		moneypool[1] = sl.moneypool[1];
+		moneypool[2] = sl.moneypool[2];
+	}
+#else
 	fread(&currentscenario, 2, 13, fp);
 	fread(&percent, 4, 2, fp);
 	fread(&deltax, 1, 240, fp);
 	fread(&x, 4, 19, fp);
+#endif
 	fread(&tyme, 18, 1, fp);
 	fread(c, 0xC30, 1, fp);
 	fread(extra_save, 1, 10, fp);

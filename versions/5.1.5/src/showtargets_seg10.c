@@ -4,7 +4,11 @@
 #ifdef REALMZ_UNIFIED_BUILD
 short showtargets_10(where)
 #else
+#ifdef REALMZ_UNIFIED_BUILD
+void showtargets(where)
+#else
 void showtargets_10(where)
+#endif
 #endif
 char where;
 {
@@ -48,3 +52,10 @@ char where;
 		fastplot(5, icon, 36, where);
 	}
 }
+
+#ifdef REALMZ_UNIFIED_BUILD
+void showtargets(char where)
+{
+	showtargets_10(where);
+}
+#endif

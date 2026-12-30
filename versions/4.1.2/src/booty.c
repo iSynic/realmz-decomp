@@ -527,7 +527,14 @@ update2:
 				break;
 
 			case inContent:
+#ifdef REALMZ_UNIFIED_BUILD
+				SetPort(bootywindow);
+				point = gTheEvent.where;
+				GlobalToLocal(&point);
+				thePart = FindControl(point, bootywindow, &gCurCtrl);
+#else
 				thePart = FindControl(gTheEvent.where, bootywindow, &gCurCtrl);
+#endif
 
 		if (gCurCtrl == done) {
 			if (((moneypool[0]) || (moneypool[1]) || (moneypool[2])) && (forgettreasure)) {
@@ -549,7 +556,7 @@ update2:
 						c[t].staminamax = -10;
 						c[t].stamina = -10;
 						killparty++;
-						if (checkdead()) killchar(t);
+						if (killparty > charnum) partyloss(0);
 					} else {
 						getexp(c[t].level, c[t].caste, t);
 						if ((c[t].caste == 6) || (c[t].caste == 8)) flag[t] = 1;

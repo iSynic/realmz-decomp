@@ -212,7 +212,7 @@ short shopchoice(short key)
 		if ((update) && (cr > -1) && (canshop))
 		{
 			gCurCtrl = rightarrow;
-			SetCtlValue(rightarrow, 0);
+			SetCtlValue(gCurCtrl, 0);
 			cr = -1;
 			change(1, 0);
 		}

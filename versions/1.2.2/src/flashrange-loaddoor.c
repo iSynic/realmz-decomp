@@ -12,7 +12,11 @@ char who;
 	else checkrange(who, monpos[which - 10][0], monpos[which - 10][1]);
 
 	range_val = currange;
+#ifdef REALMZ_UNIFIED_BUILD
+	SetPort(mainwin);
+#else
 	SetPort(look);
+#endif
 	pict(156, infosmall);
 	TextSize(24);
 	ForeColor(yellowColor);

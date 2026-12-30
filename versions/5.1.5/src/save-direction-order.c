@@ -124,10 +124,46 @@ void savegame(short mode)
 		strcat(filename, "Data I1");
 		if ((op = fopen(filename, "w+b")) == NULL) scratch(147);
 		fwrite(c, sizeof(CharRecord), 6, op);
+#ifdef REALMZ_UNIFIED_BUILD
+		{
+			char save_pad[348];
+			memset(save_pad, 0, sizeof(save_pad));
+			fwrite(&currentscenario, 2, 1, op);
+			fwrite(&howhard, 2, 1, op);
+			fwrite(&fat, 2, 1, op);
+			fwrite(partycondition, 2, 10, op);
+			fwrite(&percent, 4, 1, op);
+			fwrite(&hardpercent, 4, 1, op);
+			fwrite(&deltax, 1, 1, op);
+			fwrite(&deltay, 1, 1, op);
+			fwrite(scenarioname, 1, 50, op);
+			fwrite(&indung, 1, 1, op);
+			fwrite(&charnum, 1, 1, op);
+			fwrite(&currentlog, 1, 1, op);
+			fwrite(&logloaded, 1, 1, op);
+			fwrite(haveitem, 1, 32, op);
+			fwrite(select, 1, 10, op);
+			fwrite(save_pad, 1, 348, op);
+			fwrite(&x, 4, 1, op);
+			fwrite(&dunglevel, 4, 1, op);
+			fwrite(&partyx, 4, 1, op);
+			fwrite(&partyy, 4, 1, op);
+			fwrite(reclevel, 4, 5, op);
+			fwrite(&landlevel, 4, 1, op);
+			fwrite(&lookx, 4, 1, op);
+			fwrite(&looky, 4, 1, op);
+			fwrite(&fieldx, 4, 1, op);
+			fwrite(&fieldy, 4, 1, op);
+			fwrite(&floorx, 4, 1, op);
+			fwrite(&floory, 4, 1, op);
+			fwrite(moneypool, 4, 3, op);
+		}
+#else
 		fwrite(&currentscenario, 2, 13, op);
 		fwrite(&percent, 4, 2, op);
 		fwrite(&deltax, 1, 0x1BE, op);
 		fwrite(&x, 4, 19, op);
+#endif
 		fwrite(&tyme, 18, 1, op);
 		fwrite(var_5196, 1, 0x1E, op);
 		fwrite(var_51ba, 0x1068, 1, op);

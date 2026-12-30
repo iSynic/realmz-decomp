@@ -198,6 +198,9 @@ typedef struct {
 } InstrData;
 
 typedef struct {
+#ifdef REALMZ_UNIFIED_BUILD
+	short pad00[8];      /* +0x00 .. +0x0F */
+#endif
 	short ac;            /* +0x00 */
 	short pad02;         /* +0x02 */
 	short damage;        /* +0x04 */
@@ -2575,9 +2578,7 @@ extern char liney;
 #ifndef REALMZ_UNIFIED_BUILD
 extern Rect lookrect;
 #endif
-#ifndef REALMZ_UNIFIED_BUILD
 extern short lookupicontable[25][3];
-#endif
 extern short loop;
 #ifndef REALMZ_UNIFIED_BUILD
 extern short loop_g;
@@ -3131,7 +3132,7 @@ extern short rand_xy[20][2];
 #ifdef REALMZ_UNIFIED_BUILD
 typedef RandLevel33 HB_randlevel33_T;
 extern HB_randlevel33_T *randlevel33_ptr;
-#define randlevel33 (*randlevel33_ptr)
+#define randlevel33 (*(RandLevel33 *)&randlevel)
 #else
 extern RandLevel33 randlevel33;
 #endif
@@ -3869,9 +3870,7 @@ extern HB_verstr33_T *verstr33_ptr;
 #else
 extern Str255 verstr33;
 #endif
-#ifndef REALMZ_UNIFIED_BUILD
 extern short vibtab[64];
-#endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern short viewdung[14];
 #endif
@@ -4578,7 +4577,6 @@ typedef struct {
 	char linex;
 	char liney;
 	Rect lookrect;
-	short lookupicontable[25][3];
 	short loop_g;
 	char lowdisk;
 	char lowdiskspace;
@@ -4924,7 +4922,6 @@ typedef struct {
 	char var_51a8;
 	char var_51ba_unused;
 	short var_56a6[2];
-	short vibtab[64];
 	short viewdung[14];
 	char viewtype;
 	short vm1;
@@ -5092,7 +5089,7 @@ extern RealmzState *gS_ptr;
 #define combat_drawn_flag (gS.combat_drawn_flag)
 #define combat_flag_auto (gS.combat_flag_auto)
 #define combat_round (gS.combat_round)
-#define combatbtnrect (gS.combatbtnrect)
+#define combatbtnrect buttons
 #define combatitem (gS.combatitem)
 #define combatround (gS.combatround)
 #define commandkey (gS.commandkey)
@@ -5394,11 +5391,12 @@ extern RealmzState *gS_ptr;
 #define gfp (gS.gfp)
 #define gitems itemswindow
 #define gmaps (gS.gmaps)
-#define gmaps_bm (gS.gmaps_bm)
+#define gmaps_bm gmaps
 #define goitems (gS.goitems)
 #define gold_bonus (gS.gold_bonus)
 #define goldcolor (gS.goldcolor)
 #define gotword_33 gotword
+#define demodata gotword
 #define greencolor (gS.greencolor)
 #define greyPat base
 #define grey_ppat base
@@ -5526,7 +5524,6 @@ extern RealmzState *gS_ptr;
 #define linex (gS.linex)
 #define liney (gS.liney)
 #define lookrect backrect
-#define lookupicontable (gS.lookupicontable)
 #define loop_g (gS.loop_g)
 #define lowdisk (gS.lowdisk)
 #define lowdiskspace (gS.lowdiskspace)
@@ -5537,7 +5534,7 @@ extern RealmzState *gS_ptr;
 #define map_e808 (gS.map_e808)
 #define map_e812 (gS.map_e812)
 #define map_known (gS.map_known)
-#define maprect (gS.maprect)
+#define maprect textrect
 #define maps_menu gScenario
 #define mapshiftx (gS.mapshiftx)
 #define mapshifty (gS.mapshifty)
@@ -5812,7 +5809,7 @@ extern RealmzState *gS_ptr;
 #define swapbut (gS.swapbut)
 #define swapchar charselectnew
 #define target_g (gS.target_g)
-#define tarindex (gS.tarindex)
+#define tarindex aimindex
 #define temp_mon (gS.temp_mon)
 #define tempfield (*tempfield_ptr)
 #define temple_id (gS.temple_id)
@@ -5874,7 +5871,6 @@ extern RealmzState *gS_ptr;
 #define var_51a8 flag_51a8
 #define var_51ba save_extra2
 #define var_56a6 (gS.var_56a6)
-#define vibtab (gS.vibtab)
 #define viewdung (gS.viewdung)
 #define viewtype (gS.viewtype)
 #define vm1 (gS.vm1)

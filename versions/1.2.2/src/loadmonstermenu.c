@@ -36,7 +36,11 @@ void loadmonstermenu(short id)
 /* Saves party characters (if registered), deletes Temp 1..9, restores sound vol, and exits */
 void quitgame(void)
 {
+#ifdef REALMZ_UNIFIED_BUILD
+	flashmessage("\pExiting...", 190, 200, -1, 0);
+#else
 	drawtext("Exiting...", 190, 200, quitbuf);
+#endif
 	delay(120);
 	if (checkdemo() && charnum > -1) {
 		for (t = 0; t <= charnum; t++) savechar(t);

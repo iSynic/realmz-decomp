@@ -77,6 +77,7 @@ short items(void)
 	sound(20001);
 	SetPort(charstat);
 	DrawDialog(charstat);
+	MoveWindow(itemswindow, 0, 20, FALSE);
 
 	SetPort(itemswindow);
 	DrawPicture(marker, &box3);
@@ -137,7 +138,9 @@ backup:
 	DialogStr(24, tempstr);
 	if (c[charselectnew].gender == 1) DialogStr(27, "\pMale");
 	else DialogStr(27, "\pFemale");
+#ifndef REALMZ_UNIFIED_BUILD
 	calcw(charselectnew);
+#endif
 	updatecharinfo();
 
 	for (;;) {
@@ -394,7 +397,11 @@ backup:
 				}
 
 				if (item.sp2 > 1100 && (usecharge || item.pad1a[2] < 0)) {
+#ifdef REALMZ_UNIFIED_BUILD
+					if (!item.caste[c[charselectnew].caste] && !encountflag) {
+#else
 					if (!canuse(-1, c[charselectnew].race, c[charselectnew].caste) && !encountflag) {
+#endif
 						SetPort(itemswindow);
 						warn(29);
 						SetPort(itemswindow);
@@ -615,7 +622,9 @@ backup:
 			    c[charselectnew].numitems) {
 				if (!updatelist) {
 					updatelist = TRUE;
+#ifndef REALMZ_UNIFIED_BUILD
 					updatecanlist();
+#endif
 				}
 			getinfo:
 				ploticon3(129, (**theControl).contrlRect);

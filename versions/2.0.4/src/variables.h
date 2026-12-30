@@ -16,6 +16,103 @@
 #define NIL 0L
 #endif
 
+#ifdef REALMZ_UNIFIED_BUILD
+typedef struct {
+	short f_delayspeed;               /* +0  ($ffffa490) */
+	short f_oldspeed;                 /* +2  ($ffffa492) */
+	short f_pad_a494;                 /* +4  ($ffffa494) */
+	short f_volume;                   /* +6  ($ffffa496) */
+	char  f_pref_defaultspell;        /* +8  ($ffffa498) */
+	char  f_pref_showcast;            /* +9  ($ffffa499) */
+	char  f_numchannel;               /* +10 ($ffffa49a) pref_usehashmarks */
+	char  f_maxchan;                  /* +11 ($ffffa49b) */
+	char  f_lastgame;                 /* +12 ($ffffa49c) */
+	char  f_pref_a49d;                /* +13 ($ffffa49d) */
+	char  f_pref_dropitemprotection;  /* +14 ($ffffa49e) */
+	char  f_pref_forgettreasure;      /* +15 ($ffffa49f) */
+	char  f_pref_fasttrade;           /* +16 ($ffffa4a0) */
+	char  f_pref_autocash;            /* +17 ($ffffa4a1) */
+	char  f_pref_autojoin;            /* +18 ($ffffa4a2) */
+	char  f_pref_autoid;              /* +19 ($ffffa4a3) */
+	char  f_pref_usedefaultfont;      /* +20 ($ffffa4a4) */
+	char  f_pref_colormenus;          /* +21 ($ffffa4a5) */
+	char  f_pref_showcaste;           /* +22 ($ffffa4a6) */
+	char  f_pref_reducesound;         /* +23 ($ffffa4a7) */
+	char  f_pref_showdescript;        /* +24 ($ffffa4a8) */
+	char  f_pref_quickshow;           /* +25 ($ffffa4a9) */
+	char  f_pref_hidedesktop;         /* +26 ($ffffa4aa) */
+	char  f_pref_manualbandage;       /* +27 ($ffffa4ab) */
+	char  f_pref_showbleedmessage;    /* +28 ($ffffa4ac) */
+	char  f_pref_shownextroundmessage;/* +29 ($ffffa4ad) */
+	char  f_pref_auto256;             /* +30 ($ffffa4ae) */
+	char  f_pref_autoweapswitch;      /* +31 ($ffffa4af) */
+	char  f_pad_a4b0[6];              /* +32..+37 */
+	short f_defaultfont;              /* +38 ($ffffa4b6) */
+} RealmzPrefs204;
+extern RealmzPrefs204 gPrefs204;
+
+typedef struct {
+	short currentscenario;
+	short howhard;
+	short fat;
+	short partycondition[10];
+} SaveShorts204;
+
+typedef struct {
+	float percent;
+	float hardpercent;
+} SaveFloats204;
+
+typedef struct {
+	char deltax;
+	char deltay;
+	char scenarioname[50];
+	char killparty;
+	char charnum;
+	char pad_e782;
+	char currentlog;
+	char quest[128];
+	char commandkey;
+	char cl;
+	char cr;
+	char charselectnew;
+	char map_e808[10];
+	char map_e812[10];
+	char inscroll;
+	char indung;
+	char pad_e81e;
+	char editon;
+	char incamp;
+	char initems;
+	char inswap;
+	char inbooty;
+	char logloaded;
+	char campavail;
+	char intemple;
+	char inshop;
+	char pad_e828;
+	char templeavail;
+	char pad_e82a;
+	char canshop;
+	char shopequip;
+	char pad_e82d[15];
+} SaveBytes204;
+
+typedef struct {
+	long x_save;
+	long pad_e85a[3];
+	long dunglevel;
+	long lookx;
+	long looky;
+	long reclevel[5];
+	long fieldx;
+	long fieldy;
+	long floorx;
+	long floory;
+	long moneypool[3];
+} SaveLongs204;
+#endif
+
 typedef struct {
 	short battle[13][13]; /* +0x000 */
 	char dist;            /* +0x152 */
@@ -613,7 +710,11 @@ extern ControlHandle armor;
 extern CCrsrHandle ask;
 extern char attackloop;
 extern ControlHandle attacks;
+#ifdef REALMZ_UNIFIED_BUILD
+#define auto256 (gPrefs204.f_pref_auto256)
+#else
 extern char auto256;
+#endif
 extern char autocash;
 extern char autojoin;
 extern char autoswitchmelee;
@@ -650,7 +751,11 @@ extern ControlHandle campbut;
 extern short canundo;
 extern short canundo204;
 extern char canundo_204;
+#ifdef REALMZ_UNIFIED_BUILD
+#define cast_count_a49b numchannel
+#else
 extern char cast_count_a49b;
+#endif
 #define castbut castspellsbut
 extern char caster_d58;
 extern ControlHandle castspellsbut;
@@ -664,7 +769,11 @@ extern char cleanage;
 extern char colormenus;
 extern char combat_abort_98c9;
 extern char combat_flag_2242;
+#ifdef REALMZ_UNIFIED_BUILD
+#define combatbtnrect buttons
+#else
 extern Rect combatbtnrect;
+#endif
 extern ControlHandle combatitem;
 extern char combatround;
 extern char commandkey;
@@ -705,14 +814,22 @@ extern ControlHandle ctrl_213e;
 #define ctrl_f17e shopctl_f17e
 extern short curControlValue;
 extern char curchan;
+#ifdef REALMZ_UNIFIED_BUILD
+#define curdoor (*((DoorRec *)&infodoor))
+#else
 extern DoorRec curdoor;
+#endif
 extern short curdoor_idx;
 extern WindowPtr curitemswindow;
 extern char currentDepth;
 extern short dam_type;
 extern short damage;
 extern RGBColor darkgrey;
+#ifdef REALMZ_UNIFIED_BUILD
+#define defaultfont (gPrefs204.f_defaultfont)
+#else
 extern short defaultfont;
+#endif
 extern char defaultspell;
 extern char delaywho;
 extern char deltay;
@@ -764,14 +881,25 @@ extern long exp_dummy;
 extern char extra_save[10];
 extern char extra_save_a9d2[10];
 extern short extracode[5];
-extern unsigned char f70d_solid2;
 #ifdef REALMZ_UNIFIED_BUILD
-#define f70e_a (((unsigned char *)&mapstats)[0])
-#define f70f_b (((unsigned char *)&mapstats)[1])
+#define f70d_solid2 (mapstats2[11][1])
+#define f70e_a (mapstats2[12][0])
+#define f70f_b (mapstats2[12][1])
+#define f70f_solid (mapstats2[12][1])
+#define f710_base (mapstats2[13][0])
+#define f712_a (mapstats2[14][0])
+#define f712_b (mapstats2[14][1])
+#define f714_a (mapstats2[15][0])
+#define f714_b (mapstats2[15][1])
+#define f716_a (mapstats2[16][0])
+#define f716_b (mapstats2[16][1])
+#define f718_a (mapstats2[17][0])
+#define f718_b (mapstats2[17][1])
+#define f721_off ((char)mapstats2[21][1])
 #else
+extern unsigned char f70d_solid2;
 extern unsigned char f70e_a;
 extern unsigned char f70f_b;
-#endif
 extern unsigned char f70f_solid;
 extern unsigned char f710_base;
 extern unsigned char f712_a;
@@ -783,6 +911,7 @@ extern unsigned char f716_b;
 extern unsigned char f718_a;
 extern unsigned char f718_b;
 extern char f721_off;
+#endif
 extern FInfo fileinfo;
 extern short first_s;
 extern char flag_2239;
@@ -805,17 +934,17 @@ extern short font2;
 #endif
 extern char forgettreasure;
 extern FILE *fp;
+#ifdef REALMZ_UNIFIED_BUILD
+#define freemem templong
+#else
 extern long freemem;
+#endif
 extern MenuHandle gApple;
 extern PixMapHandle gBackPix;
 extern GWorldPtr gBackWorld;
 extern MenuHandle gBeast;
 extern CTabHandle gColorTable;
-#ifdef REALMZ_UNIFIED_BUILD
-#define gCurCtrl theControl
-#else
 extern ControlHandle gCurCtrl;
-#endif
 #ifdef REALMZ_UNIFIED_BUILD
 #define gCurTime (((Tyme204 *)tyme)->yday)
 #else
@@ -857,12 +986,22 @@ extern short gQuit204;
 #define gRightCtrl shopitemsvert
 extern short gScenRes;
 extern MenuHandle gScenario;
+#ifdef REALMZ_UNIFIED_BUILD
+#ifndef gSpellMenu
+#define gSpellMenu gScenario
+#endif
+#endif
 extern Rect gScreenRect;
 #define gShopMenuBar copywright
 extern MenuHandle gSound;
 extern MenuHandle gSpeed;
+#ifdef REALMZ_UNIFIED_BUILD
+#define gStop204 gStop_w
+#define gStop_s gStop_w
+#else
 extern short gStop204;
 extern short gStop_s;
+#endif
 extern short gStop_w;
 extern PixMapHandle gVWallsPix;
 extern GWorldPtr gVWallsWorld;
@@ -880,7 +1019,11 @@ extern BitMap **gbuff;
 extern BitMap **gbuff1;
 #endif
 extern PixMapHandle gbuff2pm;
+#ifdef REALMZ_UNIFIED_BUILD
+#define gbuff3d ((BitMap **)gbuff3pm)
+#else
 extern BitMap **gbuff3d;
+#endif
 extern PixMapHandle gbuff3pm;
 #define gen picGen
 #define gitems itemswindow
@@ -924,8 +1067,16 @@ extern char inbooty_204;
 #else
 extern short incombat204;
 #endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define incombat_204 incombat
+#else
 extern short incombat_204;
+#endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define incombat_s incombat
+#else
 extern short incombat_s;
+#endif
 #ifdef REALMZ_UNIFIED_BUILD
 #define incombat_w incombat
 #else
@@ -940,9 +1091,14 @@ extern short infocombat;
 extern DoorRecord infodoor;
 extern Rect infosmall;
 extern char innotes;
+#ifdef REALMZ_UNIFIED_BUILD
+#define inscroll_b inscroll
+#define inspell_204 inspell
+#else
 extern Boolean inscroll_b;
-#define inspell204 inspell
 extern short inspell_204;
+#endif
+#define inspell204 inspell
 #define inspell_s inspell
 #define inspell_w inspell
 extern short ischar;
@@ -959,6 +1115,24 @@ extern short key_g;
 #endif
 extern char keypad_flag_a89f;
 extern char keypad_flag_a947;
+#ifdef REALMZ_UNIFIED_BUILD
+#define land_base_hi     (mapstats2[13][1])
+#define land_base_lo     (mapstats2[13][0])
+#define land_chance      ((char *)&mapstats2[17][0])
+#define land_max_wall    (mapstats2[5][1])
+#define land_min_wall    (mapstats2[5][0])
+#define land_pair        ((unsigned char (*)[2])&mapstats2[10][0])
+#define land_rubble_hi   (mapstats2[15][1])
+#define land_rubble_lo   (mapstats2[15][0])
+#define land_solid_max   (((unsigned char *)&mapstats)[1])
+#define land_solid_min   (((unsigned char *)&mapstats)[0])
+#define land_spec_hi     (mapstats2[14][1])
+#define land_spec_lo     (mapstats2[14][0])
+#define land_tree_chance ((char)mapstats2[21][0])
+#define land_tree_delta  ((char)mapstats2[21][1])
+#define land_tree_hi     (mapstats2[18][1])
+#define land_tree_lo     (mapstats2[18][0])
+#else
 extern unsigned char land_base_hi;
 extern unsigned char land_base_lo;
 extern char land_chance[8];
@@ -967,21 +1141,21 @@ extern unsigned char land_min_wall;
 extern unsigned char land_pair[8][2];
 extern unsigned char land_rubble_hi;
 extern unsigned char land_rubble_lo;
-#ifdef REALMZ_UNIFIED_BUILD
-#define land_solid_max (((unsigned char *)&mapstats)[1])
-#define land_solid_min (((unsigned char *)&mapstats)[0])
-#else
 extern unsigned char land_solid_max;
 extern unsigned char land_solid_min;
-#endif
 extern unsigned char land_spec_hi;
 extern unsigned char land_spec_lo;
 extern char land_tree_chance;
 extern char land_tree_delta;
 extern unsigned char land_tree_hi;
 extern unsigned char land_tree_lo;
+#endif
 extern char lastcaste;
+#ifdef REALMZ_UNIFIED_BUILD
+#define lastgame (gPrefs204.f_lastgame)
+#else
 extern char lastgame;
+#endif
 #ifdef REALMZ_UNIFIED_BUILD
 #define lastkey key
 #else
@@ -1017,15 +1191,19 @@ extern char map_known[20];
 extern Rect maprect;
 extern short mapshiftx;
 extern short mapshifty;
-#ifdef REALMZ_UNIFIED_BUILD
-#define mapstats2 ((unsigned char (*)[2])&mapstats)
-#else
 extern unsigned char mapstats2[22][2];
+#ifdef REALMZ_UNIFIED_BUILD
+#define mapstats mapstats2
+#else
 extern BitMap maskbits;
 #endif
 extern WindowPtr mat;
 extern short maxControlValue;
+#ifdef REALMZ_UNIFIED_BUILD
+#define maxchan (gPrefs204.f_maxchan)
+#else
 extern char maxchan;
+#endif
 extern long maxlevel;
 extern short maxmonsters;
 #ifdef REALMZ_UNIFIED_BUILD
@@ -1102,15 +1280,24 @@ extern NoteRecord204 note204;
 extern char note_buf204[0x10C];
 extern CCrsrHandle notecursor;
 extern char nspells[7];
+#ifdef REALMZ_UNIFIED_BUILD
+#define numchannel (gPrefs204.f_numchannel)
+#else
 extern char numchannel;
+#endif
 #ifdef REALMZ_UNIFIED_BUILD
 #define numchannel_204 numchannel
 #else
 extern char numchannel_204;
 #endif
 extern char numenemy;
+#ifdef REALMZ_UNIFIED_BUILD
+#define numfoes numenemy
+#define numhandles_a49b numchannel
+#else
 extern short numfoes;
 extern char numhandles_a49b;
+#endif
 extern short numitems_g;
 #ifdef REALMZ_UNIFIED_BUILD
 #define nummon204 nummon
@@ -1128,7 +1315,11 @@ extern char numsound;
 #endif
 extern Ptr oldCopyBits;
 extern unsigned long oldflametick;
+#ifdef REALMZ_UNIFIED_BUILD
+#define oldspeed (gPrefs204.f_oldspeed)
+#else
 extern short oldspeed;
+#endif
 extern char oldspellx;
 extern char oldspelly;
 extern long oldtime;
@@ -1155,6 +1346,34 @@ extern ControlHandle poolshop;
 extern short poss;
 #endif
 extern short poss204;
+#ifdef REALMZ_UNIFIED_BUILD
+#define pref ((char *)&gPrefs204)
+#define pref_a49d (gPrefs204.f_pref_a49d)
+extern char pref_active;
+#define pref_auto256 (gPrefs204.f_pref_auto256)
+#define pref_autocash (gPrefs204.f_pref_autocash)
+#define pref_autoid (gPrefs204.f_pref_autoid)
+#define pref_autojoin (gPrefs204.f_pref_autojoin)
+#define pref_autoweapswitch (gPrefs204.f_pref_autoweapswitch)
+#define pref_buf ((char *)&gPrefs204)
+#define pref_colormenus (gPrefs204.f_pref_colormenus)
+#define pref_defaultspell (gPrefs204.f_pref_defaultspell)
+#define pref_dropitemprotection (gPrefs204.f_pref_dropitemprotection)
+#define pref_fasttrade (gPrefs204.f_pref_fasttrade)
+#define pref_forgettreasure (gPrefs204.f_pref_forgettreasure)
+#define pref_hidedesktop (gPrefs204.f_pref_hidedesktop)
+#define pref_manualbandage (gPrefs204.f_pref_manualbandage)
+#define pref_quickshow (gPrefs204.f_pref_quickshow)
+#define pref_reducesound (gPrefs204.f_pref_reducesound)
+#define pref_showbleedmessage (gPrefs204.f_pref_showbleedmessage)
+#define pref_showcast (gPrefs204.f_pref_showcast)
+#define pref_showcaste (gPrefs204.f_pref_showcaste)
+#define pref_showdescript (gPrefs204.f_pref_showdescript)
+#define pref_shownextroundmessage (gPrefs204.f_pref_shownextroundmessage)
+#define pref_usedefaultfont (gPrefs204.f_pref_usedefaultfont)
+#define pref_usehashmarks (gPrefs204.f_numchannel)
+#define prefdata ((char *)&gPrefs204)
+#else
 extern char pref[40];
 extern char pref_a49d;
 extern char pref_active;
@@ -1181,12 +1400,17 @@ extern char pref_shownextroundmessage;
 extern char pref_usedefaultfont;
 extern char pref_usehashmarks;
 extern char prefdata[40];
+#endif
 extern MenuHandle prefer;
 extern char putup;
 extern QueRecord que[20];
 extern QueRecord204 que204[20];
 extern char quest[128];
+#ifdef REALMZ_UNIFIED_BUILD
+#define quest_flag quest
+#else
 extern char quest_flag[128];
+#endif
 extern char quest_val;
 extern char quitbuf[16];
 #ifdef REALMZ_UNIFIED_BUILD
@@ -1257,7 +1481,11 @@ extern short reply_w;
 #else
 extern short resetvolume;
 #endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define resultrect bodyrect
+#else
 extern Rect resultrect;
+#endif
 extern char revertgame;
 extern ControlHandle rightarrow;
 extern ControlHandle rightarrowr;
@@ -1277,7 +1505,11 @@ extern short scribing204;
 #else
 extern short scribing_s;
 #endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define scribing_w scribing
+#else
 extern short scribing_w;
+#endif
 extern ControlHandle search;
 #define searchbut search
 extern char secret_abort_98c9;
@@ -1310,7 +1542,11 @@ extern short shopselection;
 #define shopwindow gshop
 extern char showbleedmessage;
 extern char showcast;
+#ifdef REALMZ_UNIFIED_BUILD
+#define showcaste pref_showcaste
+#else
 extern char showcaste;
+#endif
 extern ControlHandle showconditionbut;
 extern ControlHandle showitembut;
 extern ControlHandle showitems;
@@ -1361,7 +1597,11 @@ extern char swapchar;
 #endif
 extern char target[40][2];
 extern char target_g[20][2];
+#ifdef REALMZ_UNIFIED_BUILD
+#define tarindex aimindex
+#else
 extern char tarindex;
+#endif
 #ifdef REALMZ_UNIFIED_BUILD
 typedef short TempFieldGrid90[90][90];
 extern TempFieldGrid90 *tempfield_ptr;
@@ -1377,7 +1617,11 @@ extern long tempvalue;
 #else
 extern short textfont204;
 #endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define theControl gCurCtrl
+#else
 extern ControlHandle theControl;
+#endif
 extern short theItem;
 extern short theMenu;
 extern short thePart;
@@ -1485,7 +1729,12 @@ extern short vm1;
 extern short vm2;
 extern short vm3;
 extern short vm4;
+#ifdef REALMZ_UNIFIED_BUILD
+#define delayspeed (gPrefs204.f_delayspeed)
+#define volume (gPrefs204.f_volume)
+#else
 extern short volume;
+#endif
 extern short vp1;
 extern short vp2;
 extern short vp3;

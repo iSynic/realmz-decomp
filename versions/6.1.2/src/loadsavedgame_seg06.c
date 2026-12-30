@@ -83,10 +83,34 @@ short loadsavedgame(void)
 	moneypool[2] = moneypool[1] = moneypool[0] = 0;
 	fread(c, 0x1470, 1, fp);
 	for (t = 0; t < 6; t++) fixup_char_read_612(&c[t]);
+#ifdef REALMZ_UNIFIED_BUILD
+	{
+		struct {
+			short s_currentscenario, s_howhard, s_fat, s_partycondition[10];
+			float s_percent, s_hardpercent;
+			char s_deltax, s_deltay, s_scenarioname[50], s_indung, s_charnum, s_currentlog, s_logloaded, s_haveitem[32], s_select[10], s_pad[348];
+			long s_x, s_dunglevel, s_partyx, s_partyy, s_reclevel[5], s_landlevel, s_lookx, s_looky, s_fieldx, s_fieldy, s_floorx, s_floory, s_moneypool[3];
+		} sb;
+		fread(&sb, sizeof(sb), 1, fp);
+		currentscenario = sb.s_currentscenario; howhard = sb.s_howhard; fat = sb.s_fat;
+		BlockMove(sb.s_partycondition, partycondition, 20L);
+		percent = sb.s_percent; hardpercent = sb.s_hardpercent;
+		deltax = sb.s_deltax; deltay = sb.s_deltay;
+		BlockMove(sb.s_scenarioname, scenarioname, 50L);
+		indung = sb.s_indung; charnum = sb.s_charnum; currentlog = sb.s_currentlog; logloaded = sb.s_logloaded;
+		BlockMove(sb.s_haveitem, haveitem, 32L); BlockMove(sb.s_select, select, 10L);
+		x = sb.s_x; dunglevel = sb.s_dunglevel; partyx = sb.s_partyx; partyy = sb.s_partyy;
+		BlockMove(sb.s_reclevel, reclevel, 20L);
+		landlevel = sb.s_landlevel; lookx = sb.s_lookx; looky = sb.s_looky;
+		fieldx = sb.s_fieldx; fieldy = sb.s_fieldy; floorx = sb.s_floorx; floory = sb.s_floory;
+		BlockMove(sb.s_moneypool, moneypool, 12L);
+	}
+#else
 	fread(&currentscenario, 2, 13, fp);
 	fread(&percent, 4, 2, fp);
 	fread(&deltax, 1, 0x1BE, fp);
 	fread(&x, 4, 19, fp);
+#endif
 	fread(&tyme, 18, 1, fp);
 	fread(extra_save33, 1, 30, fp);
 	fread(save_extra2, 0x1068, 1, fp);

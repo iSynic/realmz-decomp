@@ -4,6 +4,47 @@
 /* Interactive character stat roller dialog (race/caste tables, saves, levelup). */
 void newcharacter(register short level)
 {
+#ifdef REALMZ_UNIFIED_BUILD
+	char racebonus[9][7] = {
+		{  0,   0,   0,   0,   0,   0,   0},
+		{ -1,   0,   0,   1,   0,  -2,   0},
+		{ -2,   0,   1,   2,  -1,   1,   0},
+		{  3,  -1,   0,  -1,   1,  -2,   0},
+		{ -3,  -1,   0,   3,   1,   0,   2},
+		{  0,   1,   0,  -2,   0,   0,   0},
+		{  2,   0,   0,  -1,   1,  -1,   0},
+		{ -1,   0,   0,   2,   0,   0,  -1},
+		{  1,   0,   0,  -1,   1,  -1,  -1}
+	};
+	char castesave[5][8] = {
+		{ 45,  50,  50,  55,  55,  40,  35,  50},
+		{ 50,  45,  45,  55,  55,  60,  45,  50},
+		{ 60,  40,  35,  40,  55,  60,  65,  50},
+		{ 55,  45,  45,  45,  55,  65,  65,  50},
+		{ 55,  40,  35,  40,  55,  65,  65,  50}
+	};
+	char castemin[8][7] = {
+		{  8,   4,   4,   5,   6,   0,   3},
+		{ 14,   5,  14,  14,  10,   0,   3},
+		{ 11,   8,  13,   5,   8,   4,   3},
+		{ 12,  12,  13,   5,  13,   0,   3},
+		{  5,   5,   4,   8,   5,   0,   3},
+		{  4,   8,   5,   5,   5,   0,   3},
+		{  5,   5,   8,   4,   5,   0,   3},
+		{  4,   8,   5,   5,   5,   0,   3}
+	};
+	char racemin[9][5] = {
+		{  5,   4,   4,   4,   4},
+		{  4,   7,   4,   6,   4},
+		{  4,   7,   4,   6,   4},
+		{  8,   4,   4,   4,  14},
+		{  5,   5,   4,   7,  14},
+		{  5,   6,   4,   4,   7},
+		{  7,   4,   4,   4,  11},
+		{  4,   3,   4,   4,   4},
+		{  5,   4,   4,   4,  12}
+	};
+#else
 	char racebonus[9][7] = {
 		{0,0,0,0,0,0,0},{0,0,0,0,0,0,0},{0,0,0,0,0,0,0},
 		{0,0,0,0,0,0,0},{0,0,0,0,0,0,0},{0,0,0,0,0,0,0},
@@ -22,6 +63,7 @@ void newcharacter(register short level)
 		{0,0,0,0,0,0,0},{0,0,0,0,0,0,0},{0,0,0,0,0,0,0},
 		{0,0,0,0,0,0,0},{0,0,0,0,0,0,0},{0,0,0,0,0,0,0}
 	};
+#endif
 	register short i, staminadice;
 	register char statval;
 
@@ -86,7 +128,11 @@ void newcharacter(register short level)
 		characterl.money[0] = characterl.load;
 
 		for (i = 0; i < 7; i++) {
+#ifdef REALMZ_UNIFIED_BUILD
+			temp = (i < 5) ? racemin[characterl.race - 1][i] : 0;
+#else
 			temp = racemin[characterl.race - 1][i];
+#endif
 			if (temp < castemin[characterl.caste - 1][i])
 				temp = castemin[characterl.caste - 1][i];
 			statval = racebonus[characterl.race - 1][i] + randrange(temp, 18);

@@ -278,7 +278,9 @@ extern MapRecord *themap_ptr;
 extern MapRecord themap;
 #endif
 extern Rect buttonrect;
+#ifndef REALMZ_UNIFIED_BUILD
 extern char mapstats[0x2C];
+#endif
 extern WindowPtr itemswindow;
 #ifdef REALMZ_UNIFIED_BUILD
 extern RandLevelRecord *randlevel_ptr;
@@ -327,7 +329,9 @@ extern char pos[10][2];
 #ifndef REALMZ_UNIFIED_BUILD
 extern MonsterRecord monster[];
 #endif
+#ifndef REALMZ_UNIFIED_BUILD
 extern short delayspeed;
+#endif
 extern char q[60];
 extern char lightthresh;
 extern unsigned char incr;

@@ -1,4 +1,7 @@
 /* Realmz 2.0.4 -- combatmap.c */
+#ifdef REALMZ_UNIFIED_BUILD
+#include "combat_tile_tables.h"
+#endif
 
 /********************************* combatmap (CODE 3 + 0x7268, 3014B) ************************/
 /* Expand 30x30 overland/dungeon area around party into 90x90 tactical combat grid. */
@@ -216,13 +219,4 @@ retry_tile:
 			}
 		}
 	}
-#ifdef REALMZ_UNIFIED_BUILD
-	for (x = 0; x < 90; x++)
-	{
-		for (tt = 0; tt < 90; tt++)
-		{
-			field[tt][x] += 1000;
-		}
-	}
-#endif
 }

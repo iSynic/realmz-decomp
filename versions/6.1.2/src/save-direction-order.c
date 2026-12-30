@@ -126,10 +126,35 @@ void savegame(short mode)
 		for (ci = 0; ci < 6; ci++) fixup_char_write_612(&c[ci]);
 		fwrite(c, sizeof(CharRecord), 6, op);
 		for (ci = 0; ci < 6; ci++) fixup_char_read_612(&c[ci]);
+#ifdef REALMZ_UNIFIED_BUILD
+		{
+			struct {
+				short s_currentscenario, s_howhard, s_fat, s_partycondition[10];
+				float s_percent, s_hardpercent;
+				char s_deltax, s_deltay, s_scenarioname[50], s_indung, s_charnum, s_currentlog, s_logloaded, s_haveitem[32], s_select[10], s_pad[348];
+				long s_x, s_dunglevel, s_partyx, s_partyy, s_reclevel[5], s_landlevel, s_lookx, s_looky, s_fieldx, s_fieldy, s_floorx, s_floory, s_moneypool[3];
+			} sb;
+			memset(&sb, 0, sizeof(sb));
+			sb.s_currentscenario = currentscenario; sb.s_howhard = howhard; sb.s_fat = fat;
+			BlockMove(partycondition, sb.s_partycondition, 20L);
+			sb.s_percent = percent; sb.s_hardpercent = hardpercent;
+			sb.s_deltax = deltax; sb.s_deltay = deltay;
+			BlockMove(scenarioname, sb.s_scenarioname, 50L);
+			sb.s_indung = indung; sb.s_charnum = charnum; sb.s_currentlog = currentlog; sb.s_logloaded = logloaded;
+			BlockMove(haveitem, sb.s_haveitem, 32L); BlockMove(select, sb.s_select, 10L);
+			sb.s_x = x; sb.s_dunglevel = dunglevel; sb.s_partyx = partyx; sb.s_partyy = partyy;
+			BlockMove(reclevel, sb.s_reclevel, 20L);
+			sb.s_landlevel = landlevel; sb.s_lookx = lookx; sb.s_looky = looky;
+			sb.s_fieldx = fieldx; sb.s_fieldy = fieldy; sb.s_floorx = floorx; sb.s_floory = floory;
+			BlockMove(moneypool, sb.s_moneypool, 12L);
+			fwrite(&sb, sizeof(sb), 1, op);
+		}
+#else
 		fwrite(&currentscenario, 2, 13, op);
 		fwrite(&percent, 4, 2, op);
 		fwrite(&deltax, 1, 0x1BE, op);
 		fwrite(&x, 4, 19, op);
+#endif
 		fwrite(&tyme, 18, 1, op);
 		fwrite(var_5196, 1, 0x1E, op);
 		fwrite(var_51ba, 0x1068, 1, op);

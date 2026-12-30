@@ -223,14 +223,22 @@ nexttar:
 					inspell = true;
 					combatupdate2(monsterup + 10);
 					if (spellinfo[27] == 9) {
+#ifdef REALMZ_UNIFIED_BUILD
+						finddxdy(monsterup + 10, target[0][0]);
+#else
 						tomissle(monsterup + 10, target[0][0]);
+#endif
 						powerlevel = 1;
 					} else {
 						*(short *)(monster[monsterup].pad2b + 6 + spellpick * 2) = 0;
 					}
 					showtargets(0);
 					showspellinfo();
+#ifdef REALMZ_UNIFIED_BUILD
+					cast(targetnum, monsterup + 10);
+#else
 					castspell(targetnum, monsterup + 10);
+#endif
 				}
 				didcast = true;
 			}
@@ -306,7 +314,7 @@ endmonturn:
 							buttonrect.right = 466;
 							downbutton(1);
 		#ifdef REALMZ_UNIFIED_BUILD
-					viewcharacter(charup, 0);
+					combatinfo(charup);
 #else
 					viewcharacter(charup);
 #endif
@@ -323,8 +331,13 @@ endmonturn:
 								if (q[lightthresh] < 9) {
 									point = gTheEvent.where;
 									GlobalToLocal(&point);
+#ifdef REALMZ_UNIFIED_BUILD
+									thePart = FindControl(point, mainwin, &theControl);
+									if (PtInRect(point, &combatbtnrect)) {
+#else
 									thePart = FindControl(gTheEvent.where, mainwin, &theControl);
 									if (PtInRect(gTheEvent.where, &combatbtnrect)) {
+#endif
 										key = 0;
 										buttonrect.top = 333;
 										buttonrect.bottom = buttonrect.top + 50;

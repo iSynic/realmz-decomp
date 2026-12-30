@@ -550,7 +550,14 @@ update2:
 				break;
 
 			case inContent:
+#ifdef REALMZ_UNIFIED_BUILD
+				SetPort(bootywindow);
+				point = gTheEvent.where;
+				GlobalToLocal(&point);
+				thePart = FindControl(point, bootywindow, &gCurCtrl);
+#else
 				thePart = FindControl(gTheEvent.where, bootywindow, &gCurCtrl);
+#endif
 
 		if (gCurCtrl == done) {
 			if (((moneypool[0]) || (moneypool[1]) || (moneypool[2])) && (forgettreasure)) {
@@ -572,7 +579,7 @@ update2:
 						c[t].staminamax = -10;
 						c[t].stamina = -10;
 						killparty++;
-						if (checkdead()) killchar(t);
+						if (killparty > charnum) partyloss(0);
 					} else {
 						NEW_515_seg02_1348(c[t].level, c[t].caste, t);
 						if ((c[t].caste == 6) || (c[t].caste == 8)) flag[t] = 1;
@@ -797,9 +804,9 @@ iteminfoupdate:
 							showiteminfo(itemid, 0, item.pad1a[2], 0);
 							goto iteminfoupdate;
 						}
-						if (check_43a(itemid, 800, 802)) {
+						if (twixt(itemid, 800, 802)) {
 							for (t = 0; t < c[charselectnew].numitems; t++) {
-								if (check_43a(c[charselectnew].items[t].id, 800, 802)) {
+								if (twixt(c[charselectnew].items[t].id, 800, 802)) {
 									warn(32);
 									make = 0;
 									goto update2;
