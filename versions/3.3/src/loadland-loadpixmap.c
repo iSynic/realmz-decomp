@@ -38,25 +38,25 @@ short loadpixmap(short id)
 	if (lastpix == id) return 0;
 	switch (id) {
 		case 0:
-			if ((fp = fopen(":Data Files:Data P0", "rb")) == NULL) scratch(108);
+			if ((fp = fopen(":Data Files:Data P", "rb")) == NULL) scratch(108);
 			break;
 		case 1:
-			if ((fp = fopen(":Data Files:Data P1", "rb")) == NULL) scratch(109);
+			if ((fp = fopen(":Data Files:Data I1", "rb")) == NULL) scratch(109);
 			break;
 		case 2:
-			if ((fp = fopen(":Data Files:Data P2", "rb")) == NULL) scratch(110);
+			if ((fp = fopen(":Data Files:Data I2", "rb")) == NULL) scratch(110);
 			break;
 		case 3:
-			if ((fp = fopen(":Data Files:Data P3", "rb")) == NULL) scratch(111);
+			if ((fp = fopen(":Data Files:Data SUB", "rb")) == NULL) scratch(111);
 			break;
 		case 4:
-			if ((fp = fopen(":Data Files:Data P4", "rb")) == NULL) scratch(411);
+			if ((fp = fopen(":Data Files:Data Castle", "rb")) == NULL) scratch(411);
 			break;
 	}
 	fread((**gthePixels).baseAddr, 0x32000L, 1, fp);
 	fclose(fp);
 	lastpix = id;
-	if ((fp = fopen(":Data Files:Data P BD", "rb")) == NULL) scratch(112);
+	if ((fp = fopen(":Data Files:Data RI", "rb")) == NULL) scratch(112);
 	fseek(fp, id * (long)sizeof(mapstats), SEEK_SET);
 	fread(&mapstats, sizeof(mapstats), 1, fp);
 	fclose(fp);
