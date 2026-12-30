@@ -5004,8 +5004,8 @@ extern RealmzState *gS_ptr;
 #define btn_a3c4 (gS.btn_a3c4)
 #define btn_a3cc (gS.btn_a3cc)
 #define btn_a3d0 (gS.btn_a3d0)
-#define btn_a3e4 (gS.btn_a3e4)
-#define btn_a3e8 (gS.btn_a3e8)
+#define btn_a3e4 castspellsbut
+#define btn_a3e8 torch
 #define btn_a3ec (gS.btn_a3ec)
 #define btn_a3f0 (gS.btn_a3f0)
 #define btn_items (gS.btn_items)
@@ -5026,7 +5026,7 @@ extern RealmzState *gS_ptr;
 #define char_casted (gS.char_casted)
 #define char_extra6 (gS.char_extra6)
 #define char_extra_1e0 (gS.char_extra_1e0)
-#define char_ground (gS.char_ground)
+#define char_ground charunder
 #define charactive (gS.charactive)
 #define charbut charmainbut
 #define charitemsvert (gS.charitemsvert)
@@ -5034,6 +5034,7 @@ extern RealmzState *gS_ptr;
 #define charrects (gS.charrects)
 #define charselectrect (gS.charselectrect)
 #define charunder (gS.charunder)
+#define charunder_33 charunder
 #define chr (gS.chr)
 #define cleanage (gS.cleanage)
 #define clerical_ok (gS.clerical_ok)
@@ -5085,7 +5086,7 @@ extern RealmzState *gS_ptr;
 #define dark (gS.dark)
 #define dark_src_rect (gS.dark_src_rect)
 #define darkgrey (gS.darkgrey)
-#define darkgrey_ppat (gS.darkgrey_ppat)
+#define darkgrey_ppat dark
 #define deathq (gS.deathq)
 #define deathq_count (gS.deathq_count)
 #define deathq_flag (gS.deathq_flag)
@@ -5152,7 +5153,7 @@ extern RealmzState *gS_ptr;
 #define f70d_solid2 (gS.f70d_solid2)
 #define f70e_a (gS.f70e_a)
 #define f70f_b (gS.f70f_b)
-#define f70f_solid (gS.f70f_solid)
+#define f70f_solid (mapstats2[12][1])
 #define f710_base (gS.f710_base)
 #define f712_a (gS.f712_a)
 #define f712_b (gS.f712_b)
@@ -5196,7 +5197,7 @@ extern RealmzState *gS_ptr;
 #define floorx204 (gS.floorx204)
 #define floory (gS.floory)
 #define floory204 (gS.floory204)
-#define font2 (gS.font2)
+#define font2 font
 #define fp_global_33 (gS.fp_global_33)
 #define freemem (gS.freemem)
 #define fullcolor (gS.fullcolor)
@@ -5468,7 +5469,7 @@ extern RealmzState *gS_ptr;
 #define lg33 (gS.lg33)
 #define lg_33 (gS.lg_33)
 #define lightgrey (gS.lightgrey)
-#define lightgrey_ppat (gS.lightgrey_ppat)
+#define lightgrey_ppat light
 #define linebm (gS.linebm)
 #define liner1 (gS.liner1)
 #define liner2 (gS.liner2)
@@ -5584,7 +5585,7 @@ extern RealmzState *gS_ptr;
 #define otherwin_a43c (gS.otherwin_a43c)
 #define party_fled combat_abort
 #define party_icon_9927 (gS.party_icon_9927)
-#define party_lost (gS.party_lost)
+#define party_lost flag_3f8a
 #define party_pict (gS.party_pict)
 #define partyattacked_33 (gS.partyattacked_33)
 #define partyflag (gS.partyflag)
@@ -5606,7 +5607,7 @@ extern RealmzState *gS_ptr;
 #define pref_buf (gS.pref_buf)
 #define pref_c75 (gS.pref_c75)
 #define prefer (gS.prefer)
-#define prevtile (gS.prevtile)
+#define prevtile charunder
 #define prevx (gS.prevx)
 #define prevy (gS.prevy)
 #define putup (gS.putup)
@@ -5682,9 +5683,9 @@ extern RealmzState *gS_ptr;
 #define screenBits (gS.screenBits)
 #define screenHeight (gS.screenHeight)
 #define screenWidth (gS.screenWidth)
-#define scribing33 (gS.scribing33)
-#define scribing_s (gS.scribing_s)
-#define scribing_w (gS.scribing_w)
+#define scribing33 scribing
+#define scribing_s scribing
+#define scribing_w scribing
 #define search (gS.search)
 #define searchbut search
 #define secret_abort_98c9 (gS.secret_abort_98c9)
@@ -5719,7 +5720,7 @@ extern RealmzState *gS_ptr;
 #define snderr33 (gS.snderr33)
 #define sndhandle33 (gS.sndhandle33)
 #define soundchan (gS.soundchan)
-#define soundoff (gS.soundoff)
+#define soundoff reducesound
 #define soundon (gS.soundon)
 #define soundvol volume
 #define specdamage (gS.specdamage)
@@ -5803,7 +5804,7 @@ extern RealmzState *gS_ptr;
 #define tyme204 (gS.tyme204)
 #define tyme33 (gS.tyme33)
 #define tyme_day (gS.tyme_day)
-#define tyme_yday (gS.tyme_yday)
+#define tyme_yday tm_yday
 #define undead33 (gS.undead33)
 #define undead_33 (gS.undead_33)
 #define undox204 (gS.undox204)

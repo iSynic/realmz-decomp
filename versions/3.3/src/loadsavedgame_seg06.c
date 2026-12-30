@@ -59,7 +59,7 @@ short loadsavedgame(void)
 	} else {
 		if (!incombat_w) centerpict();
 		else centerfield(5, 5);
-		flashmessage("Reverting to a previously saved game, please wait...", 25, 350, -1, 0);
+		flashmessage("\pReverting to a previously saved game, please wait...", 25, 350, -1, 0);
 		showing = 1;
 		partyloss(1);
 	}

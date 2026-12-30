@@ -9,7 +9,7 @@ void swap(void)
 	char direction, wieght, times;
 
 	whichchar = charselectnew;
-	SetCCursor(mouse);
+	SetCCursor(sword);
 	for (t = 0; t <= numsound; t++)
 		stopsound(t);
 	templong = MaxMem(&grow);

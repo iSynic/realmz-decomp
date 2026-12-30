@@ -14,7 +14,7 @@ short yesno(short id)
 	DialogPtr unused;
 
 	GetPort(&oldport);
-	SetCCursor(mouse);
+	SetCCursor(ask);
 	sound(20005);
 	if (FrontWindow() == look) saveback();
 	dlg = GetNewDialog(137, 0L, (WindowPtr)-1L);
@@ -61,7 +61,7 @@ short choice2(short id1, short id2)
 
 	sound(20005);
 	GetPort(&oldport);
-	SetCCursor(mouse);
+	SetCCursor(ask);
 	if (id1) {
 		GetIndString(s1, 3, 1);
 		GetIndString(s2, 3, 1);

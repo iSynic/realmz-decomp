@@ -107,7 +107,7 @@ for(t=0;t<=charnum;t++)
 {
 if(C[t].bleeding)
 {
-flashmessage("Bandaging wounded character.",30,100,120,10105);
+flashmessage("\pBandaging wounded character.",30,100,120,10105);
 C[t].bleeding=FALSE; SetPort(mainwin); updatepictbox(t,TRUE);
 C[charup].pad3b_odd=0; return;
 }
@@ -121,7 +121,7 @@ B.top=333; B.bottom=B.top+50; B.left=526; B.right=B.left+33;
 ploticon3(135,B); C[charup].hasturned=TRUE;
 temptemp=C[charup].level;
 if(C[charup].caste==3) temptemp-=3;
-flashmessage("Attempting to turn any undead.",30,100,120,659);
+flashmessage("\pAttempting to turn any undead.",30,100,120,659);
 for(t=0;t<nummon33;t++)
 {
 if(((M[t].m.type1)||(M[t].m.pad2a_0[0]))&&(M[t].m.traiter)&&(M[t].m.attacks[5][3])&&(M[t].m.stamina>0))
@@ -742,7 +742,7 @@ deltax=deltay=0;
 if((pos[charup][0]+deltax+fieldx<1)||(pos[charup][1]+deltay+fieldy<1)||
 (pos[charup][0]+deltax+fieldx>88)||(pos[charup][1]+deltay+fieldy>88))
 {
-flashmessage("Sorry...This PCs position forces him to flee from battle.",100,100,0,6000);
+flashmessage("\pSorry...This PCs position forces him to flee from battle.",100,100,0,6000);
 goto forceflee;
 }
 if(question(5,6))

@@ -158,7 +158,11 @@ run_one_op:
 				if (extracode[3]) textmsg(-1, extracode[3], 0, 0);
 				if (!extracode[1]) mon_group = extracode[0];
 				else mon_group = randrange(extracode[0], extracode[1]);
+#ifdef REALMZ_UNIFIED_BUILD
+				combat(0, 0);
+#else
 				combatsetup(0, 0);
+#endif
 				if (party_fled) return;
 				booty(extracode[4]);
 				for (i = 0; i <= charnum; i++) c[idx].inbattle = 1;
@@ -776,7 +780,11 @@ do_load_door:
 				if (extracode[3]) textmsg(-1, extracode[3], 0, 0);
 				mon_group = randrange(extracode[0], extracode[1]);
 				saved_mode = enc_mode;
+#ifdef REALMZ_UNIFIED_BUILD
+				combat(1, 0);
+#else
 				combatsetup(1, 0);
+#endif
 				enc_mode = saved_mode;
 				reply = 0;
 				for (i = 0; i <= charnum; i++) {

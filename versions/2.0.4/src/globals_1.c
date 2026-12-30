@@ -819,7 +819,7 @@ void main(void)
 	field_ptr = (FieldGrid90 *)NewPtrClear(sizeof(FieldGrid90));
 	tempfield_ptr = (TempFieldGrid90 *)NewPtrClear(sizeof(TempFieldGrid90));
 	monster_ptr = (MonArr20 *)NewPtrClear(sizeof(MonArr20));
-	monster204_ptr = (Mon204Arr20 *)NewPtrClear(sizeof(Mon204Arr20));
+	monster204_ptr = (Mon204Arr20 *)monster_ptr;
 	logdata_ptr = (LogDataBuf *)NewPtrClear(sizeof(LogDataBuf));
 	shop_counts_ptr = (ShopCountsArr *)NewPtrClear(sizeof(ShopCountsArr));
 	shop_items_ptr = (ShopItemsArr *)NewPtrClear(sizeof(ShopItemsArr));
@@ -829,7 +829,7 @@ void main(void)
 	menupos_ptr = (MenuPosArr *)NewPtrClear(sizeof(MenuPosArr));
 	themap_ptr = (MapRecord *)NewPtrClear(sizeof(MapRecord));
 	randlevel_ptr = (RandLevelRecord *)NewPtrClear(sizeof(RandLevelRecord));
-	randlevel204_ptr = (RandLevel204 *)NewPtrClear(sizeof(RandLevel204));
+	randlevel204_ptr = (RandLevel204 *)randlevel_ptr;
 	tile_base_ptr = (TileBase60 *)NewPtrClear(sizeof(TileBase60));
 	tile_road_ptr = (TileRoad40 *)NewPtrClear(sizeof(TileRoad40));
 	tile_spec1_ptr = (TileSpec20 *)NewPtrClear(sizeof(TileSpec20));

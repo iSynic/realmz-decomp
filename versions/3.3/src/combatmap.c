@@ -264,4 +264,13 @@ retry_tile:
 			}
 		}
 	}
+#ifdef REALMZ_UNIFIED_BUILD
+	for (x = 0; x < 90; x++)
+	{
+		for (tt = 0; tt < 90; tt++)
+		{
+			field[tt][x] += 1000;
+		}
+	}
+#endif
 }

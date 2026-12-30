@@ -194,7 +194,7 @@ void showmap(short mapnumber)
 		if (!indung) loadland(landlevel, 1);
 		else loadland(dunglevel, 1);
 
-		flashmessage("Click Mouse", 350, 100, 0, 30005);
+		flashmessage("\pClick Mouse", 350, 100, 0, 30005);
 		xy(0);
 		DisposeDialog(show);
 	}

@@ -105,7 +105,9 @@ char charnum;
 char charselectnew;
 char charselectold;
 DialogPtr charstat;
+#ifndef REALMZ_UNIFIED_BUILD
 short charunder_33[10];
+#endif
 char charup;
 char cl;
 char colormenus;
@@ -982,8 +984,8 @@ void main(void)
 	chan_ptr = (HB_chan_T *)NewPtrClear(sizeof(HB_chan_T));
 	PeriodTable_ptr = (HB_PeriodTable_T *)NewPtrClear(sizeof(HB_PeriodTable_T));
 	holdover_ptr = (HB_holdover_T *)NewPtrClear(sizeof(HB_holdover_T));
-	npc33_ptr = (HB_npc33_T *)NewPtrClear(sizeof(HB_npc33_T));
 	npc_ptr = (HB_npc_T *)NewPtrClear(sizeof(HB_npc_T));
+	npc33_ptr = (HB_npc33_T *)npc_ptr;
 	char_extra_ptr = (HB_char_extra_T *)NewPtrClear(sizeof(HB_char_extra_T));
 	area_data_ptr = (HB_area_data_T *)NewPtrClear(sizeof(HB_area_data_T));
 	menupos_ptr = (HB_menupos_T *)NewPtrClear(sizeof(HB_menupos_T));
@@ -1005,15 +1007,15 @@ void main(void)
 	que33_ptr = (HB_que33_T *)que;
 	spellarea33_ptr = (HB_spellarea33_T *)NewPtrClear(sizeof(HB_spellarea33_T));
 	quickspells_ptr = (HB_quickspells_T *)NewPtrClear(sizeof(HB_quickspells_T));
-	allweapons33_ptr = (HB_allweapons33_T *)NewPtrClear(sizeof(HB_allweapons33_T));
 	allweapons_ptr = (HB_allweapons_T *)NewPtrClear(sizeof(HB_allweapons_T));
+	allweapons33_ptr = (HB_allweapons33_T *)allweapons_ptr;
 	allsupply_ptr = (HB_allsupply_T *)NewPtrClear(sizeof(HB_allsupply_T));
-	allmagic33_ptr = (HB_allmagic33_T *)NewPtrClear(sizeof(HB_allmagic33_T));
 	allmagic_ptr = (HB_allmagic_T *)NewPtrClear(sizeof(HB_allmagic_T));
-	allhelms33_ptr = (HB_allhelms33_T *)NewPtrClear(sizeof(HB_allhelms33_T));
+	allmagic33_ptr = (HB_allmagic33_T *)allmagic_ptr;
 	allhelms_ptr = (HB_allhelms_T *)NewPtrClear(sizeof(HB_allhelms_T));
-	allarmor33_ptr = (HB_allarmor33_T *)NewPtrClear(sizeof(HB_allarmor33_T));
+	allhelms33_ptr = (HB_allhelms33_T *)allhelms_ptr;
 	allarmor_ptr = (HB_allarmor_T *)NewPtrClear(sizeof(HB_allarmor_T));
+	allarmor33_ptr = (HB_allarmor33_T *)allarmor_ptr;
 	spelldata33_ptr = (HB_spelldata33_T *)NewPtrClear(sizeof(HB_spelldata33_T));
 	allspells_ptr = (HB_allspells_T *)NewPtrClear(sizeof(HB_allspells_T));
 	doorlist_ptr = (HB_doorlist_T *)NewPtrClear(sizeof(HB_doorlist_T));
@@ -1032,16 +1034,16 @@ void main(void)
 	characterr_ptr = (HB_characterr_T *)NewPtrClear(sizeof(HB_characterr_T));
 	characterl_ptr = (HB_characterl_T *)NewPtrClear(sizeof(HB_characterl_T));
 	combat_slot_ptr = (HB_combat_slot_T *)NewPtrClear(sizeof(HB_combat_slot_T));
-	note_buf33_ptr = (HB_note_buf33_T *)NewPtrClear(sizeof(HB_note_buf33_T));
 	note_buf204_ptr = (HB_note_buf204_T *)NewPtrClear(sizeof(HB_note_buf204_T));
+	note_buf33_ptr = (HB_note_buf33_T *)note_buf204_ptr;
 	note204_ptr = (HB_note204_T *)NewPtrClear(sizeof(HB_note204_T));
 	gotword_ptr = (HB_gotword_T *)NewPtrClear(sizeof(HB_gotword_T));
 	filename_33_ptr = (HB_filename_33_T *)NewPtrClear(sizeof(HB_filename_33_T));
 	Name_String_ptr = (HB_Name_String_T *)NewPtrClear(sizeof(HB_Name_String_T));
 	randlevel_ptr = (HB_randlevel_T *)NewPtrClear(sizeof(HB_randlevel_T));
 	lastspell33_ptr = (HB_lastspell33_T *)NewPtrClear(sizeof(HB_lastspell33_T));
-	randlevel33_ptr = (HB_randlevel33_T *)NewPtrClear(sizeof(HB_randlevel33_T));
-	spellfield33_ptr = (HB_spellfield33_T *)NewPtrClear(sizeof(HB_spellfield33_T));
+	randlevel33_ptr = (HB_randlevel33_T *)randlevel_ptr;
+	spellfield33_ptr = (HB_spellfield33_T *)spellfield_ptr;
 	trace_ptr = (HB_trace_T *)NewPtrClear(sizeof(HB_trace_T));
 	todoque33_ptr = (HB_todoque33_T *)NewPtrClear(sizeof(HB_todoque33_T));
 	verstr33_ptr = (HB_verstr33_T *)NewPtrClear(sizeof(HB_verstr33_T));
@@ -1050,7 +1052,7 @@ void main(void)
 	save_extra2_ptr = (HB_save_extra2_T *)NewPtrClear(sizeof(HB_save_extra2_T));
 	regname_ptr = (HB_regname_T *)NewPtrClear(sizeof(HB_regname_T));
 	themap_ptr = (HB_themap_T *)NewPtrClear(sizeof(HB_themap_T));
-	note_buf_ptr = (HB_note_buf_T *)NewPtrClear(sizeof(HB_note_buf_T));
+	note_buf_ptr = (HB_note_buf_T *)note_buf204_ptr;
 #endif
 	realmz_main();
 }
