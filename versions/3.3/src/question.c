@@ -28,6 +28,9 @@ short yesno(short id)
 	MoveWindow(dlg, GlobalLeft + 384, GlobalTop + 182, FALSE);
 	ShowWindow(dlg);
 	EraseRect(&thePort->portRect);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(dlg);
+#endif
 	FlushEvents(everyEvent, 0);
 	for (;;) {
 		WaitNextEvent(everyEvent, &gTheEvent, 0L, 0L);
@@ -94,6 +97,9 @@ short choice2(short id1, short id2)
 	MoveWindow(dlg, GlobalLeft + 322, GlobalTop + 301, FALSE);
 	ShowWindow(dlg);
 	EraseRect(&thePort->portRect);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(dlg);
+#endif
 	if (id1) {
 		key1 = tolower(s1[1]);
 		key2 = tolower(s2[1]);

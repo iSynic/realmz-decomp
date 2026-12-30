@@ -5359,7 +5359,7 @@ extern RealmzState *gS_ptr;
 #define gshopitem (gS.gshopitem)
 #define gstorePixels (gS.gstorePixels)
 #define gthePixels2 gbuff1pm
-#define gthePixels_bm ((BitMap **)gthePixels)
+#define gthePixels_bm ((BitMap **)gbuff1pm)
 #define gw1 (gS.gw1)
 #define gw2 (gS.gw2)
 #define gw3 (gS.gw3)

@@ -413,8 +413,15 @@ endmonturn:
 							break;
 						case inContent:
 							if (q[lightthresh] < 9) {
+#ifdef REALMZ_UNIFIED_BUILD
+								SetPort(mainwin);
+								GlobalToLocal(&gTheEvent.where);
+								point = gTheEvent.where;
+								SetRect(&combatbtnrect, 320, 320, 640, 480);
+#else
 								point = gTheEvent.where;
 								GlobalToLocal(&point);
+#endif
 								thePart = FindControl(gTheEvent.where, mainwin, &theControl);
 								if (PtInRect(gTheEvent.where, &combatbtnrect)) {
 									key = 0;
