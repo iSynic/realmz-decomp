@@ -190,16 +190,16 @@ over:
 		}
 	}
 out:
-	characterl.has_spec_spell[0] = 0;
-	characterl.has_spec_spell[1] = 0;
-	characterl.has_spec_spell[2] = 0;
+	characterl.canheal = 0;
+	characterl.canidentify = 0;
+	characterl.candetect = 0;
 	for (t = 0; t < 7; t++) {
 		for (oldhit = 0; oldhit < 12; oldhit++) {
 			if (characterl.spellbook[t][oldhit]) {
 				loadspell(characterl.spellcaste - 1, t, oldhit);
-				if (spellinfo[25] == 57) characterl.has_spec_spell[0] = 1;
-				if (spellinfo[25] == 48) characterl.has_spec_spell[1] = 1;
-				if (spellinfo[25] == 63) characterl.has_spec_spell[2] = 1;
+				if (spellinfo[25] == 57) characterl.canheal = 1;
+				if (spellinfo[25] == 48) characterl.canidentify = 1;
+				if (spellinfo[25] == 63) characterl.candetect = 1;
 			}
 		}
 	}

@@ -86,7 +86,9 @@ typedef struct {
 	unsigned short loadmax;/* +0x1F6 */
 	unsigned short money[3]; /* +0x1F8 .. +0x1FD */
 	char hasturned;        /* +0x1FE */
-	char has_spec_spell[3];/* +0x1FF .. +0x201 (canheal, canidentify, candetect) */
+	char canheal;          /* +0x1FF (scalar chars avoid THINK C even-array pad!) */
+	char canidentify;      /* +0x200 */
+	char candetect;        /* +0x201 */
 	char toggle;           /* +0x202 */
 	char bleeding;         /* +0x203 */
 	char inbattle;         /* +0x204 */
@@ -96,8 +98,8 @@ typedef struct {
 	char de;               /* +0x208 */
 	char co;               /* +0x209 */
 	char ch;               /* +0x20A (Luck) */
-	char spellbook[7][12]; /* +0x20B .. +0x25E */
-	char pad_515_1;        /* +0x25F (align pad before name[30]) */
+	/* THINK C auto-pads +0x20B so spellbook[7][12] starts at +0x20C and name[30] at +0x260 */
+	char spellbook[7][12]; /* +0x20C .. +0x25F */
 	char name[30];         /* +0x260 .. +0x27D */
 	short pad_515_align;   /* +0x27E .. +0x27F (verify3) */
 	long stat_damtaken;    /* +0x280 (5.1.5 career stats[0..12]) */

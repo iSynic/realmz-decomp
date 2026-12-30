@@ -186,14 +186,14 @@ over:
 	}
 
 out:
-	characterl.has_spec_spell[0] = characterl.has_spec_spell[1] = characterl.has_spec_spell[2] = 0;
+	characterl.canheal = characterl.canidentify = characterl.candetect = 0;
 	for (t = 0; t < 7; t++) {
 		for (tt = 0; tt < 12; tt++) {
 			if (characterl.spellbook[t][tt]) {
 				loadspell(characterl.spellcaste - 1, t, tt);
-				if (spellinfo[25] == 57) characterl.has_spec_spell[0] = 1;
-				if (spellinfo[25] == 48) characterl.has_spec_spell[1] = 1;
-				if (spellinfo[25] == 63) characterl.has_spec_spell[2] = 1;
+				if (spellinfo[25] == 57) characterl.canheal = 1;
+				if (spellinfo[25] == 48) characterl.canidentify = 1;
+				if (spellinfo[25] == 63) characterl.candetect = 1;
 			}
 		}
 	}

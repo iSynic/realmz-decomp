@@ -282,7 +282,7 @@ skip_combat_booty:
 
 	if ((autoid) && (list[0])) {
 		for (t = 0; t <= charnum; t++) {
-			if (cancast(t, 1) && c[t].has_spec_spell[0] && (c[t].spellpoints > 24)) {
+			if (cancast(t, 1) && c[t].canheal && (c[t].spellpoints > 24)) {
 				ident_flag = 1;
 				c[t].spellpoints -= 25;
 				select[t] = 1;
@@ -456,7 +456,7 @@ update2:
 	updatebootymoney(moneyicon, (**swapb).contrlRect);
 
 	for (t = 0; t <= charnum; t++) {
-		if ((c[t].spellpoints > 4) && cancast(t, 1) && c[t].has_spec_spell[1]) {
+		if ((c[t].spellpoints > 4) && cancast(t, 1) && c[t].canidentify) {
 			ic.left += 70;
 			ic.right += 50;
 			if (make) detect = NewControl(bootywindow, &ic, (StringPtr)"\p", 1, 0, 0, 0, 0, 0L);
@@ -663,7 +663,7 @@ update2:
 				if ((!c[t].condition[5]) && (!c[t].condition[39]) && (!c[t].condition[25]) && (c[t].stamina > 0)) {
 					buttonrect = (**identhan[t]).contrlRect;
 					PenMode(0);
-					if (c[t].has_spec_spell[0] && (c[t].spellpoints > 24) && cancast(t, 0) && (!ident_flag)) {
+					if (c[t].canheal && (c[t].spellpoints > 24) && cancast(t, 0) && (!ident_flag)) {
 						ident_flag = 1;
 						c[t].spellpoints -= 25;
 						sound(647);

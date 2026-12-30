@@ -669,7 +669,7 @@ backup:
 						}
 					} else {
 						for (t = 0; t <= charnum; t++) {
-							if (c[t].spellpoints > 24 && cancast(t, 0) && c[t].has_spec_spell[1]) {
+							if (c[t].spellpoints > 24 && cancast(t, 0) && c[t].canidentify) {
 								c[t].spellpoints -= 25;
 								for (tt = 0; tt < c[charselectnew].numitems; tt++)
 									c[charselectnew].items[tt].ident = TRUE;

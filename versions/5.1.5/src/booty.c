@@ -423,7 +423,7 @@ update2:
 	updatebootymoney(moneyicon, (**swapb).contrlRect);
 
 	for (t = 0; t <= charnum; t++) {
-		if ((c[t].spellpoints > 4) && cancast(t, 1) && c[t].has_spec_spell[1]) {
+		if ((c[t].spellpoints > 4) && cancast(t, 1) && c[t].canidentify) {
 			ic.left += 70;
 			ic.right += 50;
 			if (make) detect = NewControl(bootywindow, &ic, (StringPtr)"\p", 1, 0, 0, 0, 0, 0L);

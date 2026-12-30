@@ -177,7 +177,7 @@ move_done:
 				if (((c[t].spellcaste == 1) || (c[t].spellcaste == 2)) && cancast(t, 0)) {
 					for (tt = 0; tt <= charnum; tt++) {
 						if ((c[tt].stamina < c[tt].staminamax) && (c[tt].stamina > -10) &&
-							(c[t].spellpoints > 9) && (c[t].has_spec_spell[0]) && cancast(t, 0)) {
+							(c[t].spellpoints > 9) && (c[t].canheal) && cancast(t, 0)) {
 							c[t].spellpoints -= 10;
 							updatecharshort(t, 0);
 							heal(tt, Rand(8), 0);
@@ -185,7 +185,7 @@ move_done:
 					}
 					for (tt = 0; tt < heldover; tt++) {
 						if ((holdover[tt].stamina < holdover[tt].staminamax) && (holdover[tt].stamina > -10) &&
-							(c[t].spellpoints > 9) && (c[t].has_spec_spell[0]) && cancast(t, 0)) {
+							(c[t].spellpoints > 9) && (c[t].canheal) && cancast(t, 0)) {
 							c[t].spellpoints -= 10;
 							heal(tt, Rand(8), 0);
 							holdover[tt].stamina += Rand(8);
