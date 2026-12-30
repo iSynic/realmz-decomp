@@ -342,9 +342,9 @@ moveon:
 		}
 	}
 
-	if ((gCurCtrl == swapbut) && (charnum)) {
+	if ((gCurCtrl == tradebut) && (charnum)) {
 		sound(141);
-		ploticon3(129, (**swapbut).contrlRect);
+		ploticon3(129, (**tradebut).contrlRect);
 		if (!skipin) in_func();
 		characterl = c[charselectnew];
 		cl = charselectnew;
@@ -387,7 +387,7 @@ moveon:
 		sound(141);
 		if (!skipin) in_func();
 		if (skipin != -1) ploticon3(129, (**orderbut).contrlRect);
-		reply_v = do_order();
+		reply_v = items();
 		if (reply_v < -99) {
 			updatemain(0, -1);
 godooritem:

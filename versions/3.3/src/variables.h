@@ -5019,7 +5019,7 @@ extern RealmzState *gS_ptr;
 #define canundo204 (gS.canundo204)
 #define canundo_33 (gS.canundo_33)
 #define cast_count_a49b (gS.cast_count_a49b)
-#define castbut (gS.castbut)
+#define castbut castspellsbut
 #define caster_d58 (gS.caster_d58)
 #define caster_flag (gS.caster_flag)
 #define castspellsbut (gS.castspellsbut)
@@ -5028,7 +5028,7 @@ extern RealmzState *gS_ptr;
 #define char_extra_1e0 (gS.char_extra_1e0)
 #define char_ground (gS.char_ground)
 #define charactive (gS.charactive)
-#define charbut (gS.charbut)
+#define charbut charmainbut
 #define charitemsvert (gS.charitemsvert)
 #define charmainbut (gS.charmainbut)
 #define charrects (gS.charrects)
@@ -5140,7 +5140,7 @@ extern RealmzState *gS_ptr;
 #define enc_mode (gS.enc_mode)
 #define encountflag (gS.encountflag)
 #define enemy (gS.enemy)
-#define equipbut (gS.equipbut)
+#define equipbut swapbut
 #define errflags (gS.errflags)
 #define errfp (gS.errfp)
 #define errrect (gS.errrect)
@@ -5578,7 +5578,7 @@ extern RealmzState *gS_ptr;
 #define oldspelly (gS.oldspelly)
 #define oldtime (gS.oldtime)
 #define onlynpcs (gS.onlynpcs)
-#define orderbut (gS.orderbut)
+#define orderbut itemsbut
 #define orderlist (gS.orderlist)
 #define origvol (gS.origvol)
 #define otherwin_a43c (gS.otherwin_a43c)
@@ -5686,7 +5686,7 @@ extern RealmzState *gS_ptr;
 #define scribing_s (gS.scribing_s)
 #define scribing_w (gS.scribing_w)
 #define search (gS.search)
-#define searchbut (gS.searchbut)
+#define searchbut search
 #define secret_abort_98c9 (gS.secret_abort_98c9)
 #define seemless (gS.seemless)
 #define seenit (gS.seenit)
@@ -5787,7 +5787,7 @@ extern RealmzState *gS_ptr;
 #define todoqueindex (gS.todoqueindex)
 #define topshift GlobalTop
 #define torch (gS.torch)
-#define torchbut (gS.torchbut)
+#define torchbut torch
 #define totalexp (gS.totalexp)
 #define track_disable (gS.track_disable)
 #define tradebut (gS.tradebut)

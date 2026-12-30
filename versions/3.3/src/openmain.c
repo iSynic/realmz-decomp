@@ -197,10 +197,12 @@ char mode;
 							}
 							break;
 						case inContent:
+							SetPort(mainwin);
 							point = gTheEvent.where;
 							GlobalToLocal(&point);
 							thePart = FindControl(point, mainwin, &gCurCtrl);
 							FlushEvents(everyEvent, 0);
+							if (!gCurCtrl) break;
 							reply = 0;
 							for (;;)
 							{
