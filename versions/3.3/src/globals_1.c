@@ -170,7 +170,9 @@ HB_tempfield_T *tempfield_ptr;
 char gStop;
 Handle gTempHandle;
 EventRecord gTheEvent;
+#ifndef REALMZ_UNIFIED_BUILD
 BitMap **gbuff2;
+#endif
 #ifdef REALMZ_UNIFIED_BUILD
 HB_gotword_T *gotword_ptr;
 #else

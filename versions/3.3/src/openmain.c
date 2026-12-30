@@ -54,8 +54,8 @@ void openmain(short mode)
 		ShowWindow(look);
 		EraseRect(&look->portRect);
 		BringToFront(mainwin);
-		BringToFront(look);
 		BringToFront(gWindow);
+		BringToFront(look);
 	}
 
 	SetPort(look);
