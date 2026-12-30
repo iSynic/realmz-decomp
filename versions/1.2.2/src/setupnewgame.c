@@ -134,6 +134,13 @@ void initscenario(void)
 	fp1 = fopen(filename, "rb");
 	fread(reclevel, 4, 5, fp1);
 	fclose(fp1);
+#ifdef REALMZ_UNIFIED_BUILD
+	maxlevel = reclevel[1];
+	landlevel = reclevel[2];
+	partyx = reclevel[3];
+	partyy = reclevel[4];
+	lastpix = -1;
+#endif
 
 	for (t = 0; t < 128; t++) {
 		if (t <= templong) quest[t] = 0;

@@ -187,16 +187,20 @@ MenuHandle gSpellMenu;
 char gStop;
 Handle gTempHandle;
 EventRecord gTheEvent;
+#ifndef REALMZ_UNIFIED_BUILD
 BitMap **gbuff;
 BitMap **gbuff1;
 BitMap **gbuff2;
+#endif
 PixMapHandle gbuff2pm;
 PixMapHandle gbuff3pm;
 #ifndef REALMZ_UNIFIED_BUILD
 PicHandle gen;
 #endif
 BitMap gmaps;
+#ifndef REALMZ_UNIFIED_BUILD
 BitMap gmaps_bm;
+#endif
 ControlHandle goitems;
 short gold_bonus;
 RGBColor goldcolor;
@@ -209,7 +213,9 @@ WindowPtr gshop;
 short gshopitem;
 DialogPtr gswap;
 PixMapHandle gthePixels;
+#ifndef REALMZ_UNIFIED_BUILD
 BitMap **gthePixels_bm;
+#endif
 float hardscale;
 char haveitem[32];
 char head;
@@ -286,7 +292,9 @@ Rect liner2;
 char linex;
 char liney;
 char logloaded;
+#ifndef REALMZ_UNIFIED_BUILD
 Rect lookrect;
+#endif
 short loop;
 short loop_g;
 ControlHandle magic;
@@ -300,7 +308,9 @@ short mapshifty;
 char mapstats[0x2C];
 unsigned char mapstats2[22][2];
 PicHandle marker;
+#ifndef REALMZ_UNIFIED_BUILD
 BitMap maskbits;
+#endif
 short maxControlValue;
 char maxchan;
 short maxmon;

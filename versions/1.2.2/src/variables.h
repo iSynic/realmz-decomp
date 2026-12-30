@@ -321,13 +321,24 @@ extern MenuHandle gScenario;
 #define gShopMenuBar copywright
 extern MenuHandle gSound;
 extern MenuHandle gSpeed;
+#ifdef REALMZ_UNIFIED_BUILD
+#define gbuff ((BitMap **)gbuff2pm)
+#define gbuff1 ((BitMap **)gbuff2pm)
+#define gbuff2 ((BitMap **)gbuff3pm)
+#define gthePixels_bm ((BitMap **)gthePixels)
+#define gmaps_bm gmaps
+#define maskbits bm288
+#else
 extern BitMap **gbuff;
 extern BitMap **gbuff1;
+#endif
 extern PixMapHandle gbuff2pm;
 extern PixMapHandle gbuff3pm;
 #define gen picGen
 extern BitMap gmaps;
+#ifndef REALMZ_UNIFIED_BUILD
 extern BitMap gmaps_bm;
+#endif
 extern ControlHandle goitems;
 extern short gold_bonus;
 extern RGBColor goldcolor;
@@ -335,7 +346,9 @@ extern char gotword[256];
 extern RGBColor greencolor;
 extern Rect greybox;
 extern short gshopitem;
+#ifndef REALMZ_UNIFIED_BUILD
 extern BitMap **gthePixels_bm;
+#endif
 extern float hardpercent;
 extern float hardscale;
 extern char head;
@@ -388,7 +401,11 @@ extern Rect liner1;
 extern Rect liner2;
 extern char linex;
 extern char liney;
+#ifdef REALMZ_UNIFIED_BUILD
+#define lookrect backrect
+#else
 extern Rect lookrect;
+#endif
 extern short loop;
 extern short loop_g;
 extern ControlHandle magic;
@@ -399,7 +416,9 @@ extern Rect maprect;
 extern short mapshiftx;
 extern short mapshifty;
 extern unsigned char mapstats2[22][2];
+#ifndef REALMZ_UNIFIED_BUILD
 extern BitMap maskbits;
+#endif
 extern short maxControlValue;
 extern char maxchan;
 extern long maxlevel;
