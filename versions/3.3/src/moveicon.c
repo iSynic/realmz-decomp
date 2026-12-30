@@ -254,7 +254,11 @@ twoscrolls:
 						identified = characterr.items[t].ident;
 						shopequip = characterr.items[t].equip;
 						tempitem = item;
-						ploticon(tempid, 0);
+#ifdef REALMZ_UNIFIED_BUILD
+						plotitem(tempid, 0);
+#else
+				ploticon(tempid, 0);
+#endif
 						item = tempitem;
 						shopequip = 0;
 						showcharge2(characterr.items[t].charge, identified);
@@ -278,7 +282,11 @@ twoscrolls:
 				icon.top = characterr.numitems * 40 + 16;
 				identified = characterr.items[temp].ident;
 				tempitem = item;
+#ifdef REALMZ_UNIFIED_BUILD
+				plotitem(tempid, 0);
+#else
 				ploticon(tempid, 0);
+#endif
 				item = tempitem;
 				showcharge2(characterr.items[temp].charge, identified);
 			}
@@ -351,7 +359,11 @@ trymore:
 						identified = characterl.items[t].ident;
 						shopequip = characterl.items[t].equip;
 						tempitem = item;
-						ploticon(tempid, 0);
+#ifdef REALMZ_UNIFIED_BUILD
+						plotitem(tempid, 0);
+#else
+				ploticon(tempid, 0);
+#endif
 						item = tempitem;
 						shopequip = 0;
 						showcharge2(characterl.items[t].charge, identified);
@@ -409,7 +421,11 @@ trymore:
 				icon.top = temp * 40 + 16;
 				identified = characterl.items[temp].ident;
 				tempitem = item;
+#ifdef REALMZ_UNIFIED_BUILD
+				plotitem(tempid, 0);
+#else
 				ploticon(tempid, 0);
+#endif
 				item = tempitem;
 				showcharge2(characterl.items[temp].charge, identified);
 			}

@@ -61,8 +61,16 @@ void Display(short mode)
 		}
 
 		icon.top = 16 + t * 40;
+#ifdef REALMZ_UNIFIED_BUILD
+		if ((cr == -1) && (gCurCtrl == shopitemsvert)) plotitem(tempid, TRUE);
+#else
 		if ((cr == -1) && (gCurCtrl == shopitemsvert)) ploticon(tempid, TRUE);
+#endif
+#ifdef REALMZ_UNIFIED_BUILD
+		else plotitem(tempid, FALSE);
+#else
 		else ploticon(tempid, FALSE);
+#endif
 		if (tempid) showcharge2(charge);
 		shopequip = FALSE;
 	}

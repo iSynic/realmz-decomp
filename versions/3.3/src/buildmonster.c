@@ -40,6 +40,10 @@ void buildmonster(short traiter)
 	monpick.staminamax = monpick.stamina;
 
 	if (monpick.weapon < 0) {
+#ifdef REALMZ_UNIFIED_BUILD
+		monpick.weapon = monpick.items[0] = combatsetup(monpick.weapon, 0, 0);
+#else
 		monpick.weapon = monpick.items[0] = combatsetup(monpick.weapon, 0);
+#endif
 	}
 }

@@ -20,7 +20,11 @@ char top, bottom;
 		if (characterl.items[t + incr].id) {
 			shopequip = characterl.items[t + incr].equip;
 			lg = characterl.items[t + incr].ident;
+#ifdef REALMZ_UNIFIED_BUILD
+			plotitem(characterl.items[t + incr].id, 0);
+#else
 			ploticon(characterl.items[t + incr].id, 0);
+#endif
 			showcharge2(characterl.items[t + incr].charge);
 		} else {
 			icon.left = 10;

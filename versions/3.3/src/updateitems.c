@@ -8,6 +8,9 @@ char top, bottom;
 	short t;
 
 	SetPort(itemswindow);
+#ifdef REALMZ_UNIFIED_BUILD
+	BackPixPat(base);
+#endif
 	TextSize(15);
 	ForeColor(blackColor);
 	characterl = c[charselectnew];
@@ -20,7 +23,11 @@ char top, bottom;
 		if (characterl.items[t + incr].id) {
 			shopequip = characterl.items[t + incr].equip;
 			lg = characterl.items[t + incr].ident;
+#ifdef REALMZ_UNIFIED_BUILD
+			plotitem(characterl.items[t + incr].id, 0);
+#else
 			ploticon(characterl.items[t + incr].id, 0);
+#endif
 			/* Changed in 3.3: showcharge2 takes ident flag as 2nd param */
 			showcharge2(characterl.items[t + incr].charge, lg);
 		} else {

@@ -64,7 +64,11 @@ pascal void scrollitems(ControlHandle dummycontrol, short theCode)
 					charge = characterl.items[curControlValue - 1].charge;
 					shopequip = characterl.items[curControlValue - 1].equip;
 				}
+#ifdef REALMZ_UNIFIED_BUILD
+				plotitem(tempid, isshop);
+#else
 				ploticon(tempid, isshop);
+#endif
 				if (tempid) showcharge2(charge);
 				shopequip = FALSE;
 			}
@@ -126,7 +130,11 @@ pascal void scrollitems(ControlHandle dummycontrol, short theCode)
 					charge = characterl.items[characterl.numitems - 1].charge;
 				}
 			}
+#ifdef REALMZ_UNIFIED_BUILD
+			plotitem(tempid, isshop);
+#else
 			ploticon(tempid, isshop);
+#endif
 			if (tempid) showcharge2(charge);
 			shopequip = FALSE;
 		}
@@ -166,7 +174,11 @@ pascal void scrollitems(ControlHandle dummycontrol, short theCode)
 				charge = characterl.items[curControlValue].charge;
 				shopequip = characterl.items[curControlValue].equip;
 			}
+#ifdef REALMZ_UNIFIED_BUILD
+			plotitem(tempid, isshop);
+#else
 			ploticon(tempid, isshop);
+#endif
 			if (tempid) showcharge2(charge);
 			shopequip = FALSE;
 		}
@@ -209,7 +221,11 @@ pascal void scrollitems(ControlHandle dummycontrol, short theCode)
 					shopequip = characterl.items[curControlValue].equip;
 					isshop = 0;
 				}
+#ifdef REALMZ_UNIFIED_BUILD
+				plotitem(tempid, isshop);
+#else
 				ploticon(tempid, isshop);
+#endif
 				if (tempid) showcharge2(charge);
 				shopequip = FALSE;
 			}

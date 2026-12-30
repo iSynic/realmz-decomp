@@ -211,7 +211,11 @@ short Spellselect(short who, short special)
 		monster[who - 10].stamina += ((short *)tyme)[7] / (180 - 30 * howhard);
 		monster[who - 10].staminamax = monster[who - 10].stamina;
 		if (monster[who - 10].weapon < 0)
+#ifdef REALMZ_UNIFIED_BUILD
+			monster[who - 10].weapon = monster[who - 10].items[0] = combatsetup(monster[who - 10].weapon, 0, 0);
+#else
 			monster[who - 10].weapon = monster[who - 10].items[0] = combatsetup(monster[who - 10].weapon, 0);
+#endif
 	}
 
 	if (special == 58) {
@@ -282,7 +286,11 @@ short Spellselect(short who, short special)
 						monster[loop1].stamina += ((short *)tyme)[7] / (180 - 30 * howhard);
 						monster[loop1].staminamax = monster[loop1].stamina;
 						if (monster[loop1].weapon < 0)
+#ifdef REALMZ_UNIFIED_BUILD
+							monster[loop1].weapon = monster[loop1].items[0] = combatsetup(monster[loop1].weapon, 0, 0);
+#else
 							monster[loop1].weapon = monster[loop1].items[0] = combatsetup(monster[loop1].weapon, 0);
+#endif
 						placemonster(monpos[loop1][0], monpos[loop1][1], loop1);
 						spelleffect(loop1 + 10);
 						return (0);

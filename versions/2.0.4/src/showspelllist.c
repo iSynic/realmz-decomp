@@ -18,7 +18,11 @@ void showspelllist(void)
 		if (c[charselectnew].spellbook[castlevel][t]) {
 			loadspell(caste, castlevel, t);
 			GetIndString(tempstr, base + castlevel, t + 1);
+#ifdef REALMZ_UNIFIED_BUILD
+			if (((incombat_s) && (spellinfo[28])) || ((!incombat_s) && (spellinfo[29])) ||
+#else
 			if (((incombat_s) && (spellinfo[22])) || ((!incombat_s) && (spellinfo[23])) ||
+#endif
 				(scribing_s == 2) || (encountflag)) {
 				upbutton(0);
 				ForeColor(yellowColor);
