@@ -73,7 +73,9 @@ void ToolBoxInit(void)
 	GetPort(&savedPortGlobal);
 	oldmcinfo = (MCEntryPtr)GetMCInfo();
 	HLock((Handle)oldmcinfo);
+#ifndef REALMZ_UNIFIED_BUILD
 	monsterset = 1;
+#endif
 	charnum = -1;
 
 	if ((fp = fopen(":Data Files:Realmz Preferences", "rb")) != 0L)

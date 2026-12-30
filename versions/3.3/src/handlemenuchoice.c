@@ -568,7 +568,11 @@ short HandleMenuChoice(void)
 				tyme204.mday = 1;
 				tyme204.mon = 0;
 				tyme204.year = 100;
+#ifdef REALMZ_UNIFIED_BUILD
+				tyme204.yday = 0;
+#else
 				tyme204.yday = 1;
+#endif
 				tyme204.isdst = -1;
 				setupnewgame();
 				for (t = 0; t <= charnum; t++) {

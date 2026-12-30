@@ -24,7 +24,7 @@ char where;
 					groundrect.left = 32 * (x + t);
 					groundrect.right = groundrect.left + 32;
 					groundrect.bottom = groundrect.top + 32;
-					fastplot(MON2[body].underneath[t][tt], groundrect, 0, where, 0);
+					fastplot(MON2[body].underneath[t][tt], groundrect, 0, where);
 				}
 			}
 		}
@@ -34,7 +34,7 @@ char where;
 		groundrect.right = groundrect.left + 32;
 		groundrect.bottom = groundrect.top + 32;
 		/* Changed in 3.3: uses short charunder_33[body] and 5-arg fastplot */
-		fastplot(charunder_33[body], groundrect, 0, where, 0);
+		fastplot(charunder_33[body], groundrect, 0, where);
 	}
 	return 0;
 }

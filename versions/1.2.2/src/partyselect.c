@@ -50,6 +50,9 @@ void iconselect(void)
 			characterl.iconid = curicon;
 			GetDItem(win, 8, &itemType, &itemHandle, &itemRect);
 			EraseRect(&itemRect);
+#ifdef REALMZ_UNIFIED_BUILD
+			DrawDialog(win);
+#endif
 			if (iconhand) {
 				PlotCIcon(&itemRect, iconhand);
 				DisposeCIcon(iconhand);

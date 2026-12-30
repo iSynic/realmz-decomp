@@ -202,7 +202,7 @@ void viewrestrictions(void)
 	DrawDialog(restrict_dlg);
 	DrawControls(restrict_dlg);
 
-	DialogStr(4, (StringPtr)scen_extra_515);
+	DialogStr(4, (StringPtr)scen_ri_desc_515);
 	DialogNum(65, scen_maxchar_515);
 	DialogNum(66, scen_maxlvl_515);
 

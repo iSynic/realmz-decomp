@@ -13,6 +13,7 @@ void partyselect(short mode)
 	char name[30];
 	SFTypeList types;
 	Point where;
+	char has_ri = 0;
 
 	strcpy((char *)types, "APPL");
 #ifdef REALMZ_UNIFIED_BUILD
@@ -154,12 +155,29 @@ shortupdate:
 	}
 	fclose(fp);
 	ForeColor(yellowColor);
+	/* Added in 5.1.5: load scenario restrictions from Data RI (320B) if present */
+	getfilename("Data RI");
+	if ((fp = fopen(filename, "rb")) != NULL) {
+		fread(scen_ri_desc_515, 256, 1, fp);
+		fread(&scen_maxchar_515, 2, 1, fp);
+		fread(&scen_maxlvl_515, 2, 1, fp);
+		fread(scen_banrace_515, 30, 1, fp);
+		fread(scen_bancaste_515, 30, 1, fp);
+		fclose(fp);
+		has_ri = 1;
+		GetDItem(party, 21, &itemType, &itemHandle, &itemRect);
+		pict(216, itemRect);
+	}
 	for (;;) {
 over:
 		gCurrent = party;
 		FlushEvents(everyEvent, 0);
 		ModalDialog(0L, &itemHit);
 		GetDItem(party, itemHit, &itemType, &itemHandle, &buttonrect);
+		if (itemHit == 21 && has_ri) {
+			NEW_515_seg08_36C6();
+			goto bigupdate;
+		}
 		if (itemHit > 79 && itemHit < 85) {
 			/* Added in 3.3: registration gate for difficulty > 83 */
 			if (itemHit > 83) {

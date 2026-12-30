@@ -103,7 +103,7 @@ def extract_error_dialogs(stdout_text: str, stderr_text: str, state: dict) -> li
         is_err = False
         if "GetNewDialog(168)" in s:
             is_err = True
-        elif "Program Error:" in s or "Error Code:" in s:
+        elif "Program Error:" in s or "Error Code:" in s or "Sorry, disk error" in s:
             is_err = True
         elif "ParamText" in s and ERROR_CODE_RE.search(s):
             is_err = True
@@ -495,11 +495,17 @@ def run_version(
     # Visual regression gate on core overland/movement checkpoints so blank canvases,
     # broken movement, or missing tileset/APs never slip past the oracle.
     OVERLAND_GATE_MAX_PCT = 2.0
+    COMBAT_GATE_MAX_PCT = 15.0
     for sname, sr in shot_reports.items():
         if sname in ("05_overland", "05_bywater_overland", "06_walked", "07_bywater_after_intro"):
             if isinstance(sr, dict) and sr.get("diff_pct", 0.0) > OVERLAND_GATE_MAX_PCT:
                 fail_reasons.append(
                     f"visual regression on {sname}: {sr['diff_pct']:.3f}% > {OVERLAND_GATE_MAX_PCT:.1f}%"
+                )
+        elif "combat_started" in sname:
+            if isinstance(sr, dict) and sr.get("diff_pct", 0.0) > COMBAT_GATE_MAX_PCT:
+                fail_reasons.append(
+                    f"combat visual regression on {sname}: {sr['diff_pct']:.3f}% > {COMBAT_GATE_MAX_PCT:.1f}%"
                 )
 
     passed = len(fail_reasons) == 0

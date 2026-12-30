@@ -1132,7 +1132,7 @@ extern MonsterRecord char_extra[6];
 extern char char_extra6[6];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
-extern short char_extra_1e0[6];
+extern short char_extra_1e0[240];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern short char_ground[10];
@@ -3274,7 +3274,7 @@ typedef char HB_save_extra2_T[0x4EC];
 extern HB_save_extra2_T *save_extra2_ptr;
 #define save_extra2 (*save_extra2_ptr)
 #else
-extern char save_extra2[256];
+extern char save_extra2[0x4EC];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern short save_extra3[2];
@@ -3361,7 +3361,7 @@ extern char seemless;
 typedef short HB_tempfield_T[90][90];
 extern HB_tempfield_T *tempfield_ptr;
 #else
-extern char seen[2][90];
+extern char seen[90][90];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern char seenit;
@@ -3832,7 +3832,7 @@ extern char usescroll;
 extern char var_07d8[0x28];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
-extern char var_081c[4];
+extern char var_081c[3000];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern short var_20ee;
@@ -3853,7 +3853,7 @@ extern char var_5196[0x1e];
 extern char var_51a8;
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
-extern char var_51ba[4];
+extern char var_51ba[0x4EC];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern short var_56a6[2];
@@ -4135,7 +4135,7 @@ typedef struct {
 	ControlHandle castspellsbut;
 	char char_casted[10];
 	char char_extra6[6];
-	short char_extra_1e0[6];
+	short char_extra_1e0_unused;
 	short char_ground[10];
 	char charactive[6];
 	ControlHandle charbut;
@@ -4918,14 +4918,14 @@ typedef struct {
 	char use3d;
 	char usescroll;
 	char var_07d8[0x28];
-	char var_081c[4];
+	char var_081c_unused;
 	short var_20ee;
 	char var_3560[6];
 	short var_3b48;
 	char var_41da[0x28];
 	char var_5196[0x1e];
 	char var_51a8;
-	char var_51ba[4];
+	char var_51ba_unused;
 	short var_56a6[2];
 	short vibtab[64];
 	short viewdung[14];
@@ -4982,7 +4982,7 @@ extern RealmzState *gS_ptr;
 #define active_target (gS.active_target)
 #define adjdam (gS.adjdam)
 #define aimindex (gS.aimindex)
-#define allowdup (gS.allowdup)
+#define allowdup allowunique
 #define alt_cursor_flag (gS.alt_cursor_flag)
 #define alt_md_num (gS.alt_md_num)
 #define altcursor mouse
@@ -4994,7 +4994,7 @@ extern RealmzState *gS_ptr;
 #define autocombat (gS.autocombat)
 #define autoctrl autoone
 #define autoone (gS.autoone)
-#define autoswitchmelee (gS.autoswitchmelee)
+#define autoswitchmelee autoweapswitch
 #define back_saved (gS.back_saved)
 #define backpat base
 #define backrect (gS.backrect)
@@ -5032,7 +5032,7 @@ extern RealmzState *gS_ptr;
 #define canundo (gS.canundo)
 #define canundo204 (gS.canundo204)
 #define canundo_33 (gS.canundo_33)
-#define cast_count_a49b (gS.cast_count_a49b)
+#define cast_count_a49b numchannel
 #define castbut castspellsbut
 #define caster_d58 (gS.caster_d58)
 #define caster_flag (gS.caster_flag)
@@ -5088,7 +5088,7 @@ extern RealmzState *gS_ptr;
 #define ctrl_21c2 shareshop
 #define ctrl_f17e shopctl_f17e
 #define curControlValue (gS.curControlValue)
-#define cur_mode (gS.cur_mode)
+#define cur_mode lastpix
 #define curchan (gS.curchan)
 #define curdoor (*((DoorRec *)&infodoor))
 #define curdoor_idx (gS.curdoor_idx)
@@ -5149,7 +5149,7 @@ extern RealmzState *gS_ptr;
 #ifndef enc2
 #define enc2 (*((Enc2Rec *)enc2_buf))
 #endif
-#define enc2_group (gS.enc2_group)
+#define enc2_group (((Enc2Record *)enc2_buf)->group)
 #define enc_left (gS.enc_left)
 #define enc_mode (gS.enc_mode)
 #define encountflag (gS.encountflag)
@@ -5163,20 +5163,20 @@ extern RealmzState *gS_ptr;
 #define extra_save33 (gS.extra_save33)
 #define extra_save_a9d2 (gS.extra_save_a9d2)
 #define extracode (gS.extracode)
-#define f70d_solid2 (gS.f70d_solid2)
-#define f70e_a (gS.f70e_a)
-#define f70f_b (gS.f70f_b)
+#define f70d_solid2 (mapstats2[11][1])
+#define f70e_a (mapstats2[12][0])
+#define f70f_b (mapstats2[12][1])
 #define f70f_solid (mapstats2[12][1])
-#define f710_base (gS.f710_base)
-#define f712_a (gS.f712_a)
-#define f712_b (gS.f712_b)
-#define f714_a (gS.f714_a)
-#define f714_b (gS.f714_b)
-#define f716_a (gS.f716_a)
-#define f716_b (gS.f716_b)
-#define f718_a (gS.f718_a)
-#define f718_b (gS.f718_b)
-#define f721_off (gS.f721_off)
+#define f710_base (mapstats2[13][0])
+#define f712_a (mapstats2[14][0])
+#define f712_b (mapstats2[14][1])
+#define f714_a (mapstats2[15][0])
+#define f714_b (mapstats2[15][1])
+#define f716_a (mapstats2[16][0])
+#define f716_b (mapstats2[16][1])
+#define f718_a (mapstats2[17][0])
+#define f718_b (mapstats2[17][1])
+#define f721_off ((char)mapstats2[21][1])
 #define fastcombat_flag (gS.fastcombat_flag)
 #define fastquit (gS.fastquit)
 #define fileinfo (gS.fileinfo)
@@ -5192,11 +5192,11 @@ extern RealmzState *gS_ptr;
 #define flag_3c72 (gS.flag_3c72)
 #define flag_3f8a (gS.flag_3f8a)
 #define flag_4010 (gS.flag_4010)
-#define flag_50e5 (gS.flag_50e5)
+#define flag_50e5 reg_flag
 #define flag_50e9 (gS.flag_50e9)
 #define flag_5105 (gS.flag_5105)
 #define flag_5197 (gS.flag_5197)
-#define flag_5198 (gS.flag_5198)
+#define flag_5198 savemoneyflag
 #define flag_51a8 (gS.flag_51a8)
 #define flag_67d2 (gS.flag_67d2)
 #define flag_e700 seenit
@@ -5214,7 +5214,7 @@ extern RealmzState *gS_ptr;
 #define fp_global_33 (gS.fp_global_33)
 #define freemem (gS.freemem)
 #define fullcolor (gS.fullcolor)
-#define fumble_disabled (gS.fumble_disabled)
+#define fumble_disabled allowfumble
 #define fumble_idx_33 (gS.fumble_idx_33)
 #define fumble_loop (gS.fumble_loop)
 #define fumque (gS.fumque)
@@ -5402,7 +5402,7 @@ extern RealmzState *gS_ptr;
 #define identified lg
 #define in_enc2 (gS.in_enc2)
 #define in_horse (gS.in_horse)
-#define inbank (gS.inbank)
+#define inbank savemoneyflag
 #define inboat (gS.inboat)
 #define inbooty_33 (gS.inbooty_33)
 #define incombat204 incombat
@@ -5563,7 +5563,7 @@ extern RealmzState *gS_ptr;
 #define nodelay (gS.nodelay)
 #define nodispose (gS.nodispose)
 #define nofade (gS.nofade)
-#define nofumble_33 (gS.nofumble_33)
+#define nofumble_33 allowfumble
 #define nokeys stop
 #define non picLightYellow
 #define nospell204 (gS.nospell204)
@@ -5574,7 +5574,7 @@ extern RealmzState *gS_ptr;
 #define numenemy (gS.numenemy)
 #define numenemy_w (gS.numenemy_w)
 #define numfoes numenemy
-#define numhandles_a49b (gS.numhandles_a49b)
+#define numhandles_a49b numchannel
 #define numitems_g (gS.numitems_g)
 #define nummon204 nummon
 #define nummon33 nummon
@@ -5600,7 +5600,7 @@ extern RealmzState *gS_ptr;
 #define party_fled combat_abort
 #define party_icon_9927 (gS.party_icon_9927)
 #define party_lost flag_3f8a
-#define party_pict (gS.party_pict)
+#define party_pict horseicon
 #define partyattacked_33 (gS.partyattacked_33)
 #define partyflag (gS.partyflag)
 #define partyflag_2 (gS.partyflag_2)
@@ -5613,7 +5613,7 @@ extern RealmzState *gS_ptr;
 #define pictbox (gS.pictbox)
 #define poisoned (gS.poisoned)
 #define poisoned204 (gS.poisoned204)
-#define pool_add (gS.pool_add)
+#define pool_add bankmoney
 #define poolshop (gS.poolshop)
 #define poss (gS.poss)
 #define poss204 (gS.poss204)
@@ -5664,7 +5664,7 @@ extern RealmzState *gS_ptr;
 #define regflag (gS.regflag)
 #define regflags (gS.regflags)
 #define regname33 ((char *)Name_String)
-#define regname_33 (gS.regname_33)
+#define regname_33 ((char *)Name_String)
 #define regname_buf Name_String
 #define regnum serial
 #define regserial showserial
@@ -5770,8 +5770,8 @@ extern RealmzState *gS_ptr;
 #define summonid (gS.summonid)
 #define supplies (gS.supplies)
 #define suspended (gS.suspended)
-#define swap_pending (gS.swap_pending)
-#define swap_pending_flag (gS.swap_pending_flag)
+#define swap_pending bankmoney
+#define swap_pending_flag savemoneyflag
 #define swapbut (gS.swapbut)
 #define swapchar charselectnew
 #define target_g (gS.target_g)
@@ -5815,10 +5815,10 @@ extern RealmzState *gS_ptr;
 #define treasure_jew (treasure_data[23])
 #define turn (gS.turn)
 #define turnundead_avail (gS.turnundead_avail)
-#define tyme204 (gS.tyme204)
-#define tyme33 (gS.tyme33)
-#define tyme_day (gS.tyme_day)
-#define tyme_yday tm_yday
+#define tyme204 (*((Tyme204 *)tyme))
+#define tyme33 (*((TymeStruct33 *)tyme))
+#define tyme_day (((short *)tyme)[7])
+#define tyme_yday (((short *)tyme)[7])
 #define undead33 (gS.undead33)
 #define undead_33 (gS.undead_33)
 #define undox204 (gS.undox204)

@@ -6,7 +6,11 @@ void loaditem(short id)
 	FILE *fp;
 
 	id = abs(id);
+#ifdef REALMZ_UNIFIED_BUILD
+	getfilename("Data A");
+#else
 	getfilename("Data I1");
+#endif
 	if ((fp = fopen(filename, "rb")) == NULL) scratch();
 	fseek(fp, id * (long)sizeof(item), SEEK_SET);
 	if (!fread(&item, sizeof(item), 1, fp)) scratch();

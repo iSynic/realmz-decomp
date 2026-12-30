@@ -749,7 +749,11 @@ extern short duration;
 #else
 extern Enc1Rec enc1;
 #endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define enc2_group (enc2.group)
+#else
 extern char enc2_group[8];
+#endif
 extern char enc_left;
 extern char enc_mode;
 extern char encountflag;
@@ -812,7 +816,11 @@ extern CTabHandle gColorTable;
 #else
 extern ControlHandle gCurCtrl;
 #endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define gCurTime (((Tyme204 *)tyme)->yday)
+#else
 extern short gCurTime;
+#endif
 extern FInfo gFInfo;
 extern MenuHandle gFile;
 extern PixMapHandle gFloorPix;
@@ -1020,7 +1028,11 @@ extern short maxControlValue;
 extern char maxchan;
 extern long maxlevel;
 extern short maxmonsters;
+#ifdef REALMZ_UNIFIED_BUILD
+#define maxsnd numchannel
+#else
 extern char maxsnd;
+#endif
 extern ControlHandle melee;
 extern char memoryspell;
 extern short memoryspell204;
@@ -1035,16 +1047,20 @@ extern short menupos[256];
 extern short messageafter;
 extern short middle;
 extern short minControlValue;
+#ifdef REALMZ_UNIFIED_BUILD
+#define mon_group battlenum
+#else
 extern short mon_group;
+#endif
 extern ControlHandle moneybut;
 extern MonRec2 monpick;
 extern MonsterRecord204 monpick204;
 extern char monpos_flag;
 #ifdef REALMZ_UNIFIED_BUILD
-typedef MonsterRecord MonArr20[20];
+typedef MonsterRecord MonArr20[50];
 extern MonArr20 *monster_ptr;
 #define monster (*monster_ptr)
-typedef MonsterRecord204 Mon204Arr20[20];
+typedef MonsterRecord204 Mon204Arr20[50];
 extern Mon204Arr20 *monster204_ptr;
 #define monster204 (*monster204_ptr)
 #else
@@ -1055,10 +1071,19 @@ extern ControlHandle monsterbut;
 extern char monstercastblock;
 extern char monstercasting;
 extern short monsterturn204;
+#ifdef REALMZ_UNIFIED_BUILD
+#define monsterturn_204 monsterturn204
+#define monsterturn_s monsterturn204
+#else
 extern short monsterturn_204;
 extern short monsterturn_s;
+#endif
 extern char monsterup;
+#ifdef REALMZ_UNIFIED_BUILD
+#define monsterup_204 monsterup
+#else
 extern char monsterup_204;
+#endif
 extern ControlHandle movelook;
 extern char multiview;
 extern char mute_a4a7;
@@ -1078,7 +1103,11 @@ extern char note_buf204[0x10C];
 extern CCrsrHandle notecursor;
 extern char nspells[7];
 extern char numchannel;
+#ifdef REALMZ_UNIFIED_BUILD
+#define numchannel_204 numchannel
+#else
 extern char numchannel_204;
+#endif
 extern char numenemy;
 extern short numfoes;
 extern char numhandles_a49b;
@@ -1088,9 +1117,15 @@ extern short numitems_g;
 #else
 extern short nummon204;
 #endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define nummon_204 nummon
+#define nummon_w nummon
+#define numsound numchannel
+#else
 extern char nummon_204;
 extern short nummon_w;
 extern char numsound;
+#endif
 extern Ptr oldCopyBits;
 extern unsigned long oldflametick;
 extern short oldspeed;
@@ -1114,7 +1149,11 @@ extern char pick;
 extern short poisoned;
 extern short poisoned204;
 extern ControlHandle poolshop;
+#ifdef REALMZ_UNIFIED_BUILD
+#define poss poss204
+#else
 extern short poss;
+#endif
 extern short poss204;
 extern char pref[40];
 extern char pref_a49d;
@@ -1192,8 +1231,13 @@ extern char rec1_0b38[0x6A];
 extern char rec2_0b38[0xA0];
 #endif
 extern long reclevel[5];
+#ifdef REALMZ_UNIFIED_BUILD
+#define reducesound pref_reducesound
+#define reducesound_204 pref_reducesound
+#else
 extern char reducesound;
 extern char reducesound_204;
+#endif
 extern long reg_a;
 extern long reg_b;
 extern char reg_flag;
@@ -1208,7 +1252,11 @@ extern short reply_204;
 extern char reply_pad;
 extern short reply_s;
 extern short reply_w;
+#ifdef REALMZ_UNIFIED_BUILD
+#define resetvolume origvol
+#else
 extern short resetvolume;
+#endif
 extern Rect resultrect;
 extern char revertgame;
 extern ControlHandle rightarrow;
@@ -1279,7 +1327,11 @@ extern SndChannelPtr sndchan[8];
 extern Handle sndhandle;
 extern char soundchan[4];
 extern char soundchan_cur;
+#ifdef REALMZ_UNIFIED_BUILD
+#define soundoff pref_reducesound
+#else
 extern char soundoff;
+#endif
 extern short soundon;
 #define soundvol volume
 extern short specdamage;
@@ -1342,8 +1394,13 @@ extern ShopCountsArr *theshop_num_ptr;
 extern short theshop_id[1000];
 extern char theshop_num[1000];
 #endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define thief_mod (thief.modifer)
+#define thief_tumblers (thief.tumblers)
+#else
 extern char thief_mod[6];
 extern short thief_tumblers;
+#endif
 #ifdef REALMZ_UNIFIED_BUILD
 typedef short TileBase60[60][3][3];
 typedef short TileRoad40[40][3][3];
@@ -1400,13 +1457,22 @@ extern short treasure_jew;
 #endif
 extern short ttt;
 extern ControlHandle turn;
+#ifdef REALMZ_UNIFIED_BUILD
+#define tyme204 (*(Tyme204 *)tyme)
+#define tyme_yday (((Tyme204 *)tyme)->yday)
+#else
 extern Tyme204 tyme204;
 extern short tyme_yday;
+#endif
 extern short undead204;
 extern short undead_204;
 extern char undox204;
 extern char undoy204;
+#ifdef REALMZ_UNIFIED_BUILD
+#define up lightthresh
+#else
 extern char up;
+#endif
 extern Boolean updatedir;
 extern char updateshop_flag;
 extern char use3d;

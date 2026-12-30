@@ -28,7 +28,11 @@ void combat(short suprise, short mode)
 	if (fp == NULL) scratch();
 #endif
 	fseek(fp, abs(battlenum) * 0x15aL, 0);
+#ifdef REALMZ_UNIFIED_BUILD
+	fread(&battle, sizeof(battle), 1, fp);
+#else
 	fread(&battle, 0x15a, 1, fp);
+#endif
 	fclose(fp);
 
 	if (battle.messagebefore) textbox(-1, battle.messagebefore, 0, 0, 0);

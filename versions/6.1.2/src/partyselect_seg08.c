@@ -16,13 +16,6 @@ void partyselect(short mode)
 	SFTypeList types;
 	Point where;
 	char has_ri = 0;
-	struct {
-		char desc[256];
-		short max_chars;
-		short max_level;
-		char banned_race[30];
-		char banned_caste[30];
-	} ri_data;
 
 	strcpy((char *)types, "APPL");
 #ifdef REALMZ_UNIFIED_BUILD
@@ -167,7 +160,11 @@ shortupdate:
 	/* Added in 6.1.2: load scenario restrictions from Data RI if present */
 	getfilename("Data RI");
 	if ((fp = fopen(filename, "rb")) != NULL) {
-		fread(&ri_data, sizeof(ri_data), 1, fp);
+		fread(scen_ri_desc_515, 256, 1, fp);
+		fread(&scen_maxchar_515, 2, 1, fp);
+		fread(&scen_maxlvl_515, 2, 1, fp);
+		fread(scen_banrace_515, 30, 1, fp);
+		fread(scen_bancaste_515, 30, 1, fp);
 		fclose(fp);
 		has_ri = 1;
 		GetDItem(party, 21, &itemType, &itemHandle, &itemRect);
@@ -452,28 +449,28 @@ charerror:
 					fixup_char_read_612(&characterl);
 					fclose(fp);
 				}
-				if (ri_data.max_level && temp > ri_data.max_level) {
+				if (scen_maxlvl_515 && temp > scen_maxlvl_515) {
 					ForeColor(blackColor);
 					BackColor(whiteColor);
 					warn(134);
 					viewrestrictions();
 					goto bigupdate;
 				}
-				if (ri_data.max_chars && charnum + 1 >= ri_data.max_chars) {
+				if (scen_maxchar_515 && charnum + 1 >= scen_maxchar_515) {
 					ForeColor(blackColor);
 					BackColor(whiteColor);
 					warn(135);
 					viewrestrictions();
 					goto bigupdate;
 				}
-				if (characterl.race > 0 && ri_data.banned_race[characterl.race - 1]) {
+				if (characterl.race > 0 && scen_banrace_515[characterl.race - 1]) {
 					ForeColor(blackColor);
 					BackColor(whiteColor);
 					warn(136);
 					viewrestrictions();
 					goto bigupdate;
 				}
-				if (characterl.caste > 0 && ri_data.banned_caste[characterl.caste - 1]) {
+				if (characterl.caste > 0 && scen_bancaste_515[characterl.caste - 1]) {
 					ForeColor(blackColor);
 					BackColor(whiteColor);
 					warn(137);

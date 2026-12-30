@@ -307,7 +307,7 @@ extern char spellinfo[30];
 extern char monpos[40][2];
 extern char pos[10][2];
 #ifdef REALMZ_UNIFIED_BUILD
-typedef MonsterRecord MonArr40[40];
+typedef MonsterRecord MonArr40[50];
 extern MonArr40 *monster_ptr;
 #define monster (*monster_ptr)
 #else

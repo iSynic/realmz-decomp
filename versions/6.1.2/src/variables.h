@@ -3721,7 +3721,6 @@ extern TimeEncRecord33 timeenc;
 #ifndef REALMZ_UNIFIED_BUILD
 extern Rect tiny[24];
 #endif
-extern short tm_yday;
 #ifdef REALMZ_UNIFIED_BUILD
 typedef TodoQue33 HB_todoque33_T[20];
 extern HB_todoque33_T *todoque33_ptr;
@@ -4981,6 +4980,7 @@ typedef struct {
 	unsigned char scen_global_515[1024];
 	char last_cast_flag_515;
 	short music_track_mode_515[16];
+	unsigned char scen_ri_desc_515[256];
 	short scen_maxchar_515;
 	short scen_maxlvl_515;
 	char scen_banrace_515[30];
@@ -5027,11 +5027,11 @@ extern RealmzState *gS_ptr;
 #define about_dlg (gS.about_dlg)
 #define actiontaken (gS.actiontaken)
 #define actiontaken_33 (gS.actiontaken_33)
-#define active_mon (gS.active_mon)
-#define active_target (gS.active_target)
+#define active_mon monsterup
+#define active_target charup
 #define adjdam (gS.adjdam)
 #define aimindex (gS.aimindex)
-#define allowdup (gS.allowdup)
+#define allowdup allowunique
 #define alt_cursor_flag (gS.alt_cursor_flag)
 #define alt_md_num (gS.alt_md_num)
 #define altcursor mouse
@@ -5043,7 +5043,7 @@ extern RealmzState *gS_ptr;
 #define autocombat (gS.autocombat)
 #define autoctrl autoone
 #define autoone (gS.autoone)
-#define autoswitchmelee (gS.autoswitchmelee)
+#define autoswitchmelee autoweapswitch
 #define back_saved (gS.back_saved)
 #define backpat base
 #define backrect (gS.backrect)
@@ -5166,7 +5166,7 @@ extern RealmzState *gS_ptr;
 #define difficulty (gS.difficulty)
 #define diffmult (gS.diffmult)
 #define dir_cursor (gS.dir_cursor)
-#define disarm_ok (gS.disarm_ok)
+#define disarm_ok partyattacked_33
 #define displaytag (gS.displaytag)
 #define dlg_4bca (gS.dlg_4bca)
 #define doingque (gS.doingque)
@@ -5198,7 +5198,7 @@ extern RealmzState *gS_ptr;
 #ifndef enc2
 #define enc2 (*((Enc2Rec *)enc2_buf))
 #endif
-#define enc2_group (gS.enc2_group)
+#define enc2_group (((Enc2Record *)enc2_buf)->group)
 #define enc_left (gS.enc_left)
 #define enc_mode (gS.enc_mode)
 #define encountflag (gS.encountflag)
@@ -5245,7 +5245,7 @@ extern RealmzState *gS_ptr;
 #define flag_50e9 (gS.flag_50e9)
 #define flag_5105 (gS.flag_5105)
 #define flag_5197 (gS.flag_5197)
-#define flag_5198 (gS.flag_5198)
+#define flag_5198 savemoneyflag
 #define flag_51a8 (gS.flag_51a8)
 #define flag_67d2 (gS.flag_67d2)
 #define flag_e700 seenit
@@ -5263,7 +5263,7 @@ extern RealmzState *gS_ptr;
 #define fp_global_33 (gS.fp_global_33)
 #define freemem (gS.freemem)
 #define fullcolor (gS.fullcolor)
-#define fumble_disabled (gS.fumble_disabled)
+#define fumble_disabled allowfumble
 #define fumble_idx_33 (gS.fumble_idx_33)
 #define fumble_loop (gS.fumble_loop)
 #define fumque (gS.fumque)
@@ -5451,7 +5451,7 @@ extern RealmzState *gS_ptr;
 #define identified lg
 #define in_enc2 (gS.in_enc2)
 #define in_horse (gS.in_horse)
-#define inbank (gS.inbank)
+#define inbank savemoneyflag
 #define inboat (gS.inboat)
 #define inbooty_33 (gS.inbooty_33)
 #define incombat204 incombat
@@ -5572,8 +5572,8 @@ extern RealmzState *gS_ptr;
 #define minControlValue (gS.minControlValue)
 #define mon_alive_cnt numenemy
 #define mon_group battlenum
-#define mon_target_idx (gS.mon_target_idx)
-#define mon_turn_idx (gS.mon_turn_idx)
+#define mon_target_idx monsterup
+#define mon_turn_idx lightthresh
 #define moneybut (gS.moneybut)
 #define monpick204 (gS.monpick204)
 #define monpick33 (gS.monpick33)
@@ -5612,7 +5612,7 @@ extern RealmzState *gS_ptr;
 #define nodelay (gS.nodelay)
 #define nodispose (gS.nodispose)
 #define nofade (gS.nofade)
-#define nofumble_33 (gS.nofumble_33)
+#define nofumble_33 allowfumble
 #define nokeys stop
 #define non picLightYellow
 #define nospell204 (gS.nospell204)
@@ -5662,7 +5662,7 @@ extern RealmzState *gS_ptr;
 #define pictbox (gS.pictbox)
 #define poisoned (gS.poisoned)
 #define poisoned204 (gS.poisoned204)
-#define pool_add (gS.pool_add)
+#define pool_add bankmoney
 #define poolshop (gS.poolshop)
 #define poss (gS.poss)
 #define poss204 (gS.poss204)
@@ -5792,7 +5792,7 @@ extern RealmzState *gS_ptr;
 #define spell_active_flag (gS.spell_active_flag)
 #define spell_allow_camp (gS.spell_allow_camp)
 #define spell_bonus (gS.spell_bonus)
-#define spell_caste_idx (gS.spell_caste_idx)
+#define spell_caste_idx castcaste
 #define spell_cost (gS.spell_cost)
 #define spell_e18 (gS.spell_e18)
 #define spell_e1b (gS.spell_e1b)
@@ -5800,8 +5800,8 @@ extern RealmzState *gS_ptr;
 #define spell_f44 (gS.spell_f44)
 #define spell_f45 (gS.spell_f45)
 #define spell_flag (gS.spell_flag)
-#define spell_lvl_idx (gS.spell_lvl_idx)
-#define spell_num_idx (gS.spell_num_idx)
+#define spell_lvl_idx castlevel
+#define spell_num_idx castnum
 #define spellinfo_queicon (spellinfo[2])
 #define spellinfo_s (*(SpellRec *)spellinfo)
 #define spelllook1 (gS.spelllook1)
@@ -5819,8 +5819,8 @@ extern RealmzState *gS_ptr;
 #define summonid (gS.summonid)
 #define supplies (gS.supplies)
 #define suspended (gS.suspended)
-#define swap_pending (gS.swap_pending)
-#define swap_pending_flag (gS.swap_pending_flag)
+#define swap_pending bankmoney
+#define swap_pending_flag savemoneyflag
 #define swapbut (gS.swapbut)
 #define swapchar charselectnew
 #define target_g (gS.target_g)
@@ -5865,9 +5865,9 @@ extern RealmzState *gS_ptr;
 #define turn (gS.turn)
 #define turnundead_avail (gS.turnundead_avail)
 #define tyme204 (gS.tyme204)
-#define tyme33 (gS.tyme33)
-#define tyme_day (gS.tyme_day)
-#define tyme_yday tm_yday
+#define tyme33 (*(TymeStruct33 *)tyme)
+#define tyme_day (((short *)tyme)[7])
+#define tyme_yday tyme_day
 #define undead33 (gS.undead33)
 #define undead_33 (gS.undead_33)
 #define undox204 (gS.undox204)
@@ -5945,19 +5945,20 @@ extern RealmzState *gS_ptr;
 #define simspell_515 (gS.simspell_515)
 #define spell_anim_all_515 simspell_515
 #define fastspell_515 collide_idx
-#define no_regen_515 (gS.no_regen_515)
+#define no_regen_515 (((char *)save_block_88ec)[5])
 #define scen_global_515 (gS.scen_global_515)
 #define tile_block_515 scen_global_515
 #define last_cast_flag_515 (gS.last_cast_flag_515)
 #define music_track_mode_515 (gS.music_track_mode_515)
+#define scen_ri_desc_515 (gS.scen_ri_desc_515)
 #define scen_maxchar_515 (gS.scen_maxchar_515)
 #define scen_maxlvl_515 (gS.scen_maxlvl_515)
 #define scen_banrace_515 (gS.scen_banrace_515)
 #define scen_bancaste_515 (gS.scen_bancaste_515)
 #define race_maxage_515 (gS.race_maxage_515)
 #define found_item_slot_515 (gS.found_item_slot_515)
-#define nomagic_party_515 (gS.nomagic_party_515)
-#define nomagic_mon_515 (gS.nomagic_mon_515)
+#define nomagic_party_515 (((char *)save_block_88ec)[4])
+#define nomagic_mon_515 (((char *)save_block_88ec)[6])
 #define cheat_666_515 (gS.cheat_666_515)
 #define pref_extra_515 (gS.pref_extra_515)
 #define lastscenario_515 (gS.lastscenario_515)

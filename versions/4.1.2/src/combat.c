@@ -43,14 +43,14 @@ void combat(short suprise, short mode)
 	switch (suprise) {
 		case 1:
 #ifdef REALMZ_UNIFIED_BUILD
-			flashmessage5("\pYou have suprise on your side!            You move first.  (Click Mouse)", 30, 100, -1, 6001);
+			flashmessage5("\pYou have suprise on your side!            You move first.  (Click Mouse)", 30, 100, 0, 6001);
 #else
 			flashmessage5("You have suprise on your side!            You move first.  (Click Mouse)", 30, 100, -1, 6001);
 #endif
 			break;
 		case -1:
 #ifdef REALMZ_UNIFIED_BUILD
-			flashmessage5("\pThey have suprised you!                   They move first. (Click Mouse)", 30, 100, -1, 6001);
+			flashmessage5("\pThey have suprised you!                   They move first. (Click Mouse)", 30, 100, 0, 6001);
 #else
 			flashmessage5("They have suprised you!                   They move first. (Click Mouse)", 30, 100, -1, 6001);
 #endif

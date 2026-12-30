@@ -255,7 +255,11 @@ good:
 
 				monster33[nummon33].stamina *= (1 + (howhard * 0.40));
 				if (monster33[nummon33].stamina < 1) monster33[nummon33].stamina = 1;
+#ifdef REALMZ_UNIFIED_BUILD
+				monster33[nummon33].stamina += (tyme_yday / (180 - (30 * howhard)));
+#else
 				monster33[nummon33].stamina += (tm_yday / (180 - (30 * howhard)));
+#endif
 				monster33[nummon33].staminamax = monster33[nummon33].stamina;
 
 				if (weapon < 0) {

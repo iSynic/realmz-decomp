@@ -159,7 +159,6 @@ HB_theshop_id_T *theshop_id_ptr;
 #else
 short theshop_id[1000];
 #endif
-short tm_yday;
 #ifdef REALMZ_UNIFIED_BUILD
 HB_todoque33_T *todoque33_ptr;
 #else

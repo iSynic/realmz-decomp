@@ -88,7 +88,7 @@ char rotate;
 #ifdef REALMZ_UNIFIED_BUILD
 HB_save_extra2_T *save_extra2_ptr;
 #else
-char save_extra2[256];
+char save_extra2[0x4EC];
 #endif
 #ifdef REALMZ_UNIFIED_BUILD
 HB_scenario_title_T *scenario_title_ptr;
@@ -98,7 +98,7 @@ unsigned char scenario_title[256];
 char scribing;
 DialogPtr scroll;
 #ifndef REALMZ_UNIFIED_BUILD
-char seen[2][90];
+char seen[90][90];
 #endif
 char select[10];
 Rect selectrect;
@@ -393,14 +393,14 @@ char updatedir;
 char use3d;
 char usescroll;
 char var_07d8[0x28];
-char var_081c[4];
+char var_081c[3000];
 short var_20ee;
 char var_3560[6];
 short var_3b48;
 char var_41da[0x28];
 char var_5196[0x1e];
 char var_51a8;
-char var_51ba[4];
+char var_51ba[0x4EC];
 short var_56a6[2];
 short vibtab[64];
 short viewdung[14];

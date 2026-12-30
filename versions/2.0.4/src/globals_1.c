@@ -184,7 +184,9 @@ char editon;
 #ifndef REALMZ_UNIFIED_BUILD
 Enc1Rec enc1;
 #endif
+#ifndef REALMZ_UNIFIED_BUILD
 char enc2_group[8];
+#endif
 char enc_left;
 char enc_mode;
 char encountflag;
@@ -240,7 +242,9 @@ CTabHandle gColorTable;
 #ifndef REALMZ_UNIFIED_BUILD
 ControlHandle gCurCtrl;
 #endif
+#ifndef REALMZ_UNIFIED_BUILD
 short gCurTime;
+#endif
 DialogPtr gCurrent;
 FInfo gFInfo;
 MenuHandle gFile;
@@ -276,7 +280,9 @@ MenuHandle gScenario;
 Rect gScreenRect;
 MenuHandle gSound;
 MenuHandle gSpeed;
+#ifndef REALMZ_UNIFIED_BUILD
 MenuHandle gSpellMenu;
+#endif
 char gStop;
 short gStop204;
 short gStop_s;
@@ -457,7 +463,9 @@ WindowPtr mat;
 short maxControlValue;
 char maxchan;
 short maxmonsters;
+#ifndef REALMZ_UNIFIED_BUILD
 char maxsnd;
+#endif
 ControlHandle melee;
 char memoryspell;
 short memoryspell204;
@@ -470,7 +478,9 @@ short menupos[256];
 short messageafter;
 short middle;
 short minControlValue;
+#ifndef REALMZ_UNIFIED_BUILD
 short mon_group;
+#endif
 ControlHandle moneybut;
 MonRec2 monpick;
 MonsterRecord204 monpick204;
@@ -480,10 +490,14 @@ ControlHandle monsterbut;
 char monstercastblock;
 char monstercasting;
 short monsterturn204;
+#ifndef REALMZ_UNIFIED_BUILD
 short monsterturn_204;
 short monsterturn_s;
+#endif
 char monsterup;
+#ifndef REALMZ_UNIFIED_BUILD
 char monsterup_204;
+#endif
 CCrsrHandle mouse;
 ControlHandle movelook;
 char multiview;
@@ -505,7 +519,9 @@ short nospell204;
 NoteRecord204 note204;
 CCrsrHandle notecursor;
 char nspells[7];
+#ifndef REALMZ_UNIFIED_BUILD
 char numchannel_204;
+#endif
 char numenemy;
 short numfoes;
 char numhandles_a49b;
@@ -514,10 +530,14 @@ unsigned char nummon;
 #ifndef REALMZ_UNIFIED_BUILD
 short nummon204;
 #endif
+#ifndef REALMZ_UNIFIED_BUILD
 char nummon_204;
 short nummon_w;
+#endif
 char numoftar;
+#ifndef REALMZ_UNIFIED_BUILD
 char numsound;
+#endif
 Ptr oldCopyBits;
 unsigned long oldflametick;
 char oldspellx;
@@ -551,7 +571,9 @@ short poisoned;
 short poisoned204;
 ControlHandle poolshop;
 char pos[10][2];
+#ifndef REALMZ_UNIFIED_BUILD
 short poss;
+#endif
 short poss204;
 char powerlevel;
 char pref[40];
@@ -610,8 +632,10 @@ char rec1_0b38[0x6A];
 #ifndef REALMZ_UNIFIED_BUILD
 char rec2_0b38[0xA0];
 #endif
+#ifndef REALMZ_UNIFIED_BUILD
 char reducesound;
 char reducesound_204;
+#endif
 long reg_a;
 long reg_b;
 char reg_flag;
@@ -627,7 +651,9 @@ short reply_204;
 char reply_pad;
 short reply_s;
 short reply_w;
+#ifndef REALMZ_UNIFIED_BUILD
 short resetvolume;
+#endif
 ControlHandle rest;
 Rect resultrect;
 char revertgame;
@@ -701,7 +727,9 @@ SndChannelPtr sndchan[8];
 Handle sndhandle;
 char soundchan[4];
 char soundchan_cur;
+#ifndef REALMZ_UNIFIED_BUILD
 char soundoff;
+#endif
 short soundon;
 short specdamage;
 Rect spell;
@@ -773,8 +801,10 @@ ShopCountsArr *theshop_num_ptr;
 short theshop_id[1000];
 char theshop_num[1000];
 #endif
+#ifndef REALMZ_UNIFIED_BUILD
 char thief_mod[6];
 short thief_tumblers;
+#endif
 #ifdef REALMZ_UNIFIED_BUILD
 TileBase60 *tile_base_ptr;
 TileRoad40 *tile_road_ptr;
@@ -813,20 +843,28 @@ short treasure_jew;
 short tt;
 short ttt;
 ControlHandle turn;
+#ifndef REALMZ_UNIFIED_BUILD
 Tyme204 tyme204;
 short tyme_yday;
+#endif
 char undead;
 short undead204;
 short undead_204;
 char undox204;
 char undoy204;
+#ifndef REALMZ_UNIFIED_BUILD
 char up;
+#endif
 Boolean updatedir;
 char updateshop_flag;
 char use3d;
 char usescroll;
 short var_20ee;
+#ifdef REALMZ_UNIFIED_BUILD
+Str255 versionstr = "\pVersion 2.0.4";
+#else
 Str255 versionstr;
+#endif
 short viewdung[14];
 ControlHandle viewspellsbut;
 char viewtype;

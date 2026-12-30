@@ -248,7 +248,11 @@ extern char delaywho;
 extern char deltay;
 extern ControlHandle departshop;
 extern char didattack;
+#ifdef REALMZ_UNIFIED_BUILD
+#define diffmult hardpercent
+#else
 extern float diffmult;
+#endif
 extern char displaytag;
 extern long door_loc;
 #ifdef REALMZ_UNIFIED_BUILD
@@ -267,7 +271,11 @@ extern short duration;
 extern Enc1Rec enc1;
 extern Enc2Rec enc2;
 #endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define enc2_group (((Enc2Record *)enc2_buf)->group)
+#else
 extern char enc2_group[8];
+#endif
 extern char enc_left;
 extern char enc_mode;
 extern char encountflag;
@@ -384,7 +392,11 @@ extern short gshopitem;
 extern BitMap **gthePixels_bm;
 #endif
 extern float hardpercent;
+#ifdef REALMZ_UNIFIED_BUILD
+#define hardscale hardpercent
+#else
 extern float hardscale;
+#endif
 extern char head;
 extern ControlHandle helms;
 extern char hide;
@@ -485,13 +497,21 @@ extern long menuChoice;
 extern short messageafter;
 extern unsigned char middle;
 extern short minControlValue;
+#ifdef REALMZ_UNIFIED_BUILD
+#define mon_group battlenum
+#else
 extern short mon_group;
+#endif
 extern short moncount;
 extern ControlHandle moneybut;
 extern MonsterRecord monpick;
 extern char monpos_flag;
 extern unsigned char monrec[0xAA];
+#ifdef REALMZ_UNIFIED_BUILD
+#define monster2 ((MonRec2 *)monster)
+#else
 extern MonRec2 monster2[2];
+#endif
 extern ControlHandle monsterbut;
 extern char monstercastblock;
 extern char monstercasting;
@@ -583,7 +603,11 @@ extern char rec2_0b38[0xA0];
 extern long reclevel[5];
 extern char regenerate;
 extern Str255 regname;
+#ifdef REALMZ_UNIFIED_BUILD
+#define resetvolume origvol
+#else
 extern short resetvolume;
+#endif
 extern Rect resultrect;
 extern ControlHandle rightarrow;
 extern ControlHandle rightarrowr;
@@ -672,8 +696,13 @@ extern GrafPtr thePort;
 #endif
 #define theshop_id ((short *)&logdata[0])
 #define theshop_num ((char *)&logdata[2000])
+#ifdef REALMZ_UNIFIED_BUILD
+#define thief_mod (thief.modifer)
+#define thief_tumblers (thief.tumblers)
+#else
 extern char thief_mod[8];
 extern short thief_tumblers;
+#endif
 #ifdef REALMZ_UNIFIED_BUILD
 typedef short TileBase60[60][3][3];
 typedef short TileRoad40[40][3][3];
@@ -729,7 +758,11 @@ extern short ttt;
 extern ControlHandle turn;
 extern short undox;
 extern short undoy;
+#ifdef REALMZ_UNIFIED_BUILD
+#define up lightthresh
+#else
 extern char up;
+#endif
 extern char updateshop_flag;
 extern char usescroll;
 extern short var_20ee;

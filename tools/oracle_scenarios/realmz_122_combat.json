@@ -1,0 +1,77 @@
+{
+  "name": "Realmz 1.2.2 City of Bywater Brothel Combat",
+  "description": "Boots Realmz 1.2.2, starts City of Bywater at (23,17), walks north through the gate at (23,12) and west along y=7 to the brothel at (7,6), triggers the dwarf Simple Encounter, selects Wink to start combat, and verifies monsters spawn and render.",
+  "steps": [
+    {"op": "run_ticks", "ticks": 600},
+    {"op": "checkpoint", "name": "01_shareware"},
+
+    {"op": "click", "x": 412, "y": 405, "hold_ticks": 4, "wait_ticks": 240},
+    {"op": "checkpoint", "name": "02_title"},
+
+    {"op": "key_chord", "modifier_key": 55, "mac_key": 11, "character": 98, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "03_party_select"},
+
+    {"op": "click", "x": 70, "y": 150, "hold_ticks": 4, "wait_ticks": 20},
+    {"op": "click", "x": 245, "y": 70, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 70, "y": 130, "hold_ticks": 4, "wait_ticks": 20},
+    {"op": "click", "x": 245, "y": 70, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 70, "y": 195, "hold_ticks": 4, "wait_ticks": 20},
+    {"op": "click", "x": 245, "y": 70, "hold_ticks": 4, "wait_ticks": 60},
+    {"op": "checkpoint", "name": "04_party_added"},
+
+    {"op": "click", "x": 245, "y": 260, "hold_ticks": 4, "wait_ticks": 360},
+    {"op": "checkpoint", "name": "05_overland"},
+
+    {"op": "key_tap", "mac_key": 126, "character": 30, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 126, "character": 30, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 126, "character": 30, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 126, "character": 30, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 126, "character": 30, "hold_ticks": 3, "wait_ticks": 90},
+    {"op": "click", "x": 150, "y": 420, "hold_ticks": 4, "wait_ticks": 60},
+    {"op": "checkpoint", "name": "06_past_gate"},
+
+    {"op": "key_tap", "mac_key": 126, "character": 30, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 126, "character": 30, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 126, "character": 30, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 126, "character": 30, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 126, "character": 30, "hold_ticks": 3, "wait_ticks": 25},
+
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 25},
+
+    {"op": "key_tap", "mac_key": 126, "character": 30, "hold_ticks": 3, "wait_ticks": 120},
+    {"op": "checkpoint", "name": "07_brothel_entry"},
+
+    {"op": "click", "x": 150, "y": 420, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "checkpoint", "name": "08_brothel_prompt"},
+
+    {"op": "click", "x": 400, "y": 330, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "09_simple_encounter"},
+
+    {"op": "click", "x": 140, "y": 115, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "checkpoint", "name": "10_after_wink"},
+
+    {"op": "click", "x": 150, "y": 420, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "checkpoint", "name": "11_ambush_text"},
+
+    {"op": "click", "x": 150, "y": 420, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "12_combat_surprise"},
+
+    {"op": "click", "x": 150, "y": 420, "hold_ticks": 4, "wait_ticks": 360},
+    {"op": "checkpoint", "name": "13_combat_started"}
+  ]
+}

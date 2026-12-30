@@ -392,7 +392,7 @@ char caster_flag;
 ControlHandle castspellsbut;
 char char_casted[10];
 char char_extra6[6];
-short char_extra_1e0[6];
+short char_extra_1e0[240];
 short char_ground[10];
 char charactive[6];
 ControlHandle charbut;
@@ -1047,11 +1047,11 @@ void main(void)
 	randlevel33_ptr = (HB_randlevel33_T *)randlevel_ptr;
 	spellfield33_ptr = (HB_spellfield33_T *)spellfield_ptr;
 	trace_ptr = (HB_trace_T *)NewPtrClear(sizeof(HB_trace_T));
-	verstr33_ptr = (HB_verstr33_T *)NewPtrClear(sizeof(HB_verstr33_T));
 	versionstr_ptr = (HB_versionstr_T *)NewPtrClear(sizeof(HB_versionstr_T));
-	scenario_title_ptr = (HB_scenario_title_T *)NewPtrClear(sizeof(HB_scenario_title_T));
+	verstr33_ptr = (HB_verstr33_T *)versionstr_ptr;
+	scenario_title_ptr = (HB_scenario_title_T *)versionstr_ptr;
 	save_extra2_ptr = (HB_save_extra2_T *)NewPtrClear(sizeof(HB_save_extra2_T));
-	regname_ptr = (HB_regname_T *)NewPtrClear(sizeof(HB_regname_T));
+	regname_ptr = (HB_regname_T *)Name_String_ptr;
 	themap_ptr = (HB_themap_T *)NewPtrClear(sizeof(HB_themap_T));
 	note_buf_ptr = (HB_note_buf_T *)note_buf204_ptr;
 #endif

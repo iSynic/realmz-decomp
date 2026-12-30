@@ -211,6 +211,9 @@ out:
 	for (t = 0; t < tumblers; t++) {
 		if (one[t] < yellow) reply = FALSE;
 	}
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(gGeneration);
+#endif
 	DisposDialog(gGeneration);
 	SetPort(oldPort);
 	return reply;

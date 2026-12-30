@@ -349,7 +349,11 @@ extern ControlHandle shopbut;
 extern ControlHandle overviewbut;
 extern ControlHandle viewspellsbut;
 extern ControlHandle rest;
+#ifdef REALMZ_UNIFIED_BUILD
+#define gSpellMenu gScenario
+#else
 extern MenuHandle gSpellMenu;
+#endif
 extern short tempselection;
 extern char reply;
 extern Boolean inspell;

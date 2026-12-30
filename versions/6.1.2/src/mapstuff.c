@@ -11,11 +11,7 @@ short fastplotmap(short id, Rect destrect)
 		if (id < -999) id += 1000;
 		if (id < -999) id += 1000;
 		if (id < -999) id += 1000;
-#ifdef REALMZ_UNIFIED_BUILD
-		fastplot(tile_base_515[lastpix], destrect, 0, 0, 0);
-#else
-		fastplot(tile_base_515[lastpix], destrect, 0, 0L);
-#endif
+		fastplot(tile_base_515[lastpix], destrect, 0, 0);
 		ploticon3(id, destrect);
 		return 0;
 	}
@@ -27,11 +23,7 @@ short fastplotmap(short id, Rect destrect)
 		if (id > 999) id -= 1000;
 	}
 	if (id > 200) {
-#ifdef REALMZ_UNIFIED_BUILD
-		fastplot(tile_base_515[lastpix], destrect, 0, 0, 0);
-#else
-		fastplot(tile_base_515[lastpix], destrect, 0, 0L);
-#endif
+		fastplot(tile_base_515[lastpix], destrect, 0, 0);
 		return 0;
 	}
 	tempid = (id - 1) / 20;

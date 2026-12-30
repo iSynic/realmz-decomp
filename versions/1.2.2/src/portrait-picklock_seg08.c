@@ -42,6 +42,9 @@ void pickportrait(void)
 			characterl.portrait = id;
 			GetDItem(dlg, 8, &itemType, &itemHandle, &itemRect);
 			EraseRect(&itemRect);
+#ifdef REALMZ_UNIFIED_BUILD
+			DrawDialog(dlg);
+#endif
 			ploticon3(characterl.portrait, itemRect);
 			ploticon3(136, buttonrect);
 		}

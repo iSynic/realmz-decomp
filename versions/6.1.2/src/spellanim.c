@@ -170,7 +170,7 @@ bypass:
 returncalc:
 			if (SectRect(&orig, &copyrect, &test)) {
 				CopyBits(&look->portBits, *gstorePixels, &orig, &store, 0, 0L);
-				fastplot(spellinfo[19], orig, 36, 0, 0);
+				fastplot(spellinfo[19], orig, 36, 0);
 			}
 pushon:
 			oldorig = orig;

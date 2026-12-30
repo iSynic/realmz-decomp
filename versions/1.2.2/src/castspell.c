@@ -177,6 +177,9 @@ back:
 		sound(141);
 		GetDItem(spellwindow, 49, &itemType, &itemHandle, &itemRect);
 		EraseRect(&itemRect);
+#ifdef REALMZ_UNIFIED_BUILD
+		DrawDialog(spellwindow);
+#endif
 		ploticon3(c[charselectnew].portrait, itemRect);
 		CtoPstr(c[charselectnew].name);
 		DialogStr(43, (StringPtr)c[charselectnew].name);

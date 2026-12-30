@@ -45,6 +45,6 @@ char where;
 		}
 		icon.bottom = icon.top + 32;
 		icon.right = icon.left + 32;
-		fastplot(5, icon, 36, where, 1);
+		fastplot(5, icon, 36, where);
 	}
 }

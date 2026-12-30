@@ -15,7 +15,11 @@ short howhard;
 short fat;
 short partycondition[20];
 float percent;
+#ifdef REALMZ_UNIFIED_BUILD
+float hardpercent = 1.0f;
+#else
 float hardpercent;
+#endif
 char deltax;
 char deltay;
 char scenarioname[50];
@@ -111,7 +115,9 @@ char delaywho;
 char demodata[40];
 ControlHandle departshop;
 char didattack;
+#ifndef REALMZ_UNIFIED_BUILD
 float diffmult;
+#endif
 char displaytag;
 long door_loc;
 #ifndef REALMZ_UNIFIED_BUILD
@@ -126,7 +132,9 @@ char editon;
 Enc1Rec enc1;
 Enc2Rec enc2;
 #endif
+#ifndef REALMZ_UNIFIED_BUILD
 char enc2_group[8];
+#endif
 char enc_left;
 char enc_mode;
 char encountflag;
@@ -232,7 +240,9 @@ PixMapHandle gthePixels;
 #ifndef REALMZ_UNIFIED_BUILD
 BitMap **gthePixels_bm;
 #endif
+#ifndef REALMZ_UNIFIED_BUILD
 float hardscale;
+#endif
 char haveitem[32];
 char head;
 ControlHandle helms;
@@ -347,13 +357,17 @@ long menuChoice;
 short messageafter;
 unsigned char middle;
 short minControlValue;
+#ifndef REALMZ_UNIFIED_BUILD
 short mon_group;
+#endif
 short moncount;
 ControlHandle moneybut;
 MonsterRecord monpick;
 char monpos[40][2];
 char monpos_flag;
+#ifndef REALMZ_UNIFIED_BUILD
 MonRec2 monster2[2];
+#endif
 ControlHandle monsterbut;
 char monstercastblock;
 char monstercasting;
@@ -437,7 +451,9 @@ char rec2_0b38[0xA0];
 char regenerate;
 Str255 regname;
 char reply;
+#ifndef REALMZ_UNIFIED_BUILD
 short resetvolume;
+#endif
 ControlHandle rest;
 Rect resultrect;
 ControlHandle rightarrow;
@@ -539,8 +555,10 @@ GrafPtr thePort;
 #else
 RealmzQDGlobals gQD;
 #endif
+#ifndef REALMZ_UNIFIED_BUILD
 char thief_mod[8];
 short thief_tumblers;
+#endif
 #ifdef REALMZ_UNIFIED_BUILD
 TileBase60 *tile_base_ptr;
 TileRoad40 *tile_road_ptr;
@@ -580,11 +598,17 @@ ControlHandle turn;
 char undead;
 short undox;
 short undoy;
+#ifndef REALMZ_UNIFIED_BUILD
 char up;
+#endif
 char updateshop_flag;
 char usescroll;
 short var_20ee;
+#ifdef REALMZ_UNIFIED_BUILD
+Str255 versionstr = "\pVersion 1.2.2";
+#else
 Str255 versionstr;
+#endif
 ControlHandle viewspellsbut;
 ControlHandle weapons;
 short whichchar;

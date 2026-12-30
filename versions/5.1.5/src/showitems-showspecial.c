@@ -61,11 +61,7 @@ void drawspellfields(void)
 					if (spellmask[spellfield[t].shape - 1][y][x]) {
 						tile = field[sx + x][sy + y];
 						if (tile > 999 && !tiledef_515[tile - 1000].solid) {
-#ifdef REALMZ_UNIFIED_BUILD
-							fastplot(spellfield[t].icon, r, 36, 1, 0);
-#else
 							fastplot(spellfield[t].icon, r, 36, 1);
-#endif
 						}
 					}
 				}
