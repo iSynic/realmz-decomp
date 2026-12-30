@@ -331,6 +331,9 @@ extern PicHandle picLightRed;
 extern PicHandle marker;
 extern Rect spellrect;
 extern char killmon;
+#ifdef REALMZ_UNIFIED_BUILD
+extern short charunder_33[10];
+#endif
 extern char spellinfo[30];
 #ifdef REALMZ_UNIFIED_BUILD
 extern char monpos[100][2];

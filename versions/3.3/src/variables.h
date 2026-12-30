@@ -5026,15 +5026,14 @@ extern RealmzState *gS_ptr;
 #define char_casted (gS.char_casted)
 #define char_extra6 (gS.char_extra6)
 #define char_extra_1e0 charrects
-#define char_ground charunder
+#define char_ground charunder_33
 #define charactive (gS.charactive)
 #define charbut charmainbut
 #define charitemsvert (gS.charitemsvert)
 #define charmainbut (gS.charmainbut)
 #define charrects (gS.charrects)
 #define charselectrect (gS.charselectrect)
-#define charunder (gS.charunder)
-#define charunder_33 charunder
+#define charunder charunder_33
 #define chr (gS.chr)
 #define cleanage (gS.cleanage)
 #define clerical_ok (gS.clerical_ok)
@@ -5607,7 +5606,7 @@ extern RealmzState *gS_ptr;
 #define pref_buf (gS.pref_buf)
 #define pref_c75 (gS.pref_c75)
 #define prefer (gS.prefer)
-#define prevtile charunder
+#define prevtile charunder_33
 #define prevx (gS.prevx)
 #define prevy (gS.prevy)
 #define putup (gS.putup)

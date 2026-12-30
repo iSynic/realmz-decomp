@@ -105,9 +105,7 @@ char charnum;
 char charselectnew;
 char charselectold;
 DialogPtr charstat;
-#ifndef REALMZ_UNIFIED_BUILD
 short charunder_33[10];
-#endif
 char charup;
 char cl;
 char colormenus;

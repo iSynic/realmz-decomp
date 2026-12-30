@@ -442,7 +442,11 @@ if(PtInRect(point,&goodrect))
 temp=field[pos[temptemp][0]+fieldx][pos[temptemp][1]+fieldy];
 if(temp>land_solid_max)
 {
+#ifdef REALMZ_UNIFIED_BUILD
+charunder[temptemp]=temp;
+#else
 C[temptemp].pad2_10=temp;
+#endif
 field[pos[temptemp][0]+fieldx][pos[temptemp][1]+fieldy]=temptemp;
 goto good2;
 }
@@ -746,7 +750,7 @@ flashmessage("\pSorry...This PCs position forces him to flee from battle.",100,1
 goto forceflee;
 }
 #ifdef REALMZ_UNIFIED_BUILD
-if(choice2(5,6))
+if(!choice2(5,6))
 #else
 if(question(5,6))
 #endif
@@ -811,7 +815,7 @@ if((poss)||(C[charup].condition[25])) goto loopposs;
 if(hit==Q[lightthresh]) return;
 if(noattackfriend) return;
 #ifdef REALMZ_UNIFIED_BUILD
-if(choice2(2,1))
+if(!choice2(2,1))
 #else
 if(question(2,1))
 #endif
