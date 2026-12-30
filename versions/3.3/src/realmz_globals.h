@@ -332,14 +332,23 @@ extern PicHandle marker;
 extern Rect spellrect;
 extern char killmon;
 extern char spellinfo[30];
+#ifdef REALMZ_UNIFIED_BUILD
+extern char monpos[100][2];
+#else
 extern char monpos[40][2];
+#endif
 extern char pos[10][2];
 #ifndef REALMZ_UNIFIED_BUILD
 extern MonsterRecord monster[];
 #endif
 extern short delayspeed;
+#ifdef REALMZ_UNIFIED_BUILD
+extern char q[112];
+#define lightthresh up
+#else
 extern char q[60];
 extern char lightthresh;
+#endif
 extern unsigned char incr;
 extern char spellx;
 extern char spelly;

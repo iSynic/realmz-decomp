@@ -227,7 +227,9 @@ char lastpix;
 char lastspell[10][2];
 char lg;
 PixPatHandle light;
+#ifndef REALMZ_UNIFIED_BUILD
 char lightthresh;
+#endif
 char logloaded;
 short loop;
 WindowPtr mainwin;
@@ -243,7 +245,11 @@ short menupos[256];
 #endif
 short messageafter;
 MonsterRecord33 monpick;
+#ifdef REALMZ_UNIFIED_BUILD
+char monpos[100][2];
+#else
 char monpos[40][2];
+#endif
 CCrsrHandle mouse;
 char needupdate;
 char nomusic;
@@ -286,7 +292,11 @@ short pick;
 Point point;
 char pos[10][2];
 char powerlevel;
+#ifdef REALMZ_UNIFIED_BUILD
+char q[112];
+#else
 char q[60];
+#endif
 QueRecord que[60];
 
 
@@ -977,22 +987,22 @@ void main(void)
 	char_extra_ptr = (HB_char_extra_T *)NewPtrClear(sizeof(HB_char_extra_T));
 	area_data_ptr = (HB_area_data_T *)NewPtrClear(sizeof(HB_area_data_T));
 	menupos_ptr = (HB_menupos_T *)NewPtrClear(sizeof(HB_menupos_T));
-	mon33_ptr = (HB_mon33_T *)NewPtrClear(sizeof(HB_mon33_T));
-	monster33_ptr = (HB_monster33_T *)NewPtrClear(sizeof(HB_monster33_T));
-	monster204_ptr = (HB_monster204_T *)NewPtrClear(sizeof(HB_monster204_T));
-	monster2_ptr = (HB_monster2_T *)NewPtrClear(sizeof(HB_monster2_T));
 	monster_ptr = (HB_monster_T *)NewPtrClear(sizeof(HB_monster_T));
+	mon33_ptr = (HB_mon33_T *)monster_ptr;
+	monster33_ptr = (HB_monster33_T *)monster_ptr;
+	monster204_ptr = (HB_monster204_T *)monster_ptr;
+	monster2_ptr = (HB_monster2_T *)monster_ptr;
 	field_ptr = (HB_field_T *)NewPtrClear(sizeof(HB_field_T));
 	landmap_ptr = (HB_landmap_T *)NewPtrClear(sizeof(HB_landmap_T));
 	explored_ptr = (HB_explored_T *)NewPtrClear(sizeof(HB_explored_T));
 	tempfield_ptr = (HB_tempfield_T *)NewPtrClear(sizeof(HB_tempfield_T));
 	buf_ed1c = NewPtrClear(0x2880L);
 	lastpix = -1;
-	c33_ptr = (HB_c33_T *)NewPtrClear(sizeof(HB_c33_T));
+	c33_ptr = (HB_c33_T *)c;
 	theshop_id_ptr = (HB_theshop_id_T *)NewPtrClear(sizeof(HB_theshop_id_T));
-	spellfield204_ptr = (HB_spellfield204_T *)NewPtrClear(sizeof(HB_spellfield204_T));
 	spellfield_ptr = (HB_spellfield_T *)NewPtrClear(sizeof(HB_spellfield_T));
-	que33_ptr = (HB_que33_T *)NewPtrClear(sizeof(HB_que33_T));
+	spellfield204_ptr = (HB_spellfield204_T *)spellfield_ptr;
+	que33_ptr = (HB_que33_T *)que;
 	spellarea33_ptr = (HB_spellarea33_T *)NewPtrClear(sizeof(HB_spellarea33_T));
 	quickspells_ptr = (HB_quickspells_T *)NewPtrClear(sizeof(HB_quickspells_T));
 	allweapons33_ptr = (HB_allweapons33_T *)NewPtrClear(sizeof(HB_allweapons33_T));

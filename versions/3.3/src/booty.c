@@ -218,7 +218,7 @@ short mode;
 	SetPort(bootywindow);
 	BackPixPat(myPixPat);
 	TextFont(font);
-	MoveWindow(bootywindow, backrect.left, backrect.top, 0);
+	MoveWindow(bootywindow, GlobalLeft, GlobalTop, 0);
 	ShowWindow(bootywindow);
 	EraseRect(&bootywindow->portRect);
 
