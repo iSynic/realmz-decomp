@@ -34,6 +34,9 @@ short swap(void)
 	MoveWindow(gswap, winx + 80, winy + 5, FALSE);
 	ShowWindow(gswap);
 	EraseRect(&gswap->portRect);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(gswap);
+#endif
 
 	if ((logloaded) || (templeavail))
 		looktype = 0;

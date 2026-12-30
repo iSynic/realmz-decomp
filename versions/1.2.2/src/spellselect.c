@@ -161,7 +161,11 @@ short Spellselect(short who, short special)
 						for (loop2 = 56; loop2 > 0; loop2--) {
 							if (q[loop2] == -1) {
 								q[loop2] = loop1 + 10;
+#ifdef REALMZ_UNIFIED_BUILD
+								showresults(loop1 + 10, -12, 0);
+#else
 								showresults(loop1 + 10, -12);
+#endif
 								break;
 							}
 						}
@@ -187,7 +191,11 @@ short Spellselect(short who, short special)
 							monster[loop1].stamina = 1;
 						monster[loop1].staminamax = monster[loop1].stamina;
 						if (monster[loop1].weapon < 0)
+#ifdef REALMZ_UNIFIED_BUILD
+							monster[loop1].weapon = monster[loop1].items[0] = combatsetup(monster[loop1].weapon, 0, 0);
+#else
 							monster[loop1].weapon = monster[loop1].items[0] = combatsetup(monster[loop1].weapon, 0);
+#endif
 						placemonster(monpos[loop1][0], monpos[loop1][1], loop1);
 						spelleffect(loop1 + 10);
 						return (0);
@@ -195,7 +203,11 @@ short Spellselect(short who, short special)
 				}
 			}
 			sound(133);
+#ifdef REALMZ_UNIFIED_BUILD
+			showresults(q[lightthresh], -9, 0);
+#else
 			showresults(q[lightthresh], -9);
+#endif
 			return (0);
 		}
 	}
@@ -212,7 +224,11 @@ short Spellselect(short who, short special)
 					sound(133);
 					bodyground(who, 0);
 					drawbody(who, 0, 0);
+#ifdef REALMZ_UNIFIED_BUILD
+					showresults(who, -4, 0);
+#else
 					showresults(who, -4);
+#endif
 					return (0);
 				}
 				if (monster[who - 10].traiter) {

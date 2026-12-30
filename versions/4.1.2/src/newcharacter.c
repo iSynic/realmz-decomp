@@ -48,6 +48,9 @@ void newcharacter(register short level)
 	/* Added in 4.1.2: patterned dialog background */
 	BackPixPat(gBackPat);
 	EraseRect(&thePort->portRect);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(gGeneration);
+#endif
 	DialogStr(15, "\p");
 	pict(154, itemRect);
 	GetDItem(gGeneration, 68, &itemType, &itemHandle, &itemRect);

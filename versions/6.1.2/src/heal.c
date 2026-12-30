@@ -17,7 +17,7 @@ char show;
 	if ((who < 0) || (who > charnum)) return;
 	if (show) {
 		spellinfo[20] = 15;
-		spelleffect(who);
+		spelleffect(who, 0);
 	}
 	if (c[who].condition[26]) return;
 

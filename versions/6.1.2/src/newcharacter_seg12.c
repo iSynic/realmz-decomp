@@ -43,12 +43,12 @@ short CharacterGen(void)
 			}
 		}
 #ifdef REALMZ_UNIFIED_BUILD
-		spelllist(0);
+		spelllist(0, 0);
 #else
-		spelllist();
+		spelllist(0, 0);
 #endif
 		gCurrent = gGeneration;
-		ShowStats();
+		ShowStats(0);
 	}
 	equip_start_items_515();
 	if (yesno(2)) savechar(-1, 0);

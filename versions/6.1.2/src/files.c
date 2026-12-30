@@ -1,4 +1,32 @@
-/* Realmz 5.1.5 -- files.c */
+/* Realmz 6.1.2 -- files.c */
+
+/****************************** fixup_char_read_612 / fixup_char_write_612 ***************/
+/* Original 6.1.2 CW68k packs spellbook[7][12] at +0x20B and name[30] at +0x25F (with 1 pad */
+/* byte at +0x27D), whereas THINK C 5.0.1 pads +0x20B so spellbook starts at +0x20C and     */
+/* name at +0x260. Shift 0x72 bytes on read/write under THINK C; CW68k stays native.        */
+void fixup_char_read_612(CharRecord *ch)
+{
+#ifndef __MWERKS__
+	unsigned char *p = (unsigned char *)ch;
+	short i;
+	for (i = 0x71; i >= 0; i--) p[0x20C + i] = p[0x20B + i];
+	p[0x20B] = 0;
+#else
+	(void)ch;
+#endif
+}
+
+void fixup_char_write_612(CharRecord *ch)
+{
+#ifndef __MWERKS__
+	unsigned char *p = (unsigned char *)ch;
+	short i;
+	for (i = 0; i < 0x72; i++) p[0x20B + i] = p[0x20C + i];
+	p[0x27D] = 0;
+#else
+	(void)ch;
+#endif
+}
 
 /****************************** savechar (0xA0021F4A, 396B) ****************************/
 /* Strips scenario-only/cursed items and writes :Character Files:<name>. */
@@ -32,6 +60,7 @@ char who;
 		strcpy(filename, ":Character Files:");
 		strcat(filename, tempchar.name);
 		if ((fp = fopen(filename, "w+b")) == NULL) scratch(2);
+		fixup_char_write_612(&tempchar);
 		fwrite(&tempchar, sizeof(tempchar), 1, fp);
 		if (fp) fclose(fp);
 		setfilekind(filename, tempchar.caste);

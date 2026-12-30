@@ -30,7 +30,11 @@ char b;
 		updatetorch();
 		tickcheck();
 		updatecontrols(charselectnew);
-		timeclick(0L);
+	#ifdef REALMZ_UNIFIED_BUILD
+	timeclick(0L, FALSE);
+#else
+	timeclick(0L);
+#endif
 	}
 	SetPort(mainwin);
 }

@@ -31,10 +31,17 @@ void newcharacter(void)
 	flag_2239 = 1;
 	characterl.iconid = 9000;
 	if (characterl.caste > 5) characterl.iconid = 9050;
+#ifdef REALMZ_UNIFIED_BUILD
+	iconselect(1);
+	characterl.portrait = 257;
+	pickportrait(1);
+	rollstats(race);
+#else
 	iconselect();
 	characterl.portrait = 257;
 	pickportrait();
 	rollstats();
+#endif
 	if (characterl.spellpoints && characterl.caste != 3 && characterl.caste != 7)
 	{
 		for (t = 0; t < 7; t++)
@@ -44,7 +51,11 @@ void newcharacter(void)
 				characterl.spellbook[t][tt] = 0;
 			}
 		}
+#ifdef REALMZ_UNIFIED_BUILD
+		spelllist(0);
+#else
 		spelllist();
+#endif
 		gCurrent = gGeneration;
 		ShowStats();
 	}

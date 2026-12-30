@@ -16,7 +16,9 @@ void quitgame(void)
 	{
 		for (t = 0; t <= charnum; t++) savechar(t, 0);
 	}
+#ifndef REALMZ_UNIFIED_BUILD
 	remove(":Current:CTD2");
+#endif
 	remove(":Current:CTD3");
 	remove(":Current:CE");
 	remove(":Current:CLD");

@@ -38,6 +38,9 @@ void beast(short who, short mode, short specific)
 	}
 
 	EraseRect(&gGeneration->portRect);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(gGeneration);
+#endif
 	DialogStr(42, (StringPtr)"\p");
 
 	if (mode == 2) pict(154, itemRect);

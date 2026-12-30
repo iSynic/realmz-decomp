@@ -202,14 +202,14 @@ move_done:
 	if (gCurCtrl == showitembut) {
 		buttonrect = (**showitembut).contrlRect;
 		downbutton(1);
-		showcondition(charselectnew, charselectnew, 1);
+		showcondition(charselectnew, charselectnew, 1, 0, charselectnew);
 		upbutton(1);
 	}
 
 	if (gCurCtrl == showconditionbut) {
 		buttonrect = (**showconditionbut).contrlRect;
 		downbutton(1);
-		showcondition(charselectnew, charselectnew, 0);
+		showcondition(charselectnew, charselectnew, 0, 0, charselectnew);
 		upbutton(1);
 	}
 

@@ -12,6 +12,9 @@ void iconselect(void)
 	ParamText("\pSelect a character icon.", "\p", "\p", "\p");
 	win = GetNewDialog(146, 0L, (WindowPtr)-1L);
 	SetPort(win);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(win);
+#endif
 	TextFont(font);
 	TextFace(bold);
 	TextSize(16);

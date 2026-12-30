@@ -22,5 +22,9 @@ char err;
 	pict(156 + inspell * 18, errrect); /* restore combat or spell panel */
 	if (inspell) updatespell(1);
 	else number();
+#ifdef REALMZ_UNIFIED_BUILD
+	upbutton(TRUE);
+#else
 	upbutton();
+#endif
 }

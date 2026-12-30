@@ -20,7 +20,7 @@ char who, forcebox;
 	TextMode(1);
 	TextSize(17);
 	if (forcebox) {
-		updatepictbox(who, 0);
+		updatepictbox(who, 0, 0);
 		if (incombat) updatelight(who, 0);
 	}
 	box.top = who * 50 + 8;

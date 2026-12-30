@@ -398,7 +398,7 @@ char caster_flag;
 ControlHandle castspellsbut;
 char char_casted[10];
 char char_extra6[6];
-short char_extra_1e0[6];
+short char_extra_1e0[240];
 short char_ground[10];
 char charactive[6];
 ControlHandle charbut;

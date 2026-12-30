@@ -45,7 +45,11 @@ void rollstats(register short level)
 
 	characterl.weaponsound = characterl.gender * 8 + 30;
 	gGeneration = GetNewDialog(128, 0L, (WindowPtr)-1L);
+#ifdef REALMZ_UNIFIED_BUILD
+	MoveWindow(gGeneration, GlobalLeft + 12, GlobalTop + 15, 0);
+#else
 	MoveWindow(gGeneration, gScreenRect.left + 12, gScreenRect.top + 15, 0);
+#endif
 	ShowWindow(gGeneration);
 	gCurrent = gGeneration;
 	SetPort(gGeneration);

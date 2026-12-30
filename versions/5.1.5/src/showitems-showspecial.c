@@ -28,6 +28,7 @@ void showspecial(void)
 	MoveWindow(dlg, leftshift + 150, topshift + 100, false);
 	ShowWindow(dlg);
 	EraseRect(&thePort->portRect);
+	DrawDialog(dlg);
 	FlushEvents(everyEvent, 0);
 	ModalDialog(0L, &temp);
 	sound(141);

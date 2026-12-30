@@ -368,7 +368,11 @@ spellrange = abs(spellinfo[0] + powerlevel * spellinfo[1]);
 if (!skipload)
 {
 updatemain(TRUE, -1);
+#ifdef REALMZ_UNIFIED_BUILD
+updatecharshort(charup, 0);
+#else
 updatecharshort(charup);
+#endif
 combatupdate2(charup);
 updatecontrols();
 }

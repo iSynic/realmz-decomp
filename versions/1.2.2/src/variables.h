@@ -264,7 +264,7 @@ extern char enc_mode;
 extern char encountflag;
 extern char enemy[12];
 #define equipbut swapbut
-extern Rect errrect;
+#define errrect infosmall
 extern short extracode[5];
 extern unsigned char f70d_solid2;
 extern unsigned char f70e_a;
@@ -325,7 +325,7 @@ extern BitMap **gbuff;
 extern BitMap **gbuff1;
 extern PixMapHandle gbuff2pm;
 extern PixMapHandle gbuff3pm;
-extern PicHandle gen;
+#define gen picGen
 extern BitMap gmaps;
 extern BitMap gmaps_bm;
 extern ControlHandle goitems;
@@ -426,7 +426,7 @@ extern char monsterturn;
 extern char monsterup;
 extern ControlHandle movelook;
 extern Handle myMenuBar;
-extern PicHandle non;
+#define non picLightYellow
 extern char nospell;
 extern char nspells[7];
 extern char numchannel;
@@ -439,14 +439,14 @@ extern short oldspeed;
 extern char oldspellx;
 extern char oldspelly;
 extern long oldtime;
-extern PicHandle on;
+#define on picLightGreen
 #define orderbut itemsbut
 extern char orderlist[10];
 extern short origvol;
 extern DialogPtr party;
 extern char partyflag;
 extern char physical;
-extern PicHandle picButton;
+#define picButton picGen
 extern PicHandle picGen;
 extern PicHandle pic_handle;
 extern char pick;
@@ -528,7 +528,7 @@ extern Rect spellrect2;
 extern char stepdx;
 extern char stepdy;
 extern CCrsrHandle stop;
-extern CCrsrHandle stopcursor;
+#define stopcursor stop
 extern short stringindex;
 extern ControlHandle supplies;
 extern char suspended;

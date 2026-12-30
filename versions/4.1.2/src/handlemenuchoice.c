@@ -309,6 +309,9 @@ short HandleMenuChoice(void)
 			MoveWindow(info2, GlobalLeft - 1, GlobalTop + 321, FALSE);
 			ShowWindow(info2);
 			EraseRect(&thePort->portRect);
+#ifdef REALMZ_UNIFIED_BUILD
+			DrawDialog(info2);
+#endif
 
 			temppartyx = partyx;
 			temppartyy = partyy;

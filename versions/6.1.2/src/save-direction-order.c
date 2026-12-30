@@ -123,7 +123,9 @@ void savegame(short mode)
 		strcpy(filename, hold);
 		strcat(filename, "Data I1");
 		if ((op = fopen(filename, "w+b")) == NULL) scratch(147);
+		for (ci = 0; ci < 6; ci++) fixup_char_write_612(&c[ci]);
 		fwrite(c, sizeof(CharRecord), 6, op);
+		for (ci = 0; ci < 6; ci++) fixup_char_read_612(&c[ci]);
 		fwrite(&currentscenario, 2, 13, op);
 		fwrite(&percent, 4, 2, op);
 		fwrite(&deltax, 1, 0x1BE, op);

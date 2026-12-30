@@ -213,6 +213,9 @@ short editracenames(void)
 	MoveWindow(win, GlobalLeft + 140, GlobalTop + 25, FALSE);
 	ShowWindow(win);
 	EraseRect(&thePort->portRect);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(win);
+#endif
 
 	for (t = 2; t < 11; t++) {
 		GetDItem(win, t, &itemType, &itemHandle, &itemRect);
@@ -316,7 +319,7 @@ void convertchars(void)
 			characterl = c[i];
 			if (getnumspells(characterl.caste, (unsigned char)characterl.level)) {
 				flashmessage((StringPtr)"\pThis character may choose new spells at this time.", 0, 345, -1, 6000);
-				spelllist();
+				spelllist(0);
 				flashmessage((StringPtr)"\p", 0, 345, -1, 0);
 			}
 			c[i] = characterl;

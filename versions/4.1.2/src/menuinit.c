@@ -122,7 +122,7 @@ void MenuInit(void)
 	GetItem(prefer, 12, tempstr);
 	PtoCstr(tempstr);
 	temp = OpenResFile("\p:Realmz PC Editor");
-	if (temp == -1) temp = OpenResFile("\p:Realmz PC Editor 4.0 DEMO");
+	if (temp == -1) temp = OpenResFile("\p:Realmz PC Editor 4.0 (DEMO)");
 	if (temp == -1) temp = OpenResFile("\p:Realmz PC Editor 4.0");
 	if (temp == -1) temp = OpenResFile("\p:Realmz PC Editor 3.2");
 	if (temp == -1) temp = OpenResFile("\p:Realmz PC Editor 3.0");

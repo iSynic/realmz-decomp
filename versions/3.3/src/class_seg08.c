@@ -27,6 +27,9 @@ void pickclass(void)
 	MoveWindow(gGeneration, GlobalLeft + 240, GlobalTop + 72, FALSE);
 	ShowWindow(gGeneration);
 	EraseRect(&thePort->portRect);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(gGeneration);
+#endif
 	for (t = 2; t < 9; t++) {
 		GetDItem(gGeneration, t, &itemType, &itemHandle, &itemRect);
 		SetIText(itemHandle, "\p");

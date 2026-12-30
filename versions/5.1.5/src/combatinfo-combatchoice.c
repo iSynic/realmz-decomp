@@ -120,7 +120,7 @@ flashmessage("\pBandaging wounded character.",30,100,120,10105);
 #else
 flashmessage("Bandaging wounded character.",30,100,120,10105);
 #endif
-C[t].bleeding=FALSE; SetPort(mainwin); updatepictbox(t,TRUE);
+C[t].bleeding=FALSE; SetPort(mainwin); updatepictbox(t,TRUE,0);
 C[charup].pad3b_odd=0; return;
 }
 }
@@ -160,7 +160,7 @@ else
 {
 numenemy--; undead33--; sound(630);
 C[charup].exp+=50*(unsigned char)M[t].m.pad0_0;
-showresults(t+10,-13,0); M[t].m.traiter=C[charup].traiter; spelleffect(t+10);
+showresults(t+10,-13,0); M[t].m.traiter=C[charup].traiter; spelleffect(t+10,0);
 C[charup].stat_s11++;
 }
 }

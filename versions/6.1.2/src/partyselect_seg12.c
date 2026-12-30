@@ -17,6 +17,7 @@ short selectportrait(void)
 	MoveWindow(gGeneration, GlobalLeft + 206, GlobalTop + 134, FALSE);
 	ShowWindow(gGeneration);
 	EraseRect(&thePort->portRect);
+	DrawDialog(gGeneration);
 	while (!gStop33)
 	{
 		FlushEvents(everyEvent, 0);

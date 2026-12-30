@@ -5,9 +5,9 @@ void initscenario(void)
 {
 	FILE *fp1 = NULL, *fp2 = NULL, *fp3 = NULL, *fp4 = NULL;
 
-	/* Updated in 6.1.2: only verify 'RLMZ' resource count for built-in scenarios (< 20) */
+	/* Updated in 6.1.2: only verify 'RLMZ' resource count for built-in scenarios (< 20), matching loadsavedgame.c */
 	t = CountResources('RLMZ') - 1;
-	if ((currentscenario < 20) && (t != currentscenario)) {
+	if ((currentscenario < 20) && (t != currentscenario - 5) && (t != 0)) {
 		warn(92);
 		scratch(-502);
 	}

@@ -1,6 +1,6 @@
 {
-  "name": "Realmz 1.2.2 Boot & Title Walkthrough",
-  "description": "Boots Realmz 1.2.2, captures shareware dialog, clicks Not Yet, and verifies title screen + active menu bar.",
+  "name": "Realmz 1.2.2 Full Gameplay Walkthrough",
+  "description": "Boots Realmz 1.2.2, dismisses shareware dialog, starts a new adventure, adds Solestri, enters overland, walks, opens Items (I), opens Spells (S), and performs Fast Save (Cmd+F).",
   "steps": [
     {"op": "run_ticks", "ticks": 600},
     {"op": "checkpoint", "name": "01_shareware"},
@@ -9,6 +9,29 @@
     {"op": "checkpoint", "name": "02_title"},
 
     {"op": "key_chord", "modifier_key": 55, "mac_key": 11, "character": 98, "hold_ticks": 4, "wait_ticks": 180},
-    {"op": "checkpoint", "name": "03_party_select"}
+    {"op": "checkpoint", "name": "03_party_select"},
+
+    {"op": "click", "x": 70, "y": 195, "hold_ticks": 4, "wait_ticks": 20},
+    {"op": "click", "x": 245, "y": 70, "hold_ticks": 4, "wait_ticks": 60},
+    {"op": "checkpoint", "name": "04_party_added"},
+
+    {"op": "click", "x": 245, "y": 260, "hold_ticks": 4, "wait_ticks": 360},
+    {"op": "checkpoint", "name": "05_overland"},
+
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 30},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 30},
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 60},
+    {"op": "checkpoint", "name": "06_walked"},
+
+    {"op": "click", "x": 335, "y": 405, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "checkpoint", "name": "07_items"},
+
+    {"op": "click", "x": 548, "y": 432, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "click", "x": 335, "y": 455, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "checkpoint", "name": "08_spells"},
+
+    {"op": "click", "x": 596, "y": 454, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "key_chord", "modifier_key": 55, "mac_key": 3, "character": 102, "hold_ticks": 4, "wait_ticks": 300},
+    {"op": "checkpoint", "name": "09_fast_save"}
   ]
 }

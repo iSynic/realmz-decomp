@@ -101,6 +101,7 @@ typedef struct {
 	char save[8];          /* +0x200 .. +0x207 */
 } CharRecord;
 
+#ifndef REALMZ_UNIFIED_BUILD
 /* 170-byte (0xAA) monster record (monster[] @ 0x7FFEFeb4) */
 typedef struct {
 	char pad0_0;
@@ -138,6 +139,7 @@ typedef struct {
 	char pad6_odd;         /* +0xA3 */
 	char pad6[6];          /* +0xA4 .. +0xA9 (total 0xAA = 170) */
 } MonsterRecord;
+#endif
 
 /* 340-byte (0x154) map metadata record (themap @ 0x7FFEEB28) */
 typedef struct {
@@ -322,11 +324,7 @@ extern char killmon;
 extern char spellinfo[30];
 extern char monpos[40][2];
 extern char pos[10][2];
-#ifdef REALMZ_UNIFIED_BUILD
-typedef MonsterRecord MonArr20[20];
-extern MonArr20 *monster_ptr;
-#define monster (*monster_ptr)
-#else
+#ifndef REALMZ_UNIFIED_BUILD
 extern MonsterRecord monster[];
 #endif
 extern short delayspeed;

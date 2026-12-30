@@ -88,7 +88,9 @@ Rect buttonrect;
 Rect buttons;
 char campavail;
 ControlHandle campbut;
+#ifndef REALMZ_UNIFIED_BUILD
 WindowPtr campwindow;
+#endif
 char canshop;
 short canundo;
 short canundo204;
@@ -179,7 +181,9 @@ char enc_left;
 char enc_mode;
 char encountflag;
 char enemy[12];
+#ifndef REALMZ_UNIFIED_BUILD
 Rect errrect;
+#endif
 long exp_dummy;
 char extra_save[10];
 char extra_save_a9d2[10];
@@ -270,8 +274,10 @@ BitMap **gbuff2;
 PixMapHandle gbuff2pm;
 BitMap **gbuff3d;
 PixMapHandle gbuff3pm;
+#ifndef REALMZ_UNIFIED_BUILD
 PicHandle gen;
 WindowPtr gitems;
+#endif
 BitMap gmaps;
 BitMap gmaps_bm;
 ControlHandle goitems;
@@ -450,8 +456,10 @@ MCTableHandle oldmcinfo;
 char needupdate;
 char no_moveback;
 char noattackfriend;
+#ifndef REALMZ_UNIFIED_BUILD
 CCrsrHandle nokeys;
 PicHandle non;
+#endif
 char nosound;
 short nospell204;
 NoteRecord204 note204;
@@ -473,17 +481,23 @@ unsigned long oldflametick;
 char oldspellx;
 char oldspelly;
 long oldtime;
+#ifndef REALMZ_UNIFIED_BUILD
 PicHandle on;
+#endif
 char orderlist[10];
 short origvol;
+#ifndef REALMZ_UNIFIED_BUILD
 WindowPtr otherwin_a43c;
+#endif
 ControlHandle overviewbut;
 DialogPtr party;
 char party_fled;
 char party_icon_9927;
 char partyflag;
+#ifndef REALMZ_UNIFIED_BUILD
 PicHandle pic203;
 PicHandle picButton;
+#endif
 PicHandle picGen;
 PicHandle picLightGreen;
 PicHandle picLightRed;
@@ -577,7 +591,9 @@ short scen_item;
 MenuHandle scen_menu;
 Str255 scen_name;
 long scratch_flag;
+#ifndef REALMZ_UNIFIED_BUILD
 WindowPtr screen;
+#endif
 BitMap screenBits;
 char scribing;
 short scribing204;
@@ -611,7 +627,9 @@ short shopindex;
 short shopitems[10];
 ControlHandle shopitemsvert;
 short shopselection;
+#ifndef REALMZ_UNIFIED_BUILD
 WindowPtr shopwindow;
+#endif
 char showbleedmessage;
 char showcaste;
 ControlHandle showconditionbut;
@@ -788,10 +806,11 @@ void main(void)
 	themap_ptr = (MapRecord *)NewPtrClear(sizeof(MapRecord));
 	randlevel_ptr = (RandLevelRecord *)NewPtrClear(sizeof(RandLevelRecord));
 	randlevel204_ptr = (RandLevel204 *)randlevel_ptr;
-	tile_base_ptr = (TileBase60 *)NewPtrClear(sizeof(TileBase60));
-	tile_road_ptr = (TileRoad40 *)NewPtrClear(sizeof(TileRoad40));
-	tile_spec1_ptr = (TileSpec20 *)NewPtrClear(sizeof(TileSpec20));
-	tile_spec2_ptr = (TileSpec20 *)NewPtrClear(sizeof(TileSpec20));
+	buf_ed1c = NewPtrClear(0x2880L);
+	tile_base_ptr = (TileBase60 *)buf_ed1c;
+	tile_road_ptr = (TileRoad40 *)(buf_ed1c + sizeof(TileBase60));
+	tile_spec1_ptr = (TileSpec20 *)(buf_ed1c + sizeof(TileBase60) + sizeof(TileRoad40));
+	tile_spec2_ptr = (TileSpec20 *)(buf_ed1c + sizeof(TileBase60) + sizeof(TileRoad40) + sizeof(TileSpec20));
 #endif
 	realmz_main();
 }

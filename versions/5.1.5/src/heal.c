@@ -16,7 +16,7 @@ char show;
 	ok = TRUE;
 	if (show) {
 		spellinfo[20] = 15;
-		spelleffect(who);
+		spelleffect(who, 0);
 	}
 
 	if (c[who].stamina < 1) ok = FALSE;

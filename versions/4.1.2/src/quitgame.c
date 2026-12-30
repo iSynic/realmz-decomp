@@ -25,7 +25,6 @@ void quitgame(void)
 	{
 		for (t = 0; t <= charnum; t++) savechar(t);
 	}
-	remove(":Data Files:CTD2");
 	remove(":Data Files:CTD3");
 	remove(":Data Files:CE");
 	remove(":Data Files:CLD");

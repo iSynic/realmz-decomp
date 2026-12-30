@@ -411,7 +411,7 @@ short checkforerrors(void)
 		for (s = 0; s < 30; s++) {
 			characterl.name[s] = characterl.name[s + 1];
 		}
-		savechar();
+		savechar(-1);
 		return 1;
 	}
 	return 0;
@@ -431,11 +431,10 @@ long compactheap(void)
 void fadeinout(short mode, short speed)
 {
 #ifdef REALMZ_UNIFIED_BUILD
-	(void)speed;
-	fade_gamma(mode);
+	fade_gamma(mode, speed);
 #else
-	if (!mode) fade_gamma(0);
-	else fade_gamma(1);
+	if (!mode) fade_gamma(0, speed);
+	else fade_gamma(1, speed);
 #endif
 }
 
@@ -451,8 +450,7 @@ short specailabs(short i)
 /* Scenario registration dialog wrapper (delegates to registergame in unified build). */
 short regscen(short quietmode)
 {
-	(void)quietmode;
-	return registergame();
+	return registergame(quietmode);
 }
 
 /****************************** aboutrealmz (0xA0072032, 1844B) ******************************/

@@ -10,7 +10,11 @@ void loadmonstermenu(short id)
 	moncount = 0;
 	nitems = CountMItems(gMonMenu);
 	if (id == lastmonmenu) return;
+#ifdef REALMZ_UNIFIED_BUILD
+	makepath("Data MD");
+#else
 	makepath("Data M");
+#endif
 	fp = fopen(filename, "rb");
 	if (!fp) err_2e();
 	while (fread(monrec, 0xAA, 1, fp)) {

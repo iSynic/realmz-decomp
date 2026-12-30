@@ -89,7 +89,11 @@ char mode;
 			SetPort(look);
 			ForeColor(blackColor);
 			BackColor(whiteColor);
+#ifdef REALMZ_UNIFIED_BUILD
+			threed(-1L, 0, 0, 0);
+#else
 			threed(-1L, 0L, 0L);
+#endif
 			saveback();
 			mode = -1;
 			if (revertgame)
@@ -303,7 +307,11 @@ char b;
 		updatetorch();
 		tickcheck();
 		updatecontrols(charselectnew);
+#ifdef REALMZ_UNIFIED_BUILD
+		timeclick(0L, FALSE);
+#else
 		timeclick(0L);
+#endif
 		if (revertgame) return;
 	}
 	SetPort(mainwin);

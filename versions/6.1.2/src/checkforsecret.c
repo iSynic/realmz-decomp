@@ -25,7 +25,7 @@ char force;
 	if (partycondition[2]) chancesecret = 100;
 	if (partycondition[5] || force) {
 		chancesecret = 100;
-		timeclick(1);
+		timeclick(1, 0);
 		if (secret_abort_98c9) return 0;
 	}
 

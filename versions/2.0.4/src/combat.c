@@ -22,7 +22,11 @@ void combat(short suprise, short mode)
 
 	getfilename("Data BD");
 	fp = fopen(filename, "rb");
+#ifdef REALMZ_UNIFIED_BUILD
+	if (fp == NULL) scratch(7);
+#else
 	if (fp == NULL) scratch();
+#endif
 	fseek(fp, abs(battlenum) * 0x15aL, 0);
 	fread(&battle, 0x15a, 1, fp);
 	fclose(fp);
@@ -536,7 +540,11 @@ gotkey:
 								buttonrect.bottom = 384;
 								buttonrect.right = 419;
 								downbutton(1);
-								viewcharacter(charup);
+			#ifdef REALMZ_UNIFIED_BUILD
+					viewcharacter(charup, 0);
+#else
+					viewcharacter(charup);
+#endif
 								upbutton1(1);
 								break;
 							case 0x2075:

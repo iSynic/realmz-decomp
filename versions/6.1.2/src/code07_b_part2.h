@@ -86,7 +86,7 @@
 					cl = charselectnew;
 					cr = -1;
 					for (;;) {
-						music(8);
+						music(-2, 8);
 						reply = seeshop(0);
 						if (reply != -1) break;
 						items_func();

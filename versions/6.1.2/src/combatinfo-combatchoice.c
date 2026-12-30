@@ -53,7 +53,7 @@ if(G==showitems)
 {
 B=(*showitems)->contrlRect;
 downbutton(TRUE); SetPort(look);
-if(lastshown<9) showcondition(lastshown,lastshown,1,lastshown);
+if(lastshown<9) showcondition(lastshown,lastshown,1,0,lastshown);
 else showcondition2(lastshown,1);
 upbutton(TRUE); FlushEvents(everyEvent,0);
 }
@@ -62,7 +62,7 @@ if(G==condition)
 {
 B=(*condition)->contrlRect;
 downbutton(TRUE);
-if(lastshown<9) showcondition(lastshown,lastshown,0,lastshown);
+if(lastshown<9) showcondition(lastshown,lastshown,0,0,lastshown);
 else showcondition2(lastshown,0);
 upbutton(TRUE); FlushEvents(everyEvent,0);
 }
@@ -163,7 +163,7 @@ else
 {
 numenemy--; undead33--; sound(630);
 C[charup].exp+=50*(unsigned char)M[t].m.pad0_0;
-showresults(t+10,-13,0); M[t].m.traiter=C[charup].traiter; spelleffect(t+10);
+showresults(t+10,-13,0); M[t].m.traiter=C[charup].traiter; spelleffect(t+10,0);
 C[charup].stat_s11++;
 }
 }

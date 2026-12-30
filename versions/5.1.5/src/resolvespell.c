@@ -152,7 +152,7 @@ short resolvespell(void)
 		if (canundo) {
 			showresults(charup, special, q[lightthresh]);
 			sound(699);
-			spelleffect(charup);
+			spelleffect(charup, 0);
 			bodyground(charup, 0);
 			bodyfield(charup);
 			pos[charup][0] = target[0][0] - fieldx;
@@ -164,13 +164,13 @@ short resolvespell(void)
 			if ((temp < 1000 || tiledef_515[temp - 1000].solid == 0) && temp > 998) {
 				field[pos[charup][0] + fieldx][pos[charup][1] + fieldy] = charup;
 				sound(658);
-				spelleffect(charup);
+				spelleffect(charup, 0);
 				if (spellinfo[24]) lightthresh--;
 				c[charup].pad1a = 1;
 			} else {
 				field[pos[charup][0] + fieldx][pos[charup][1] + fieldy] = charup;
 				sound(658);
-				spelleffect(charup);
+				spelleffect(charup, 0);
 				warn(112);
 				c[charup].stamina = -10;
 				killbody(charup, 0);

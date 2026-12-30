@@ -334,9 +334,9 @@ void convertchars(void)
 			c[i].tohit += temp;
 
 			characterl = c[i];
-			if (getnumspells(characterl.caste, (unsigned char)characterl.level)) {
+			if (getnumspells(characterl.spellcaste, characterl.caste, (unsigned char)characterl.level)) {
 				flashmessage((StringPtr)"\pThis character may choose new spells at this time.", 0, 345, -1, 6000);
-				spelllist();
+				spelllist(0);
 				flashmessage((StringPtr)"\p", 0, 345, -1, 0);
 			}
 			c[i] = characterl;

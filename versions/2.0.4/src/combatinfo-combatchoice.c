@@ -411,7 +411,11 @@ spellrange=abs(spellinfo[0]+powerlevel * spellinfo[1]);
 if(!skipload)
 {
 updatemain(TRUE,-1);
+#ifdef REALMZ_UNIFIED_BUILD
+updatecharshort(charup, 0);
+#else
 updatecharshort(charup);
+#endif
 combatupdate2(charup);
 updatecontrols();
 }
@@ -736,7 +740,11 @@ compassnew=GetCCursor(147+numoftar-targetnum);
 SetCCursor(compassnew);
 DisposeCCursor(compassnew);
 C[charup].spellpoints+=spellinfo[10];
+#ifdef REALMZ_UNIFIED_BUILD
+updatecharshort(charup, 0);
+#else
 updatecharshort(charup);
+#endif
 delay(5);
 combatupdate2(charup);
 showspellinfo();
@@ -764,7 +772,11 @@ compassnew=GetCCursor(147+numoftar-targetnum);
 SetCCursor(compassnew);
 DisposeCCursor(compassnew);
 C[charup].spellpoints-=spellinfo[10];
+#ifdef REALMZ_UNIFIED_BUILD
+updatecharshort(charup, 0);
+#else
 updatecharshort(charup);
+#endif
 combatupdate2(charup);
 showspellinfo();
 updatespell(TRUE);

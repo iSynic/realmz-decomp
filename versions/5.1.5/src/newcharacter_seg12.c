@@ -49,7 +49,7 @@ short CharacterGen(void)
 		spelllist();
 #endif
 		gCurrent = gGeneration;
-		ShowStats();
+		ShowStats(0);
 	}
 	if (yesno(2)) savechar(-1, 0);
 	else deletechar(characterl.name, 0);

@@ -133,7 +133,7 @@ do_enc2:
 do_enc2_loop:
 				enc_mode = 2;
 				reply = enc2_dialog();
-				updatepictbox(0, 5);
+				updatepictbox(0, 5, 0);
 				SetPort(mainwin);
 				EraseRect(&textrect);
 				if (reply == -1) return -1;

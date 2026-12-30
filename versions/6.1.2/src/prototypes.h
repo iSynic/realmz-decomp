@@ -670,6 +670,8 @@ extern void minus(); /* plus-minus.c */
 extern void showrange(); /* showrange.c */
 extern short checklayout(); /* checkkeypad.c */
 extern short question3(); /* question.c */
+extern void fixup_char_read_612(); /* files.c */
+extern void fixup_char_write_612(); /* files.c */
 #define Caste chooseclass
 
 #ifdef REALMZ_UNIFIED_BUILD

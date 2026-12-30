@@ -35,6 +35,7 @@ short swap(void)
 	MoveWindow(gswap, winx + 80, winy + 5, FALSE);
 	ShowWindow(gswap);
 	EraseRect(&gswap->portRect);
+	DrawDialog(gswap);
 
 	if ((logloaded) || (templeavail))
 		looktype = 0;

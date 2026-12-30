@@ -150,8 +150,13 @@ void saveland(long num)
 {
 	FILE *fp;
 
+#ifdef REALMZ_UNIFIED_BUILD
+	if (indung) fp = fopen(":Current:CD", "r+b");
+	else fp = fopen(":Current:CL", "r+b");
+#else
 	if (indung) fp = fopen(":Data Files:Data MD", "r+b");
 	else fp = fopen(":Data Files:Data M", "r+b");
+#endif
 	fseek(fp, num * 0x516cL, 0);
 	fwrite(&door, 4000, 1, fp);
 	fwrite(&field, sizeof(field), 1, fp);
@@ -202,13 +207,21 @@ void save_0b38(short id, short mode)
 	FILE *fp;
 
 	if (mode == 1) {
+#ifdef REALMZ_UNIFIED_BUILD
+		fp = fopen(":Current:CE", "r+b");
+#else
 		fp = fopen(":Data Files:Data Q", "r+b");
+#endif
 		if (!fp) scratch();
 		fseek(fp, (long)id * 0x1aa, 0);
 		fwrite(rec1_0b38, 0x6a, 1, fp);
 		fclose(fp);
 	} else {
+#ifdef REALMZ_UNIFIED_BUILD
+		fp = fopen(":Current:CE2", "r+b");
+#else
 		fp = fopen(":Data Files:Data P", "r+b");
+#endif
 		if (!fp) scratch();
 		fseek(fp, (long)id * 0x208, 0);
 		fwrite(rec2_0b38, 0xa0, 1, fp);

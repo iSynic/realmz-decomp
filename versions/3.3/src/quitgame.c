@@ -25,7 +25,9 @@ void quitgame(void)
 	{
 		for (t = 0; t <= charnum; t++) savechar(t);
 	}
+#ifndef REALMZ_UNIFIED_BUILD
 	remove(":Data Files:CTD2");
+#endif
 	remove(":Data Files:CTD3");
 	remove(":Data Files:CE");
 	remove(":Data Files:CLD");

@@ -33,7 +33,7 @@ short attack(short chare, short mon)
 		return 0;
 	}
 
-	drawbody(chare, 1);
+	drawbody(chare, 1, 0);
 
 	if (character.armor[2]) {
 		loaditem_515(character.armor[2]);

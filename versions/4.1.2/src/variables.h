@@ -178,9 +178,11 @@ typedef struct {
 	char itemresult[5];    /* +0x36 .. +0x3A */
 	char canbackout;       /* +0x3B */
 	char hasthief;         /* +0x3C */
-	char pad3d[2];         /* +0x3D .. +0x3E */
+	char pad3d;            /* +0x3D */
+	char pad3e;            /* +0x3E */
 	char thiefsuccess;     /* +0x3F */
-	char pad40[2];         /* +0x40 .. +0x41 */
+	char pad40;            /* +0x40 */
+	char pad41;            /* +0x41 */
 	short prompt;          /* +0x42 .. +0x43 */
 	char tail[0x5C];       /* +0x44 .. +0x9F */
 } Enc2Record;
@@ -189,7 +191,8 @@ typedef struct {
 	char pad[0x60];        /* +0x00 .. +0x5F */
 	char choiceresult[4];  /* +0x60 .. +0x63 */
 	char canbackout;       /* +0x64 */
-	char pad65[3];         /* +0x65 .. +0x67 */
+	char pad65;            /* +0x65 */
+	char pad66[2];         /* +0x66 .. +0x67 */
 	short prompt;          /* +0x68 .. +0x69 */
 } EncRecord;
 
@@ -259,9 +262,11 @@ typedef struct {
 
 typedef struct {
 	char hd;               /* +0x00 */
-	char pad01[0x75];      /* +0x01 .. +0x75 */
+	char pad01;            /* +0x01 */
+	char pad02[0x74];      /* +0x02 .. +0x75 */
 	char hidden;           /* +0x76 */
-	char pad77[0x33];      /* +0x77 .. +0xA9 */
+	char pad77;            /* +0x77 */
+	char pad78[0x32];      /* +0x78 .. +0xA9 */
 	char monname[40];      /* +0xAA .. +0xD1 (total 0xD2 = 210B) */
 } MonPickRecord;
 
@@ -509,7 +514,8 @@ typedef struct {
 
 typedef struct {
 	unsigned char hd;
-	char pad01[0x63];
+	char pad01;
+	char pad02[0x62];
 	short sp;
 	short pad66;
 	short stamina;
@@ -545,7 +551,8 @@ typedef struct {
 	char duration;         /* +0x09 */
 	char pad2[2];          /* +0x0A .. +0x0B */
 	char phase;            /* +0x0C */
-	char pad3[7];          /* +0x0D .. +0x13 (total 0x14 = 20) */
+	char pad3_odd;         /* +0x0D */
+	char pad3[6];          /* +0x0E .. +0x13 (total 0x14 = 20) */
 } QueRecord;
 
 typedef struct {
@@ -594,7 +601,9 @@ typedef struct {
 	short randdoor[20][3];        /* +0x118 .. +0x18F */
 	short randdoorpercent[20][3]; /* +0x190 .. +0x207 */
 	char landlook;                /* +0x208 */
-	char pad209[3];               /* +0x209 .. +0x20B */
+	char pad209;                  /* +0x209 */
+	char pad20a;                  /* +0x20A */
+	char pad20b;                  /* +0x20B */
 	char only[20];                /* +0x20C .. +0x21F */
 	char option[20];              /* +0x220 .. +0x233 */
 	short sound[20];              /* +0x234 .. +0x25B */
@@ -654,7 +663,8 @@ typedef struct {
 	char special;          /* +0x04 */
 	char pad05;            /* +0x05 */
 	char caste;            /* +0x06 */
-	char pad07[23];
+	char pad07;            /* +0x07 */
+	char pad08[22];        /* +0x08 .. +0x1D */
 } SpellInfo33;
 
 typedef struct {
@@ -5824,7 +5834,7 @@ extern RealmzState *gS_ptr;
 #define var_3b48 (gS.var_3b48)
 #define var_41da (gS.var_41da)
 #define var_5196 (gS.var_5196)
-#define var_51a8 (gS.var_51a8)
+#define var_51a8 flag_51a8
 #define var_51ba save_extra2
 #define var_56a6 (gS.var_56a6)
 #define vibtab (gS.vibtab)

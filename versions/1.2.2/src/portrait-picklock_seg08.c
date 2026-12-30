@@ -13,6 +13,9 @@ void pickportrait(void)
 	ParamText("\pSelect a character portrait.", "\p", "\p", "\p");
 	dlg = GetNewDialog(146, 0L, (WindowPtr)-1L);
 	SetPort(dlg);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(dlg);
+#endif
 	TextFont(font);
 	TextFace(bold);
 	TextSize(16);

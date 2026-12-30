@@ -28,6 +28,9 @@ void showspecial(void)
 	MoveWindow(dlg, leftshift + 150, topshift + 10, false);
 	ShowWindow(dlg);
 	EraseRect(&thePort->portRect);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(dlg);
+#endif
 	FlushEvents(everyEvent, 0);
 	ModalDialog(0L, &temp);
 	sound(141);

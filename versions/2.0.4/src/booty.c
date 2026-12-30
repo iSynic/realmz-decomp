@@ -436,7 +436,11 @@ update2:
 			for (t = 0; t <= charnum; t++) {
 				if (flag[t]) {
 					characterl = c[t];
+#ifdef REALMZ_UNIFIED_BUILD
+					spelllist(1);
+#else
 					Spellselect(1);
+#endif
 					c[t] = characterl;
 				}
 			}

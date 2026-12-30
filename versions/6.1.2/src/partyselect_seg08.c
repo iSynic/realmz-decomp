@@ -273,6 +273,7 @@ charerror:
 					RGBBackColor(&greycolor);
 				} else {
 					fread(&characterl, sizeof(characterl), 1, fp);
+					fixup_char_read_612(&characterl);
 					fclose(fp);
 					addcharlist(characterl.name, characterl.level);
 				}
@@ -323,6 +324,7 @@ charerror:
 				}
 				characterr = c[0];
 				fread(&c[0], sizeof(c[0]), 1, fp);
+				fixup_char_read_612(&c[0]);
 				fclose(fp);
 				viewcharacter(0, 1);
 				filepick = 0;
@@ -447,6 +449,7 @@ charerror:
 						goto charerror;
 					}
 					fread(&characterl, sizeof(characterl), 1, fp);
+					fixup_char_read_612(&characterl);
 					fclose(fp);
 				}
 				if (ri_data.max_level && temp > ri_data.max_level) {
@@ -499,6 +502,7 @@ charerror:
 					goto update;
 				}
 				fread(&characterl, sizeof(characterl), 1, fp);
+				fixup_char_read_612(&characterl);
 				fclose(fp);
 				if (characterl.age > -3 && characterl.age < 0) {
 					charnum--;

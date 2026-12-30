@@ -22,7 +22,11 @@ short newland(long px, long py, short mode, short flag)
 		curdoor.x = (char)lookx + (char)partyx;
 		curdoor.y = (char)looky + (char)partyy;
 		curdoor.level = (char)landlevel;
+#ifdef REALMZ_UNIFIED_BUILD
+		loaddoor2(flag);
+#else
 		loaddoor(flag);
+#endif
 		goto run_ops;
 	}
 
@@ -184,7 +188,11 @@ run_one_op:
 						return 1;
 					}
 					if (extracode[1] == 1) {
+#ifdef REALMZ_UNIFIED_BUILD
+						loaddoor2(extracode[2]);
+#else
 						loaddoor(extracode[2]);
+#endif
 						goto run_ops;
 					} else if (extracode[1] == 2) {
 						for (i = 0; i < 8; i++) {
@@ -299,7 +307,11 @@ do_enc2_loop:
 				else saveland(dunglevel);
 				templong = extracode[0];
 				loadland(templong, 0);
+#ifdef REALMZ_UNIFIED_BUILD
+				loaddoor2(extracode[2]);
+#else
 				loaddoor(extracode[2]);
+#endif
 				for (i = 0; i < 8; i++) {
 					doorlist[extracode[1]].op[i] = curdoor.op[i];
 					doorlist[extracode[1]].val[i] = curdoor.val[i];
@@ -313,8 +325,13 @@ do_enc2_loop:
 			case 8:
 				saved_door = curdoor;
 				curdoor_idx = i;
+#ifdef REALMZ_UNIFIED_BUILD
+				if (!indung) loaddoor(landlevel, i);
+				else loaddoor(dunglevel, i);
+#else
 				if (!indung) loaddoor2(landlevel, i);
 				else loaddoor2(dunglevel, i);
+#endif
 				curdoor.x = saved_door.x;
 				curdoor.y = saved_door.y;
 				goto check_pct;
@@ -421,7 +438,11 @@ do_enc2_loop:
 
 			case 17:
 				loadextracode(i);
+#ifdef REALMZ_UNIFIED_BUILD
+				loadspell2(extracode[0]);
+#else
 				loadspell(extracode[0]);
+#endif
 				powerlevel = (char)extracode[1];
 				spell_bonus += (char)extracode[2];
 				if (extracode[3]) spell_flag = 3;
@@ -431,7 +452,11 @@ do_enc2_loop:
 			case 18:
 				loadextracode(i);
 				for (i = 0; i <= charnum; i++) track[i] = 1;
+#ifdef REALMZ_UNIFIED_BUILD
+				loadspell2(extracode[0]);
+#else
 				loadspell(extracode[0]);
+#endif
 				powerlevel = (char)extracode[1];
 				spell_bonus += (char)extracode[2];
 				if (extracode[3]) spell_flag = 3;
@@ -480,7 +505,11 @@ do_teleport:
 				loadextracode(i);
 				if (checkforitem(extracode[0], -1, 0)) {
 					if (extracode[1] == 0) {
+#ifdef REALMZ_UNIFIED_BUILD
+						loaddoor2(extracode[3]);
+#else
 						loaddoor(extracode[3]);
+#endif
 						goto run_ops;
 					} else if (extracode[1] == 1) {
 						i = extracode[3];
@@ -491,7 +520,11 @@ do_teleport:
 					}
 				} else if (!extracode[2]) {
 					if (extracode[1] == 0) {
+#ifdef REALMZ_UNIFIED_BUILD
+						loaddoor2(extracode[4]);
+#else
 						loaddoor(extracode[4]);
+#endif
 						goto run_ops;
 					} else if (extracode[1] == 1) {
 						i = extracode[4];
@@ -575,7 +608,11 @@ do_teleport:
 
 			case 29:
 				map_known[i] = 1;
+#ifdef REALMZ_UNIFIED_BUILD
+				loadpixmap(randlevel.landlook);
+#else
 				loadpixmap();
+#endif
 				flashmessage((char *)"\pYou gain a map, to view the map use Maps/Notes in the Menu.", 355, 30, 30005, 0);
 				break;
 
@@ -600,10 +637,17 @@ do_teleport:
 			case 31:
 				pickchar(0, 0, sub_flag);
 				loadextracode(i);
+#ifdef REALMZ_UNIFIED_BUILD
+				if (Rand(100) > extracode[1] + (&c[track[0]].f1f1)[extracode[0]])
+					loaddoor2(extracode[4]);
+				else
+					loaddoor2(extracode[3]);
+#else
 				if (Rand(100) > extracode[1] + (&c[track[0]].f1f1)[extracode[0]])
 					loaddoor(extracode[4]);
 				else
 					loaddoor(extracode[3]);
+#endif
 				idx = -1;
 				break;
 
@@ -687,7 +731,11 @@ do_branch:
 
 			case 39:
 do_load_door:
+#ifdef REALMZ_UNIFIED_BUILD
+				loaddoor2(i);
+#else
 				loaddoor(i);
+#endif
 				goto run_ops;
 
 			case 40:
@@ -696,7 +744,11 @@ do_load_door:
 				cnt = (char)partycondition[extracode[3]];
 				if (((reply == 1) && !cnt) || ((!reply) && cnt)) {
 					if (extracode[1] == 1) {
+#ifdef REALMZ_UNIFIED_BUILD
+						loaddoor2(extracode[2]);
+#else
 						loaddoor(extracode[2]);
+#endif
 						goto run_ops;
 					} else if (extracode[1] == 2) {
 						i = extracode[2];

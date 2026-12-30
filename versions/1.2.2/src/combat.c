@@ -301,7 +301,11 @@ endmonturn:
 							buttonrect.bottom = 384;
 							buttonrect.right = 466;
 							downbutton(1);
-							viewcharacter(charup);
+		#ifdef REALMZ_UNIFIED_BUILD
+					viewcharacter(charup, 0);
+#else
+					viewcharacter(charup);
+#endif
 							upbutton1(1);
 							break;
 						}

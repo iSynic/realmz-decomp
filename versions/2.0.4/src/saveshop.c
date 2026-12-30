@@ -76,11 +76,23 @@ void openshop(short mode)
 	if (!mode) var_20ee = 0;
 	if (mode == 2) {
 		gCurCtrl = ctrl_217e;
+#ifdef REALMZ_UNIFIED_BUILD
+		change(0, 2);
+#else
 		change(2L);
+#endif
 	} else {
 		gCurCtrl = ctrl_217a;
+#ifdef REALMZ_UNIFIED_BUILD
+		change(0, 0);
+#else
 		change(0L);
+#endif
 		gCurCtrl = ctrl_217e;
+#ifdef REALMZ_UNIFIED_BUILD
+		change(0, 0);
+#else
 		change(0L);
+#endif
 	}
 }

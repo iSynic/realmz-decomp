@@ -34,11 +34,19 @@ void loaddoor(long id, short index)
 {
 	FILE *fp;
 
+#ifdef REALMZ_UNIFIED_BUILD
+	if (indung) {
+		if ((fp = fopen(":Current:CD", "rb")) == NULL) scratch();
+	} else {
+		if ((fp = fopen(":Current:CL", "rb")) == NULL) scratch();
+	}
+#else
 	if (indung) {
 		if ((fp = fopen(":Data Files:CD", "rb")) == NULL) scratch();
 	} else {
 		if ((fp = fopen(":Data Files:CL", "rb")) == NULL) scratch();
 	}
+#endif
 	fseek(fp, (id * (sizeof(field) + sizeof(door) + sizeof(randlevel))) + (index * sizeof(infodoor)), SEEK_SET);
 	fread(&infodoor, sizeof(infodoor), 1, fp);
 	fclose(fp);

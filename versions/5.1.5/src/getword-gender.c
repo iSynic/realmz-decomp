@@ -19,6 +19,7 @@ void getword(void)
 	MoveWindow(win, GlobalLeft + 30, GlobalTop + 110, FALSE);
 	ShowWindow(win);
 	EraseRect(&thePort->portRect);
+	DrawDialog(win);
 
 	do {
 		FlushEvents(everyEvent, 0);
@@ -50,6 +51,7 @@ void Gender(void)
 	MoveWindow(gGeneration, GlobalLeft + 90, GlobalTop + 125, FALSE);
 	ShowWindow(gGeneration);
 	EraseRect(&thePort->portRect);
+	DrawDialog(gGeneration);
 
 	GetDItem(gGeneration, 2, &itemType, &itemHandle, &itemRect);
 	SetIText(itemHandle, "\p");

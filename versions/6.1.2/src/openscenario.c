@@ -24,7 +24,7 @@ char mode;
 		shareware();
 		return 0;
 	}
-	if (!checkreg_515() && currentscenario > 5)
+	if (!checkreg_515() && currentscenario > 10)
 	{
 		if (mode) warn(65);
 		return 0;

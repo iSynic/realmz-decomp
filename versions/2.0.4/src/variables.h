@@ -231,11 +231,6 @@ typedef struct {
 } MonRec2;
 
 typedef struct {
-MonsterRecord m;
-char pad_204[40];
-} MonRec204;
-
-typedef struct {
 	char pad0[0x15];
 	char undead_flag;       /* +0x15 */
 	char attacks[6][4];     /* +0x16 .. +0x2D */
@@ -281,6 +276,50 @@ typedef struct {
 	char pad6[6];
 	char monname[40];
 } MonsterRec204;
+
+typedef MonsterRec204 MonsterRecord;
+
+typedef struct {
+	char pad0_0;
+	char pad0_1;
+	char pad0_2;
+	unsigned char pict;
+	char pad0_4[4];
+	char traiter;
+	char size;
+	char pad1;
+	char type1;
+	char pad2a_0[10];
+	char attacks[6][4];
+	char save[6];
+	char immune[6];
+	char pad2b[26];
+	short items[6];
+	short weapon;
+	short f62;
+	short pad64[2];
+	short stamina;
+	short staminamax;
+	short f6c;
+	short f6e;
+	short f70;
+	short f72;
+	char target;
+	char pad4_a;
+	char pad4_b;
+	char pad4_c;
+	char movement;
+	char pad5;
+	char condition[40];
+	char lr;
+	char pad6_odd;
+	char pad6[6];
+} MonsterRecordOld;
+
+typedef struct {
+	MonsterRecordOld m;
+	char pad_204[40];
+} MonRec204;
 
 typedef struct {
 	char pad0_0;
@@ -603,7 +642,7 @@ extern Rect bodyrect;
 extern char *buf_ed1c;
 extern Rect buttons;
 extern ControlHandle campbut;
-extern WindowPtr campwindow;
+#define campwindow mainwin
 extern short canundo;
 extern short canundo204;
 extern char canundo_204;
@@ -700,7 +739,7 @@ extern char enc_mode;
 extern char encountflag;
 extern char enemy[12];
 #define equipbut swapbut
-extern Rect errrect;
+#define errrect infosmall
 extern long exp_dummy;
 extern char extra_save[10];
 extern char extra_save_a9d2[10];
@@ -788,8 +827,8 @@ extern BitMap **gbuff1;
 extern PixMapHandle gbuff2pm;
 extern BitMap **gbuff3d;
 extern PixMapHandle gbuff3pm;
-extern PicHandle gen;
-extern WindowPtr gitems;
+#define gen picGen
+#define gitems itemswindow
 extern BitMap gmaps;
 extern BitMap gmaps_bm;
 extern ControlHandle goitems;
@@ -924,10 +963,14 @@ extern MonRec2 monpick;
 extern MonsterRecord204 monpick204;
 extern char monpos_flag;
 #ifdef REALMZ_UNIFIED_BUILD
+typedef MonsterRecord MonArr20[20];
+extern MonArr20 *monster_ptr;
+#define monster (*monster_ptr)
 typedef MonsterRecord204 Mon204Arr20[20];
 extern Mon204Arr20 *monster204_ptr;
 #define monster204 (*monster204_ptr)
 #else
+extern MonsterRecord monster[20];
 extern MonsterRecord204 monster204[20];
 #endif
 extern ControlHandle monsterbut;
@@ -948,8 +991,8 @@ extern MCTableHandle newmcinfo;
 extern MCTableHandle oldmcinfo;
 extern char no_moveback;
 extern char noattackfriend;
-extern CCrsrHandle nokeys;
-extern PicHandle non;
+#define nokeys stop
+#define non picLightYellow
 extern char nosound;
 extern short nospell204;
 extern NoteRecord204 note204;
@@ -972,17 +1015,17 @@ extern short oldspeed;
 extern char oldspellx;
 extern char oldspelly;
 extern long oldtime;
-extern PicHandle on;
+#define on picLightGreen
 #define orderbut itemsbut
 extern char orderlist[10];
 extern short origvol;
-extern WindowPtr otherwin_a43c;
+#define otherwin_a43c mainwin
 extern DialogPtr party;
 extern char party_fled;
 extern char party_icon_9927;
 extern char partyflag;
-extern PicHandle pic203;
-extern PicHandle picButton;
+#define pic203 gMainPic
+#define picButton picGen
 extern PicHandle picGen;
 extern PicHandle pic_handle;
 extern char pick;
@@ -1067,7 +1110,7 @@ extern short scen_item;
 extern MenuHandle scen_menu;
 extern Str255 scen_name;
 extern long scratch_flag;
-extern WindowPtr screen;
+#define screen mainwin
 extern BitMap screenBits;
 extern short scribing204;
 extern short scribing_s;
@@ -1101,7 +1144,7 @@ extern short shopindex;
 extern short shopitems[10];
 extern ControlHandle shopitemsvert;
 extern short shopselection;
-extern WindowPtr shopwindow;
+#define shopwindow gshop
 extern char showbleedmessage;
 extern char showcast;
 extern char showcaste;

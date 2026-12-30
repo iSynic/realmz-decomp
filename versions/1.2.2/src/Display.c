@@ -104,7 +104,11 @@ void Display(void)
 				{
 					sound(20003);
 					suspended = FALSE;
-					updatemain(TRUE);
+		#ifdef REALMZ_UNIFIED_BUILD
+			updatemain(TRUE, 0);
+#else
+			updatemain(TRUE);
+#endif
 					FlushEvents(everyEvent, 0);
 				}
 				else suspended = TRUE;

@@ -117,7 +117,11 @@ bypass:
 				if (check_43a(newhit, f70e_a, f70f_b)) {
 					sound(-10082);
 					if (target_g[loop_g][1] < 3) {
+#ifdef REALMZ_UNIFIED_BUILD
+						bodyground(target_g[loop_g][0], 0);
+#else
 						bodyground(target_g[loop_g][0]);
+#endif
 						drawbody(target_g[loop_g][0], 0, 0);
 					}
 					target_g[loop_g][0] = target_g[loop_g][1] = -1;
@@ -175,7 +179,11 @@ pushon:
 		if (SectRect(&oldorig, &copyrect, &test))
 			CopyBits((BitMap *)*gthePixels, &look->portBits, &store, &oldorig, 0, 0L);
 
+#ifdef REALMZ_UNIFIED_BUILD
+		if ((spellinfo[23] != 6) && (!bad)) spelltargets(loop_g, -1, 0);
+#else
 		if ((spellinfo[23] != 6) && (!bad)) spelltargets(loop_g, -1);
+#endif
 
 		target_g[loop_g][0] = target_g[loop_g][1] = -1;
 		for (t = 0; t < 60; t++) track[t] = 0;

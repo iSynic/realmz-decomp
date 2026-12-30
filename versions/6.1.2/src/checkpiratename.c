@@ -69,9 +69,6 @@ void checkpiratename(short force)
 		reg_flag_33 = 0;
 		reg_status_33 = 0;
 		savepref();
-		rename(":Data Files:Data Caste", ":Data Files:Data Race ");
-		rename(":Data Files:Data Race", ":Data Files:Data Caste");
-		rename(":Data Files:Data Race ", ":Data Files:Data Race");
 		if (force == 0)
 			scratch(453);
 		else

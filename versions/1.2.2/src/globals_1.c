@@ -127,7 +127,9 @@ char enc_left;
 char enc_mode;
 char encountflag;
 char enemy[12];
+#ifndef REALMZ_UNIFIED_BUILD
 Rect errrect;
+#endif
 unsigned char f70d_solid2;
 unsigned char f70e_a;
 unsigned char f70f_b;
@@ -190,7 +192,9 @@ BitMap **gbuff1;
 BitMap **gbuff2;
 PixMapHandle gbuff2pm;
 PixMapHandle gbuff3pm;
+#ifndef REALMZ_UNIFIED_BUILD
 PicHandle gen;
+#endif
 BitMap gmaps;
 BitMap gmaps_bm;
 ControlHandle goitems;
@@ -324,7 +328,9 @@ CCrsrHandle mouse;
 ControlHandle movelook;
 Handle myMenuBar;
 char needupdate;
+#ifndef REALMZ_UNIFIED_BUILD
 PicHandle non;
+#endif
 char nospell;
 char nspells[7];
 char numenemy;
@@ -337,14 +343,18 @@ unsigned long oldflametick;
 char oldspellx;
 char oldspelly;
 long oldtime;
+#ifndef REALMZ_UNIFIED_BUILD
 PicHandle on;
+#endif
 char orderlist[10];
 short origvol;
 ControlHandle overviewbut;
 DialogPtr party;
 char partyflag;
 char physical;
+#ifndef REALMZ_UNIFIED_BUILD
 PicHandle picButton;
+#endif
 PicHandle picGen;
 PicHandle picLightGreen;
 PicHandle picLightRed;
@@ -439,7 +449,9 @@ char spelly;
 char stepdx;
 char stepdy;
 CCrsrHandle stop;
+#ifndef REALMZ_UNIFIED_BUILD
 CCrsrHandle stopcursor;
+#endif
 short stringindex;
 ControlHandle supplies;
 char suspended;
@@ -508,6 +520,7 @@ void main(void)
 	field_ptr = (FieldGrid90 *)NewPtrClear(sizeof(FieldGrid90));
 	monster_ptr = (MonArr40 *)NewPtrClear(sizeof(MonArr40));
 	logdata_ptr = (LogDataBuf *)NewPtrClear(sizeof(LogDataBuf));
+	buf_ed1c = NewPtrClear(0x2880L);
 #endif
 	realmz_main();
 }

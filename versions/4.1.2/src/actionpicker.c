@@ -32,6 +32,9 @@ short actionpicker(void)
 	ShowWindow(gGeneration);
 	/* Added in 3.3: erase dialog rect with background pattern */
 	EraseRect(&gGeneration->portRect);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(gGeneration);
+#endif
 
 	GetDItem(gGeneration, 9, &itemType, &itemHandle, &temp);
 	pict(156, temp);

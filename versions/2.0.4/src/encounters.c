@@ -207,7 +207,11 @@ short encounter(short id, short mode)
 	SetCCursor(sword);
 	if (mode) {
 		sound(20005);
+#ifdef REALMZ_UNIFIED_BUILD
+		if ((fp = fopen(":Current:CE", "rb")) == NULL) scratch(53);
+#else
 		if ((fp = fopen(":Current:Data CE", "rb")) == NULL) scratch(53);
+#endif
 		fseek(fp, id * (sizeof(EncRecord) + 320), SEEK_SET);
 		fread(&enc, sizeof(EncRecord), 1, fp);
 		for (t = 0; t < 4; t++) {
@@ -393,7 +397,11 @@ tryagain:
 		if (spell < 1101) goto backup;
 
 		updatecontrols();
+#ifdef REALMZ_UNIFIED_BUILD
+		updatecharshort(charselectnew, 0);
+#else
 		updatecharshort(charselectnew);
+#endif
 		cleartarget();
 		sound(spellinfo2.sound2 + 600);
 

@@ -14,7 +14,11 @@ short thiefenc(void)
 	SetCCursor(sword);
 	SetRect(&buttonrect, 0, 0, 0, 0);
 
+#ifdef REALMZ_UNIFIED_BUILD
+	if ((fp = fopen(":Current:CT", "rb")) == NULL) scratch();
+#else
 	if ((fp = fopen(":Data Files:CT", "rb")) == NULL) scratch();
+#endif
 	fseek(fp, enc2.thiefsuccess * sizeof(ThiefRecord), SEEK_SET);
 	fread(&thief, sizeof(ThiefRecord), 1, fp);
 	fclose(fp);
@@ -172,7 +176,11 @@ update2:
 			reply = 0;
 		out:
 			if (enc2.thiefsuccess) {
+#ifdef REALMZ_UNIFIED_BUILD
+				if ((fp = fopen(":Current:CT", "r+b")) == NULL) scratch();
+#else
 				if ((fp = fopen(":Data Files:CT", "r+b")) == NULL) scratch();
+#endif
 				fseek(fp, enc2.thiefsuccess * sizeof(ThiefRecord), SEEK_SET);
 				fwrite(&thief, sizeof(ThiefRecord), 1, fp);
 				fclose(fp);
@@ -219,7 +227,11 @@ short encounter(short id, short mode)
 	SetCCursor(sword);
 	if (mode) {
 		sound(20005);
+#ifdef REALMZ_UNIFIED_BUILD
+		if ((fp = fopen(":Current:CE", "rb")) == NULL) scratch();
+#else
 		if ((fp = fopen(":Current:Data CE", "rb")) == NULL) scratch();
+#endif
 		fseek(fp, id * (sizeof(EncRecord) + 320), SEEK_SET);
 		fread(&enc, sizeof(EncRecord), 1, fp);
 		for (t = 0; t < 4; t++) {

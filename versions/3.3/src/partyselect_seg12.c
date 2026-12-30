@@ -16,6 +16,9 @@ short selectportrait(void)
 	MoveWindow(gGeneration, GlobalLeft + 206, GlobalTop + 134, FALSE);
 	ShowWindow(gGeneration);
 	EraseRect(&thePort->portRect);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(gGeneration);
+#endif
 	while (!gStop33)
 	{
 		FlushEvents(everyEvent, 0);

@@ -26,7 +26,9 @@ void initscenario(void)
 	}
 	map_e808[0] = 1;
 	seg09_2396(0);
+#ifndef REALMZ_UNIFIED_BUILD
 	loadpixmap();
+#endif
 
 	fp1 = fopen(":Current:DN", "w+b");
 	fclose(fp1);

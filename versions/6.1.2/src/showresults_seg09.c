@@ -105,16 +105,9 @@ void showresult(register short target, short iconid, short val)
 	string(val);
 }
 
-/****************************** seg09_2396 (CODE 9 + 0x2F72, 106B) ***************************/
-/* Loads a 0x2880-byte tile/graphic table block from :Data Files:Data BM */
+/****************************** seg09_2396 (removed in 6.1.2) ********************************/
+/* Data BM was removed in 6.1.2 (buf_ed1c is unused); keep as no-op stub for callers. */
 void seg09_2396(short id)
 {
-	FILE *fp = NULL;
-	long idx = id;
-
-	fp = fopen(":Data Files:Data BM", "rb");
-	if (!fp) scratch(196);
-	fseek(fp, idx * 0x2880L, 0);
-	fread(buf_ed1c, 0x2880, 1, fp);
-	fclose(fp);
+	(void)id;
 }

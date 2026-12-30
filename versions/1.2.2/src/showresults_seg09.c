@@ -190,7 +190,11 @@ void seg09_2396(short id)
 	long idx = id;
 	FILE *fp;
 
+#ifdef REALMZ_UNIFIED_BUILD
+	fp = fopen(":Data Files:Data BM", "rb");
+#else
 	fp = fopen(":Data Files:Data X", "rb");
+#endif
 	if (!fp) scratch();
 	fseek(fp, idx * 0x2880L, 0);
 	fread(buf_ed1c, 0x2880, 1, fp);

@@ -19,6 +19,9 @@ void getword(void)
 	MoveWindow(win, GlobalLeft + 30, GlobalTop + 110, FALSE);
 	ShowWindow(win);
 	EraseRect(&thePort->portRect);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(win);
+#endif
 
 	do {
 		FlushEvents(everyEvent, 0);
@@ -50,6 +53,9 @@ void Gender(void)
 	MoveWindow(gGeneration, GlobalLeft + 147, GlobalTop + 125, FALSE);
 	ShowWindow(gGeneration);
 	EraseRect(&thePort->portRect);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(gGeneration);
+#endif
 
 	GetDItem(gGeneration, 2, &itemType, &itemHandle, &itemRect);
 	SetIText(itemHandle, "\p");

@@ -27,14 +27,14 @@ char view, mode;
 	characterl = c[view];
 	templong = MaxMem(&grow);
 	GetDItem(gGeneration, 68, &itemType, &itemHandle, &itemRect);
-	plotportrait(c[view].portrait, itemRect, c[view].caste);
+	plotportrait(c[view].portrait, itemRect, c[view].caste, view);
 	for (t = 0; t <= charnum; t++) {
 		GetDItem(gGeneration, 73 + t, &itemType, &itemHandle, &itemRect);
 		if (t == view) ploticon3(129, itemRect);
 		InsetRect(&itemRect, 9, 9);
-		plotportrait(c[t].portrait, itemRect, c[t].caste);
+		plotportrait(c[t].portrait, itemRect, c[t].caste, t);
 	}
-	ShowStats();
+	ShowStats(1);
 	charselectnew = view;
 
 recheck:
@@ -69,7 +69,7 @@ recheck:
 				holdval = *statptr--;
 				*statptr++ = templong;
 				c[charselectnew] = characterl;
-				ShowStats();
+				ShowStats(1);
 				savecharacter(charselectnew, 0);
 			} else {
 				warn(86);
@@ -84,15 +84,15 @@ recheck:
 		/* Changed in 3.3: gate condition/special buttons on look != NULL */
 		if (itemHit == 3 && look) {
 			downbutton(0);
-			if (showcondition(charselectnew, charselectnew, 1) > -1) {
+			if (showcondition(charselectnew, charselectnew, 1, 0, charselectnew) > -1) {
 				characterl = c[charselectnew];
-				ShowStats();
+				ShowStats(1);
 			}
 			upbutton(0);
 		}
 		if (itemHit == 2 && look) {
 			downbutton(0);
-			showcondition(charselectnew, charselectnew, 0);
+			showcondition(charselectnew, charselectnew, 0, 0, charselectnew);
 			upbutton(0);
 		}
 		if (itemHit == 4 && look) {
@@ -100,11 +100,11 @@ recheck:
 			characterl = c[charselectnew];
 			showspecial();
 			gCurrent = gGeneration;
-			ShowStats();
+			ShowStats(1);
 		}
 		if (itemHit == 5 && look) {
 			downbutton(0);
-			showcondition(charselectnew, charselectnew, 2);
+			showcondition(charselectnew, charselectnew, 2, 0, charselectnew);
 			upbutton(0);
 		}
 		SetPort(gGeneration);
@@ -117,10 +117,10 @@ recheck:
 			GetDItem(gGeneration, 15, &itemType, &itemHandle, &itemRect);
 			pict(154, itemRect);
 			GetDItem(gGeneration, 68, &itemType, &itemHandle, &itemRect);
-			plotportrait(c[charselectnew].portrait, itemRect, c[charselectnew].caste);
+			plotportrait(c[charselectnew].portrait, itemRect, c[charselectnew].caste, charselectnew);
 			calcw(charselectnew);
 			characterl = c[charselectnew];
-			ShowStats();
+			ShowStats(1);
 			goto recheck;
 		}
 		if ((itemHit == 72) || (itemHit == 1)) {

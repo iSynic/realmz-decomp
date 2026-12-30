@@ -67,7 +67,15 @@ char mode;
 	if (characterl.numitems - 6) SetCtlMax(ctrl_2146, characterl.numitems - 6);
 	if (!mode) var_20ee = 0;
 	gCurCtrl = ctrl_217a;
+#ifdef REALMZ_UNIFIED_BUILD
+	change(0, 0);
+#else
 	change(0L);
+#endif
 	gCurCtrl = ctrl_217e;
+#ifdef REALMZ_UNIFIED_BUILD
+	change(0, 0);
+#else
 	change(0L);
+#endif
 }

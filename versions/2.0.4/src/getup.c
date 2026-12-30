@@ -36,7 +36,11 @@ startover:
 	if (!skip) {
 		if ((q[up] > 9 && monster[monsterup].guarding) ||
 		    (q[up] < 9 && c[q[up]].pad1b)) {
+#ifdef REALMZ_UNIFIED_BUILD
+			showresults(q[up], -5, 0);
+#else
 			showresults(q[up], -5);
+#endif
 		}
 	}
 
@@ -106,7 +110,11 @@ getnew:
 					monster[loc_t].stamina = monster[loc_t].staminamax;
 				}
 				regenerate204 = TRUE;
+#ifdef REALMZ_UNIFIED_BUILD
+				if (damage) showresults(loc_t + 10, 0, 0);
+#else
 				if (damage) showresults(loc_t + 10, 0);
+#endif
 				regenerate204 = FALSE;
 			}
 
@@ -114,7 +122,11 @@ getnew:
 			    monster[loc_t].stamina > 0) {
 				damage = abs(monster[loc_t].condition[28]);
 				monster[loc_t].stamina -= damage;
+#ifdef REALMZ_UNIFIED_BUILD
+				showresults(loc_t + 10, 29, 0);
+#else
 				showresults(loc_t + 10, 29);
+#endif
 				if (monster[loc_t].stamina < 1) killbody(loc_t + 10);
 			}
 
@@ -123,7 +135,11 @@ getnew:
 				damage = abs(monster[loc_t].condition[9]);
 				monster[loc_t].stamina -= damage;
 				poisoned204 = TRUE;
+#ifdef REALMZ_UNIFIED_BUILD
+				showresults(loc_t + 10, 0, 0);
+#else
 				showresults(loc_t + 10, 0);
+#endif
 				poisoned204 = FALSE;
 				if (monster[loc_t].stamina < 1) killbody(loc_t + 10);
 			}
@@ -251,8 +267,13 @@ getnew:
 		loc_percent = top / bottom * 100;
 
 		if (loc_percent < monster[monsterup].attacks[5][1]) {
+#ifdef REALMZ_UNIFIED_BUILD
+			if (monster[monsterup].attacks[5][1] == 101) showresults(monsterup + 10, -8, 0);
+			else showresults(monsterup + 10, -7, 0);
+#else
 			if (monster[monsterup].attacks[5][1] == 101) showresults(monsterup + 10, -8);
 			else showresults(monsterup + 10, -7);
+#endif
 			monster[monsterup].stamina = 0;
 			bodyground(q[up], 0);
 			bodyfield(q[up]);
@@ -262,7 +283,11 @@ getnew:
 
 		if (loc_percent < monster[monsterup].attacks[5][0]) {
 			monster[monsterup].condition[0] = -1;
+#ifdef REALMZ_UNIFIED_BUILD
+			showresults(monsterup + 10, -6, 0);
+#else
 			showresults(monsterup + 10, -6);
+#endif
 		}
 	}
 

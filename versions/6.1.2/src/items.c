@@ -177,7 +177,7 @@ backup:
 				case 34:
 					downbutton(FALSE);
 					SetPort(itemswindow);
-					loc_temp = showcondition(charselectnew, charselectnew, 1, 0);
+					loc_temp = showcondition(charselectnew, charselectnew, 1, 0, charselectnew);
 					SetPort(charstat);
 					upbutton(FALSE);
 					updateitems(loc_temp, loc_temp);
@@ -186,7 +186,7 @@ backup:
 				case 22:
 					downbutton(FALSE);
 					SetPort(itemswindow);
-					showcondition(charselectnew, charselectnew, 0, 0);
+					showcondition(charselectnew, charselectnew, 0, 0, charselectnew);
 					SetPort(charstat);
 					upbutton(FALSE);
 					break;

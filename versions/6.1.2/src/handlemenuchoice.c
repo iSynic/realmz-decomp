@@ -358,6 +358,7 @@ short HandleMenuChoice(void)
 			MoveWindow(info2, GlobalLeft - 1, GlobalTop + 321, FALSE);
 			ShowWindow(info2);
 			EraseRect(&thePort->portRect);
+			DrawDialog(info2);
 
 			temppartyx = partyx;
 			temppartyy = partyy;
@@ -575,6 +576,7 @@ short HandleMenuChoice(void)
 			MoveWindow(info2, GlobalLeft - 1, GlobalTop + 321, FALSE);
 			ShowWindow(info2);
 			EraseRect(&thePort->portRect);
+			DrawDialog(info2);
 			GetIndString(tempstr, 3, 1);
 			makepath("Data SD2");
 			if ((fp = fopen(filename, "r")) == NULL) {

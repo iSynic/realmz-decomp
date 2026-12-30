@@ -267,7 +267,11 @@ void moveicon(void)
 			moneypool[0] = 0;
 		}
 		movecalc(-1);
-		updatemoney();
+	#ifdef REALMZ_UNIFIED_BUILD
+	updatemoney(0);
+#else
+	updatemoney();
+#endif
 		characterl.items[temp].equip = 0;
 		characterl.numitems++;
 

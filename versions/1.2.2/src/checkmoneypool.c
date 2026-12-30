@@ -8,6 +8,10 @@ void checkmoney(void)
 		saveback();
 		if (confirm(6)) swapmoney(); /* STR# 135 #6: divide pooled treasure? */
 		moneypool[0] = moneypool[1] = moneypool[2] = 0;
+#ifdef REALMZ_UNIFIED_BUILD
+		updatemain(1, 0);
+#else
 		updatemain(0xFFFFL);
+#endif
 	}
 }

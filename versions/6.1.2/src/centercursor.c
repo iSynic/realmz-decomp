@@ -42,7 +42,6 @@ void ToolBoxInit(void)
 
 	applResRef = CurResFile();
 	OpenResFile("\p:Data Files:The Family Jewels");
-	gScenRes = OpenResFile("\p:Alternate Realmz Interface");
 	base = GetPixPat(131);
 	light = GetPixPat(132);
 	dark = GetPixPat(133);
@@ -215,13 +214,8 @@ void ToolBoxInit(void)
 
 	OpenResFile("\p:Data Files:Custom Names");
 	customnames_ref = OpenResFile("\p:Data Files:Scenario Names");
-	OpenResFile("\p:Realmz Sounds");
-	OpenResFile("\p:Data Files:Data 1");
-	OpenResFile("\p:Realmz Aux A");
-	OpenResFile("\p:Realmz Aux B");
 	res_file_4052 = OpenResFile("\p:Data Files:Portraits");
 	res_file_4054 = OpenResFile("\p:Data Files:Tacticals");
-	temp = OpenResFile("\p:Divine Development X-tras");
 	gScenRes = OpenResFile("\p:Scenarios:City of Bywater:Scenario");
 
 	if (!reducesound) sound(20003);

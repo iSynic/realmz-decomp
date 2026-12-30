@@ -131,6 +131,7 @@ short load(void)
 
 	moneypool[2] = moneypool[1] = moneypool[0] = 0;
 	fread(c, 0x1470, 1, fp);
+	for (t = 0; t < 6; t++) fixup_char_read_612(&c[t]);
 	fread(&currentscenario, 2, 13, fp);
 	fread(&percent, 4, 2, fp);
 	fread(&deltax, 1, 0x1BE, fp);

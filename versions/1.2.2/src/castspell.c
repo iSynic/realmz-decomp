@@ -41,6 +41,9 @@ selectagain:
 	sound(20002);
 	gCurrent = spellwindow;
 	SetPort(spellwindow);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(spellwindow);
+#endif
 
 	if ((incombat) || (!charnum)) {
 		DialogStr(45, (StringPtr)"\p");

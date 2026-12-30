@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-Differential Systemless oracle runner for Realmz (1.2.2, 2.0.4, 3.3).
+Differential Systemless oracle runner for Realmz (1.2.2, 2.0.4, 3.3, 4.1.2, 5.1.5, 6.1.2).
 
 Runs an identical deterministic input script against both the original Classic Mac
 Realmz binary and our rebuilt THINK C 5.0.1 binary via centurions-oracle.exe, then
 compares:
-  1. Halt / ExitToShell / Program Error dialog (DLOG 168) status
+  1. Hard error-dialog gate: Program Error / Error Code (e.g. EL112, EL101), DLOG 168,
+     [CPU] exceptions, and scratch halts
   2. Normalized trap & file-I/O traces (PBOpen, GetNewDialog, ParamText, GetPicture, etc.)
   3. Per-checkpoint screenshots (exact pixel diff %, diff bbox, and visual diff PNG)
   4. Sound counts, RNG draws, and instruction counts
@@ -84,6 +85,41 @@ TRAP_KEEP_RE = re.compile(
 )
 HEX_PTR_RE = re.compile(r"\$[0-9A-Fa-f]{6,8}")
 REFNUM_RE = re.compile(r"refnum=\d+")
+ERROR_CODE_RE = re.compile(r"\bEL\d{2,4}\b")
+SCRATCH_RE = re.compile(r"\bscratch\b", re.IGNORECASE)
+
+VERSION_ORDER = ["1.2.2", "2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2"]
+
+
+def extract_error_dialogs(stdout_text: str, stderr_text: str, state: dict) -> list[str]:
+    """Scan Systemless stdout/stderr and state for Program Error dialogs, Error Codes, CPU faults, or scratch halts."""
+    errors: list[str] = []
+    combined = (stdout_text or "") + "\n" + (stderr_text or "")
+    for raw in combined.splitlines():
+        s = raw.strip()
+        if not s:
+            continue
+        low = s.lower()
+        is_err = False
+        if "GetNewDialog(168)" in s:
+            is_err = True
+        elif "Program Error:" in s or "Error Code:" in s:
+            is_err = True
+        elif "ParamText" in s and ERROR_CODE_RE.search(s):
+            is_err = True
+        elif "[CPU]" in s:
+            is_err = True
+        elif SCRATCH_RE.search(s) and (
+            "halt" in low or "[cpu]" in low or "[run_steps]" in low or "[oracle]" in low or "pc=" in low
+        ):
+            is_err = True
+        if is_err:
+            errors.append(s)
+
+    halt_reason = str(state.get("halt_reason", "") or "")
+    if halt_reason and SCRATCH_RE.search(halt_reason):
+        errors.append(f"[STATE] halt_reason={halt_reason}")
+    return errors
 
 
 def normalize_trace(stderr_text: str) -> list[str]:
@@ -116,10 +152,29 @@ def expand_scenario(scenario_steps: list[dict], shot_dir: Path) -> tuple[list[di
     return expanded, checkpoints
 
 
-def ensure_zip(rsrc_path: Path, data_dir: Path, zip_path: Path, app_name: str, force: bool) -> None:
-    if not force and zip_path.exists() and zip_path.stat().st_mtime >= rsrc_path.stat().st_mtime:
+def ensure_save_folders_in_zip(zip_path: Path) -> None:
+    """Ensure Realmz/Save/Game A..Game J exist in the boot ZIP so Fast Save (Cmd+F) works cleanly."""
+    import zipfile
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        names = set(zf.namelist())
+    needed = []
+    for letter in "ABCDEFGHIJ":
+        prefix = f"Realmz/Save/Game {letter}/"
+        if not any(n.startswith(prefix) for n in names):
+            needed.append(prefix)
+    if not needed:
         return
-    package_realmz_zip(rsrc_path, data_dir, zip_path, app_name=app_name)
+    with zipfile.ZipFile(zip_path, "a", compression=zipfile.ZIP_STORED) as zf:
+        if not any(n.startswith("Realmz/Save/") for n in names):
+            zf.writestr("Realmz/Save/Icon_", b"")
+        for prefix in needed:
+            zf.writestr(f"{prefix}Icon_", b"")
+
+
+def ensure_zip(rsrc_path: Path, data_dir: Path, zip_path: Path, app_name: str, force: bool) -> None:
+    if force or not zip_path.exists() or zip_path.stat().st_mtime < rsrc_path.stat().st_mtime:
+        package_realmz_zip(rsrc_path, data_dir, zip_path, app_name=app_name)
+    ensure_save_folders_in_zip(zip_path)
 
 
 def run_side(
@@ -167,11 +222,7 @@ def run_side(
 
     sounds_m = re.search(r"sounds=(\d+)", oracle_line)
     rng_m = re.search(r"rng_draws=(\d+)", oracle_line)
-    error_dialogs = [
-        l.strip()
-        for l in proc.stderr.splitlines()
-        if "GetNewDialog(168)" in l or "Error Code:" in l or "[CPU]" in l
-    ]
+    error_dialogs = extract_error_dialogs(proc.stdout, proc.stderr, state)
 
     return {
         "label": label,
@@ -244,48 +295,73 @@ def swap_rsrc_in_zip(base_zip: Path, rsrc_path: Path, out_zip: Path, app_name: s
                 zout.writestr(item, zin.read(item.filename))
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description="Differential Systemless oracle for Realmz")
-    ap.add_argument("version", choices=sorted(VERSION_DEFAULTS.keys()), help="Realmz version")
-    ap.add_argument("--scenario", type=Path, default=None, help="Scenario JSON path")
-    ap.add_argument("--orig-rsrc", type=Path, default=None, help="Override original .rsrc")
-    ap.add_argument("--rebuilt-rsrc", type=Path, default=None, help="Override rebuilt .rsrc")
-    ap.add_argument("--data-dir", type=Path, default=None, help="Override data directory")
-    ap.add_argument("--work-dir", type=Path, default=None, help="Output work directory")
-    ap.add_argument("--oracle", type=Path, default=DEFAULT_ORACLE, help="centurions-oracle.exe path")
-    ap.add_argument("--start-time", type=int, default=3871497600, help="Deterministic Mac-epoch time")
-    ap.add_argument("--repackage", action="store_true", help="Force repackaging boot ZIPs")
-    args = ap.parse_args()
-
-    cfg = VERSION_DEFAULTS[args.version]
-    rebuilt_rsrc = args.rebuilt_rsrc or (REPO_ROOT / cfg["rebuilt_rsrc"])
-    scenario_path = args.scenario or (REPO_ROOT / cfg["scenario"])
-    work_dir = args.work_dir or (REPO_ROOT / "build" / f"_oracle_diff_{args.version}")
+def run_version(
+    version: str,
+    oracle_exe: Path,
+    start_time: int,
+    repackage: bool,
+    orig_only: bool = False,
+    scenario_override: Path | None = None,
+    orig_rsrc_override: Path | None = None,
+    rebuilt_rsrc_override: Path | None = None,
+    data_dir_override: Path | None = None,
+    work_dir_override: Path | None = None,
+) -> dict:
+    cfg = VERSION_DEFAULTS[version]
+    rebuilt_rsrc = rebuilt_rsrc_override or (REPO_ROOT / cfg["rebuilt_rsrc"])
+    scenario_path = scenario_override or (REPO_ROOT / cfg["scenario"])
+    work_dir = work_dir_override or (REPO_ROOT / "build" / f"_oracle_diff_{version}")
     app_name = cfg["app_name"]
 
     orig_dir = work_dir / "orig"
     reb_dir = work_dir / "rebuilt"
     diff_dir = work_dir / "diffs"
 
-    if "orig_zip" in cfg and not args.orig_rsrc:
+    if "orig_zip" in cfg and not orig_rsrc_override:
         orig_zip = REPO_ROOT / cfg["orig_zip"]
-        for p, desc in [(orig_zip, "original .zip"), (rebuilt_rsrc, "rebuilt .rsrc"), (scenario_path, "scenario JSON")]:
+        required = [(orig_zip, "original .zip"), (scenario_path, "scenario JSON")]
+        if not orig_only:
+            required.append((rebuilt_rsrc, "rebuilt .rsrc"))
+        for p, desc in required:
             if not p.exists():
-                print(f"ERROR: missing {desc}: {p}", file=sys.stderr)
-                return 2
+                msg = f"ERROR: missing {desc}: {p}"
+                print(msg, file=sys.stderr)
+                return {
+                    "version": version,
+                    "scenario": scenario_path.name,
+                    "passed": False,
+                    "exit_code": 2,
+                    "fail_reasons": [msg],
+                }
         reb_zip = work_dir / "rebuilt.zip"
-        swap_rsrc_in_zip(orig_zip, rebuilt_rsrc, reb_zip, app_name, args.repackage)
+        if not orig_only:
+            swap_rsrc_in_zip(orig_zip, rebuilt_rsrc, reb_zip, app_name, repackage)
     else:
-        orig_rsrc = args.orig_rsrc or (REPO_ROOT / cfg["orig_rsrc"] if not cfg["orig_rsrc"].is_absolute() else cfg["orig_rsrc"])
-        data_dir = args.data_dir or (REPO_ROOT / cfg["data_dir"] if not cfg["data_dir"].is_absolute() else cfg["data_dir"])
-        for p, desc in [(orig_rsrc, "original .rsrc"), (rebuilt_rsrc, "rebuilt .rsrc"), (scenario_path, "scenario JSON")]:
+        orig_rsrc = orig_rsrc_override or (
+            REPO_ROOT / cfg["orig_rsrc"] if not cfg["orig_rsrc"].is_absolute() else cfg["orig_rsrc"]
+        )
+        data_dir = data_dir_override or (
+            REPO_ROOT / cfg["data_dir"] if not cfg["data_dir"].is_absolute() else cfg["data_dir"]
+        )
+        required = [(orig_rsrc, "original .rsrc"), (scenario_path, "scenario JSON")]
+        if not orig_only:
+            required.append((rebuilt_rsrc, "rebuilt .rsrc"))
+        for p, desc in required:
             if not p.exists():
-                print(f"ERROR: missing {desc}: {p}", file=sys.stderr)
-                return 2
+                msg = f"ERROR: missing {desc}: {p}"
+                print(msg, file=sys.stderr)
+                return {
+                    "version": version,
+                    "scenario": scenario_path.name,
+                    "passed": False,
+                    "exit_code": 2,
+                    "fail_reasons": [msg],
+                }
         orig_zip = work_dir / "orig.zip"
         reb_zip = work_dir / "rebuilt.zip"
-        ensure_zip(orig_rsrc, data_dir, orig_zip, app_name, args.repackage)
-        ensure_zip(rebuilt_rsrc, data_dir, reb_zip, app_name, args.repackage)
+        ensure_zip(orig_rsrc, data_dir, orig_zip, app_name, repackage)
+        if not orig_only:
+            ensure_zip(rebuilt_rsrc, data_dir, reb_zip, app_name, repackage)
 
     scenario = json.loads(scenario_path.read_text(encoding="utf-8"))
     raw_steps = scenario["steps"]
@@ -293,10 +369,49 @@ def main() -> int:
     orig_steps, checkpoints = expand_scenario(raw_steps, orig_dir)
     reb_steps, _ = expand_scenario(raw_steps, reb_dir)
 
-    print(f"=== Oracle Diff: Realmz {args.version} ({scenario_path.name}, {len(checkpoints)} checkpoints) ===")
+    mode_tag = " [ORIG-ONLY]" if orig_only else ""
+    print(f"=== Oracle Diff: Realmz {version}{mode_tag} ({scenario_path.name}, {len(checkpoints)} checkpoints) ===")
+
+    if orig_only:
+        r_orig = run_side("orig", oracle_exe, orig_zip, app_name, orig_steps, orig_dir, start_time)
+        print(
+            f"  ORIG   : rc={r_orig['rc']} halted={r_orig['halted']} sounds={r_orig['sounds']} "
+            f"rng={r_orig['rng_draws']} insns={r_orig['total_instructions']:,} errs={len(r_orig['error_dialogs'])}"
+        )
+        if r_orig["error_dialogs"]:
+            print("\n[!] ORIG ERRORS / CRASHES:")
+            for e in r_orig["error_dialogs"][:10]:
+                print(f"    {e}")
+        missing_shots = [name for name in checkpoints + ["final"] if not (orig_dir / f"{name}.png").exists()]
+        fail_reasons: list[str] = []
+        if r_orig["rc"] != 0:
+            fail_reasons.append(f"orig rc={r_orig['rc']}")
+        if r_orig["halted"]:
+            fail_reasons.append("orig halted")
+        if r_orig["error_dialogs"]:
+            fail_reasons.append(f"orig hit {len(r_orig['error_dialogs'])} error dialog(s)")
+        if missing_shots:
+            fail_reasons.append(f"missing orig screenshots: {missing_shots}")
+        passed = len(fail_reasons) == 0
+        print(f"  STATUS : {'PASS' if passed else 'FAIL'} ({'; '.join(fail_reasons) if fail_reasons else 'clean orig run'})")
+        return {
+            "version": version,
+            "scenario": scenario_path.name,
+            "passed": passed,
+            "exit_code": 0 if passed else 1,
+            "fail_reasons": fail_reasons,
+            "orig": {k: v for k, v in r_orig.items() if k != "trace"},
+            "rebuilt": None,
+            "checkpoints": {n: {"orig_exists": (orig_dir / f"{n}.png").exists()} for n in checkpoints + ["final"]},
+            "exact_shots": len(checkpoints) + 1 - len(missing_shots),
+            "total_shots": len(checkpoints) + 1,
+            "max_diff_pct": 0.0,
+            "trace_match": None,
+        }
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-        f_orig = pool.submit(run_side, "orig", args.oracle, orig_zip, app_name, orig_steps, orig_dir, args.start_time)
-        f_reb = pool.submit(run_side, "rebuilt", args.oracle, reb_zip, app_name, reb_steps, reb_dir, args.start_time)
+        f_orig = pool.submit(run_side, "orig", oracle_exe, orig_zip, app_name, orig_steps, orig_dir, start_time)
+        f_reb = pool.submit(run_side, "rebuilt", oracle_exe, reb_zip, app_name, reb_steps, reb_dir, start_time)
         r_orig = f_orig.result()
         r_reb = f_reb.result()
 
@@ -309,6 +424,11 @@ def main() -> int:
         f"rng={r_reb['rng_draws']} insns={r_reb['total_instructions']:,} errs={len(r_reb['error_dialogs'])}"
     )
 
+    if r_orig["error_dialogs"]:
+        print("\n[!] ORIG ERRORS / CRASHES:")
+        for e in r_orig["error_dialogs"][:10]:
+            print(f"    {e}")
+
     if r_reb["error_dialogs"]:
         print("\n[!] REBUILT ERRORS / CRASHES:")
         for e in r_reb["error_dialogs"][:10]:
@@ -316,16 +436,24 @@ def main() -> int:
 
     print("\n--- Checkpoint Screenshots ---")
     shot_reports = {}
-    for name in checkpoints + ["final"]:
+    exact_shots = 0
+    max_diff_pct = 0.0
+    all_shot_names = checkpoints + ["final"]
+    for name in all_shot_names:
         p1 = orig_dir / f"{name}.png"
         p2 = reb_dir / f"{name}.png"
         rep = diff_screenshots(p1, p2, diff_dir / f"diff_{name}.png")
         shot_reports[name] = rep
         if rep.get("missing"):
             print(f"  {name:24s}: MISSING (orig={rep['orig_exists']} reb={rep['reb_exists']})")
+        elif rep.get("size_mismatch"):
+            print(f"  {name:24s}: SIZE MISMATCH (orig={rep['orig_size']} reb={rep['reb_size']})")
         elif rep["diff_pixels"] == 0:
+            exact_shots += 1
             print(f"  {name:24s}: EXACT PIXEL MATCH (0.000%)")
         else:
+            if rep["diff_pct"] > max_diff_pct:
+                max_diff_pct = rep["diff_pct"]
             print(
                 f"  {name:24s}: DIFF {rep['diff_pct']:6.3f}% ({rep['diff_pixels']:,} px) "
                 f"bbox={rep['bbox']} -> {rep['diff_png']}"
@@ -351,22 +479,144 @@ def main() -> int:
                 print("  ... (more trace diffs truncated; see orig/stderr.log & rebuilt/stderr.log)")
                 break
 
+    # Hard error-dialog & halt gate
+    orig_err_norm = {HEX_PTR_RE.sub("$PTR", e) for e in r_orig["error_dialogs"]}
+    new_reb_errors = [e for e in r_reb["error_dialogs"] if HEX_PTR_RE.sub("$PTR", e) not in orig_err_norm]
+
+    fail_reasons = []
+    if r_reb["rc"] != 0 and r_orig["rc"] == 0:
+        fail_reasons.append(f"rebuilt exited rc={r_reb['rc']} while orig rc=0")
+    if r_reb["halted"] and not r_orig["halted"]:
+        fail_reasons.append("rebuilt halted while orig did not")
+    if new_reb_errors:
+        fail_reasons.append(
+            f"rebuilt hit {len(new_reb_errors)} error dialog(s)/halt(s) not in orig: {new_reb_errors[0]}"
+        )
+
+    passed = len(fail_reasons) == 0
+    if not passed:
+        print(f"\n[FAIL] GATE FAILED (PASS=False): {'; '.join(fail_reasons)}")
+    else:
+        print("\n[PASS] GATE PASSED (PASS=True)")
+
     summary = {
-        "version": args.version,
+        "version": version,
         "scenario": str(scenario_path),
+        "passed": passed,
+        "fail_reasons": fail_reasons,
+        "new_rebuilt_errors": new_reb_errors,
         "orig": {k: v for k, v in r_orig.items() if k != "trace"},
         "rebuilt": {k: v for k, v in r_reb.items() if k != "trace"},
         "checkpoints": shot_reports,
         "trace_match": t1 == t2,
     }
     (work_dir / "report.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print(f"\nFull report written to: {work_dir / 'report.json'}")
+    print(f"Full report written to: {work_dir / 'report.json'}")
 
-    if r_reb["halted"] and not r_orig["halted"]:
-        return 1
-    if r_reb["error_dialogs"] and not r_orig["error_dialogs"]:
-        return 1
-    return 0
+    return {
+        "version": version,
+        "scenario": scenario_path.name,
+        "passed": passed,
+        "exit_code": 0 if passed else 1,
+        "fail_reasons": fail_reasons,
+        "orig": summary["orig"],
+        "rebuilt": summary["rebuilt"],
+        "checkpoints": shot_reports,
+        "exact_shots": exact_shots,
+        "total_shots": len(all_shot_names),
+        "max_diff_pct": max_diff_pct,
+        "trace_match": t1 == t2,
+    }
+
+
+def print_summary_table(results: list[dict], orig_only: bool) -> None:
+    print("\n" + "=" * 102)
+    print("ORACLE MATRIX SUMMARY" + (" (ORIG-ONLY)" if orig_only else ""))
+    print("=" * 102)
+    if orig_only:
+        header = f"{'Version':<8} {'Scenario':<28} {'Status':<6} {'Errs':>5} {'Halted':>7} {'Shots':>8} {'Notes'}"
+        print(header)
+        print("-" * 102)
+        for r in results:
+            status = "PASS" if r["passed"] else "FAIL"
+            orig = r.get("orig") or {}
+            errs = len(orig.get("error_dialogs", [])) if orig else -1
+            halted = str(orig.get("halted", "?")) if orig else "?"
+            shots = f"{r.get('exact_shots', 0)}/{r.get('total_shots', 0)}"
+            notes = "; ".join(r.get("fail_reasons", []))[:42]
+            print(f"{r['version']:<8} {r['scenario']:<28} {status:<6} {errs:>5} {halted:>7} {shots:>8} {notes}")
+    else:
+        header = (
+            f"{'Version':<8} {'Scenario':<26} {'Status':<6} {'Errs(O/R)':>9} "
+            f"{'Halt(O/R)':>9} {'Exact':>7} {'MaxDiff':>8} {'Trace':<6} {'Notes'}"
+        )
+        print(header)
+        print("-" * 102)
+        for r in results:
+            status = "PASS" if r["passed"] else "FAIL"
+            orig = r.get("orig") or {}
+            reb = r.get("rebuilt") or {}
+            o_err = len(orig.get("error_dialogs", [])) if orig else -1
+            r_err = len(reb.get("error_dialogs", [])) if reb else -1
+            o_hlt = "Y" if orig.get("halted") else "N"
+            r_hlt = "Y" if reb.get("halted") else "N"
+            shots = f"{r.get('exact_shots', 0)}/{r.get('total_shots', 0)}"
+            mdiff = f"{r.get('max_diff_pct', 0.0):6.3f}%"
+            trace = "EXACT" if r.get("trace_match") else "DIFF"
+            notes = "; ".join(r.get("fail_reasons", []))[:30]
+            print(
+                f"{r['version']:<8} {r['scenario']:<26} {status:<6} {f'{o_err}/{r_err}':>9} "
+                f"{f'{o_hlt}/{r_hlt}':>9} {shots:>7} {mdiff:>8} {trace:<6} {notes}"
+            )
+    print("=" * 102)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Differential Systemless oracle for Realmz")
+    ap.add_argument("version", nargs="?", choices=sorted(VERSION_DEFAULTS.keys()), help="Realmz version")
+    ap.add_argument("--all", action="store_true", help="Run all 6 Realmz versions and print a summary table")
+    ap.add_argument("--orig-only", action="store_true", help="Run only the original binary (verify scenario checkpoints)")
+    ap.add_argument("--scenario", type=Path, default=None, help="Scenario JSON path")
+    ap.add_argument("--orig-rsrc", type=Path, default=None, help="Override original .rsrc")
+    ap.add_argument("--rebuilt-rsrc", type=Path, default=None, help="Override rebuilt .rsrc")
+    ap.add_argument("--data-dir", type=Path, default=None, help="Override data directory")
+    ap.add_argument("--work-dir", type=Path, default=None, help="Output work directory")
+    ap.add_argument("--oracle", type=Path, default=DEFAULT_ORACLE, help="centurions-oracle.exe path")
+    ap.add_argument("--start-time", type=int, default=3871497600, help="Deterministic Mac-epoch time")
+    ap.add_argument("--repackage", action="store_true", help="Force repackaging boot ZIPs")
+    args = ap.parse_args()
+
+    if not args.all and not args.version:
+        ap.error("Specify a version or pass --all")
+
+    if args.all:
+        results = []
+        for ver in VERSION_ORDER:
+            res = run_version(
+                ver,
+                oracle_exe=args.oracle,
+                start_time=args.start_time,
+                repackage=args.repackage,
+                orig_only=args.orig_only,
+            )
+            results.append(res)
+            print()
+        print_summary_table(results, orig_only=args.orig_only)
+        return 0 if all(r["passed"] for r in results) else 1
+
+    res = run_version(
+        args.version,
+        oracle_exe=args.oracle,
+        start_time=args.start_time,
+        repackage=args.repackage,
+        orig_only=args.orig_only,
+        scenario_override=args.scenario,
+        orig_rsrc_override=args.orig_rsrc,
+        rebuilt_rsrc_override=args.rebuilt_rsrc,
+        data_dir_override=args.data_dir,
+        work_dir_override=args.work_dir,
+    )
+    return res["exit_code"]
 
 
 if __name__ == "__main__":

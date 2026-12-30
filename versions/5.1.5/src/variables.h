@@ -1113,7 +1113,7 @@ extern MonsterRecord char_extra[6];
 extern char char_extra6[6];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
-extern short char_extra_1e0[6];
+extern short char_extra_1e0[240];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern short char_ground[10];
@@ -3268,11 +3268,11 @@ extern HB_save_buf_3000_T *save_buf_3000_ptr;
 extern char save_buf_3000[3000];
 #endif
 #ifdef REALMZ_UNIFIED_BUILD
-typedef char HB_save_extra2_T[0x4EC];
+typedef char HB_save_extra2_T[0x1068];
 extern HB_save_extra2_T *save_extra2_ptr;
 #define save_extra2 (*save_extra2_ptr)
 #else
-extern char save_extra2[256];
+extern char save_extra2[0x1068];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern short save_extra3[2];
@@ -3359,7 +3359,7 @@ extern char seemless;
 typedef short HB_tempfield_T[90][90];
 extern HB_tempfield_T *tempfield_ptr;
 #else
-extern char seen[2][90];
+extern char seen[90][90];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern char seenit;
@@ -3830,7 +3830,7 @@ extern char usescroll;
 extern char var_07d8[0x28];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
-extern char var_081c[4];
+extern char var_081c[3000];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern short var_20ee;
@@ -3851,7 +3851,7 @@ extern char var_5196[0x1e];
 extern char var_51a8;
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
-extern char var_51ba[4];
+extern char var_51ba[0x1068];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern short var_56a6[2];
@@ -4133,7 +4133,7 @@ typedef struct {
 	ControlHandle castspellsbut;
 	char char_casted[10];
 	char char_extra6[6];
-	short char_extra_1e0[6];
+	short char_extra_1e0_unused;
 	short char_ground[10];
 	char charactive[6];
 	ControlHandle charbut;
@@ -4916,14 +4916,14 @@ typedef struct {
 	char use3d;
 	char usescroll;
 	char var_07d8[0x28];
-	char var_081c[4];
+	char var_081c_unused;
 	short var_20ee;
 	char var_3560[6];
 	short var_3b48;
 	char var_41da[0x28];
 	char var_5196[0x1e];
 	char var_51a8;
-	char var_51ba[4];
+	char var_51ba_unused;
 	short var_56a6[2];
 	short vibtab[64];
 	short viewdung[14];
@@ -5871,7 +5871,7 @@ extern RealmzState *gS_ptr;
 #define var_3b48 (gS.var_3b48)
 #define var_41da (gS.var_41da)
 #define var_5196 (gS.var_5196)
-#define var_51a8 (gS.var_51a8)
+#define var_51a8 flag_51a8
 #define var_51ba save_extra2
 #define var_56a6 (gS.var_56a6)
 #define vibtab (gS.vibtab)

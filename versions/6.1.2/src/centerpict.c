@@ -4,24 +4,24 @@
 void updatemusic(void)
 {
 	if (inboat) {
-		music(9);
+		music(-2, 9);
 		return;
 	}
 	if (indung && !incombat) {
-		music(2);
+		music(-2, 2);
 		return;
 	}
 	if (!incombat) {
 		switch (land_type_515) {
-		case 0:  music(1);  break;
-		case 3:  music(4);  break;
-		case 4:  music(3);  break;
-		case 5:  music(12); break;
-		case 6:  music(15); break;
-		case 7:  music(16); break;
-		case 8:  music(17); break;
-		case 9:  music(13); break;
-		case 10: music(14); break;
+		case 0:  music(-2, 1);  break;
+		case 3:  music(-2, 4);  break;
+		case 4:  music(-2, 3);  break;
+		case 5:  music(-2, 12); break;
+		case 6:  music(-2, 15); break;
+		case 7:  music(-2, 16); break;
+		case 8:  music(-2, 17); break;
+		case 9:  music(-2, 13); break;
+		case 10: music(-2, 14); break;
 		}
 	}
 }

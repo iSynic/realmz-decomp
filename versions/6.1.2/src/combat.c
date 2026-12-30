@@ -639,7 +639,7 @@ gotkey:
 							buttonrect.bottom = 364;
 							buttonrect.right = 466;
 							downbutton(1);
-							showrange();
+							showrange(0);
 							centerfield(5, 5);
 							FlushEvents(everyEvent, 0);
 							upbutton(1);

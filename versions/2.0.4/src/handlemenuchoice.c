@@ -392,7 +392,11 @@ short HandleMenuChoice(void)
 			timeclick(0, FALSE);
 			if (revertgame) return;
 		} else { /* Journal */
+#ifdef REALMZ_UNIFIED_BUILD
+			if ((fp = fopen(":Current:Journal", "r+b")) != NULL) {
+#else
 			if ((fp = fopen(":Data Files:Journal", "r+b")) != NULL) {
+#endif
 				edit = GetCCursor(155);
 				SetCCursor(edit);
 				DisposCCursor(edit);

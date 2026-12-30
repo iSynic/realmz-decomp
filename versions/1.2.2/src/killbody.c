@@ -52,6 +52,16 @@ char mon;
 		}
 
 		for (t = 1; t < 57; t++) if (q[t] == mon) q[t] = -1;
+#ifdef REALMZ_UNIFIED_BUILD
+		if (mon < 9) {
+			if (c[mon].stamina > -10) showresults(mon, -11, 0);
+			else showresults(mon, -2, 0);
+		} else {
+			if (monster[mon - 10].type1) showresults(mon, -14, 0);
+			else if (monster[mon - 10].stamina > -10) showresults(mon, -11, 0);
+			else showresults(mon, -2, 0);
+		}
+#else
 		if (mon < 9) {
 			if (c[mon].stamina > -10) showresults(mon, -11);
 			else showresults(mon, -2);
@@ -60,6 +70,7 @@ char mon;
 			else if (monster[mon - 10].stamina > -10) showresults(mon, -11);
 			else showresults(mon, -2);
 		}
+#endif
 
 		bodyground(mon, 0);
 		bodyfield(mon);
