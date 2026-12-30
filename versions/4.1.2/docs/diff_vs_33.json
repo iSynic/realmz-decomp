@@ -1,0 +1,7249 @@
+{
+  "total_412_funcs": 382,
+  "total_33_funcs": 377,
+  "identical": 311,
+  "raw_exact": 111,
+  "modified": 66,
+  "new": 5,
+  "removed_33": [],
+  "segment_stats": [
+    {
+      "seg": 2,
+      "size_33": 30478,
+      "size_412": 27390,
+      "delta_bytes": -3088,
+      "funcs_33": 10,
+      "funcs_412": 7,
+      "identical": 4,
+      "raw_exact": 0,
+      "modified": 3,
+      "new": 0
+    },
+    {
+      "seg": 3,
+      "size_33": 24868,
+      "size_412": 24908,
+      "delta_bytes": 40,
+      "funcs_33": 19,
+      "funcs_412": 19,
+      "identical": 16,
+      "raw_exact": 0,
+      "modified": 3,
+      "new": 0
+    },
+    {
+      "seg": 4,
+      "size_33": 30492,
+      "size_412": 21244,
+      "delta_bytes": -9248,
+      "funcs_33": 9,
+      "funcs_412": 8,
+      "identical": 7,
+      "raw_exact": 0,
+      "modified": 1,
+      "new": 0
+    },
+    {
+      "seg": 5,
+      "size_33": 29384,
+      "size_412": 28926,
+      "delta_bytes": -458,
+      "funcs_33": 23,
+      "funcs_412": 23,
+      "identical": 17,
+      "raw_exact": 0,
+      "modified": 6,
+      "new": 0
+    },
+    {
+      "seg": 6,
+      "size_33": 24384,
+      "size_412": 23896,
+      "delta_bytes": -488,
+      "funcs_33": 15,
+      "funcs_412": 15,
+      "identical": 10,
+      "raw_exact": 0,
+      "modified": 5,
+      "new": 0
+    },
+    {
+      "seg": 7,
+      "size_33": 24286,
+      "size_412": 24332,
+      "delta_bytes": 46,
+      "funcs_33": 7,
+      "funcs_412": 7,
+      "identical": 5,
+      "raw_exact": 0,
+      "modified": 2,
+      "new": 0
+    },
+    {
+      "seg": 8,
+      "size_33": 27252,
+      "size_412": 27050,
+      "delta_bytes": -202,
+      "funcs_33": 25,
+      "funcs_412": 25,
+      "identical": 17,
+      "raw_exact": 0,
+      "modified": 8,
+      "new": 0
+    },
+    {
+      "seg": 9,
+      "size_33": 16624,
+      "size_412": 16672,
+      "delta_bytes": 48,
+      "funcs_33": 28,
+      "funcs_412": 28,
+      "identical": 21,
+      "raw_exact": 2,
+      "modified": 7,
+      "new": 0
+    },
+    {
+      "seg": 10,
+      "size_33": 30266,
+      "size_412": 28656,
+      "delta_bytes": -1610,
+      "funcs_33": 25,
+      "funcs_412": 27,
+      "identical": 20,
+      "raw_exact": 0,
+      "modified": 7,
+      "new": 0
+    },
+    {
+      "seg": 11,
+      "size_33": 22728,
+      "size_412": 28402,
+      "delta_bytes": 5674,
+      "funcs_33": 53,
+      "funcs_412": 54,
+      "identical": 41,
+      "raw_exact": 3,
+      "modified": 13,
+      "new": 0
+    },
+    {
+      "seg": 12,
+      "size_33": 11548,
+      "size_412": 21274,
+      "delta_bytes": 9726,
+      "funcs_33": 18,
+      "funcs_412": 18,
+      "identical": 14,
+      "raw_exact": 1,
+      "modified": 4,
+      "new": 0
+    },
+    {
+      "seg": 14,
+      "size_33": 18548,
+      "size_412": 18526,
+      "delta_bytes": -22,
+      "funcs_33": 19,
+      "funcs_412": 19,
+      "identical": 17,
+      "raw_exact": 1,
+      "modified": 2,
+      "new": 0
+    },
+    {
+      "seg": 15,
+      "size_33": 16906,
+      "size_412": 17258,
+      "delta_bytes": 352,
+      "funcs_33": 35,
+      "funcs_412": 36,
+      "identical": 32,
+      "raw_exact": 23,
+      "modified": 3,
+      "new": 1
+    },
+    {
+      "seg": 16,
+      "size_33": 27148,
+      "size_412": 30552,
+      "delta_bytes": 3404,
+      "funcs_33": 91,
+      "funcs_412": 96,
+      "identical": 90,
+      "raw_exact": 81,
+      "modified": 2,
+      "new": 4
+    }
+  ],
+  "segments": {
+    "2": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0020004",
+        "size": 940,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 2,
+          "off": "0x0004",
+          "size": 940,
+          "name": "actionpicker",
+          "source": "versions/3.3/src/code02_a_segment.c + versions/3.3/src/code02_a_part2.c"
+        }
+      },
+      {
+        "off": "0x03B0",
+        "vaddr": "0xA00203B0",
+        "size": 3718,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8935,
+        "match_33": {
+          "seg": 2,
+          "off": "0x03B0",
+          "size": 3440,
+          "name": "attack",
+          "source": "versions/3.3/src/code02_a_segment.c + versions/3.3/src/code02_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1236",
+        "vaddr": "0xA0021236",
+        "size": 9298,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9545,
+        "match_33": {
+          "seg": 2,
+          "off": "0x1120",
+          "size": 9022,
+          "name": "attack2",
+          "source": "versions/3.3/src/code02_a_segment.c + versions/3.3/src/code02_a_part2.c"
+        }
+      },
+      {
+        "off": "0x3688",
+        "vaddr": "0xA0023688",
+        "size": 370,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 2,
+          "off": "0x345E",
+          "size": 370,
+          "name": "bodyfield",
+          "source": "versions/3.3/src/code02_a_segment.c + versions/3.3/src/code02_a_part2.c"
+        }
+      },
+      {
+        "off": "0x37FA",
+        "vaddr": "0xA00237FA",
+        "size": 346,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 2,
+          "off": "0x35D0",
+          "size": 346,
+          "name": "bodyground",
+          "source": "versions/3.3/src/code02_a_segment.c + versions/3.3/src/code02_a_part2.c"
+        }
+      },
+      {
+        "off": "0x3954",
+        "vaddr": "0xA0023954",
+        "size": 254,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 2,
+          "off": "0x372A",
+          "size": 254,
+          "name": "updatebootymoney",
+          "source": "versions/3.3/src/code02_b_segment.c + versions/3.3/src/code02_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3A52",
+        "vaddr": "0xA0023A52",
+        "size": 12460,
+        "is_jt": true,
+        "strings": [
+          "Specials are unknown.",
+          "Discovering magical items.",
+          "Identifying items."
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9209,
+        "match_33": {
+          "seg": 2,
+          "off": "0x3828",
+          "size": 12952,
+          "name": "booty",
+          "source": "versions/3.3/src/code02_b_segment.c + versions/3.3/src/code02_b_part2.c"
+        }
+      }
+    ],
+    "3": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0030004",
+        "size": 6976,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x0004",
+          "size": 6976,
+          "name": "castspell",
+          "source": "versions/3.3/src/code03_a1_segment.c"
+        }
+      },
+      {
+        "off": "0x1B44",
+        "vaddr": "0xA0031B44",
+        "size": 324,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x1B44",
+          "size": 324,
+          "name": "showspelllist",
+          "source": "versions/3.3/src/code03_a1_segment.c"
+        }
+      },
+      {
+        "off": "0x1C88",
+        "vaddr": "0xA0031C88",
+        "size": 120,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x1C88",
+          "size": 120,
+          "name": "drawquickslot",
+          "source": "versions/3.3/src/code03_a1_segment.c"
+        }
+      },
+      {
+        "off": "0x1D00",
+        "vaddr": "0xA0031D00",
+        "size": 2498,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x1D00",
+          "size": 2498,
+          "name": "spellanim",
+          "source": "versions/3.3/src/code03_a2_segment.c"
+        }
+      },
+      {
+        "off": "0x26C2",
+        "vaddr": "0xA00326C2",
+        "size": 750,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x26C2",
+          "size": 750,
+          "name": "centerfield",
+          "source": "versions/3.3/src/code03_a2_segment.c"
+        }
+      },
+      {
+        "off": "0x29B0",
+        "vaddr": "0xA00329B0",
+        "size": 2044,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x29B0",
+          "size": 2044,
+          "name": "centerpict",
+          "source": "versions/3.3/src/code03_b_segment.c"
+        }
+      },
+      {
+        "off": "0x31AC",
+        "vaddr": "0xA00331AC",
+        "size": 328,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x31AC",
+          "size": 328,
+          "name": "nexttarget",
+          "source": "versions/3.3/src/code03_b_segment.c"
+        }
+      },
+      {
+        "off": "0x32F4",
+        "vaddr": "0xA00332F4",
+        "size": 1070,
+        "is_jt": true,
+        "strings": [
+          "Shop Keeper"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x32F4",
+          "size": 1070,
+          "name": "change",
+          "source": "versions/3.3/src/code03_b_segment.c"
+        }
+      },
+      {
+        "off": "0x3722",
+        "vaddr": "0xA0033722",
+        "size": 1672,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9963,
+        "match_33": {
+          "seg": 3,
+          "off": "0x3722",
+          "size": 1656,
+          "name": "checkforenemy",
+          "source": "versions/3.3/src/code03_b_segment.c"
+        }
+      },
+      {
+        "off": "0x3DAA",
+        "vaddr": "0xA0033DAA",
+        "size": 626,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x3D9A",
+          "size": 626,
+          "name": "checkforsecret",
+          "source": "versions/3.3/src/code03_b_segment.c"
+        }
+      },
+      {
+        "off": "0x401C",
+        "vaddr": "0xA003401C",
+        "size": 128,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x400C",
+          "size": 128,
+          "name": "checkfortype",
+          "source": "versions/3.3/src/code03_b_segment.c"
+        }
+      },
+      {
+        "off": "0x409C",
+        "vaddr": "0xA003409C",
+        "size": 1966,
+        "is_jt": true,
+        "strings": [
+          "Not Enough Spell Points.",
+          "  X ",
+          "Undefined Spell"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x408C",
+          "size": 1966,
+          "name": "checkkeypad",
+          "source": "versions/3.3/src/code03_b_segment.c"
+        }
+      },
+      {
+        "off": "0x484A",
+        "vaddr": "0xA003484A",
+        "size": 150,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x483A",
+          "size": 150,
+          "name": "checkmoney",
+          "source": "versions/3.3/src/code03_b_segment.c"
+        }
+      },
+      {
+        "off": "0x48E0",
+        "vaddr": "0xA00348E0",
+        "size": 342,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x48D0",
+          "size": 342,
+          "name": "checkrange",
+          "source": "versions/3.3/src/code03_b_segment.c"
+        }
+      },
+      {
+        "off": "0x4A36",
+        "vaddr": "0xA0034A36",
+        "size": 274,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x4A26",
+          "size": 274,
+          "name": "checkforitem",
+          "source": "versions/3.3/src/code03_b_segment.c"
+        }
+      },
+      {
+        "off": "0x4B48",
+        "vaddr": "0xA0034B48",
+        "size": 4266,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.995,
+        "match_33": {
+          "seg": 3,
+          "off": "0x4B38",
+          "size": 4270,
+          "name": "shopchoice",
+          "source": "versions/3.3/src/code03_c_segment.c"
+        }
+      },
+      {
+        "off": "0x5BF2",
+        "vaddr": "0xA0035BF2",
+        "size": 614,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x5BE6",
+          "size": 614,
+          "name": "chooseclass",
+          "source": "versions/3.3/src/code03_c_segment.c"
+        }
+      },
+      {
+        "off": "0x5E58",
+        "vaddr": "0xA0035E58",
+        "size": 544,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9784,
+        "match_33": {
+          "seg": 3,
+          "off": "0x5E4C",
+          "size": 516,
+          "name": "collide",
+          "source": "versions/3.3/src/code03_c_segment.c"
+        }
+      },
+      {
+        "off": "0x6078",
+        "vaddr": "0xA0036078",
+        "size": 212,
+        "is_jt": true,
+        "strings": [
+          "Need To Select Target",
+          "    Out Of Range",
+          "Target Is Blocked",
+          "  Not A Valid Target",
+          "  Too Many Targets"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 3,
+          "off": "0x6050",
+          "size": 212,
+          "name": "combaterror",
+          "source": "versions/3.3/src/code03_c_segment.c"
+        }
+      }
+    ],
+    "4": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0040004",
+        "size": 328,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 4,
+          "off": "0x2752",
+          "size": 328,
+          "name": "combatinfo",
+          "source": "versions/3.3/src/code04_c_segment.c"
+        }
+      },
+      {
+        "off": "0x014C",
+        "vaddr": "0xA004014C",
+        "size": 56,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 4,
+          "off": "0x289A",
+          "size": 56,
+          "name": "checkdelay",
+          "source": "versions/3.3/src/code04_c_segment.c"
+        }
+      },
+      {
+        "off": "0x0184",
+        "vaddr": "0xA0040184",
+        "size": 19104,
+        "is_jt": true,
+        "strings": [
+          "Bandaging wounded character.",
+          ".Attempting to turn any undead or nether spawn.",
+          "Data MD",
+          "9Sorry...This PCs position forces him to flee from battle.",
+          "Swap Positions",
+          "Attack Friend"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9563,
+        "match_33": {
+          "seg": 4,
+          "off": "0x28D2",
+          "size": 18290,
+          "name": "combatchoice",
+          "source": "versions/3.3/src/code04_b_segment.c"
+        }
+      },
+      {
+        "off": "0x4C24",
+        "vaddr": "0xA0044C24",
+        "size": 306,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 4,
+          "off": "0x7044",
+          "size": 306,
+          "name": "compactitems",
+          "source": "versions/3.3/src/code04_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4D56",
+        "vaddr": "0xA0044D56",
+        "size": 48,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 4,
+          "off": "0x7176",
+          "size": 48,
+          "name": "delay",
+          "source": "versions/3.3/src/code04_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4D86",
+        "vaddr": "0xA0044D86",
+        "size": 534,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 4,
+          "off": "0x71A6",
+          "size": 534,
+          "name": "Display",
+          "source": "versions/3.3/src/code04_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4F9C",
+        "vaddr": "0xA0044F9C",
+        "size": 618,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 4,
+          "off": "0x73BC",
+          "size": 618,
+          "name": "drawbody",
+          "source": "versions/3.3/src/code04_c_segment.c"
+        }
+      },
+      {
+        "off": "0x5206",
+        "vaddr": "0xA0045206",
+        "size": 246,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 4,
+          "off": "0x7626",
+          "size": 246,
+          "name": "dropitem",
+          "source": "versions/3.3/src/code04_c_segment.c"
+        }
+      }
+    ],
+    "5": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0050004",
+        "size": 3500,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9869,
+        "match_33": {
+          "seg": 5,
+          "off": "0x0004",
+          "size": 3514,
+          "name": "combatmap",
+          "source": "versions/3.3/src/code05_a_segment.c"
+        }
+      },
+      {
+        "off": "0x0DB0",
+        "vaddr": "0xA0050DB0",
+        "size": 290,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x0DBE",
+          "size": 290,
+          "name": "combatupdate",
+          "source": "versions/3.3/src/code05_a_segment.c"
+        }
+      },
+      {
+        "off": "0x0ED2",
+        "vaddr": "0xA0050ED2",
+        "size": 2276,
+        "is_jt": true,
+        "strings": [
+          " Blocked"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9984,
+        "match_33": {
+          "seg": 5,
+          "off": "0x0EE0",
+          "size": 2276,
+          "name": "combatupdate2",
+          "source": "versions/3.3/src/code05_a_segment.c"
+        }
+      },
+      {
+        "off": "0x17B6",
+        "vaddr": "0xA00517B6",
+        "size": 344,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x17C4",
+          "size": 344,
+          "name": "fastplot",
+          "source": "versions/3.3/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x190E",
+        "vaddr": "0xA005190E",
+        "size": 2008,
+        "is_jt": true,
+        "strings": [
+          ":Save:Game Descriptions",
+          "No Game Description",
+          "save",
+          ":Save:Game ",
+          "Data I1",
+          "No saved game here.",
+          "Data A1",
+          "Data B1",
+          "Data C1",
+          "Data D1",
+          "Data E1",
+          "Data F1",
+          "Data G1",
+          "Data H1",
+          "Data TD3"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x191C",
+          "size": 2008,
+          "name": "fileprep",
+          "source": "versions/3.3/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x20E6",
+        "vaddr": "0xA00520E6",
+        "size": 224,
+        "is_jt": false,
+        "strings": [
+          "Range = "
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x20F4",
+          "size": 224,
+          "name": "flashrange",
+          "source": "versions/3.3/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x21C6",
+        "vaddr": "0xA00521C6",
+        "size": 150,
+        "is_jt": false,
+        "strings": [
+          ":Data Files:CD",
+          ":Data Files:CL"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x21D4",
+          "size": 150,
+          "name": "loaddoor",
+          "source": "versions/3.3/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x225C",
+        "vaddr": "0xA005225C",
+        "size": 158,
+        "is_jt": true,
+        "strings": [
+          "Data ED3"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x226A",
+          "size": 158,
+          "name": "loaddoor2",
+          "source": "versions/3.3/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x22FA",
+        "vaddr": "0xA00522FA",
+        "size": 102,
+        "is_jt": false,
+        "strings": [
+          "Data ED3"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x2308",
+          "size": 102,
+          "name": "savedoor2",
+          "source": "versions/3.3/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2360",
+        "vaddr": "0xA0052360",
+        "size": 522,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x236E",
+          "size": 522,
+          "name": "flashmessage",
+          "source": "versions/3.3/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x256A",
+        "vaddr": "0xA005256A",
+        "size": 760,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x2578",
+          "size": 760,
+          "name": "getbattleorder",
+          "source": "versions/3.3/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2862",
+        "vaddr": "0xA0052862",
+        "size": 992,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x2870",
+          "size": 992,
+          "name": "getchoice",
+          "source": "versions/3.3/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2C42",
+        "vaddr": "0xA0052C42",
+        "size": 230,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.2273,
+        "match_33": {
+          "seg": 5,
+          "off": "0x2C50",
+          "size": 746,
+          "name": "getnumspells",
+          "source": "versions/3.3/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2D28",
+        "vaddr": "0xA0052D28",
+        "size": 804,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x2F3A",
+          "size": 804,
+          "name": "getrange",
+          "source": "versions/3.3/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x304C",
+        "vaddr": "0xA005304C",
+        "size": 1980,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9337,
+        "match_33": {
+          "seg": 5,
+          "off": "0x325E",
+          "size": 2238,
+          "name": "getscroll",
+          "source": "versions/3.3/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x3808",
+        "vaddr": "0xA0053808",
+        "size": 28,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x3B1C",
+          "size": 28,
+          "name": "getselection",
+          "source": "versions/3.3/src/code05_b_segment.c"
+        }
+      },
+      {
+        "off": "0x3824",
+        "vaddr": "0xA0053824",
+        "size": 4524,
+        "is_jt": true,
+        "strings": [
+          "Your friend has bled to death!",
+          "FYour friend is bleeding and will die if you do not bandage the wounds!",
+          "Next round..."
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9906,
+        "match_33": {
+          "seg": 5,
+          "off": "0x3B38",
+          "size": 4464,
+          "name": "getup",
+          "source": "versions/3.3/src/code05_c_segment.c"
+        }
+      },
+      {
+        "off": "0x49D0",
+        "vaddr": "0xA00549D0",
+        "size": 244,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x4CA8",
+          "size": 244,
+          "name": "getword",
+          "source": "versions/3.3/src/code05_d_segment.c"
+        }
+      },
+      {
+        "off": "0x4AC4",
+        "vaddr": "0xA0054AC4",
+        "size": 672,
+        "is_jt": true,
+        "strings": [
+          "Male",
+          "Female"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x4D9C",
+          "size": 672,
+          "name": "Gender",
+          "source": "versions/3.3/src/code05_d_segment.c"
+        }
+      },
+      {
+        "off": "0x4D64",
+        "vaddr": "0xA0054D64",
+        "size": 6672,
+        "is_jt": true,
+        "strings": [
+          ":Data Files:DN",
+          ":Data Files:WN",
+          "6Sorry....You can only edit a note you are standing on.",
+          "Data SD2"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9595,
+        "match_33": {
+          "seg": 5,
+          "off": "0x503C",
+          "size": 6402,
+          "name": "HandleMenuChoice",
+          "source": "versions/3.3/src/code05_d_segment.c"
+        }
+      },
+      {
+        "off": "0x6774",
+        "vaddr": "0xA0056774",
+        "size": 398,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x693E",
+          "size": 398,
+          "name": "heal",
+          "source": "versions/3.3/src/code05_d_segment.c"
+        }
+      },
+      {
+        "off": "0x6902",
+        "vaddr": "0xA0056902",
+        "size": 1914,
+        "is_jt": true,
+        "strings": [
+          "Select Character Combat Icon"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x6ACC",
+          "size": 1914,
+          "name": "iconselect",
+          "source": "versions/3.3/src/code05_d_segment.c"
+        }
+      },
+      {
+        "off": "0x707C",
+        "vaddr": "0xA005707C",
+        "size": 130,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 5,
+          "off": "0x7246",
+          "size": 130,
+          "name": "inwindow",
+          "source": "versions/3.3/src/code05_d_segment.c"
+        }
+      }
+    ],
+    "6": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0060004",
+        "size": 10392,
+        "is_jt": true,
+        "strings": [
+          "Male",
+          "Female"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9735,
+        "match_33": {
+          "seg": 6,
+          "off": "0x0004",
+          "size": 10712,
+          "name": "items",
+          "source": "versions/3.3/src/code06_a_segment.c"
+        }
+      },
+      {
+        "off": "0x289C",
+        "vaddr": "0xA006289C",
+        "size": 1750,
+        "is_jt": true,
+        "strings": [
+          "Death!",
+          "Unconscious!"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 6,
+          "off": "0x29DC",
+          "size": 1750,
+          "name": "killbody",
+          "source": "versions/3.3/src/code06_b_segment.c + versions/3.3/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x2F72",
+        "vaddr": "0xA0062F72",
+        "size": 1802,
+        "is_jt": true,
+        "strings": [
+          "0 / 1",
+          "1 / 2",
+          "1 / 1",
+          "3 / 2",
+          "2 / 1",
+          "5 / 2",
+          "3 / 1",
+          "7 / 2"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8048,
+        "match_33": {
+          "seg": 6,
+          "off": "0x30B2",
+          "size": 1962,
+          "name": "levelup",
+          "source": "versions/3.3/src/code06_b_segment.c + versions/3.3/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x367C",
+        "vaddr": "0xA006367C",
+        "size": 4196,
+        "is_jt": true,
+        "strings": [
+          "Data I1",
+          ":Scenarios:City of Bywater:",
+          "Data H1",
+          ":Data Files:CT",
+          "Data TD3",
+          ":Data Files:CTD3",
+          "Data F1",
+          ":Data Files:CE",
+          "Data G1",
+          ":Data Files:CE2",
+          "Data D1",
+          ":Data Files:DN",
+          "Data C1",
+          ":Data Files:WN",
+          "Data B1",
+          ":Data Files:CD",
+          "Data A1",
+          ":Data Files:CL",
+          "Data E1",
+          ":Data Files:CS"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9961,
+        "match_33": {
+          "seg": 6,
+          "off": "0x385C",
+          "size": 4192,
+          "name": "loadsavedgame",
+          "source": "versions/3.3/src/code06_b_segment.c + versions/3.3/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x46E0",
+        "vaddr": "0xA00646E0",
+        "size": 156,
+        "is_jt": true,
+        "strings": [
+          ":Data Files:CS"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 6,
+          "off": "0x48BC",
+          "size": 156,
+          "name": "loadlog",
+          "source": "versions/3.3/src/code06_b_segment.c + versions/3.3/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x477C",
+        "vaddr": "0xA006477C",
+        "size": 300,
+        "is_jt": true,
+        "strings": [
+          ":Data Files:CS",
+          "save"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 6,
+          "off": "0x4958",
+          "size": 300,
+          "name": "savelog",
+          "source": "versions/3.3/src/code06_b_segment.c + versions/3.3/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x48A8",
+        "vaddr": "0xA00648A8",
+        "size": 252,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 6,
+          "off": "0x4A84",
+          "size": 252,
+          "name": "loaditem",
+          "source": "versions/3.3/src/code06_b_segment.c + versions/3.3/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x49A4",
+        "vaddr": "0xA00649A4",
+        "size": 290,
+        "is_jt": true,
+        "strings": [
+          ":Data Files:CD",
+          ":Data Files:CL"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9651,
+        "match_33": {
+          "seg": 6,
+          "off": "0x4B80",
+          "size": 308,
+          "name": "loadland",
+          "source": "versions/3.3/src/code06_b_segment.c + versions/3.3/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x4AC6",
+        "vaddr": "0xA0064AC6",
+        "size": 370,
+        "is_jt": true,
+        "strings": [
+          ":Data Files:Data P",
+          ":Data Files:Data I1",
+          ":Data Files:Data I2",
+          ":Data Files:Data SUB",
+          ":Data Files:Data Castle",
+          ":Data Files:Data RI"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 6,
+          "off": "0x4CB4",
+          "size": 370,
+          "name": "loadpixmap",
+          "source": "versions/3.3/src/code06_b_segment.c + versions/3.3/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x4C38",
+        "vaddr": "0xA0064C38",
+        "size": 140,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 6,
+          "off": "0x4E26",
+          "size": 140,
+          "name": "loadspell2",
+          "source": "versions/3.3/src/code06_b_segment.c + versions/3.3/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x4CC4",
+        "vaddr": "0xA0064CC4",
+        "size": 66,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 6,
+          "off": "0x4EB2",
+          "size": 66,
+          "name": "loadspell",
+          "source": "versions/3.3/src/code06_b_segment.c + versions/3.3/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x4D06",
+        "vaddr": "0xA0064D06",
+        "size": 2140,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9972,
+        "match_33": {
+          "seg": 6,
+          "off": "0x4EF4",
+          "size": 2134,
+          "name": "makescroll",
+          "source": "versions/3.3/src/code06_b_segment.c + versions/3.3/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x5562",
+        "vaddr": "0xA0065562",
+        "size": 404,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 6,
+          "off": "0x574A",
+          "size": 404,
+          "name": "fastplotmap",
+          "source": "versions/3.3/src/code06_b_segment.c + versions/3.3/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x56F6",
+        "vaddr": "0xA00656F6",
+        "size": 264,
+        "is_jt": true,
+        "strings": [
+          "Data NI",
+          "Data A"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 6,
+          "off": "0x58DE",
+          "size": 264,
+          "name": "setspellsmenu",
+          "source": "versions/3.3/src/code06_b_segment.c + versions/3.3/src/code06_b_part2.c"
+        }
+      },
+      {
+        "off": "0x57FE",
+        "vaddr": "0xA00657FE",
+        "size": 1370,
+        "is_jt": true,
+        "strings": [
+          "Data MD2"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 6,
+          "off": "0x59E6",
+          "size": 1370,
+          "name": "showmap",
+          "source": "versions/3.3/src/code06_b_segment.c + versions/3.3/src/code06_b_part2.c"
+        }
+      }
+    ],
+    "7": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0070004",
+        "size": 346,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 7,
+          "off": "0x0004",
+          "size": 346,
+          "name": "modify",
+          "source": "versions/3.3/src/code07_a_segment.c + versions/3.3/src/code07_a_part2.c"
+        }
+      },
+      {
+        "off": "0x015E",
+        "vaddr": "0xA007015E",
+        "size": 156,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 7,
+          "off": "0x015E",
+          "size": 156,
+          "name": "cancast",
+          "source": "versions/3.3/src/code07_a_segment.c + versions/3.3/src/code07_a_part2.c"
+        }
+      },
+      {
+        "off": "0x01FA",
+        "vaddr": "0xA00701FA",
+        "size": 338,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 7,
+          "off": "0x01FA",
+          "size": 338,
+          "name": "itemcost",
+          "source": "versions/3.3/src/code07_a_segment.c + versions/3.3/src/code07_a_part2.c"
+        }
+      },
+      {
+        "off": "0x034C",
+        "vaddr": "0xA007034C",
+        "size": 5760,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9933,
+        "match_33": {
+          "seg": 7,
+          "off": "0x034C",
+          "size": 5720,
+          "name": "moveicon",
+          "source": "versions/3.3/src/code07_a_segment.c + versions/3.3/src/code07_a_part2.c"
+        }
+      },
+      {
+        "off": "0x19CC",
+        "vaddr": "0xA00719CC",
+        "size": 384,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 7,
+          "off": "0x19A4",
+          "size": 384,
+          "name": "moveparty",
+          "source": "versions/3.3/src/code07_a_segment.c + versions/3.3/src/code07_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1B4C",
+        "vaddr": "0xA0071B4C",
+        "size": 658,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 7,
+          "off": "0x1B24",
+          "size": 658,
+          "name": "scrolltext",
+          "source": "versions/3.3/src/code07_a_segment.c + versions/3.3/src/code07_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1DDE",
+        "vaddr": "0xA0071DDE",
+        "size": 16686,
+        "is_jt": true,
+        "strings": [
+          "Data MD",
+          "<Sorry, you cannot enter this area until you have registered.",
+          "8You regain your ability to turn undead and nether spawn.",
+          "7You loose your ability to turn undead and nether spawn.rb",
+          ":Data Files:CE",
+          ":Data Files:CE2",
+          "Data TD",
+          "-There is nobody left to collect any treasure.",
+          ":Data Files:CTD3"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9959,
+        "match_33": {
+          "seg": 7,
+          "off": "0x1DB6",
+          "size": 16680,
+          "name": "newland",
+          "source": "versions/3.3/src/code07_b_segment.c"
+        }
+      }
+    ],
+    "8": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0080004",
+        "size": 1616,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x0004",
+          "size": 1616,
+          "name": "movemonster",
+          "source": "versions/3.3/src/code08_a_segment.c + versions/3.3/src/code08_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0654",
+        "vaddr": "0xA0080654",
+        "size": 1006,
+        "is_jt": true,
+        "strings": [
+          ":Character Files:",
+          "cIf you play a saved game which has a character by this name, this one may change to match that one.r+b",
+          ":Character Files:Data CD",
+          "CDat"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x0654",
+          "size": 1006,
+          "name": "Name",
+          "source": "versions/3.3/src/code08_a_segment.c + versions/3.3/src/code08_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0A42",
+        "vaddr": "0xA0080A42",
+        "size": 3278,
+        "is_jt": true,
+        "strings": [
+          "-2277(#22--77<-2<(#(7<A27---7AA27(#(7AA2"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9163,
+        "match_33": {
+          "seg": 8,
+          "off": "0x0A42",
+          "size": 3244,
+          "name": "newcharacter",
+          "source": "versions/3.3/src/code08_a_segment.c + versions/3.3/src/code08_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1710",
+        "vaddr": "0xA0081710",
+        "size": 86,
+        "is_jt": true,
+        "strings": [
+          "Enemies Left"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x16EE",
+          "size": 86,
+          "name": "number",
+          "source": "versions/3.3/src/code08_b_segment.c + versions/3.3/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x1766",
+        "vaddr": "0xA0081766",
+        "size": 5784,
+        "is_jt": true,
+        "strings": [
+          "APPL",
+          ":Character Files:Data CD",
+          "CDat",
+          "IYour Data CD file may be damaged or missing. You need to IMPORT your PCs.rb",
+          "None",
+          ":Character Files:"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9892,
+        "match_33": {
+          "seg": 8,
+          "off": "0x1744",
+          "size": 5780,
+          "name": "partyselect",
+          "source": "versions/3.3/src/code08_a_segment.c + versions/3.3/src/code08_a_part2.c"
+        }
+      },
+      {
+        "off": "0x2DFE",
+        "vaddr": "0xA0082DFE",
+        "size": 600,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x2DD8",
+          "size": 600,
+          "name": "partyloss",
+          "source": "versions/3.3/src/code08_b_segment.c + versions/3.3/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3056",
+        "vaddr": "0xA0083056",
+        "size": 302,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x3030",
+          "size": 302,
+          "name": "placemonster",
+          "source": "versions/3.3/src/code08_b_segment.c + versions/3.3/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3184",
+        "vaddr": "0xA0083184",
+        "size": 86,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x315E",
+          "size": 86,
+          "name": "ploticon",
+          "source": "versions/3.3/src/code08_b_segment.c + versions/3.3/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x31DA",
+        "vaddr": "0xA00831DA",
+        "size": 56,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x31B4",
+          "size": 56,
+          "name": "ploticon3",
+          "source": "versions/3.3/src/code08_b_segment.c + versions/3.3/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3212",
+        "vaddr": "0xA0083212",
+        "size": 480,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9565,
+        "match_33": {
+          "seg": 8,
+          "off": "0x31EC",
+          "size": 476,
+          "name": "plotitem",
+          "source": "versions/3.3/src/code08_b_segment.c + versions/3.3/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x33F2",
+        "vaddr": "0xA00833F2",
+        "size": 274,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.6889,
+        "match_33": {
+          "seg": 8,
+          "off": "0x33C8",
+          "size": 326,
+          "name": "plotportrait",
+          "source": "versions/3.3/src/code08_b_segment.c + versions/3.3/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3504",
+        "vaddr": "0xA0083504",
+        "size": 296,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x350E",
+          "size": 296,
+          "name": "updateport",
+          "source": "versions/3.3/src/code08_b_segment.c + versions/3.3/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x362C",
+        "vaddr": "0xA008362C",
+        "size": 206,
+        "is_jt": true,
+        "strings": [
+          ":Character Files:Data CD"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x3636",
+          "size": 206,
+          "name": "addcharlist",
+          "source": "versions/3.3/src/code08_b_segment.c + versions/3.3/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x36FA",
+        "vaddr": "0xA00836FA",
+        "size": 304,
+        "is_jt": true,
+        "strings": [
+          ":Character Files:",
+          ":Character Files:Data CD"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x3704",
+          "size": 304,
+          "name": "deletechar",
+          "source": "versions/3.3/src/code08_b_segment.c + versions/3.3/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x382A",
+        "vaddr": "0xA008382A",
+        "size": 222,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x3834",
+          "size": 222,
+          "name": "poolmoney",
+          "source": "versions/3.3/src/code08_b_segment.c + versions/3.3/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3908",
+        "vaddr": "0xA0083908",
+        "size": 1656,
+        "is_jt": true,
+        "strings": [
+          "Select Character Portrait"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x3912",
+          "size": 1656,
+          "name": "pickportrait",
+          "source": "versions/3.3/src/code08_b_segment.c + versions/3.3/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3F80",
+        "vaddr": "0xA0083F80",
+        "size": 846,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x3F8A",
+          "size": 846,
+          "name": "picklock",
+          "source": "versions/3.3/src/code08_b_segment.c + versions/3.3/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x42CE",
+        "vaddr": "0xA00842CE",
+        "size": 488,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x42D8",
+          "size": 488,
+          "name": "yesno",
+          "source": "versions/3.3/src/code08_b_segment.c + versions/3.3/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x44B6",
+        "vaddr": "0xA00844B6",
+        "size": 624,
+        "is_jt": true,
+        "strings": [
+          "Data OD"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x44C0",
+          "size": 624,
+          "name": "choice2",
+          "source": "versions/3.3/src/code08_b_segment.c + versions/3.3/src/code08_b_part2.c"
+        }
+      },
+      {
+        "off": "0x4726",
+        "vaddr": "0xA0084726",
+        "size": 460,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.25,
+        "match_33": {
+          "seg": 8,
+          "off": "0x4DF6",
+          "size": 742,
+          "name": "pickclass",
+          "source": "versions/3.3/src/code08_c_segment.c + versions/3.3/src/code08_c_part2.c"
+        }
+      },
+      {
+        "off": "0x48F2",
+        "vaddr": "0xA00848F2",
+        "size": 756,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x4730",
+          "size": 756,
+          "name": "pickrace",
+          "source": "versions/3.3/src/code08_c_segment.c + versions/3.3/src/code08_c_part2.c"
+        }
+      },
+      {
+        "off": "0x4BE6",
+        "vaddr": "0xA0084BE6",
+        "size": 978,
+        "is_jt": true,
+        "strings": [
+          "Disease takes it's toll!"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 8,
+          "off": "0x4A24",
+          "size": 978,
+          "name": "reduce",
+          "source": "versions/3.3/src/code08_c_segment.c + versions/3.3/src/code08_c_part2.c"
+        }
+      },
+      {
+        "off": "0x4FB8",
+        "vaddr": "0xA0084FB8",
+        "size": 928,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9719,
+        "match_33": {
+          "seg": 8,
+          "off": "0x50DC",
+          "size": 898,
+          "name": "removeitem",
+          "source": "versions/3.3/src/code08_c_segment.c + versions/3.3/src/code08_c_part2.c"
+        }
+      },
+      {
+        "off": "0x5358",
+        "vaddr": "0xA0085358",
+        "size": 1090,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9673,
+        "match_33": {
+          "seg": 8,
+          "off": "0x545E",
+          "size": 1090,
+          "name": "resist",
+          "source": "versions/3.3/src/code08_c_segment.c + versions/3.3/src/code08_c_part2.c"
+        }
+      },
+      {
+        "off": "0x579A",
+        "vaddr": "0xA008579A",
+        "size": 4624,
+        "is_jt": true,
+        "strings": [
+          "4This spell affects all those friendly to the caster.",
+          "-This spell affects all enemies of the caster."
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9916,
+        "match_33": {
+          "seg": 8,
+          "off": "0x58A0",
+          "size": 4564,
+          "name": "resolvespell",
+          "source": "versions/3.3/src/code08_c_segment.c + versions/3.3/src/code08_c_part2.c"
+        }
+      }
+    ],
+    "9": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0090004",
+        "size": 2876,
+        "is_jt": true,
+        "strings": [
+          ":Save:Game ",
+          "Saving Game ~ Please Wait.",
+          "Data D1",
+          ":Data Files:DN",
+          "save",
+          "Data C1",
+          ":Data Files:WN",
+          "Data TD3",
+          ":Data Files:CTD3",
+          "Data H1",
+          ":Data Files:CT",
+          "Data F1",
+          ":Data Files:CE",
+          "Data G1",
+          ":Data Files:CE2",
+          "Data I1",
+          "Data B1",
+          ":Data Files:CD",
+          "Data A1",
+          ":Data Files:CL",
+          "Data E1"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9848,
+        "match_33": {
+          "seg": 9,
+          "off": "0x0004",
+          "size": 2892,
+          "name": "savegame",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x0B40",
+        "vaddr": "0xA0090B40",
+        "size": 278,
+        "is_jt": true,
+        "strings": [
+          ":Data Files:CD",
+          ":Data Files:CL"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x0B50",
+          "size": 278,
+          "name": "saveland",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x0C56",
+        "vaddr": "0xA0090C56",
+        "size": 488,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x0C66",
+          "size": 488,
+          "name": "direction",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x0E3E",
+        "vaddr": "0xA0090E3E",
+        "size": 270,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x0E4E",
+          "size": 270,
+          "name": "order",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x0F4C",
+        "vaddr": "0xA0090F4C",
+        "size": 188,
+        "is_jt": true,
+        "strings": [
+          ":Data Files:CE",
+          ":Data Files:CE2"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x0F5C",
+          "size": 188,
+          "name": "save_0b38",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x1008",
+        "vaddr": "0xA0091008",
+        "size": 736,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x1018",
+          "size": 736,
+          "name": "shoploop",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x12E8",
+        "vaddr": "0xA00912E8",
+        "size": 2748,
+        "is_jt": true,
+        "strings": [
+          ":Data Files:DN",
+          ":Data Files:WN",
+          ":Data Files:CL",
+          "Data DD",
+          "Data LD",
+          "Data RD",
+          ":Data Files:CD",
+          "Data DDD",
+          "Data DL",
+          "Data RDD",
+          "Data SD",
+          ":Data Files:CS",
+          "Data TD2",
+          ":Data Files:CT",
+          "Data TD3",
+          ":Data Files:CTD3",
+          "Data ED",
+          ":Data Files:CE",
+          "Data ED2",
+          ":Data Files:CE2"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9897,
+        "match_33": {
+          "seg": 9,
+          "off": "0x12F8",
+          "size": 2694,
+          "name": "initscenario",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x1DA4",
+        "vaddr": "0xA0091DA4",
+        "size": 288,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x1D7E",
+          "size": 288,
+          "name": "dividemoney",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x1EC4",
+        "vaddr": "0xA0091EC4",
+        "size": 56,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x1E9E",
+          "size": 56,
+          "name": "Rand",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x1EFC",
+        "vaddr": "0xA0091EFC",
+        "size": 78,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x1ED6",
+          "size": 78,
+          "name": "DialogNumLong",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x1F4A",
+        "vaddr": "0xA0091F4A",
+        "size": 80,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x1F24",
+          "size": 80,
+          "name": "DialogNum",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x1F9A",
+        "vaddr": "0xA0091F9A",
+        "size": 50,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x1F74",
+          "size": 50,
+          "name": "DialogStr",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x1FCC",
+        "vaddr": "0xA0091FCC",
+        "size": 202,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x1FA6",
+          "size": 202,
+          "name": "seg09_15ae",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x2096",
+        "vaddr": "0xA0092096",
+        "size": 410,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x2070",
+          "size": 410,
+          "name": "scatter",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x2230",
+        "vaddr": "0xA0092230",
+        "size": 70,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x220A",
+          "size": 70,
+          "name": "checkdemo",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x2276",
+        "vaddr": "0xA0092276",
+        "size": 1546,
+        "is_jt": true,
+        "strings": [
+          "Unregistered",
+          "BEnter the SERIAL NUMBER, (Not registration code) of your old copy.",
+          "dResetting this copy to the old serial number.  You may now register with your old registration code.",
+          "\\You will now have to run Realmz again in order to register using your old registration code.",
+          "&Enter the code you got from Fantasoft.",
+          "Stay Honest!",
+          ":Data Files:CL",
+          ":Data Files:CU",
+          "gCopy down your Serial Number and Registration Code.  You will need them to re-register future versions.`We are really serious. You will NEED those codes. Copy them down and put them under your pillow."
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x2250",
+          "size": 1546,
+          "name": "shareware",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x2880",
+        "vaddr": "0xA0092880",
+        "size": 138,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x285A",
+          "size": 138,
+          "name": "checkscenarios",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x290A",
+        "vaddr": "0xA009290A",
+        "size": 58,
+        "is_jt": true,
+        "strings": [
+          "  X "
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9143,
+        "match_33": {
+          "seg": 9,
+          "off": "0x28E4",
+          "size": 54,
+          "name": "showcharge2",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x2944",
+        "vaddr": "0xA0092944",
+        "size": 986,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9863,
+        "match_33": {
+          "seg": 9,
+          "off": "0x291A",
+          "size": 982,
+          "name": "showpartyinfo",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x2D1E",
+        "vaddr": "0xA0092D1E",
+        "size": 476,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x2CF0",
+          "size": 476,
+          "name": "showmoninfo",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x2EFA",
+        "vaddr": "0xA0092EFA",
+        "size": 448,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x2ECC",
+          "size": 448,
+          "name": "showresult",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x30BA",
+        "vaddr": "0xA00930BA",
+        "size": 106,
+        "is_jt": true,
+        "strings": [
+          ":Data Files:Data BM"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x308C",
+          "size": 106,
+          "name": "seg09_2396",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x3124",
+        "vaddr": "0xA0093124",
+        "size": 940,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x30F6",
+          "size": 940,
+          "name": "openshop",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x34D0",
+        "vaddr": "0xA00934D0",
+        "size": 302,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9385,
+        "match_33": {
+          "seg": 9,
+          "off": "0x34A2",
+          "size": 288,
+          "name": "showspecial",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x35FE",
+        "vaddr": "0xA00935FE",
+        "size": 1284,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9678,
+        "match_33": {
+          "seg": 9,
+          "off": "0x35C2",
+          "size": 1290,
+          "name": "iteminfo",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x3B02",
+        "vaddr": "0xA0093B02",
+        "size": 326,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x3ACC",
+          "size": 326,
+          "name": "drawspellfields",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x3C48",
+        "vaddr": "0xA0093C48",
+        "size": 590,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 9,
+          "off": "0x3C12",
+          "size": 590,
+          "name": "showtargets",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      },
+      {
+        "off": "0x3E96",
+        "vaddr": "0xA0093E96",
+        "size": 650,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9973,
+        "match_33": {
+          "seg": 9,
+          "off": "0x3E60",
+          "size": 656,
+          "name": "warn",
+          "source": "versions/3.3/src/code09_segment.c + versions/3.3/src/code09_part2.c"
+        }
+      }
+    ],
+    "10": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA00A0004",
+        "size": 656,
+        "is_jt": true,
+        "strings": [
+          ":Data Files: Data I1",
+          ":Data Files:Data I1",
+          ":Data Files: Data  I2",
+          ":Data Files:Data I2",
+          ":Data Files:CU",
+          ":Data Files:CL",
+          ":Realmz PC Editor",
+          ":Realmz PC Editor 4.0",
+          ":Realmz PC Editor 3.2",
+          ":Realmz PC Editor 3.0",
+          ":Realmz PC Editor copy",
+          ":Realmz 4.1 copy",
+          ":Realmz 4.0.1",
+          ":Realmz 4.0",
+          ":Realmz 3.3",
+          ":Realmz 3.2.2",
+          ":Realmz 3.2.1",
+          ":Realmz 3.2",
+          ":Realmz 3.1",
+          ":Realmz 3.0.2",
+          ":Realmz 3.0.1",
+          ":Realmz 3.0",
+          ":Realmz 2.5",
+          ":Realmz 2.4",
+          ":Realmz 2.3.3",
+          ":Realmz 2.3.2",
+          ":Realmz 2.3.1",
+          ":Realmz 2.3",
+          ":Realmz 2.2.2",
+          ":Realmz 2.2.1",
+          ":Realmz 2.2",
+          ":Realmz 2.1.1",
+          ":Realmz 2.0.4",
+          ":Realmz 2.0.3",
+          ":Realmz 2.0.2",
+          ":Realmz 2.0.1",
+          ":Realmz 1.6.3",
+          ":Realmz 1.6.2",
+          ":Realmz 1.6.1",
+          ":Realmz 1.6",
+          ":Realmz 1.5.5",
+          ":Realmz 1.5.4",
+          ":Realmz 1.5.3",
+          ":Realmz 1.5.2",
+          ":Realmz 1.5.1",
+          ":Realmz 1.5",
+          ":Realmz 1.3",
+          ":Realmz 1.3.1",
+          ":Realmz 1.3.2",
+          ":Realmz 1.2",
+          ":Realmz 1.2.1",
+          ":Realmz 1.2.2"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9712,
+        "match_33": {
+          "seg": 2,
+          "off": "0x6AC0",
+          "size": 616,
+          "name": "checkpirate",
+          "source": "versions/3.3/src/code02_b_segment.c + versions/3.3/src/code02_b_part2.c"
+        }
+      },
+      {
+        "off": "0x0294",
+        "vaddr": "0xA00A0294",
+        "size": 1204,
+        "is_jt": true,
+        "strings": [
+          "anonymouse",
+          "anonymous",
+          "reverse engineering",
+          "doom",
+          "fieldr",
+          "waldmanb",
+          "no one",
+          "everyone",
+          "beta testers",
+          "beta tester",
+          "mac users",
+          "unregistered",
+          "macuser",
+          "macworld",
+          "macweek",
+          "hacker",
+          "pirate",
+          "mactech",
+          "macattic",
+          "copland",
+          "gershwin",
+          "microsoft",
+          "bill gates",
+          "the devil",
+          "rupert murdoch",
+          "the shadows",
+          "fantasoft",
+          "apple",
+          "sean sayrs",
+          "pete hagen",
+          "tim phillips",
+          "jim foley",
+          "realmz",
+          "bratburdr",
+          "heidrichd",
+          "ragonam",
+          "hillisj",
+          "fodorj",
+          ":Data Files: Data I1",
+          ":Data Files:Data I1",
+          ":Data Files: Data  I2",
+          ":Data Files:Data I2",
+          ":Data Files:CU",
+          ":Data Files:CL",
+          ":Realmz PC Editor",
+          ":Realmz PC Editor 3.2",
+          ":Realmz PC Editor 3.0",
+          ":Realmz PC Editor copy",
+          ":Realmz 3.2",
+          ":Realmz 3.2 copy"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9898,
+        "match_33": {
+          "seg": 2,
+          "off": "0x6D28",
+          "size": 1228,
+          "name": "checkpiratename",
+          "source": "versions/3.3/src/code02_b_segment.c + versions/3.3/src/code02_b_part2.c"
+        }
+      },
+      {
+        "off": "0x0748",
+        "vaddr": "0xA00A0748",
+        "size": 1306,
+        "is_jt": true,
+        "strings": [
+          "WEnter your registration name as it appears on your registration form for this scenario.",
+          "]Now enter your registration number as it appears on your registration form for this scenario.",
+          "]Please keep your registration name and number in a safe place.  We cannot stress this enough.`If you begin a NEW ADVENTURE, you will need to re-enter these codes at this point in the future.",
+          "^Do not distribute any saved game files beyond this point for any reason.  Thanks and have fun.",
+          "*Now might be a good time to save the game."
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 2,
+          "off": "0x71F4",
+          "size": 1306,
+          "name": "registergame",
+          "source": "versions/3.3/src/code02_b_segment.c + versions/3.3/src/code02_b_part2.c"
+        }
+      },
+      {
+        "off": "0x0C62",
+        "vaddr": "0xA00A0C62",
+        "size": 3250,
+        "is_jt": true,
+        "strings": [
+          " Pts from Poison!",
+          " Pts Regeneration!",
+          " Pts Major Wound!",
+          "    Pts from Behind!",
+          " Pts Sneak Attack!",
+          " Pts from Behind!",
+          " Points Damage",
+          " Points Healing",
+          "Diseased!",
+          "Frightened!",
+          "Paralyzed!",
+          "Cursed",
+          "Stupid",
+          "Entangled",
+          "You are poisoned",
+          "Confused",
+          "Charmed",
+          "Resists Spell",
+          "DRVs Successful",
+          " Pts Mental Damage",
+          " Pts Chemical Burn",
+          " Pts Shock Damage",
+          " Pts Cold Damage",
+          " Pts Fire Damage",
+          "Lost Victory Points",
+          "Lost Spell Points",
+          " Pts from Disease",
+          "Need Stronger Magic!",
+          "Creature Disarms",
+          "Need Sharp Weapon",
+          "Need Blunt Weapon",
+          "Need Special Weapon",
+          "Fumbled Weapon",
+          "Fumble Disabled",
+          "Goes Blind",
+          "Grows Older",
+          "Turned to Stone",
+          " Destroyed!",
+          " Turned",
+          " Summoned",
+          " Unconscious",
+          " Dodged Missile!",
+          " Spell Failed!",
+          "Flees from Battle!",
+          " Surrenders",
+          " Running Away!",
+          " Guarding",
+          " Immune",
+          " Resisted Magic",
+          "    Death",
+          " Miss",
+          " from Behind!"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8942,
+        "match_33": {
+          "seg": 10,
+          "off": "0x0004",
+          "size": 2980,
+          "name": "showresults",
+          "source": "versions/3.3/src/code10_a_segment.c + versions/3.3/src/code10_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1914",
+        "vaddr": "0xA00A1914",
+        "size": 520,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x0BA8",
+          "size": 520,
+          "name": "showspellinfo",
+          "source": "versions/3.3/src/code10_a_segment.c + versions/3.3/src/code10_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1B1C",
+        "vaddr": "0xA00A1B1C",
+        "size": 834,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x0DB0",
+          "size": 834,
+          "name": "spellinfoupdate",
+          "source": "versions/3.3/src/code10_a_segment.c + versions/3.3/src/code10_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1E5E",
+        "vaddr": "0xA00A1E5E",
+        "size": 1634,
+        "is_jt": true,
+        "strings": [
+          "Male",
+          "Female"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8344,
+        "match_33": {
+          "seg": 10,
+          "off": "0x10F2",
+          "size": 1362,
+          "name": "ShowStats",
+          "source": "versions/3.3/src/code10_a_segment.c + versions/3.3/src/code10_a_part2.c"
+        }
+      },
+      {
+        "off": "0x24C0",
+        "vaddr": "0xA00A24C0",
+        "size": 446,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x1644",
+          "size": 446,
+          "name": "showtargets_10",
+          "source": "versions/3.3/src/code10_a_segment.c + versions/3.3/src/code10_a_part2.c"
+        }
+      },
+      {
+        "off": "0x267E",
+        "vaddr": "0xA00A267E",
+        "size": 2056,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7324,
+        "match_33": {
+          "seg": 10,
+          "off": "0x1802",
+          "size": 1792,
+          "name": "spelllist",
+          "source": "versions/3.3/src/code10_a_segment.c + versions/3.3/src/code10_a_part2.c"
+        }
+      },
+      {
+        "off": "0x2E86",
+        "vaddr": "0xA00A2E86",
+        "size": 606,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x1F02",
+          "size": 606,
+          "name": "spelleffect",
+          "source": "versions/3.3/src/code10_a_segment.c + versions/3.3/src/code10_a_part2.c"
+        }
+      },
+      {
+        "off": "0x30E4",
+        "vaddr": "0xA00A30E4",
+        "size": 1428,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x372E",
+          "size": 1428,
+          "name": "spelltargets",
+          "source": "versions/3.3/src/code10_a_segment.c + versions/3.3/src/code10_a_part2.c"
+        }
+      },
+      {
+        "off": "0x3678",
+        "vaddr": "0xA00A3678",
+        "size": 2624,
+        "is_jt": true,
+        "strings": [
+          "Money Changing is available.",
+          " Money Changing is not available."
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x3CC2",
+          "size": 2624,
+          "name": "swap",
+          "source": "versions/3.3/src/code10_a_segment.c + versions/3.3/src/code10_a_part2.c"
+        }
+      },
+      {
+        "off": "0x40B8",
+        "vaddr": "0xA00A40B8",
+        "size": 226,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x4702",
+          "size": 226,
+          "name": "takegold",
+          "source": "versions/3.3/src/code10_a_segment.c + versions/3.3/src/code10_a_part2.c"
+        }
+      },
+      {
+        "off": "0x419A",
+        "vaddr": "0xA00A419A",
+        "size": 2640,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9968,
+        "match_33": {
+          "seg": 10,
+          "off": "0x47E4",
+          "size": 2640,
+          "name": "temple",
+          "source": "versions/3.3/src/code10_b_segment.c + versions/3.3/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x4BEA",
+        "vaddr": "0xA00A4BEA",
+        "size": 668,
+        "is_jt": true,
+        "strings": [
+          "Data SD2"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x5234",
+          "size": 668,
+          "name": "textbox",
+          "source": "versions/3.3/src/code10_b_segment.c + versions/3.3/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x4E86",
+        "vaddr": "0xA00A4E86",
+        "size": 2358,
+        "is_jt": true,
+        "strings": [
+          ":Data Files:CTD3",
+          "%I:%M %p"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9966,
+        "match_33": {
+          "seg": 10,
+          "off": "0x54D0",
+          "size": 2358,
+          "name": "timeclick",
+          "source": "versions/3.3/src/code10_b_segment.c + versions/3.3/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x57BC",
+        "vaddr": "0xA00A57BC",
+        "size": 512,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x5E06",
+          "size": 512,
+          "name": "updatewalls",
+          "source": "versions/3.3/src/code10_b_segment.c + versions/3.3/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x59BC",
+        "vaddr": "0xA00A59BC",
+        "size": 124,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x6006",
+          "size": 124,
+          "name": "plotwall",
+          "source": "versions/3.3/src/code10_b_segment.c + versions/3.3/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x5A38",
+        "vaddr": "0xA00A5A38",
+        "size": 3766,
+        "is_jt": true,
+        "strings": [
+          ">Something prevents you from passing through in that direction."
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x6082",
+          "size": 3766,
+          "name": "threed",
+          "source": "versions/3.3/src/code10_b_segment.c + versions/3.3/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x68EE",
+        "vaddr": "0xA00A68EE",
+        "size": 344,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x6F38",
+          "size": 344,
+          "name": "tickcheck",
+          "source": "versions/3.3/src/code10_b_segment.c + versions/3.3/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x6A46",
+        "vaddr": "0xA00A6A46",
+        "size": 288,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x7090",
+          "size": 288,
+          "name": "updatetorch",
+          "source": "versions/3.3/src/code10_b_segment.c + versions/3.3/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x6B66",
+        "vaddr": "0xA00A6B66",
+        "size": 120,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x71B0",
+          "size": 120,
+          "name": "downbutton",
+          "source": "versions/3.3/src/code10_b_segment.c + versions/3.3/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x6BDE",
+        "vaddr": "0xA00A6BDE",
+        "size": 136,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x7228",
+          "size": 136,
+          "name": "upbutton",
+          "source": "versions/3.3/src/code10_b_segment.c + versions/3.3/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x6C66",
+        "vaddr": "0xA00A6C66",
+        "size": 274,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x72B0",
+          "size": 274,
+          "name": "finddxdy",
+          "source": "versions/3.3/src/code10_b_segment.c + versions/3.3/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x6D78",
+        "vaddr": "0xA00A6D78",
+        "size": 248,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x73C2",
+          "size": 248,
+          "name": "toweap",
+          "source": "versions/3.3/src/code10_b_segment.c + versions/3.3/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x6E70",
+        "vaddr": "0xA00A6E70",
+        "size": 90,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x74BA",
+          "size": 90,
+          "name": "tomissle",
+          "source": "versions/3.3/src/code10_b_segment.c + versions/3.3/src/code10_b_part2.c"
+        }
+      },
+      {
+        "off": "0x6ECA",
+        "vaddr": "0xA00A6ECA",
+        "size": 294,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 10,
+          "off": "0x7514",
+          "size": 294,
+          "name": "missileset",
+          "source": "versions/3.3/src/code10_b_segment.c + versions/3.3/src/code10_b_part2.c"
+        }
+      }
+    ],
+    "11": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA00B0004",
+        "size": 70,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x0004",
+          "size": 70,
+          "name": "getversion",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x004A",
+        "vaddr": "0xA00B004A",
+        "size": 1584,
+        "is_jt": true,
+        "strings": [
+          "------------",
+          ":Scenarios:",
+          ":Scenario",
+          "Not Installed",
+          ":Data Files:Arcana Data",
+          "Realmz of Arcana Scenarios",
+          ":Data Files:Data S",
+          "Unknown ???",
+          ":Realmz PC Editor",
+          ":Realmz PC Editor 4.0 (DEMO)",
+          ":Realmz PC Editor 4.0",
+          ":Realmz PC Editor 3.2"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9661,
+        "match_33": {
+          "seg": 11,
+          "off": "0x004A",
+          "size": 1488,
+          "name": "MenuInit",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x067A",
+        "vaddr": "0xA00B067A",
+        "size": 954,
+        "is_jt": true,
+        "strings": [
+          "Data MENU",
+          "Data MD",
+          "Loading and sorting bestiary.",
+          "scen"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x061A",
+          "size": 954,
+          "name": "updatemonstermenu",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0A34",
+        "vaddr": "0xA00B0A34",
+        "size": 116,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x09D4",
+          "size": 116,
+          "name": "getexp",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0AA8",
+        "vaddr": "0xA00B0AA8",
+        "size": 68,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x0A48",
+          "size": 68,
+          "name": "cleartarget",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0AEC",
+        "vaddr": "0xA00B0AEC",
+        "size": 30,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x0A8C",
+          "size": 30,
+          "name": "pict",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0B0A",
+        "vaddr": "0xA00B0B0A",
+        "size": 32,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x0AAA",
+          "size": 32,
+          "name": "string",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0B2A",
+        "vaddr": "0xA00B0B2A",
+        "size": 102,
+        "is_jt": true,
+        "strings": [
+          "Data EDCD"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x0ACA",
+          "size": 102,
+          "name": "loadextracode",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0B90",
+        "vaddr": "0xA00B0B90",
+        "size": 40,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x0B30",
+          "size": 40,
+          "name": "tween",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0BB8",
+        "vaddr": "0xA00B0BB8",
+        "size": 44,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x0B58",
+          "size": 44,
+          "name": "twixt",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0BE4",
+        "vaddr": "0xA00B0BE4",
+        "size": 44,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x0B84",
+          "size": 44,
+          "name": "randrange",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0C10",
+        "vaddr": "0xA00B0C10",
+        "size": 324,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.987,
+        "match_33": {
+          "seg": 11,
+          "off": "0x0BB0",
+          "size": 324,
+          "name": "updateprep",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0D54",
+        "vaddr": "0xA00B0D54",
+        "size": 752,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x0CF4",
+          "size": 752,
+          "name": "movecalc",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1044",
+        "vaddr": "0xA00B1044",
+        "size": 312,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x0FE4",
+          "size": 312,
+          "name": "strength",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x117C",
+        "vaddr": "0xA00B117C",
+        "size": 210,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x111C",
+          "size": 210,
+          "name": "getcharrange",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x124E",
+        "vaddr": "0xA00B124E",
+        "size": 74,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x11EE",
+          "size": 74,
+          "name": "GetDialogNum",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1298",
+        "vaddr": "0xA00B1298",
+        "size": 336,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x1238",
+          "size": 336,
+          "name": "xy",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x13E8",
+        "vaddr": "0xA00B13E8",
+        "size": 1088,
+        "is_jt": true,
+        "strings": [
+          ":Realmz PC Editor",
+          ":Realmz PC Editor 2.5.2",
+          ":Realmz PC Editor 3.2",
+          ":Realmz PC Editor 2.3",
+          ":Realmz PC Editor 3.0",
+          ":Data Files: Data I1",
+          ":Data Files: Data  I2",
+          "kNote: You are low on hard drive space and this is likely the cause.  Free up some more space and try again."
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x1388",
+          "size": 1088,
+          "name": "scratch",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1828",
+        "vaddr": "0xA00B1828",
+        "size": 862,
+        "is_jt": true,
+        "strings": [
+          ":Realmz PC Editor",
+          ":Realmz PC Editor 2.5.2",
+          ":Realmz PC Editor 3.2",
+          ":Realmz PC Editor 2.3",
+          ":Realmz PC Editor 3.0",
+          ":Data Files: Data I1",
+          ":Data Files: Data  I2"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x17C8",
+          "size": 862,
+          "name": "scratch2",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1B86",
+        "vaddr": "0xA00B1B86",
+        "size": 402,
+        "is_jt": true,
+        "strings": [
+          ":Character Files:"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7711,
+        "match_33": {
+          "seg": 11,
+          "off": "0x1B26",
+          "size": 414,
+          "name": "savechar",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1D18",
+        "vaddr": "0xA00B1D18",
+        "size": 82,
+        "is_jt": true,
+        "strings": [
+          "RLMZ"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x1CC4",
+          "size": 82,
+          "name": "setfiletype",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1D6A",
+        "vaddr": "0xA00B1D6A",
+        "size": 184,
+        "is_jt": false,
+        "strings": [
+          "Figh",
+          "Monk",
+          "Pala",
+          "Rang",
+          "Thie",
+          "Magi",
+          "Cler",
+          "Ench"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x1D16",
+          "size": 184,
+          "name": "setfilekind",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1E22",
+        "vaddr": "0xA00B1E22",
+        "size": 146,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x1DCE",
+          "size": 146,
+          "name": "calcw",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1EB4",
+        "vaddr": "0xA00B1EB4",
+        "size": 1786,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x1E60",
+          "size": 1786,
+          "name": "scrollitems",
+          "source": "versions/3.3/src/code11_a_segment.c + versions/3.3/src/code11_a_part2.c"
+        }
+      },
+      {
+        "off": "0x25AE",
+        "vaddr": "0xA00B25AE",
+        "size": 220,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x255A",
+          "size": 220,
+          "name": "showgold",
+          "source": "versions/3.3/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x268A",
+        "vaddr": "0xA00B268A",
+        "size": 122,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x2636",
+          "size": 122,
+          "name": "cleargoldboxes",
+          "source": "versions/3.3/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2704",
+        "vaddr": "0xA00B2704",
+        "size": 108,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x26B0",
+          "size": 108,
+          "name": "clearshoptext",
+          "source": "versions/3.3/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2770",
+        "vaddr": "0xA00B2770",
+        "size": 72,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x271C",
+          "size": 72,
+          "name": "drawparty",
+          "source": "versions/3.3/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x27B8",
+        "vaddr": "0xA00B27B8",
+        "size": 104,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x2764",
+          "size": 104,
+          "name": "updatepartyselect",
+          "source": "versions/3.3/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2820",
+        "vaddr": "0xA00B2820",
+        "size": 222,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x27CC",
+          "size": 222,
+          "name": "centeronwho",
+          "source": "versions/3.3/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x28FE",
+        "vaddr": "0xA00B28FE",
+        "size": 274,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x28AA",
+          "size": 274,
+          "name": "checksave",
+          "source": "versions/3.3/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2A10",
+        "vaddr": "0xA00B2A10",
+        "size": 220,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8571,
+        "match_33": {
+          "seg": 11,
+          "off": "0x29BC",
+          "size": 240,
+          "name": "checkstat",
+          "source": "versions/3.3/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2AEC",
+        "vaddr": "0xA00B2AEC",
+        "size": 158,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x2AAC",
+          "size": 158,
+          "name": "drawline",
+          "source": "versions/3.3/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2B8A",
+        "vaddr": "0xA00B2B8A",
+        "size": 442,
+        "is_jt": true,
+        "strings": [
+          ":Data Files:CTD3",
+          ":Data Files:CE",
+          ":Data Files:CLD",
+          ":Data Files:CE2",
+          ":Data Files:CL",
+          ":Data Files:DN",
+          ":Data Files:WN",
+          ":Data Files:CD",
+          ":Data Files:CT",
+          ":Data Files:CS",
+          ":Data Files:CU"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x2B4A",
+          "size": 442,
+          "name": "quitgame",
+          "source": "versions/3.3/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2D44",
+        "vaddr": "0xA00B2D44",
+        "size": 38,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x2D04",
+          "size": 38,
+          "name": "makepath",
+          "source": "versions/3.3/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2D6A",
+        "vaddr": "0xA00B2D6A",
+        "size": 118,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x2D2A",
+          "size": 118,
+          "name": "saveback",
+          "source": "versions/3.3/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2DE0",
+        "vaddr": "0xA00B2DE0",
+        "size": 144,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x2DA0",
+          "size": 144,
+          "name": "restoreback",
+          "source": "versions/3.3/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2E70",
+        "vaddr": "0xA00B2E70",
+        "size": 362,
+        "is_jt": true,
+        "strings": [
+          ":Scenarios:",
+          ":Scenario"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x2E30",
+          "size": 362,
+          "name": "openscenario",
+          "source": "versions/3.3/src/code11_b_segment.c"
+        }
+      },
+      {
+        "off": "0x2FDA",
+        "vaddr": "0xA00B2FDA",
+        "size": 5322,
+        "is_jt": true,
+        "strings": [
+          "Data MD"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9482,
+        "match_33": {
+          "seg": 10,
+          "off": "0x2160",
+          "size": 5582,
+          "name": "Spellselect",
+          "source": "versions/3.3/src/code10_a_segment.c + versions/3.3/src/code10_a_part2.c"
+        }
+      },
+      {
+        "off": "0x44A4",
+        "vaddr": "0xA00B44A4",
+        "size": 244,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9841,
+        "match_33": {
+          "seg": 11,
+          "off": "0x2F9A",
+          "size": 238,
+          "name": "updatemoney",
+          "source": "versions/3.3/src/code11_c_segment.c + versions/3.3/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x4598",
+        "vaddr": "0xA00B4598",
+        "size": 274,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x3088",
+          "size": 274,
+          "name": "updatearrow",
+          "source": "versions/3.3/src/code11_c_segment.c + versions/3.3/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x46AA",
+        "vaddr": "0xA00B46AA",
+        "size": 332,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x319A",
+          "size": 332,
+          "name": "updatebooty",
+          "source": "versions/3.3/src/code11_c_segment.c + versions/3.3/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x47F6",
+        "vaddr": "0xA00B47F6",
+        "size": 1156,
+        "is_jt": true,
+        "strings": [
+          "0   1",
+          "1   2",
+          "1   1",
+          "3   2",
+          "2   1",
+          "5   2",
+          "3   1"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9803,
+        "match_33": {
+          "seg": 11,
+          "off": "0x32E6",
+          "size": 1152,
+          "name": "updatechar",
+          "source": "versions/3.3/src/code11_c_segment.c + versions/3.3/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x4C7A",
+        "vaddr": "0xA00B4C7A",
+        "size": 1190,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.7904,
+        "match_33": {
+          "seg": 11,
+          "off": "0x3766",
+          "size": 972,
+          "name": "updatecharinfo",
+          "source": "versions/3.3/src/code11_c_segment.c + versions/3.3/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x5120",
+        "vaddr": "0xA00B5120",
+        "size": 590,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9822,
+        "match_33": {
+          "seg": 11,
+          "off": "0x3B32",
+          "size": 586,
+          "name": "updatecharshort",
+          "source": "versions/3.3/src/code11_c_segment.c + versions/3.3/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x536E",
+        "vaddr": "0xA00B536E",
+        "size": 890,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9954,
+        "match_33": {
+          "seg": 11,
+          "off": "0x3D7C",
+          "size": 890,
+          "name": "updatecontrols",
+          "source": "versions/3.3/src/code11_c_segment.c + versions/3.3/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x56E8",
+        "vaddr": "0xA00B56E8",
+        "size": 414,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x40F6",
+          "size": 414,
+          "name": "updatefat",
+          "source": "versions/3.3/src/code11_c_segment.c + versions/3.3/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x5886",
+        "vaddr": "0xA00B5886",
+        "size": 428,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x4294",
+          "size": 428,
+          "name": "updateitems",
+          "source": "versions/3.3/src/code11_c_segment.c + versions/3.3/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x5A32",
+        "vaddr": "0xA00B5A32",
+        "size": 142,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x4440",
+          "size": 142,
+          "name": "updatelight",
+          "source": "versions/3.3/src/code11_c_segment.c + versions/3.3/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x5AC0",
+        "vaddr": "0xA00B5AC0",
+        "size": 338,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x44CE",
+          "size": 338,
+          "name": "updatepictbox",
+          "source": "versions/3.3/src/code11_c_segment.c + versions/3.3/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x5C12",
+        "vaddr": "0xA00B5C12",
+        "size": 748,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.8971,
+        "match_33": {
+          "seg": 11,
+          "off": "0x4620",
+          "size": 734,
+          "name": "updatespec",
+          "source": "versions/3.3/src/code11_c_segment.c + versions/3.3/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x5EFE",
+        "vaddr": "0xA00B5EFE",
+        "size": 304,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 11,
+          "off": "0x48FE",
+          "size": 304,
+          "name": "updatespell",
+          "source": "versions/3.3/src/code11_c_segment.c + versions/3.3/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x602E",
+        "vaddr": "0xA00B602E",
+        "size": 1744,
+        "is_jt": true,
+        "strings": [
+          "VThis characters Brawn is not valid.  Please enter what it should be.  Between 3 and 25",
+          "ZThis characters Knowledge is not valid.  Please enter what it should be.  Between 3 and 25",
+          "YThis characters Judgment is not valid.  Please enter what it should be.  Between 3 and 25XThis characters Agility is not valid.  Please enter what it should be.  Between 3 and 25",
+          "YThis characters Vitality is not valid.  Please enter what it should be.  Between 3 and 25UThis characters Luck is not valid.  Please enter what it should be.  Between 3 and 25"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9868,
+        "match_33": {
+          "seg": 11,
+          "off": "0x4A2E",
+          "size": 1760,
+          "name": "viewcharacter",
+          "source": "versions/3.3/src/code11_c_segment.c + versions/3.3/src/code11_c_part2.c"
+        }
+      },
+      {
+        "off": "0x66FE",
+        "vaddr": "0xA00B66FE",
+        "size": 2036,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9765,
+        "match_33": {
+          "seg": 11,
+          "off": "0x510E",
+          "size": 1978,
+          "name": "wear",
+          "source": "versions/3.3/src/code11_c_segment.c + versions/3.3/src/code11_c_part2.c"
+        }
+      }
+    ],
+    "12": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA00C0004",
+        "size": 48,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 12,
+          "off": "0x0004",
+          "size": 48,
+          "name": "centercursor",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x0034",
+        "vaddr": "0xA00C0034",
+        "size": 4264,
+        "is_jt": false,
+        "strings": [
+          ":Data Files:Data D",
+          ":Data Files:Realmz Preferences",
+          ":Save:Game Descriptions",
+          "save",
+          "USorry, this monitor is not displaying 640 X 480 pixels or greater.  This will not do.",
+          ":Realmz Manual",
+          "Sorry, The file 'Realmz Manual' is a required file for Realmz to run.  Please make sure the file 'Realmz Manual' is in the same folder as Realmz.",
+          ":Data Files:Data CD",
+          "|We made a change!  Please move the file named DATA CD, from the DATA FILES folder to the CHARACTER FILES folder and restart.",
+          "}Could not allocate all the requested sound channels.  Sounds may backlog or play out of sequence.  This is not fatal however.",
+          "Loading......Please wait.",
+          ":Data Files:Custom Names",
+          ":Realmz Portraits",
+          ":Realmz Sounds",
+          ",:Lost Realmz:Lost Realmz Data:Bag of Holding",
+          ":Data Files:Data 1",
+          ":Data Files:Data ID",
+          ":Realmz Aux A",
+          "This copy is registered to                 ",
+          ":Data Files:Data I1",
+          ":Data Files: Data I1",
+          ":Data Files:Data I2",
+          ":Data Files: Data  I2",
+          ":Data Files:Data AD",
+          ":Data Files:Data S",
+          ":Data Files:Combat Data"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9951,
+        "match_33": {
+          "seg": 12,
+          "off": "0x0034",
+          "size": 4232,
+          "name": "ToolBoxInit",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x10DC",
+        "vaddr": "0xA00C10DC",
+        "size": 206,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 12,
+          "off": "0x10BC",
+          "size": 206,
+          "name": "realmz_main",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x11AA",
+        "vaddr": "0xA00C11AA",
+        "size": 284,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 12,
+          "off": "0x118A",
+          "size": 284,
+          "name": "MainLoop",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x12C6",
+        "vaddr": "0xA00C12C6",
+        "size": 502,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 12,
+          "off": "0x12A6",
+          "size": 502,
+          "name": "HandleEvent",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x14BC",
+        "vaddr": "0xA00C14BC",
+        "size": 480,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9794,
+        "match_33": {
+          "seg": 12,
+          "off": "0x149C",
+          "size": 466,
+          "name": "selectportrait",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x169C",
+        "vaddr": "0xA00C169C",
+        "size": 322,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9467,
+        "match_33": {
+          "seg": 12,
+          "off": "0x166E",
+          "size": 350,
+          "name": "newcharacter",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x17DE",
+        "vaddr": "0xA00C17DE",
+        "size": 888,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 12,
+          "off": "0x17CC",
+          "size": 888,
+          "name": "openmain",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x1B56",
+        "vaddr": "0xA00C1B56",
+        "size": 1146,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 12,
+          "off": "0x1B44",
+          "size": 1146,
+          "name": "mainloop2",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x1FD0",
+        "vaddr": "0xA00C1FD0",
+        "size": 210,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 12,
+          "off": "0x1FBE",
+          "size": 210,
+          "name": "updatemain",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x20A2",
+        "vaddr": "0xA00C20A2",
+        "size": 428,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 12,
+          "off": "0x2090",
+          "size": 428,
+          "name": "allocbuffers",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x224E",
+        "vaddr": "0xA00C224E",
+        "size": 50,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 12,
+          "off": "0x223C",
+          "size": 50,
+          "name": "memout",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x2280",
+        "vaddr": "0xA00C2280",
+        "size": 868,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 12,
+          "off": "0x226E",
+          "size": 868,
+          "name": "initbuffers",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x25E4",
+        "vaddr": "0xA00C25E4",
+        "size": 74,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 12,
+          "off": "0x25D2",
+          "size": 74,
+          "name": "quiet",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x262E",
+        "vaddr": "0xA00C262E",
+        "size": 1012,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 12,
+          "off": "0x261C",
+          "size": 1012,
+          "name": "music",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x2A22",
+        "vaddr": "0xA00C2A22",
+        "size": 94,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 12,
+          "off": "0x2A10",
+          "size": 94,
+          "name": "selectmusic",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x2A80",
+        "vaddr": "0xA00C2A80",
+        "size": 332,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 12,
+          "off": "0x2A6E",
+          "size": 332,
+          "name": "sound",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x2BCC",
+        "vaddr": "0xA00C2BCC",
+        "size": 10062,
+        "is_jt": true,
+        "strings": [
+          "Data BD",
+          "HYou have suprise on your side!            You move first.  (Click Mouse)",
+          "HThey have suprised you!                   They move first. (Click Mouse)",
+          "Select character to bandage.",
+          "  X ",
+          "Undefined Spell"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9934,
+        "match_33": {
+          "seg": 4,
+          "off": "0x0004",
+          "size": 10062,
+          "name": "combat",
+          "source": "versions/3.3/src/code04_a_segment.c"
+        }
+      }
+    ],
+    "14": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA00E0004",
+        "size": 2302,
+        "is_jt": true,
+        "strings": [
+          "Data MD",
+          "Data DES",
+          "Weapon",
+          "    By",
+          "   Type",
+          "No Special Attacks"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9888,
+        "match_33": {
+          "seg": 14,
+          "off": "0x0004",
+          "size": 2352,
+          "name": "beast",
+          "source": "versions/3.3/src/code14_a_segment.c + versions/3.3/src/code14_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0902",
+        "vaddr": "0xA00E0902",
+        "size": 700,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x0934",
+          "size": 700,
+          "name": "buildmonster",
+          "source": "versions/3.3/src/code14_a_segment.c + versions/3.3/src/code14_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0BBE",
+        "vaddr": "0xA00E0BBE",
+        "size": 1736,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x0BF0",
+          "size": 1736,
+          "name": "GWorldInit",
+          "source": "versions/3.3/src/code14_a_segment.c + versions/3.3/src/code14_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1286",
+        "vaddr": "0xA00E1286",
+        "size": 108,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x12B8",
+          "size": 108,
+          "name": "HideMenuBar",
+          "source": "versions/3.3/src/code14_a_segment.c + versions/3.3/src/code14_a_part2.c"
+        }
+      },
+      {
+        "off": "0x12F2",
+        "vaddr": "0xA00E12F2",
+        "size": 28,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x1324",
+          "size": 28,
+          "name": "ShowMenuBar",
+          "source": "versions/3.3/src/code14_a_segment.c + versions/3.3/src/code14_a_part2.c"
+        }
+      },
+      {
+        "off": "0x130E",
+        "vaddr": "0xA00E130E",
+        "size": 202,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x1340",
+          "size": 202,
+          "name": "updatecompass",
+          "source": "versions/3.3/src/code14_a_segment.c + versions/3.3/src/code14_a_part2.c"
+        }
+      },
+      {
+        "off": "0x13D8",
+        "vaddr": "0xA00E13D8",
+        "size": 522,
+        "is_jt": true,
+        "strings": [
+          "Space bar to toggle view.",
+          "       3D View Only."
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x140A",
+          "size": 522,
+          "name": "UpdateWindow",
+          "source": "versions/3.3/src/code14_a_segment.c + versions/3.3/src/code14_a_part2.c"
+        }
+      },
+      {
+        "off": "0x15E2",
+        "vaddr": "0xA00E15E2",
+        "size": 1406,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x1614",
+          "size": 1406,
+          "name": "Render",
+          "source": "versions/3.3/src/code14_a_segment.c + versions/3.3/src/code14_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1B60",
+        "vaddr": "0xA00E1B60",
+        "size": 3398,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x1B92",
+          "size": 3398,
+          "name": "SetViewVariables",
+          "source": "versions/3.3/src/code14_a_segment.c + versions/3.3/src/code14_a_part2.c"
+        }
+      },
+      {
+        "off": "0x28A6",
+        "vaddr": "0xA00E28A6",
+        "size": 60,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x28D8",
+          "size": 60,
+          "name": "Copy_Part_Of_String",
+          "source": "versions/3.3/src/code14_b_segment.c + versions/3.3/src/code14_b_part2.c"
+        }
+      },
+      {
+        "off": "0x28E2",
+        "vaddr": "0xA00E28E2",
+        "size": 176,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x2914",
+          "size": 176,
+          "name": "printstat",
+          "source": "versions/3.3/src/code14_b_segment.c + versions/3.3/src/code14_b_part2.c"
+        }
+      },
+      {
+        "off": "0x2992",
+        "vaddr": "0xA00E2992",
+        "size": 2740,
+        "is_jt": true,
+        "strings": [
+          "   Overseas disk postage  $",
+          "Sales Tax",
+          "Exchange Rate",
+          "Sub Total"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9677,
+        "match_33": {
+          "seg": 14,
+          "off": "0x29C4",
+          "size": 2712,
+          "name": "orderform",
+          "source": "versions/3.3/src/code14_b_segment.c + versions/3.3/src/code14_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3446",
+        "vaddr": "0xA00E3446",
+        "size": 34,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x345C",
+          "size": 34,
+          "name": "getappname",
+          "source": "versions/3.3/src/code14_b_segment.c + versions/3.3/src/code14_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3468",
+        "vaddr": "0xA00E3468",
+        "size": 608,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x347E",
+          "size": 608,
+          "name": "savepref",
+          "source": "versions/3.3/src/code14_b_segment.c + versions/3.3/src/code14_b_part2.c"
+        }
+      },
+      {
+        "off": "0x36C8",
+        "vaddr": "0xA00E36C8",
+        "size": 638,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x36DE",
+          "size": 638,
+          "name": "getpref",
+          "source": "versions/3.3/src/code14_b_segment.c + versions/3.3/src/code14_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3946",
+        "vaddr": "0xA00E3946",
+        "size": 274,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x395C",
+          "size": 274,
+          "name": "checkserial",
+          "source": "versions/3.3/src/code14_b_segment.c + versions/3.3/src/code14_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3A58",
+        "vaddr": "0xA00E3A58",
+        "size": 194,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x3A6E",
+          "size": 194,
+          "name": "createpref",
+          "source": "versions/3.3/src/code14_b_segment.c + versions/3.3/src/code14_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3B1A",
+        "vaddr": "0xA00E3B1A",
+        "size": 448,
+        "is_jt": true,
+        "strings": [
+          "C&N Prefs",
+          "Finder File Tags"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x3B30",
+          "size": 448,
+          "name": "openpref",
+          "source": "versions/3.3/src/code14_b_segment.c + versions/3.3/src/code14_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3CDA",
+        "vaddr": "0xA00E3CDA",
+        "size": 2948,
+        "is_jt": true,
+        "strings": [
+          "Select New Indoor Party Icon"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 14,
+          "off": "0x3CF0",
+          "size": 2948,
+          "name": "preferences",
+          "source": "versions/3.3/src/code14_b_segment.c + versions/3.3/src/code14_b_part2.c"
+        }
+      }
+    ],
+    "15": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA00F0004",
+        "size": 2080,
+        "is_jt": true,
+        "strings": [
+          "AYou have already bagged your limit -OR- there is no monster here.",
+          "OThis creature may be important to the scenario.  Leave behind at your own risk."
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x0004",
+          "size": 2080,
+          "name": "bodycount",
+          "source": "versions/3.3/src/code15_a_segment.c + versions/3.3/src/code15_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0824",
+        "vaddr": "0xA00F0824",
+        "size": 340,
+        "is_jt": false,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9588,
+        "match_33": {
+          "seg": 15,
+          "off": "0x0824",
+          "size": 316,
+          "name": "monsterupdate",
+          "source": "versions/3.3/src/code15_a_segment.c + versions/3.3/src/code15_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0978",
+        "vaddr": "0xA00F0978",
+        "size": 208,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.96,
+        "match_33": {
+          "seg": 15,
+          "off": "0x0960",
+          "size": 208,
+          "name": "updatenpcmenu",
+          "source": "versions/3.3/src/code15_a_segment.c + versions/3.3/src/code15_a_part2.c"
+        }
+      },
+      {
+        "off": "0x0A48",
+        "vaddr": "0xA00F0A48",
+        "size": 6042,
+        "is_jt": true,
+        "strings": [],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9686,
+        "match_33": {
+          "seg": 15,
+          "off": "0x0A30",
+          "size": 5728,
+          "name": "buttonchoice",
+          "source": "versions/3.3/src/code15_a_segment.c + versions/3.3/src/code15_a_part2.c"
+        }
+      },
+      {
+        "off": "0x21E2",
+        "vaddr": "0xA00F21E2",
+        "size": 208,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x2090",
+          "size": 208,
+          "name": "checkcomputer",
+          "source": "versions/3.3/src/code15_b_segment.c + versions/3.3/src/code15_b_part2.c"
+        }
+      },
+      {
+        "off": "0x22B2",
+        "vaddr": "0xA00F22B2",
+        "size": 614,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x2160",
+          "size": 614,
+          "name": "cansee",
+          "source": "versions/3.3/src/code15_b_segment.c + versions/3.3/src/code15_b_part2.c"
+        }
+      },
+      {
+        "off": "0x2518",
+        "vaddr": "0xA00F2518",
+        "size": 592,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x23C6",
+          "size": 592,
+          "name": "cansee2",
+          "source": "versions/3.3/src/code15_b_segment.c + versions/3.3/src/code15_b_part2.c"
+        }
+      },
+      {
+        "off": "0x2768",
+        "vaddr": "0xA00F2768",
+        "size": 4982,
+        "is_jt": true,
+        "strings": [
+          "Data BD",
+          "Data MD"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x2616",
+          "size": 4982,
+          "name": "combatsetup",
+          "source": "versions/3.3/src/code15_b_segment.c + versions/3.3/src/code15_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3ADE",
+        "vaddr": "0xA00F3ADE",
+        "size": 356,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x398C",
+          "size": 356,
+          "name": "destroymonster",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x3C42",
+        "vaddr": "0xA00F3C42",
+        "size": 86,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3AF0",
+          "size": 86,
+          "name": "emptyque",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x3C98",
+        "vaddr": "0xA00F3C98",
+        "size": 74,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3B46",
+          "size": 74,
+          "name": "lookupicon",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x3CE2",
+        "vaddr": "0xA00F3CE2",
+        "size": 28,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3B90",
+          "size": 28,
+          "name": "CtoPstr_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x3CFE",
+        "vaddr": "0xA00F3CFE",
+        "size": 26,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3BAC",
+          "size": 26,
+          "name": "PtoCstr_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x3D18",
+        "vaddr": "0xA00F3D18",
+        "size": 526,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3BC6",
+          "size": 526,
+          "name": "Gestalt_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x3F26",
+        "vaddr": "0xA00F3F26",
+        "size": 14,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3DD4",
+          "size": 14,
+          "name": "GetPtrSize_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x3F34",
+        "vaddr": "0xA00F3F34",
+        "size": 14,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_33": null
+      },
+      {
+        "off": "0x3F42",
+        "vaddr": "0xA00F3F42",
+        "size": 20,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3DE2",
+          "size": 20,
+          "name": "NGetTrapAddress_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x3F56",
+        "vaddr": "0xA00F3F56",
+        "size": 18,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3DF6",
+          "size": 18,
+          "name": "PBControl_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x3F68",
+        "vaddr": "0xA00F3F68",
+        "size": 18,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3E08",
+          "size": 18,
+          "name": "PBStatus_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x3F7A",
+        "vaddr": "0xA00F3F7A",
+        "size": 64,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3E1A",
+          "size": 64,
+          "name": "FSOpen_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x3FBA",
+        "vaddr": "0xA00F3FBA",
+        "size": 26,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3E5A",
+          "size": 26,
+          "name": "FSClose_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x3FD4",
+        "vaddr": "0xA00F3FD4",
+        "size": 72,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3E74",
+          "size": 72,
+          "name": "FSRead_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x401C",
+        "vaddr": "0xA00F401C",
+        "size": 66,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3EBC",
+          "size": 66,
+          "name": "GetVInfo_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x405E",
+        "vaddr": "0xA00F405E",
+        "size": 54,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3EFE",
+          "size": 54,
+          "name": "GetFInfo_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4094",
+        "vaddr": "0xA00F4094",
+        "size": 34,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3F34",
+          "size": 34,
+          "name": "GetVol_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x40B6",
+        "vaddr": "0xA00F40B6",
+        "size": 32,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3F56",
+          "size": 32,
+          "name": "SetVol_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x40D6",
+        "vaddr": "0xA00F40D6",
+        "size": 58,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3F76",
+          "size": 58,
+          "name": "SetFInfo_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4110",
+        "vaddr": "0xA00F4110",
+        "size": 34,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3FB0",
+          "size": 34,
+          "name": "GetEOF_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4132",
+        "vaddr": "0xA00F4132",
+        "size": 38,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3FD2",
+          "size": 38,
+          "name": "SetFPos_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4158",
+        "vaddr": "0xA00F4158",
+        "size": 44,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x3FF8",
+          "size": 44,
+          "name": "SetSoundVol_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4184",
+        "vaddr": "0xA00F4184",
+        "size": 6,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x4024",
+          "size": 6,
+          "name": "GetSoundVol_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x418A",
+        "vaddr": "0xA00F418A",
+        "size": 20,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x402A",
+          "size": 20,
+          "name": "StringToNum_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x419E",
+        "vaddr": "0xA00F419E",
+        "size": 18,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x403E",
+          "size": 18,
+          "name": "NumToString_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x41B0",
+        "vaddr": "0xA00F41B0",
+        "size": 22,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x4050",
+          "size": 22,
+          "name": "HandToHand_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x41C6",
+        "vaddr": "0xA00F41C6",
+        "size": 70,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x4066",
+          "size": 70,
+          "name": "GetIndString_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      },
+      {
+        "off": "0x420C",
+        "vaddr": "0xA00F420C",
+        "size": 350,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 15,
+          "off": "0x40AC",
+          "size": 350,
+          "name": "FindFolder_glue",
+          "source": "versions/3.3/src/code15_c_segment.c"
+        }
+      }
+    ],
+    "16": [
+      {
+        "off": "0x0004",
+        "vaddr": "0xA0100004",
+        "size": 276,
+        "is_jt": false,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_33": null
+      },
+      {
+        "off": "0x0118",
+        "vaddr": "0xA0100118",
+        "size": 1526,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_33": null
+      },
+      {
+        "off": "0x070E",
+        "vaddr": "0xA010070E",
+        "size": 534,
+        "is_jt": true,
+        "strings": [],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_33": null
+      },
+      {
+        "off": "0x0924",
+        "vaddr": "0xA0100924",
+        "size": 368,
+        "is_jt": true,
+        "strings": [
+          "Damage ",
+          " to ",
+          " + Special  ",
+          "Damage +",
+          "Hit +"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9697,
+        "match_33": {
+          "seg": 12,
+          "off": "0x2BBA",
+          "size": 354,
+          "name": "showitemstats",
+          "source": "versions/3.3/src/code12_segment.c + versions/3.3/src/code12_part2.c"
+        }
+      },
+      {
+        "off": "0x0A94",
+        "vaddr": "0xA0100A94",
+        "size": 682,
+        "is_jt": true,
+        "strings": [
+          "USome of these characters have invalid items.  Realmz has deleted those items. (Click)eSome of these characters are of the old format.  Realmz has converted them to the new format. (Click)rb"
+        ],
+        "classification": "new",
+        "raw_exact": false,
+        "similarity": 0.0,
+        "match_33": null
+      },
+      {
+        "off": "0x0D3E",
+        "vaddr": "0xA0100D3E",
+        "size": 2450,
+        "is_jt": false,
+        "strings": [
+          ":Data Files:CT"
+        ],
+        "classification": "modified",
+        "raw_exact": false,
+        "similarity": 0.9935,
+        "match_33": {
+          "seg": 16,
+          "off": "0x0004",
+          "size": 2432,
+          "name": "thiefenc",
+          "source": "versions/3.3/src/code16_a_segment.c + versions/3.3/src/code16_a_part2.c"
+        }
+      },
+      {
+        "off": "0x16D0",
+        "vaddr": "0xA01016D0",
+        "size": 642,
+        "is_jt": true,
+        "strings": [
+          ":Data Files Data:CE"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x0984",
+          "size": 642,
+          "name": "encounter",
+          "source": "versions/3.3/src/code16_a_segment.c + versions/3.3/src/code16_a_part2.c"
+        }
+      },
+      {
+        "off": "0x1952",
+        "vaddr": "0xA0101952",
+        "size": 5114,
+        "is_jt": true,
+        "strings": [
+          "home",
+          "give item",
+          "Item ID Number:",
+          "alter land",
+          "Land level: X: Y: ID/Bit:",
+          "reset door",
+          "Land Level:   Door Number:",
+          "Data DDD",
+          "Data DD",
+          "activate door",
+          "*Land Level:   Door Number:    New Percent:",
+          "trigger time",
+          "Time Encounter:",
+          ":Data Files:CTD3",
+          "trigger simple",
+          "Simple Encounter:",
+          "trigger complex",
+          "Complex Encounter:",
+          "set quest",
+          "Quest ID:   1 = Set, 0 = Clear",
+          "give creature",
+          "pCreature ID:",
+          "Data MD",
+          ":Data Files:CT"
+        ],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x0C06",
+          "size": 5114,
+          "name": "encounter2",
+          "source": "versions/3.3/src/code16_a_segment.c + versions/3.3/src/code16_a_part2.c"
+        }
+      },
+      {
+        "off": "0x2D4C",
+        "vaddr": "0xA0102D4C",
+        "size": 62,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x21A6",
+          "size": 62,
+          "name": "DoVolSlide",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x2D8A",
+        "vaddr": "0xA0102D8A",
+        "size": 106,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x21E4",
+          "size": 106,
+          "name": "CheckPeriod",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x2DF4",
+        "vaddr": "0xA0102DF4",
+        "size": 690,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x224E",
+          "size": 690,
+          "name": "DoEffect",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x30A6",
+        "vaddr": "0xA01030A6",
+        "size": 816,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x2500",
+          "size": 816,
+          "name": "SetUpEffect",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x33D6",
+        "vaddr": "0xA01033D6",
+        "size": 168,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x2830",
+          "size": 168,
+          "name": "InitMixBuf",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x347E",
+        "vaddr": "0xA010347E",
+        "size": 60,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x28D8",
+          "size": 60,
+          "name": "CloseMixBuf",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x34BA",
+        "vaddr": "0xA01034BA",
+        "size": 386,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x2914",
+          "size": 386,
+          "name": "SampleInt8Stereo16",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x363C",
+        "vaddr": "0xA010363C",
+        "size": 390,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x2A96",
+          "size": 390,
+          "name": "SampleInt16Stereo16",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x37C2",
+        "vaddr": "0xA01037C2",
+        "size": 50,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x2C1C",
+          "size": 50,
+          "name": "SampleStereo16",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x37F4",
+        "vaddr": "0xA01037F4",
+        "size": 102,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x2C4E",
+          "size": 102,
+          "name": "DirectSaveStereo16",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x385A",
+        "vaddr": "0xA010385A",
+        "size": 374,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x2CB4",
+          "size": 374,
+          "name": "SampleInt8Stereo8",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x39D0",
+        "vaddr": "0xA01039D0",
+        "size": 386,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x2E2A",
+          "size": 386,
+          "name": "SampleInt16Stereo8",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3B52",
+        "vaddr": "0xA0103B52",
+        "size": 50,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x2FAC",
+          "size": 50,
+          "name": "SampleStereo8",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3B84",
+        "vaddr": "0xA0103B84",
+        "size": 80,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x2FDE",
+          "size": 80,
+          "name": "DirectSaveStereo8",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3BD4",
+        "vaddr": "0xA0103BD4",
+        "size": 64,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x302E",
+          "size": 64,
+          "name": "GetMADCommand",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3C14",
+        "vaddr": "0xA0103C14",
+        "size": 182,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x306E",
+          "size": 182,
+          "name": "CleanDriver",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x3CCA",
+        "vaddr": "0xA0103CCA",
+        "size": 1670,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x3124",
+          "size": 1670,
+          "name": "RInitMusic",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x4350",
+        "vaddr": "0xA0104350",
+        "size": 68,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x37AA",
+          "size": 68,
+          "name": "MADLoadMusicRsrc",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4394",
+        "vaddr": "0xA0104394",
+        "size": 28,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x37EE",
+          "size": 28,
+          "name": "MADLoadMusicPtr",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x43B0",
+        "vaddr": "0xA01043B0",
+        "size": 92,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x380A",
+          "size": 92,
+          "name": "MADLoadMusicFile_to_Reset",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x440C",
+        "vaddr": "0xA010440C",
+        "size": 84,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x3866",
+          "size": 84,
+          "name": "MADInitLibrary_helper1",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4460",
+        "vaddr": "0xA0104460",
+        "size": 64,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x38BA",
+          "size": 64,
+          "name": "MADInitLibrary_helper2",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x44A0",
+        "vaddr": "0xA01044A0",
+        "size": 260,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x38FA",
+          "size": 260,
+          "name": "MADInitLibrary_helper3",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x45A4",
+        "vaddr": "0xA01045A4",
+        "size": 152,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x39FE",
+          "size": 152,
+          "name": "MADDisposeMusic",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x463C",
+        "vaddr": "0xA010463C",
+        "size": 64,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x3A96",
+          "size": 64,
+          "name": "MIDINoteOff",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x467C",
+        "vaddr": "0xA010467C",
+        "size": 76,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x3AD6",
+          "size": 76,
+          "name": "MIDINoteOn",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x46C8",
+        "vaddr": "0xA01046C8",
+        "size": 266,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x3B22",
+          "size": 266,
+          "name": "InitVolTable",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x47D2",
+        "vaddr": "0xA01047D2",
+        "size": 104,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x3C2C",
+          "size": 104,
+          "name": "MADChangeTracks",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x483A",
+        "vaddr": "0xA010483A",
+        "size": 58,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x3C94",
+          "size": 58,
+          "name": "KillFreqTable",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4874",
+        "vaddr": "0xA0104874",
+        "size": 66,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x3CCE",
+          "size": 66,
+          "name": "LoadPeriodTable",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x48B6",
+        "vaddr": "0xA01048B6",
+        "size": 240,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x3D10",
+          "size": 240,
+          "name": "InitFreqTable",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x49A6",
+        "vaddr": "0xA01049A6",
+        "size": 244,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x3E00",
+          "size": 244,
+          "name": "MADPlaySoundData",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4A9A",
+        "vaddr": "0xA0104A9A",
+        "size": 708,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x3EF4",
+          "size": 708,
+          "name": "MADReadNote",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4D5E",
+        "vaddr": "0xA0104D5E",
+        "size": 70,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x41B8",
+          "size": 70,
+          "name": "MADAttachDriver",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4DA4",
+        "vaddr": "0xA0104DA4",
+        "size": 194,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x41FE",
+          "size": 194,
+          "name": "DecompressMAD1",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4E66",
+        "vaddr": "0xA0104E66",
+        "size": 174,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x42C0",
+          "size": 174,
+          "name": "CompressMAD1",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4F14",
+        "vaddr": "0xA0104F14",
+        "size": 110,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x436E",
+          "size": 110,
+          "name": "MACEExpand",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4F82",
+        "vaddr": "0xA0104F82",
+        "size": 12,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x43DC",
+          "size": 12,
+          "name": "MADIdentity",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x4F8E",
+        "vaddr": "0xA0104F8E",
+        "size": 814,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x43E8",
+          "size": 814,
+          "name": "MADLoadMusic",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x52BC",
+        "vaddr": "0xA01052BC",
+        "size": 192,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x4716",
+          "size": 192,
+          "name": "AWACInterrupt",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x537C",
+        "vaddr": "0xA010537C",
+        "size": 92,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x47D6",
+          "size": 92,
+          "name": "VBLSoundProc",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x53D8",
+        "vaddr": "0xA01053D8",
+        "size": 428,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x4832",
+          "size": 428,
+          "name": "MADDirectSave",
+          "source": "versions/3.3/src/code16_c_segment.c"
+        }
+      },
+      {
+        "off": "0x5584",
+        "vaddr": "0xA0105584",
+        "size": 46,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x49DE",
+          "size": 46,
+          "name": "SetSoundVector",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x55B2",
+        "vaddr": "0xA01055B2",
+        "size": 44,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x4A0C",
+          "size": 44,
+          "name": "ClearSoundVector",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x55DE",
+        "vaddr": "0xA01055DE",
+        "size": 36,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x4A38",
+          "size": 36,
+          "name": "InitVBLTask0",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x5602",
+        "vaddr": "0xA0105602",
+        "size": 52,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x4A5C",
+          "size": 52,
+          "name": "InitVBLTask",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x5636",
+        "vaddr": "0xA0105636",
+        "size": 34,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x4A90",
+          "size": 34,
+          "name": "KillVBLTask",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x5658",
+        "vaddr": "0xA0105658",
+        "size": 80,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x4AB2",
+          "size": 80,
+          "name": "InstallVBLTask_CopyASCMono",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x56A8",
+        "vaddr": "0xA01056A8",
+        "size": 30,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x4B02",
+          "size": 30,
+          "name": "MADDriver_helper_4b02",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x56C6",
+        "vaddr": "0xA01056C6",
+        "size": 48,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x4B20",
+          "size": 48,
+          "name": "CopyASCStereo",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x56F6",
+        "vaddr": "0xA01056F6",
+        "size": 288,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x4B50",
+          "size": 288,
+          "name": "SampleInt16_8",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x5816",
+        "vaddr": "0xA0105816",
+        "size": 332,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x4C70",
+          "size": 332,
+          "name": "SampleInt16_16",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x5962",
+        "vaddr": "0xA0105962",
+        "size": 50,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x4DBC",
+          "size": 50,
+          "name": "SampleInt16",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x5994",
+        "vaddr": "0xA0105994",
+        "size": 90,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x4DEE",
+          "size": 90,
+          "name": "Sampler16Stereo",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x59EE",
+        "vaddr": "0xA01059EE",
+        "size": 326,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x4E48",
+          "size": 326,
+          "name": "SampleInt16Multi_8",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x5B34",
+        "vaddr": "0xA0105B34",
+        "size": 364,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x4F8E",
+          "size": 364,
+          "name": "SampleInt16Multi_16",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x5CA0",
+        "vaddr": "0xA0105CA0",
+        "size": 62,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x50FA",
+          "size": 62,
+          "name": "SampleInt16Multi",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x5CDE",
+        "vaddr": "0xA0105CDE",
+        "size": 90,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x5138",
+          "size": 90,
+          "name": "Sampler16Multi",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x5D38",
+        "vaddr": "0xA0105D38",
+        "size": 74,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x5192",
+          "size": 74,
+          "name": "Sampler16Mono",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x5D82",
+        "vaddr": "0xA0105D82",
+        "size": 264,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x51DC",
+          "size": 264,
+          "name": "SampleInt8_8",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x5E8A",
+        "vaddr": "0xA0105E8A",
+        "size": 278,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x52E4",
+          "size": 278,
+          "name": "SampleInt8_16",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x5FA0",
+        "vaddr": "0xA0105FA0",
+        "size": 278,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x53FA",
+          "size": 278,
+          "name": "SampleInt8Multi_8",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x60B6",
+        "vaddr": "0xA01060B6",
+        "size": 290,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x5510",
+          "size": 290,
+          "name": "SampleInt8Multi_16",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x61D8",
+        "vaddr": "0xA01061D8",
+        "size": 50,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x5632",
+          "size": 50,
+          "name": "SampleInt8",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x620A",
+        "vaddr": "0xA010620A",
+        "size": 62,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x5664",
+          "size": 62,
+          "name": "SampleInt8Multi",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x6248",
+        "vaddr": "0xA0106248",
+        "size": 84,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x56A2",
+          "size": 84,
+          "name": "Sampler8Mono",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x629C",
+        "vaddr": "0xA010629C",
+        "size": 102,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x56F6",
+          "size": 102,
+          "name": "Sampler8Stereo",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x6302",
+        "vaddr": "0xA0106302",
+        "size": 86,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x575C",
+          "size": 86,
+          "name": "Sampler8Multi",
+          "source": "versions/3.3/src/code16_d_segment.c"
+        }
+      },
+      {
+        "off": "0x6358",
+        "vaddr": "0xA0106358",
+        "size": 38,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x57B2",
+          "size": 38,
+          "name": "CreateSndChannel",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x637E",
+        "vaddr": "0xA010637E",
+        "size": 58,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x57D8",
+          "size": 58,
+          "name": "CloseSndChannel",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x63B8",
+        "vaddr": "0xA01063B8",
+        "size": 54,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x5812",
+          "size": 54,
+          "name": "OpenSndChannel",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x63EE",
+        "vaddr": "0xA01063EE",
+        "size": 34,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x5848",
+          "size": 34,
+          "name": "GetSoundHeaderLen",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x6410",
+        "vaddr": "0xA0106410",
+        "size": 266,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x586A",
+          "size": 266,
+          "name": "StartDoubleBuffer",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x651A",
+        "vaddr": "0xA010651A",
+        "size": 60,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x5974",
+          "size": 60,
+          "name": "StopDoubleBuffer",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x6556",
+        "vaddr": "0xA0106556",
+        "size": 54,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x59B0",
+          "size": 54,
+          "name": "RestartDoubleBuffer",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x658C",
+        "vaddr": "0xA010658C",
+        "size": 336,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x59E6",
+          "size": 336,
+          "name": "NoteTickUpdate",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x66DC",
+        "vaddr": "0xA01066DC",
+        "size": 54,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x5B36",
+          "size": 54,
+          "name": "Interpolate8Mono",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x6712",
+        "vaddr": "0xA0106712",
+        "size": 54,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x5B6C",
+          "size": 54,
+          "name": "Interpolate8Stereo",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x6748",
+        "vaddr": "0xA0106748",
+        "size": 48,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x5BA2",
+          "size": 48,
+          "name": "Interpolate16Stereo",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x6778",
+        "vaddr": "0xA0106778",
+        "size": 1230,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x5BD2",
+          "size": 1230,
+          "name": "MyDoubleBackProc",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x6C46",
+        "vaddr": "0xA0106C46",
+        "size": 50,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x60A0",
+          "size": 50,
+          "name": "FindNoteFromPeriod",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x6C78",
+        "vaddr": "0xA0106C78",
+        "size": 106,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x60D2",
+          "size": 106,
+          "name": "LoadMODFile",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x6CE2",
+        "vaddr": "0xA0106CE2",
+        "size": 68,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x613C",
+          "size": 68,
+          "name": "GetMODCommandPtr",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x6D26",
+        "vaddr": "0xA0106D26",
+        "size": 1260,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": true,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x6180",
+          "size": 1260,
+          "name": "ConvertMODToMAD",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x7212",
+        "vaddr": "0xA0107212",
+        "size": 928,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x666C",
+          "size": 928,
+          "name": "ConvertMADToMOD",
+          "source": "versions/3.3/src/code16_e_segment.c"
+        }
+      },
+      {
+        "off": "0x75B2",
+        "vaddr": "0xA01075B2",
+        "size": 78,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x2000",
+          "size": 78,
+          "name": "fade_gamma",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x7600",
+        "vaddr": "0xA0107600",
+        "size": 286,
+        "is_jt": true,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x204E",
+          "size": 286,
+          "name": "show_splash",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      },
+      {
+        "off": "0x771E",
+        "vaddr": "0xA010771E",
+        "size": 58,
+        "is_jt": false,
+        "strings": [],
+        "classification": "identical",
+        "raw_exact": false,
+        "similarity": 1.0,
+        "match_33": {
+          "seg": 16,
+          "off": "0x216C",
+          "size": 58,
+          "name": "delay",
+          "source": "versions/3.3/src/code16_b_segment.c + versions/3.3/src/code16_b_part2.c"
+        }
+      }
+    ]
+  }
+}

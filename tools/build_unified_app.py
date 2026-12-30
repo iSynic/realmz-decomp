@@ -561,9 +561,9 @@ def build_unified_app(
     work_dir = Path(f"build/_unified_{ver}")
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    is_33 = ver == "3.3"
+    is_33 = ver in ("3.3", "4.1.2")
     slot_wrappers = build_13_slot_wrappers_33(ver_dir, thinkc_dir) if is_33 else build_10_slot_wrappers(ver_dir, thinkc_dir)
-    cfg = build_thinkc5.CompilerConfig(separate_strs=(ver in ("2.0.4", "3.3")))
+    cfg = build_thinkc5.CompilerConfig(separate_strs=(ver in ("2.0.4", "3.3", "4.1.2")))
     proj_rsrc = build_clean_appl_project_rsrc(thinkc_dir, cfg)
     n_segs = len(slot_wrappers) + 1
     print(f"[{ver}] Building {n_segs}-segment unified app ({len(slot_wrappers)} game CODE segments + ANSI)...")

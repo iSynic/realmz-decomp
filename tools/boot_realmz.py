@@ -57,7 +57,13 @@ def package_realmz_zip(
         "Realmz 1.2.2.rsrc",
         "Realmz 1.2.2",
         "Realmz 2.0.4.rsrc",
+        "Realmz 2.0.4",
         "Realmz 3.3.rsrc",
+        "Realmz 3.3",
+        "Realmz 4.1.2.rsrc",
+        "Realmz 4.1.2",
+        app_name,
+        f"{app_name}.rsrc",
         ".DS_Store",
     }
 
