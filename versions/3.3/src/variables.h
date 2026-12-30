@@ -1399,7 +1399,7 @@ extern long door_loc;
 #ifdef REALMZ_UNIFIED_BUILD
 typedef DoorRec HB_doorlist_T[100];
 extern HB_doorlist_T *doorlist_ptr;
-#define doorlist (*doorlist_ptr)
+#define doorlist ((DoorRec *)door)
 #else
 extern DoorRec doorlist[100];
 #endif
@@ -5109,7 +5109,7 @@ extern RealmzState *gS_ptr;
 #define doingque (gS.doingque)
 #define door_buf (gS.door_buf)
 #define door_loc (gS.door_loc)
-#define doors (gS.doors)
+#define doors ((DoorRecord33 *)door)
 #define dotime (gS.dotime)
 #define dotime204 (gS.dotime204)
 #define dotime_buf (gS.dotime_buf)
@@ -5388,12 +5388,12 @@ extern RealmzState *gS_ptr;
 #define inbank (gS.inbank)
 #define inboat (gS.inboat)
 #define inbooty_33 (gS.inbooty_33)
-#define incombat204 (gS.incombat204)
+#define incombat204 incombat
 #define incombat33 incombat
-#define incombat_33 (gS.incombat_33)
-#define incombat_flag (gS.incombat_flag)
-#define incombat_s (gS.incombat_s)
-#define incombat_w (gS.incombat_w)
+#define incombat_33 incombat
+#define incombat_flag incombat
+#define incombat_s incombat
+#define incombat_w incombat
 #define incr_33 (gS.incr_33)
 #define incr_w (gS.incr_w)
 #define indeathevent (gS.indeathevent)
@@ -5487,6 +5487,7 @@ extern RealmzState *gS_ptr;
 #define maps_menu (gS.maps_menu)
 #define mapshiftx (gS.mapshiftx)
 #define mapshifty (gS.mapshifty)
+#define mapstats mapstats2
 #define mapstats2 (gS.mapstats2)
 #define maskbits (gS.maskbits)
 #define mat (gS.mat)

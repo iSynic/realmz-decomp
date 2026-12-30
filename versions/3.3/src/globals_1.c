@@ -230,7 +230,9 @@ char logloaded;
 short loop;
 WindowPtr mainwin;
 char manualbandage;
+#ifndef REALMZ_UNIFIED_BUILD
 char mapstats[0x2C];
+#endif
 PicHandle marker;
 #ifdef REALMZ_UNIFIED_BUILD
 HB_menupos_T *menupos_ptr;
