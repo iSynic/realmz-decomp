@@ -468,6 +468,14 @@ def build_define_alias_map(src: Path) -> dict[str, str]:
             lhs, rhs = m.group(1), m.group(2)
             if lhs != rhs and rhs not in skip_rhs and not rhs[0].isdigit():
                 alias_map[lhs] = rhs
+        # Cast/deref/offset aliases like ((BitMap **)gbuff2pm), (*(Enc1Rec *)enc_buf), (((unsigned char *)&mapstats)[0])
+        for m in re.finditer(
+            r"^\s*#define\s+([A-Za-z_]\w*)\s+\(+\s*\*?\s*\([^)]+\)\s*&?\s*([A-Za-z_]\w*)\s*\)+(?:\[[^\]]*\])*\s*$",
+            txt, re.M
+        ):
+            lhs, rhs = m.group(1), m.group(2)
+            if lhs != rhs and rhs not in skip_rhs and not rhs[0].isdigit():
+                alias_map[lhs] = rhs
         for m in re.finditer(r"^\s*#define\s+([A-Za-z_]\w*)\s+\(\*([A-Za-z_]\w*)_ptr\)\s*$", txt, re.M):
             lhs, rhs = m.group(1), m.group(2)
             if lhs != rhs:
@@ -485,36 +493,52 @@ def resolve_alias(sym: str, alias_map: dict[str, str]) -> str:
 
 
 def check_e_readonly_handles(src: Path, files: list[Path]) -> list[tuple[str, str, list[str]]]:
-    print("\n=== [E] Read-Only Typed Handles & Rects in gS (Alias-Resolved) ===")
+    print("\n=== [E] Read-Only Globals (All Types: gS + Top-Level Extern, Alias-Resolved) ===")
     vh_path = src / "variables.h"
     if not vh_path.exists():
         print("SKIPPED: variables.h not found.")
         return []
-    vh = vh_path.read_text(encoding="latin-1", errors="ignore")
+    vh_raw = "\n".join(filter_unified_lines(strip_comments(vh_path.read_text(encoding="latin-1", errors="ignore"))))
+    rg_path = src / "realmz_globals.h"
+    rg_raw = (
+        "\n".join(filter_unified_lines(strip_comments(rg_path.read_text(encoding="latin-1", errors="ignore"))))
+        if rg_path.exists() else ""
+    )
     alias_map = build_define_alias_map(src)
 
-    # Identify typed handles/rects in gS (3.3+) or extern globals (1.2.2 / 2.0.4)
-    active_gS = set(re.findall(r"^\s*#define\s+([A-Za-z_]\w*)\s+\(gS\.\1\)\s*$", vh, re.M))
+    # Collect initialized globals from globals_*.c (read-only is legitimate if initialized at compile time!)
+    init_globals: set[str] = set()
+    for gp in sorted(src.glob("globals_*.c")):
+        gtxt = "\n".join(filter_unified_lines(strip_comments(gp.read_text(encoding="latin-1", errors="ignore"))))
+        for m in re.finditer(r"^(?:static\s+|const\s+)?(?:unsigned\s+|signed\s+)?[A-Za-z_]\w*(?:\s*\*+)?\s+([A-Za-z_]\w*)(?:\[[^\]]*\])*\s*=", gtxt, re.M):
+            init_globals.add(resolve_alias(m.group(1), alias_map))
+
+    # Collect ALL active declared globals: both gS fields (3.3+) and top-level externs (all versions)
+    active_gS = set(re.findall(r"^\s*#define\s+([A-Za-z_]\w*)\s+\(gS\.\1\)\s*$", vh_raw, re.M))
     typed: dict[str, str] = {}
     if active_gS:
         for m in re.finditer(
-            r"^\s*(ControlHandle|PixPatHandle|PicHandle|Rect|WindowPtr|DialogPtr|CCrsrHandle)\s+([A-Za-z_]\w*)(?:\[[^\]]*\])*\s*;",
-            vh, re.M
+            r"^\s*((?:unsigned\s+|signed\s+)?[A-Za-z_]\w*(?:\s*\*+)?)\s+([A-Za-z_]\w*)(?:\[[^\]]*\])*\s*;",
+            vh_raw, re.M
         ):
-            ty, name = m.group(1), m.group(2)
+            ty, name = m.group(1).strip(), m.group(2)
             if name in active_gS:
                 canon_name = resolve_alias(name, alias_map)
-                typed[canon_name] = ty
-    else:
+                if canon_name not in init_globals:
+                    typed[canon_name] = ty
+    for hdr_txt in (vh_raw, rg_raw):
         for m in re.finditer(
-            r"^\s*(?:extern\s+)?(ControlHandle|PixPatHandle|PicHandle|Rect|WindowPtr|DialogPtr|CCrsrHandle)\s+([A-Za-z_]\w*)(?:\[[^\]]*\])*\s*;",
-            vh, re.M
+            r"^\s*extern\s+((?:unsigned\s+|signed\s+)?[A-Za-z_]\w*(?:\s*\*+)?)\s+([A-Za-z_]\w*)(?:\[[^\]]*\])*\s*;",
+            hdr_txt, re.M
         ):
-            ty, name = m.group(1), m.group(2)
+            ty, name = m.group(1).strip(), m.group(2)
+            if ty in ("void",):
+                continue
             canon_name = resolve_alias(name, alias_map)
-            typed[canon_name] = ty
+            if canon_name not in init_globals and canon_name not in typed:
+                typed[canon_name] = ty
 
-    # All identifiers (canonical or aliases) that resolve to a typed target
+    # All identifiers (canonical or aliases) that resolve to a watched global
     watched: dict[str, str] = {}
     for tname in typed:
         watched[tname] = tname
@@ -525,7 +549,13 @@ def check_e_readonly_handles(src: Path, files: list[Path]) -> list[tuple[str, st
 
     reads, writes = defaultdict(set), defaultdict(set)
     tok_re = re.compile(r"\b([A-Za-z_]\w*)\b")
+    write_fn_re = re.compile(
+        r"\b(fread|FSRead|BlockMove|memcpy|memset|strcpy|strncpy|strcat|sprintf|"
+        r"CtoPstr|PtoCstr|GetIText|GetDItem|GetIndString|GetItem|NumToString|SetRect|OffsetRect|InsetRect|SectRect)\s*\([^;\n]*$"
+    )
     for p in files:
+        if p.name.startswith("globals_"):
+            continue
         lines = filter_unified_lines(strip_comments(p.read_text(encoding="latin-1", errors="ignore")))
         clean = "\n".join(lines)
         for m in tok_re.finditer(clean):
@@ -536,8 +566,11 @@ def check_e_readonly_handles(src: Path, files: list[Path]) -> list[tuple[str, st
             if pre.endswith(".") or pre.endswith("->"):
                 continue
             c_sym = watched[sym]
-            before = clean[max(0, m.start() - 25):m.start()].rstrip()
-            after = clean[m.end():min(len(clean), m.end() + 40)]
+            before = clean[max(0, m.start() - 40):m.start()].rstrip()
+            after = clean[m.end():min(len(clean), m.end() + 45)]
+            if before.endswith(("&", "++", "--")) or write_fn_re.search(before):
+                writes[c_sym].add(p.name)
+                continue
             j = 0
             while j < len(after) and after[j] in " \t[0123456789]abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_.->":
                 if after[j] in " \t":
@@ -554,18 +587,20 @@ def check_e_readonly_handles(src: Path, files: list[Path]) -> list[tuple[str, st
                 else:
                     break
             rest = after[j:].lstrip()
-            if re.match(r"^=(?!=)", rest) or before.endswith("&"):
+            if re.match(r"^(?:[+\-*/%&|^]?=(?!=)|\+\+|--)", rest):
                 writes[c_sym].add(p.name)
             else:
                 reads[c_sym].add(p.name)
 
     ro = sorted(
         [(sym, typed[sym], sorted(reads[sym])) for sym in typed if reads[sym] and not writes[sym]],
-        key=lambda x: (x[1], -len(x[2]), x[0])
+        key=lambda x: (-len(x[2]), x[1], x[0])
     )
-    print(f"Read-only handles/rects (alias-resolved): {len(ro)}")
-    for sym, ty, flist in ro:
-        print(f"  {ty:14s} {sym:22s} ({len(flist)} files): {', '.join(flist[:5])}")
+    print(f"Read-only globals (all types, alias-resolved): {len(ro)}")
+    for sym, ty, flist in ro[:40]:
+        print(f"  {ty:16s} {sym:24s} ({len(flist):2d} files): {', '.join(flist[:4])}")
+    if len(ro) > 40:
+        print(f"  ... (+{len(ro) - 40} more)")
     return ro
 
 

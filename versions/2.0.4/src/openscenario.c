@@ -10,7 +10,11 @@ char mode;
 	char path[80];
 	char respath[80];
 
+#ifdef REALMZ_UNIFIED_BUILD
+	if (mode && !checkdemo())
+#else
 	if (!checkdemo() && !flag_e700)
+#endif
 	{
 		if (FrontWindow() == background)
 		{

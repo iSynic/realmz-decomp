@@ -327,15 +327,31 @@ extern PicHandle gMainPic2;
 /* Menu bar / submenu aliases unified with MenuInit() */
 #define gMenu1 gSound
 #define gMenu2 gSpeed
+#ifdef REALMZ_UNIFIED_BUILD
+#define gMenu2216 gGame
+#else
 extern MenuHandle gMenu2216;
+#endif
 #define gMenuBar myMenuBar
+#ifdef REALMZ_UNIFIED_BUILD
+#define gMonMenu gBeast
+#else
 extern MenuHandle gMonMenu;
+#endif
 extern MenuHandle gOptions;
 extern MenuHandle gParty;
+#ifdef REALMZ_UNIFIED_BUILD
+#define gPartyMenu gParty
+#else
 extern MenuHandle gPartyMenu;
+#endif
 #define gRightCtrl shopitemsvert
 extern short gScenRes;
+#ifdef REALMZ_UNIFIED_BUILD
+#define gScenario gGame
+#else
 extern MenuHandle gScenario;
+#endif
 #define gShopMenuBar copywright
 extern MenuHandle gSound;
 extern MenuHandle gSpeed;
@@ -457,7 +473,11 @@ extern BitMap maskbits;
 extern short maxControlValue;
 extern char maxchan;
 extern long maxlevel;
+#ifdef REALMZ_UNIFIED_BUILD
+#define maxmon nummon
+#else
 extern short maxmon;
+#endif
 extern short maxmonsters;
 extern ControlHandle melee;
 extern char memoryspell;
@@ -519,16 +539,47 @@ extern char pref_a4;
 extern char pref_a5;
 extern MenuHandle prefer;
 extern char putup;
+#ifdef REALMZ_UNIFIED_BUILD
+#define que ((QueRecord *)spellfield)
+#else
 extern QueRecord que[20];
+#endif
 extern char quest[128];
 extern char quest_flag[128];
 extern char quitbuf[16];
+#ifdef REALMZ_UNIFIED_BUILD
+typedef struct {
+	char priv[76];
+	long randSeed;
+	BitMap screenBits;
+	Cursor arrow;
+	Pattern dkGray;
+	Pattern ltGray;
+	Pattern gray;
+	Pattern black;
+	Pattern white;
+	GrafPtr thePort;
+} RealmzQDGlobals;
+extern RealmzQDGlobals gQD;
+#define randSeed   (gQD.randSeed)
+#define screenBits (gQD.screenBits)
+#define thePort    (gQD.thePort)
+#else
 extern long randSeed;
+#endif
 extern short rand_tiles[20];
 extern short rand_xy[20][2];
 extern char range[62];
+#ifdef REALMZ_UNIFIED_BUILD
+#define rec1_0b38 enc_buf
+#else
 extern char rec1_0b38[0x6A];
+#endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define rec2_0b38 enc2_buf
+#else
 extern char rec2_0b38[0xA0];
+#endif
 extern long reclevel[5];
 extern char regenerate;
 extern Str255 regname;
@@ -538,7 +589,9 @@ extern ControlHandle rightarrow;
 extern ControlHandle rightarrowr;
 extern ControlHandle rightcharacter;
 extern char rotate;
+#ifndef REALMZ_UNIFIED_BUILD
 extern BitMap screenBits;
+#endif
 extern ControlHandle search;
 #define searchbut search
 extern ControlHandle shareshop;
@@ -554,7 +607,11 @@ extern RGBColor shopcolor;
 extern char shopdir;
 extern char shopflag;
 extern short shopindex;
+#ifdef REALMZ_UNIFIED_BUILD
+#define shopitems ((short *)logdata)
+#else
 extern short shopitems[10];
+#endif
 extern ControlHandle shopitemsvert;
 extern short shopselection;
 extern char showcast;
@@ -587,7 +644,11 @@ extern short stringindex;
 extern ControlHandle supplies;
 extern char suspended;
 extern ControlHandle swapbut;
+#ifdef REALMZ_UNIFIED_BUILD
+#define swapchar charselectnew
+#else
 extern char swapchar;
+#endif
 extern char target[40][2];
 extern char target_g[20][2];
 extern char targettype;
@@ -600,7 +661,9 @@ extern ControlHandle theControl;
 extern short theItem;
 extern short theMenu;
 extern short thePart;
+#ifndef REALMZ_UNIFIED_BUILD
 extern GrafPtr thePort;
+#endif
 #define theshop_id ((short *)&logdata[0])
 #define theshop_num ((char *)&logdata[2000])
 extern char thief_mod[8];
@@ -617,11 +680,31 @@ extern char trace[3][60];
 extern char track[60];
 extern ControlHandle tradebut;
 extern short treasure_data[24];
+#ifdef REALMZ_UNIFIED_BUILD
+#define treasure_exp (treasure_data[20])
+#else
 extern short treasure_exp;
+#endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define treasure_gems (treasure_data[22])
+#else
 extern short treasure_gems;
+#endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define treasure_gold (treasure_data[21])
+#else
 extern short treasure_gold;
+#endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define treasure_items treasure_data
+#else
 extern short treasure_items[20];
+#endif
+#ifdef REALMZ_UNIFIED_BUILD
+#define treasure_jew (treasure_data[23])
+#else
 extern short treasure_jew;
+#endif
 extern short ttt;
 extern ControlHandle turn;
 extern short undox;

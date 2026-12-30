@@ -70,7 +70,9 @@ char autoswitchmelee;
 DialogPtr background;
 Rect backrect;
 ControlHandle barbut;
+#ifndef REALMZ_UNIFIED_BUILD
 char basepath[64];
+#endif
 BattleRecord battle;
 short battlenum;
 char behind;
@@ -129,8 +131,12 @@ short count;
 char cr;
 char ctd3_buf[0x28];
 short ctd3_rec[20];
+#ifndef REALMZ_UNIFIED_BUILD
 ControlHandle ctrl_213a;
+#endif
+#ifndef REALMZ_UNIFIED_BUILD
 ControlHandle ctrl_213e;
+#endif
 short curControlValue;
 char curchan;
 char curdir;
@@ -175,7 +181,9 @@ long dungx;
 long dungy;
 short duration;
 char editon;
+#ifndef REALMZ_UNIFIED_BUILD
 Enc1Rec enc1;
+#endif
 char enc2_group[8];
 char enc_left;
 char enc_mode;
@@ -188,8 +196,10 @@ long exp_dummy;
 char extra_save[10];
 char extra_save_a9d2[10];
 unsigned char f70d_solid2;
+#ifndef REALMZ_UNIFIED_BUILD
 unsigned char f70e_a;
 unsigned char f70f_b;
+#endif
 unsigned char f70f_solid;
 unsigned char f710_base;
 unsigned char f712_a;
@@ -216,7 +226,9 @@ DialogPtr flashwindow;
 long floorx204;
 long floory204;
 short font;
+#ifndef REALMZ_UNIFIED_BUILD
 short font2;
+#endif
 FILE *fp;
 long freemem;
 MenuHandle gApple;
@@ -225,7 +237,9 @@ GWorldPtr gBackWorld;
 MenuHandle gBeast;
 CTabHandle gClut;
 CTabHandle gColorTable;
+#ifndef REALMZ_UNIFIED_BUILD
 ControlHandle gCurCtrl;
+#endif
 short gCurTime;
 DialogPtr gCurrent;
 FInfo gFInfo;
@@ -243,11 +257,15 @@ char gHasWaitNextEvent;
 GDHandle gMainDevice;
 PicHandle gMainPic1;
 PicHandle gMainPic2;
+#ifndef REALMZ_UNIFIED_BUILD
 MenuHandle gMenu2216;
+#endif
 MenuHandle gOptions;
 CTabHandle gOrigClut;
 MenuHandle gParty;
+#ifndef REALMZ_UNIFIED_BUILD
 MenuHandle gPartyMenu;
+#endif
 PixMapHandle gPillarsPix;
 GWorldPtr gPillarsWorld;
 Player3D gPlayer;
@@ -268,9 +286,11 @@ EventRecord gTheEvent;
 PixMapHandle gVWallsPix;
 GWorldPtr gVWallsWorld;
 WindowPtr gWindow;
+#ifndef REALMZ_UNIFIED_BUILD
 BitMap **gbuff;
 BitMap **gbuff1;
 BitMap **gbuff2;
+#endif
 PixMapHandle gbuff2pm;
 BitMap **gbuff3d;
 PixMapHandle gbuff3pm;
@@ -279,7 +299,9 @@ PicHandle gen;
 WindowPtr gitems;
 #endif
 BitMap gmaps;
+#ifndef REALMZ_UNIFIED_BUILD
 BitMap gmaps_bm;
+#endif
 ControlHandle goitems;
 long gold_bonus;
 RGBColor goldcolor;
@@ -292,7 +314,9 @@ WindowPtr gshop;
 short gshopitem;
 DialogPtr gswap;
 PixMapHandle gthePixels;
+#ifndef REALMZ_UNIFIED_BUILD
 BitMap **gthePixels_bm;
+#endif
 short has_action_99b8;
 char haveitem[32];
 char head;
@@ -317,10 +341,14 @@ char inbooty;
 char inbooty_204;
 char incamp;
 char incombat;
+#ifndef REALMZ_UNIFIED_BUILD
 short incombat204;
+#endif
 short incombat_204;
 short incombat_s;
+#ifndef REALMZ_UNIFIED_BUILD
 short incombat_w;
+#endif
 unsigned char incr;
 char incr204;
 short incr_204;
@@ -353,7 +381,9 @@ short itemused;
 short itemused204;
 char journalindex2;
 short key;
+#ifndef REALMZ_UNIFIED_BUILD
 short key_g;
+#endif
 char keypad_flag_a89f;
 char keypad_flag_a947;
 char killmon;
@@ -366,8 +396,10 @@ unsigned char land_min_wall;
 unsigned char land_pair[8][2];
 unsigned char land_rubble_hi;
 unsigned char land_rubble_lo;
+#ifndef REALMZ_UNIFIED_BUILD
 unsigned char land_solid_max;
 unsigned char land_solid_min;
+#endif
 unsigned char land_spec_hi;
 unsigned char land_spec_lo;
 char land_tree_chance;
@@ -376,7 +408,9 @@ unsigned char land_tree_hi;
 unsigned char land_tree_lo;
 char lastcaste;
 char lastdir;
+#ifndef REALMZ_UNIFIED_BUILD
 short lastkey;
+#endif
 char lastpix;
 short lastshown;
 char lastspell[6][2];
@@ -397,7 +431,9 @@ Rect liner2;
 char linex;
 char liney;
 char logloaded;
+#ifndef REALMZ_UNIFIED_BUILD
 Rect lookrect;
+#endif
 short loop;
 short loop_g;
 ControlHandle magic;
@@ -410,9 +446,13 @@ Rect maprect;
 short mapshiftx;
 short mapshifty;
 char mapstats[0x2C];
+#ifndef REALMZ_UNIFIED_BUILD
 unsigned char mapstats2[22][2];
+#endif
 PicHandle marker;
+#ifndef REALMZ_UNIFIED_BUILD
 BitMap maskbits;
+#endif
 WindowPtr mat;
 short maxControlValue;
 char maxchan;
@@ -471,7 +511,9 @@ short numfoes;
 char numhandles_a49b;
 short numitems_g;
 unsigned char nummon;
+#ifndef REALMZ_UNIFIED_BUILD
 short nummon204;
+#endif
 char nummon_204;
 short nummon_w;
 char numoftar;
@@ -547,7 +589,9 @@ char quest[128];
 char quest_flag[128];
 char quest_val;
 char quitbuf[16];
+#ifndef REALMZ_UNIFIED_BUILD
 long randSeed;
+#endif
 short rand_rect[20][4];
 short rand_tiles[20];
 short rand_xy[20][2];
@@ -560,8 +604,12 @@ RandLevel204 randlevel204;
 #endif
 char range[62];
 char reRender;
+#ifndef REALMZ_UNIFIED_BUILD
 char rec1_0b38[0x6A];
+#endif
+#ifndef REALMZ_UNIFIED_BUILD
 char rec2_0b38[0xA0];
+#endif
 char reducesound;
 char reducesound_204;
 long reg_a;
@@ -594,10 +642,14 @@ long scratch_flag;
 #ifndef REALMZ_UNIFIED_BUILD
 WindowPtr screen;
 #endif
+#ifndef REALMZ_UNIFIED_BUILD
 BitMap screenBits;
+#endif
 char scribing;
 short scribing204;
+#ifndef REALMZ_UNIFIED_BUILD
 short scribing_s;
+#endif
 short scribing_w;
 DialogPtr scroll;
 ControlHandle search;
@@ -682,7 +734,9 @@ char summonid;
 ControlHandle supplies;
 char suspended;
 ControlHandle swapbut;
+#ifndef REALMZ_UNIFIED_BUILD
 char swapchar;
+#endif
 CCrsrHandle sword;
 short t;
 char target[40][2];
@@ -699,13 +753,19 @@ long templong;
 short tempselection;
 Str255 tempstr;
 long tempvalue;
+#ifndef REALMZ_UNIFIED_BUILD
 short textfont204;
+#endif
 Rect textrect;
 ControlHandle theControl;
 short theItem;
 short theMenu;
 short thePart;
+#ifndef REALMZ_UNIFIED_BUILD
 GrafPtr thePort;
+#else
+RealmzQDGlobals gQD;
+#endif
 #ifdef REALMZ_UNIFIED_BUILD
 TheShopArr *theshop_id_ptr;
 ShopCountsArr *theshop_num_ptr;
@@ -735,11 +795,21 @@ char track[60];
 ControlHandle tradebut;
 char traitorcount;
 short treasure_data[24];
+#ifndef REALMZ_UNIFIED_BUILD
 short treasure_exp;
+#endif
+#ifndef REALMZ_UNIFIED_BUILD
 short treasure_gems;
+#endif
+#ifndef REALMZ_UNIFIED_BUILD
 short treasure_gold;
+#endif
+#ifndef REALMZ_UNIFIED_BUILD
 short treasure_items[20];
+#endif
+#ifndef REALMZ_UNIFIED_BUILD
 short treasure_jew;
+#endif
 short tt;
 short ttt;
 ControlHandle turn;
@@ -772,10 +842,12 @@ short vviewdung[10];
 ControlHandle weapons;
 short whichchar;
 short width;
+#ifndef REALMZ_UNIFIED_BUILD
 short winx;
 short winx_a4c8;
 short winy;
 short winy_a4c6;
+#endif
 
 void in(void) { saveback(); }
 void out(void) { restoreback(); }

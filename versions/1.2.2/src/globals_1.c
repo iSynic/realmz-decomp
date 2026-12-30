@@ -180,15 +180,23 @@ DialogPtr gGeneration;
 GDHandle gMainDevice;
 PicHandle gMainPic1;
 PicHandle gMainPic2;
+#ifndef REALMZ_UNIFIED_BUILD
 MenuHandle gMenu2216;
+#endif
+#ifndef REALMZ_UNIFIED_BUILD
 MenuHandle gMonMenu;
+#endif
 MenuHandle gOptions;
 CTabHandle gOrigClut;
 MenuHandle gParty;
+#ifndef REALMZ_UNIFIED_BUILD
 MenuHandle gPartyMenu;
+#endif
 char gQuit;
 short gScenRes;
+#ifndef REALMZ_UNIFIED_BUILD
 MenuHandle gScenario;
+#endif
 MenuHandle gSound;
 MenuHandle gSpeed;
 MenuHandle gSpellMenu;
@@ -329,7 +337,9 @@ BitMap maskbits;
 #endif
 short maxControlValue;
 char maxchan;
+#ifndef REALMZ_UNIFIED_BUILD
 short maxmon;
+#endif
 short maxmonsters;
 ControlHandle melee;
 char memoryspell;
@@ -406,16 +416,24 @@ char pref_a5;
 MenuHandle prefer;
 char putup;
 char q[60];
+#ifndef REALMZ_UNIFIED_BUILD
 QueRecord que[20];
+#endif
 char quest[128];
 char quest_flag[128];
 char quitbuf[16];
+#ifndef REALMZ_UNIFIED_BUILD
 long randSeed;
+#endif
 short rand_tiles[20];
 short rand_xy[20][2];
 char range[62];
+#ifndef REALMZ_UNIFIED_BUILD
 char rec1_0b38[0x6A];
+#endif
+#ifndef REALMZ_UNIFIED_BUILD
 char rec2_0b38[0xA0];
+#endif
 char regenerate;
 Str255 regname;
 char reply;
@@ -426,7 +444,9 @@ ControlHandle rightarrow;
 ControlHandle rightarrowr;
 ControlHandle rightcharacter;
 char rotate;
+#ifndef REALMZ_UNIFIED_BUILD
 BitMap screenBits;
+#endif
 char scribing;
 DialogPtr scroll;
 ControlHandle search;
@@ -442,7 +462,9 @@ char shopdir;
 char shopequip;
 char shopflag;
 short shopindex;
+#ifndef REALMZ_UNIFIED_BUILD
 short shopitems[10];
+#endif
 ControlHandle shopitemsvert;
 short shopselection;
 ControlHandle showconditionbut;
@@ -482,7 +504,9 @@ short stringindex;
 ControlHandle supplies;
 char suspended;
 ControlHandle swapbut;
+#ifndef REALMZ_UNIFIED_BUILD
 char swapchar;
+#endif
 CCrsrHandle sword;
 short t;
 char target[40][2];
@@ -506,7 +530,11 @@ ControlHandle theControl;
 short theItem;
 short theMenu;
 short thePart;
+#ifndef REALMZ_UNIFIED_BUILD
 GrafPtr thePort;
+#else
+RealmzQDGlobals gQD;
+#endif
 char thief_mod[8];
 short thief_tumblers;
 short tile_base[1][3][3];
@@ -520,11 +548,21 @@ char trace[3][60];
 char track[60];
 ControlHandle tradebut;
 short treasure_data[24];
+#ifndef REALMZ_UNIFIED_BUILD
 short treasure_exp;
+#endif
+#ifndef REALMZ_UNIFIED_BUILD
 short treasure_gems;
+#endif
+#ifndef REALMZ_UNIFIED_BUILD
 short treasure_gold;
+#endif
+#ifndef REALMZ_UNIFIED_BUILD
 short treasure_items[20];
+#endif
+#ifndef REALMZ_UNIFIED_BUILD
 short treasure_jew;
+#endif
 short tt;
 short ttt;
 ControlHandle turn;

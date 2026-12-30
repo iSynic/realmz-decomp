@@ -238,6 +238,9 @@ short encounter(short id, short mode)
 	else SizeWindow(win, 259, 320, 0);
 	MoveWindow(win, GlobalLeft + 30, GlobalTop, FALSE);
 	ShowWindow(win);
+#ifdef REALMZ_UNIFIED_BUILD
+	DrawDialog(win);
+#endif
 
 	FlushEvents(everyEvent, 0);
 	delay(15);

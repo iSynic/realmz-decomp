@@ -5267,7 +5267,7 @@ extern RealmzState *gS_ptr;
 #define gMainPic gMainPic2
 #define gMainPic1 (gS.gMainPic1)
 #define gMainPic2 (gS.gMainPic2)
-#define gMapMenu (gS.gMapMenu)
+#define gMapMenu gScenario
 #define gMasterVol1 gTempoDiv
 #define gMasterVol2 (gS.gMasterVol2)
 #define gMaxTick (gS.gMaxTick)
@@ -5285,17 +5285,17 @@ extern RealmzState *gS_ptr;
 #define gMode (gS.gMode)
 #define gMusic gMenu145
 #define gMusicEnd (gS.gMusicEnd)
-#define gNPC (gS.gNPC)
+#define gNPC gMenu146
 #define gNeutral (gS.gNeutral)
 #define gNumTracks (gS.gNumTracks)
 #define gOptions (gS.gOptions)
-#define gOptionsMenu (gS.gOptionsMenu)
+#define gOptionsMenu gOptions
 #define gOrderPos gPL
 #define gOutBits (gS.gOutBits)
 #define gPL (gS.gPL)
 #define gPartitionReader (gS.gPartitionReader)
 #define gParty (gS.gParty)
-#define gPartyMenu (gS.gPartyMenu)
+#define gPartyMenu gParty
 #define gPat (gS.gPat)
 #define gPatIdx gPat
 #define gPatPos gPartitionReader
@@ -5348,7 +5348,7 @@ extern RealmzState *gS_ptr;
 #define gbuff2 ((BitMap **)gbuff3pm)
 #define gbuff1pm (gS.gbuff1pm)
 #define gbuff2pm (gS.gbuff2pm)
-#define gbuff3d (gS.gbuff3d)
+#define gbuff3d ((BitMap **)gbuff3pm)
 #define gbuff3pm (gS.gbuff3pm)
 #define gdarkPixels ((BitMap **)gthePixels)
 #define gen picGen
@@ -5368,7 +5368,7 @@ extern RealmzState *gS_ptr;
 #define greyppat base
 #define grow_g (gS.grow_g)
 #define gshopitem (gS.gshopitem)
-#define gstorePixels (gS.gstorePixels)
+#define gstorePixels ((BitMap **)gthePixels)
 #define gthePixels2 gbuff1pm
 #define gthePixels_bm ((BitMap **)gbuff1pm)
 #define gw1 (gS.gw1)
@@ -5421,7 +5421,7 @@ extern RealmzState *gS_ptr;
 #define inscroll_b (gS.inscroll_b)
 #define inspell204 (gS.inspell204)
 #define inspell33 (gS.inspell33)
-#define inspell_33 (gS.inspell_33)
+#define inspell_33 inspell
 #define inspell_s inspell
 #define inspell_w (gS.inspell_w)
 #define isbeta (gS.isbeta)
@@ -5499,7 +5499,7 @@ extern RealmzState *gS_ptr;
 #define map_e812 (gS.map_e812)
 #define map_known (gS.map_known)
 #define maprect (gS.maprect)
-#define maps_menu (gS.maps_menu)
+#define maps_menu gScenario
 #define mapshiftx (gS.mapshiftx)
 #define mapshifty (gS.mapshifty)
 #define mapstats mapstats2
@@ -5536,7 +5536,7 @@ extern RealmzState *gS_ptr;
 #define monsterturn_33 monsterturn204
 #define monsterturn_s monsterturn204
 #define monsterup (gS.monsterup)
-#define monsterup_33 (gS.monsterup_33)
+#define monsterup_33 monsterup
 #define movelook (gS.movelook)
 #define multiview (gS.multiview)
 #define musicFileType (gS.musicFileType)
@@ -5641,8 +5641,8 @@ extern RealmzState *gS_ptr;
 #define rand_tiles (gS.rand_tiles)
 #define rand_xy (gS.rand_xy)
 #define reRender (gS.reRender)
-#define rec1_0b38 (gS.rec1_0b38)
-#define rec2_0b38 (gS.rec2_0b38)
+#define rec1_0b38 enc_buf
+#define rec2_0b38 enc2_buf
 #define redpat gNeutral
 #define reducesound33 reducesound
 #define reg_check_33 (gS.reg_check_33)
@@ -5771,7 +5771,7 @@ extern RealmzState *gS_ptr;
 #define swap_pending (gS.swap_pending)
 #define swap_pending_flag (gS.swap_pending_flag)
 #define swapbut (gS.swapbut)
-#define swapchar (gS.swapchar)
+#define swapchar charselectnew
 #define target_g (gS.target_g)
 #define tarindex (gS.tarindex)
 #define temp_mon (gS.temp_mon)
