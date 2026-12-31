@@ -20,6 +20,7 @@ short newland(long px, long py, short mode, short flag, short flag2)
 	short slot_idx;
 	short sx, sy, sr_lo, sr_hi, dx, dy;
 	Rect summon_bounds;
+	static char ap_stack_flag = 0;
 
 	(void)step_cnt;
 	(void)saved_idx;
@@ -88,16 +89,18 @@ run_ops:
 run_one_op:
 		opcode = curdoor.op[idx];
 		i = curdoor.val[idx];
+		/* Negative 16-bit opcode (except -14 and -23) enables AP call stack */
+		if (opcode < 0 && opcode != -14 && opcode != -23) {
+			ap_stack_flag = 1;
+			opcode = -opcode;
+		} else if (!stackindex) {
+			ap_stack_flag = 0;
+		}
 
 		switch (opcode) {
 #include "code07_b_part2.h"
 #include "code07_b_part1.h"
 		}
-	}
-	/* Realmz 7.1.2: unwind nested macro stack if non-empty */
-	if (stackindex > 0) {
-		idx = pulloffstack();
-		if (idx < 8) goto run_one_op;
 	}
 
 	if (mode == -1) return 0;

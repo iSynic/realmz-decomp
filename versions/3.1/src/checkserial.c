@@ -13,11 +13,11 @@ void checkserial(void)
 		fatalerr(7);
 	}
 
-	if (serial == appnum) {
+	if (showserial == appnum) {
 		same = TRUE;
 	} else {
 		if (openpref(1)) {
-			appnum = serial;
+			appnum = showserial;
 		} else if (appnum < 1) {
 			goto writeit;
 		}
@@ -25,7 +25,8 @@ void checkserial(void)
 		serial = appnum;
 		BitSet(&serial, 8);
 		regflag = 0;
-		showserial = appnum;
+		appnum = serial;
+		showserial = serial;
 	}
 
 writeit:

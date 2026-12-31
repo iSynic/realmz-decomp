@@ -17,8 +17,8 @@ void ShowStats(short show_score)
 		ForeColor(whiteColor);
 		TextSize(12);
 		TextFace(0);
-		DialogNumLong(78, characterl.stat_kills);
-		DialogNumLong(79, characterl.stat_damdealt);
+		DialogNumLong(103, characterl.stat_kills);
+		DialogNumLong(104, characterl.stat_damdealt);
 		score = ((characterl.stat_damdealt - characterl.stat_damtaken) / 20 +
 			characterl.stat_unconscious * -35 + characterl.stat_deaths * -75 +
 			characterl.stat_kills * 3 + characterl.stat_s10 * 2 +
@@ -26,7 +26,7 @@ void ShowStats(short show_score)
 			characterl.stat_dodges + characterl.stat_misses * -2 +
 			characterl.stat_hits + characterl.stat_timeshit * -2) -
 			characterl.stat_s12;
-		DialogNumLong(80, score);
+		DialogNumLong(101, score);
 	}
 	TextFont(font);
 	TextSize(20);
@@ -90,7 +90,7 @@ void ShowStats(short show_score)
 	DialogNum(35, characterl.dodge);
 	TextSize(16);
 	RGBForeColor(&cyancolor);
-	DialogNum(36, characterl.pad0c);
+	DialogNum(36, characterl.pad6a2);
 
 	TextSize(20);
 	DialogNum(32, characterl.level);

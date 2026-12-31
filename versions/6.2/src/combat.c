@@ -304,7 +304,7 @@ startmove:
 
 				if (numenemy - killmon < 1) goto endmonturn;
 				while (monster[monsterup].movement > 0 &&
-				       monster[monsterup].attacknum < monster[monsterup].pad2a_0[6] &&
+				       monster[monsterup].attacknum < monster[monsterup].pad2a_0[6] + monster[monsterup].pad6_a5[0] &&
 				       !monster[monsterup].condition[1]) {
 					scanning = false;
 					if (numenemy - killmon < 1) goto endmonturn;

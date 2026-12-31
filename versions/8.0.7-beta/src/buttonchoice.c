@@ -373,9 +373,9 @@ moveon:
 		if (abs(point.v / 50) <= charnum) {
 			charselectnew = point.v / 50;
 			itemRect.top = charselectnew * 50;
-			itemRect.left = 330;
+			itemRect.left = 330 + extrax;
 			itemRect.bottom = itemRect.top + 50;
-			itemRect.right = 380;
+			itemRect.right = 380 + extrax;
 			ploticon3(129, itemRect);
 			sound(141);
 			if (charselectnew == charselectold) {
@@ -388,9 +388,9 @@ moveon:
 				updatecontrols();
 				charselectnew = point.v / 50;
 				itemRect.top = charselectnew * 50;
-				itemRect.left = 330;
+				itemRect.left = 330 + extrax;
 				itemRect.bottom = itemRect.top + 50;
-				itemRect.right = 380;
+				itemRect.right = 380 + extrax;
 				ploticon3(130, itemRect);
 			}
 		}

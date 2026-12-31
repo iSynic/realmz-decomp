@@ -19,9 +19,9 @@ void checkserial(void)
 		same = FALSE;
 		serial = appnum;
 		BitSet(&serial, 8);
-		BitSet(&serial, 6);
 		regflag = 0;
-		showserial = appnum;
+		appnum = serial;
+		showserial = serial;
 	}
 
 	appnum = showserial;

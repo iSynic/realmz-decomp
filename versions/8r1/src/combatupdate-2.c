@@ -88,7 +88,7 @@ void combatupdate2(short body)
 	iconrect.right += gHOffset;
 	pict(164, iconrect);
 	iconrect.top = 300;
-	iconrect.bottom = 300 + gVOffset;
+	iconrect.bottom = 320 + gVOffset;
 	iconrect.left = 320 + gHOffset;
 	iconrect.right = 800;
 	EraseRect(&iconrect);

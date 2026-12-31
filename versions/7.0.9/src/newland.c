@@ -20,6 +20,7 @@ short newland(long px, long py, short mode, short flag, short flag2)
 	short slot_idx;
 	short sx, sy, sr_lo, sr_hi, dx, dy;
 	Rect summon_bounds;
+	static char ap_stack_flag = 0;
 
 	(void)step_cnt;
 	(void)saved_idx;
@@ -28,6 +29,7 @@ short newland(long px, long py, short mode, short flag, short flag2)
 
 	fastspell_515 = 0;
 	last_cast_flag_515 = 0;
+	ecstackptr_709 = 0;
 
 	if (mode != -1) {
 		keep_pos = 0;
@@ -85,6 +87,13 @@ run_ops:
 run_one_op:
 		opcode = curdoor.op[idx];
 		i = curdoor.val[idx];
+		/* Negative 16-bit opcode (except -14 and -23) enables AP call stack */
+		if (opcode < 0 && opcode != -14 && opcode != -23) {
+			ap_stack_flag = 1;
+			opcode = -opcode;
+		} else if (!ecstackptr_709) {
+			ap_stack_flag = 0;
+		}
 
 		switch (opcode) {
 #include "code07_b_part2.h"

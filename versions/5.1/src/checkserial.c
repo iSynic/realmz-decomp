@@ -20,7 +20,8 @@ void checkserial(void)
 		serial = appnum;
 		BitSet(&serial, 6);
 		regflag = 0;
-		showserial = appnum;
+		appnum = serial;
+		showserial = serial;
 	}
 
 	appnum = showserial;

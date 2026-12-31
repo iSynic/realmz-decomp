@@ -5,7 +5,8 @@ short newland(long px, long py, short mode, short flag)
 {
 	char step_cnt = 0;
 	short cur_enc_id, enc1_id, enc2_id, saved_idx;
-	char opcode, saved_y, moved_flag = 0, sub_flag = 0, keep_pos = 0, saved_mode;
+	short opcode;
+	char saved_y, moved_flag = 0, sub_flag = 0, keep_pos = 0, saved_mode;
 	DoorRec saved_door;
 	char ce_buf[0x6A];
 	short idx, i, r;
@@ -57,7 +58,7 @@ check_pct:
 
 run_ops:
 	for (idx = 0; idx < 8; idx++) {
-		opcode = (char)curdoor.op[idx];
+		opcode = curdoor.op[idx];
 		i = curdoor.val[idx];
 
 		switch (opcode) {

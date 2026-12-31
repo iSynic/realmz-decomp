@@ -39,7 +39,7 @@ short cansee(short fromx, short fromy, short tox, short toy)
 }
 
 /*************************** cansee2 (CODE 15 + 0x23C6, 592B) ****************************/
-void cansee2(short fromx, short fromy)
+void cansee2(long fromx, long fromy)
 {
 	short t, tt, curx, cury, dx, dy, hit;
 
@@ -53,7 +53,7 @@ void cansee2(short fromx, short fromy)
 
 			for (tt = 0; tt < 6; tt++) {
 				if (curx == t) dx = 0;
-				hit = field[lookx + curx][looky + cury];
+				hit = field[partyx + curx][partyy + cury];
 				if (hit > 999) {
 					hit -= 1000;
 					if (hit > 999) hit -= 1000;
@@ -65,7 +65,7 @@ void cansee2(short fromx, short fromy)
 						if ((tt != 0) && (hit > -1)) tt = 10;
 					}
 				}
-				site_buf[lookx + curx][looky + cury] = 1;
+				site_buf[partyx + curx][partyy + cury] = 1;
 				curx += dx;
 				cury += dy;
 			}
@@ -82,7 +82,7 @@ void cansee2(short fromx, short fromy)
 
 			for (tt = 0; tt < 6; tt++) {
 				if (cury == t) dy = 0;
-				hit = field[lookx + curx][looky + cury];
+				hit = field[partyx + curx][partyy + cury];
 				if (hit > 999) {
 					hit -= 1000;
 					if (hit > 999) hit -= 1000;
@@ -94,7 +94,7 @@ void cansee2(short fromx, short fromy)
 						if ((tt != 0) && (hit > -1)) tt = 10;
 					}
 				}
-				site_buf[lookx + curx][looky + cury] = 1;
+				site_buf[partyx + curx][partyy + cury] = 1;
 				curx += dx;
 				cury += dy;
 			}

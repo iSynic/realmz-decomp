@@ -50,14 +50,15 @@ selectagain:
 	}
 
 	inspell_s = 1;
-	spellwindow = GetNewDialog(144, 0L, (WindowPtr)-1L);
+	/* Changed in 8r1: DLOG 1144 at winx + 469 for 800x600 */
+	spellwindow = GetNewDialog(1144, 0L, (WindowPtr)-1L);
 	if (!mute_a4a7) sound(20002);
 	gCurrent = spellwindow;
 	SetPort(spellwindow);
 	/* Added in 3.3: background PixPat and EraseRect */
 	BackPixPat(gBackPixPat);
 	TextFont(font);
-	MoveWindow(spellwindow, winx_a4c8 + 350, winy_a4c6, false);
+	MoveWindow(spellwindow, winx_a4c8 + 469, winy_a4c6, false);
 	ShowWindow(spellwindow);
 	EraseRect(&thePort->portRect);
 	DrawDialog(spellwindow);
@@ -149,14 +150,15 @@ redraw_all:
 	}
 
 	if (showspellhelp_a4a8 && castnum > -1) {
-		if (!spellhelp) spellhelp = GetNewDialog(169, 0L, (WindowPtr)-1L);
+		/* Changed in 8r1: DLOG 1169 shifted vertically by extray */
+		if (!spellhelp) spellhelp = GetNewDialog(1169, 0L, (WindowPtr)-1L);
 		SetPort(spellhelp);
 		TextFont(font);
 		BackPixPat(gBackPixPat);
 		ForeColor(yellowColor);
 		GetIndString(tempstr, -(castlevel + tempcaste * 1000), castnum + 1);
 		GetDItem(spellhelp, 2, &itemType, &itemHandle, &itemRect);
-		MoveWindow(spellhelp, winx_a4c8 - 1, winy_a4c6 + 321, false);
+		MoveWindow(spellhelp, winx_a4c8 - 1, winy_a4c6 + 321 + extray, false);
 		ShowWindow(spellhelp);
 		EraseRect(&thePort->portRect);
 		DrawDialog(spellhelp);
@@ -533,6 +535,14 @@ handle_key:
 		}
 	}
 	goto eventloop;
+	/* Added in 8r1: guard check (warn 91) before out */
+	if (0) {
+		if (!encountflag && scribing_s != 2) {
+			warn(91);
+			DrawDialog(spellwindow);
+			goto redraw_all;
+		}
+	}
 
 out:
 	DisposDialog(spellwindow);

@@ -15,9 +15,9 @@ void shareware(void)
 		savepref();
 		getpref();
 		regserial = regnum;
-		BitClr(&regserial, 6L);
+		BitClr(&regserial, 7L);
 		NumToString(regserial, tempstr);
-		if (BitTst(&regnum, 6L)) {
+		if (BitTst(&regnum, 7L)) {
 			ParamText(tempstr, "\pUnregistered", versionstr, "\p");
 		} else {
 			ParamText(tempstr, (StringPtr)regname_buf, versionstr, "\p");

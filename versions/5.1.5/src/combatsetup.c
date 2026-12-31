@@ -60,7 +60,7 @@ short combatsetup(short mode, short suprise, short combatmode)
 
 	coward = undead33 = numenemy = nummon33 = 0;
 	shiftlr = -1;
-	swi = 1;
+	swi = 0;
 
 	if (((direction < 45.0) || (direction > 315.0)) || ((direction > 135.0) && (direction < 225.0)))
 		swi = 1;

@@ -8,16 +8,17 @@ short registergame(short mode)
 	char local_name[40];
 
 	bonus = 0;
-	if ((scen_num_33 == 8) || (scen_num_33 > 9)) {
+	if ((currentscenario == 8) || (currentscenario > 9)) {
+		bonus = serial;
 		BitSet(&bonus, 8L);
-		bonus = reg_serial_33 / (long)(short)(scen_num_33 * 666);
+		bonus /= (long)(short)(currentscenario * 666);
 	}
 
 	flashmessage((char *)"\pEnter your registration name as it appears on your registration form for this scenario.", 40, 30, 0, -1);
 	getword();
 	strcpy(regname_33, gotword_33);
 
-	if (scen_num_33 > 9) {
+	if (currentscenario > 9) {
 		strcpy(local_name, gotword_33);
 		PtoCstr((unsigned char *)local_name);
 		StringToNum((StringPtr)gotword_33, &hash);
@@ -31,9 +32,9 @@ short registergame(short mode)
 			else
 				BitClr(&hash, (long)temp);
 		}
-		templong = reg_serial_33;
+		templong = serial;
 		BitSet(&templong, 8L);
-		NumToString(reg_serial_33, tempstr);
+		NumToString(templong, tempstr);
 		for (tt = 1; tt <= tempstr[0]; tt++) {
 			long bitpos = tt - 95 + (short)(tempstr[tt] + tempstr[tt]);
 			if (!BitTst(&hash, bitpos))
@@ -50,7 +51,7 @@ short registergame(short mode)
 
 	flashmessage((char *)"\p", 40, 30, 0, -1);
 	StringToNum((StringPtr)gotword_33, &reg_num_33);
-	GetItem(gScenMenu_33, scen_num_33, tempstr);
+	GetItem(gScenMenu_33, currentscenario, tempstr);
 	PtoCstr(tempstr);
 	makepath((char *)tempstr);
 	if ((fp_global_33 = fopen(filename_33, "rb")) == NULL) scratch2(122);

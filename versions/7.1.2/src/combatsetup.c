@@ -62,7 +62,7 @@ short combatsetup(short mode, short suprise, short combatmode)
 
 	coward = undead33 = numenemy = nummon33 = 0;
 	shiftlr = -1;
-	swi = 1;
+	swi = 0;
 
 	if (((direction < 45.0) || (direction > 315.0)) || ((direction > 135.0) && (direction < 225.0)))
 		swi = 1;
@@ -256,7 +256,10 @@ good:
 				temp = monster33[nummon33].spellpoints / 10;
 				monster33[nummon33].spellpoints += randrange(-temp, temp);
 
-				if (battle.battle[t][tt] < 0) monster33[nummon33].traiter = 0;
+				if (battle.battle[t][tt] < 0) {
+					if (monster33[nummon33].traiter) monster33[nummon33].traiter = 0;
+					else monster33[nummon33].traiter = 1;
+				}
 
 				monster33[nummon33].stamina = monster33[nummon33].bonus;
 				for (loop = 0; loop < monster33[nummon33].hd; loop++)
@@ -322,8 +325,6 @@ skipmonster:
 
 	heldover = 0;
 
-	if (q[1] < 10) centerfield(pos[q[1]][0], pos[q[1]][1]);
-	else centerfield(monpos[q[1] - 10][0], monpos[q[1] - 10][1]);
 
 	DisableItem(gFile, 3);
 	DisableItem(gFile, 4);

@@ -47,7 +47,7 @@ short cansee(short fromx, short fromy, short tox, short toy)
 }
 
 /*************************** cansee2 (CODE 15 + 0x2394, 608B) ****************************/
-void cansee2(short fromx, short fromy)
+void cansee2(long fromx, long fromy)
 {
 	short t, tt, curx, cury, dx, dy, hit;
 
@@ -62,9 +62,9 @@ void cansee2(short fromx, short fromy)
 			for (tt = 0; tt < 6; tt++) {
 				if (curx == t) dx = 0;
 				/* Updated in 6.1.2: bounds-check before reading field[][] */
-				if ((lookx + curx >= 0) && (lookx + curx < 90) &&
-					(looky + cury >= 0) && (looky + cury < 90)) {
-					hit = field[lookx + curx][looky + cury];
+				if ((partyx + curx >= 0) && (partyx + curx < 90) &&
+					(partyy + cury >= 0) && (partyy + cury < 90)) {
+					hit = field[partyx + curx][partyy + cury];
 					/* Updated in 7.1.2: clear bits 1 & 2 before decoding tile ID */
 					BitClr(&hit, 1);
 					BitClr(&hit, 2);
@@ -78,7 +78,7 @@ void cansee2(short fromx, short fromy)
 						(hit > 0) && (cury != fromy)) {
 						tt = 10;
 					}
-					site_buf[lookx + curx][looky + cury] = 1;
+					site_buf[partyx + curx][partyy + cury] = 1;
 				}
 				curx += dx;
 				cury += dy;
@@ -97,9 +97,9 @@ void cansee2(short fromx, short fromy)
 			for (tt = 0; tt < 6; tt++) {
 				if (cury == t) dy = 0;
 				/* Updated in 6.1.2: bounds-check before reading field[][] */
-				if ((lookx + curx >= 0) && (lookx + curx < 90) &&
-					(looky + cury >= 0) && (looky + cury < 90)) {
-					hit = field[lookx + curx][looky + cury];
+				if ((partyx + curx >= 0) && (partyx + curx < 90) &&
+					(partyy + cury >= 0) && (partyy + cury < 90)) {
+					hit = field[partyx + curx][partyy + cury];
 					/* Updated in 7.1.2: clear bits 1 & 2 before decoding tile ID */
 					BitClr(&hit, 1);
 					BitClr(&hit, 2);
@@ -113,7 +113,7 @@ void cansee2(short fromx, short fromy)
 						(hit > 0) && (curx != fromx)) {
 						tt = 10;
 					}
-					site_buf[lookx + curx][looky + cury] = 1;
+					site_buf[partyx + curx][partyy + cury] = 1;
 				}
 				curx += dx;
 				cury += dy;

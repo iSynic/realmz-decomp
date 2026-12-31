@@ -61,9 +61,9 @@ void combatmap(void)
 							temp = base_t;
 						}
 						if (temp < 1 || temp > 200)
-							tempfield[t * 3 + ttt][tt * 3 + tttt] = tiledef_515[base_t].extra[tttt * 3 + ttt];
+							tempfield[t * 3 + ttt][tt * 3 + tttt] = tiledef_515[base_t].extra[3 + tttt * 3 + ttt];
 						else
-							tempfield[t * 3 + ttt][tt * 3 + tttt] = tiledef_515[temp].extra[tttt * 3 + ttt];
+							tempfield[t * 3 + ttt][tt * 3 + tttt] = tiledef_515[temp].extra[3 + tttt * 3 + ttt];
 					}
 				}
 			}

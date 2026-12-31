@@ -1,0 +1,96 @@
+{
+  "name": "Realmz 5.1.5 Deep Gameplay Oracle",
+  "description": "Boots Realmz 5.1.5, forms a 3-character party, enters City of Bywater, exercises Character Info, Conditions, Items, Spells, Fast Save, then walks into the Brothel, triggers the Dwarf Simple Encounter -> Wink -> Combat, and exercises Reveal Friends, Next, Previous, Center, Delay, and Guard.",
+  "steps": [
+    {"op": "run_ticks", "ticks": 600},
+    {"op": "checkpoint", "name": "01_shareware"},
+
+    {"op": "click", "x": 502, "y": 458, "hold_ticks": 4, "wait_ticks": 300},
+    {"op": "checkpoint", "name": "02_title"},
+
+    {"op": "key_chord", "modifier_key": 55, "mac_key": 11, "character": 98, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "03_party_select"},
+
+    {"op": "click", "x": 150, "y": 220, "hold_ticks": 4, "wait_ticks": 20},
+    {"op": "click", "x": 325, "y": 130, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 150, "y": 160, "hold_ticks": 4, "wait_ticks": 20},
+    {"op": "click", "x": 325, "y": 130, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 150, "y": 180, "hold_ticks": 4, "wait_ticks": 20},
+    {"op": "click", "x": 325, "y": 130, "hold_ticks": 4, "wait_ticks": 60},
+    {"op": "checkpoint", "name": "04_party_added"},
+
+    {"op": "click", "x": 325, "y": 315, "hold_ticks": 4, "wait_ticks": 360},
+    {"op": "checkpoint", "name": "05_overland"},
+
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 120},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "06_walked"},
+
+    {"op": "click", "x": 435, "y": 104, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "checkpoint", "name": "07a_char_info"},
+    {"op": "click", "x": 106, "y": 106, "hold_ticks": 4, "wait_ticks": 120},
+
+    {"op": "click", "x": 672, "y": 439, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "checkpoint", "name": "07b_conditions"},
+    {"op": "click", "x": 400, "y": 300, "hold_ticks": 4, "wait_ticks": 120},
+
+    {"op": "key_tap", "mac_key": 34, "character": 105, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "checkpoint", "name": "07c_items"},
+    {"op": "click", "x": 628, "y": 492, "hold_ticks": 4, "wait_ticks": 120},
+
+    {"op": "key_tap", "mac_key": 1, "character": 115, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "checkpoint", "name": "07d_spells"},
+    {"op": "key_tap", "mac_key": 0, "character": 97, "hold_ticks": 4, "wait_ticks": 120},
+
+    {"op": "key_chord", "modifier_key": 55, "mac_key": 3, "character": 102, "hold_ticks": 4, "wait_ticks": 300},
+    {"op": "checkpoint", "name": "08_fast_save"},
+
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 126, "character": 30, "hold_ticks": 3, "wait_ticks": 120},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 60},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "09_brothel_interior"},
+
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "10_simple_encounter"},
+
+    {"op": "click", "x": 220, "y": 175, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 240},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 480},
+    {"op": "checkpoint", "name": "11_combat_started"},
+
+    {"op": "click", "x": 495, "y": 435, "hold_ticks": 0, "wait_ticks": 30},
+    {"op": "checkpoint", "name": "12a_reveal_friends"},
+    {"op": "click", "x": 280, "y": 260, "hold_ticks": 4, "wait_ticks": 60},
+
+    {"op": "click", "x": 527, "y": 475, "hold_ticks": 4, "wait_ticks": 90},
+    {"op": "checkpoint", "name": "12b_next_target"},
+
+    {"op": "click", "x": 575, "y": 475, "hold_ticks": 4, "wait_ticks": 90},
+    {"op": "click", "x": 575, "y": 455, "hold_ticks": 4, "wait_ticks": 90},
+    {"op": "click", "x": 521, "y": 415, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "click", "x": 468, "y": 415, "hold_ticks": 4, "wait_ticks": 240},
+    {"op": "checkpoint", "name": "13_after_guard"}
+  ]
+}

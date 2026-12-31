@@ -5180,7 +5180,7 @@ extern RealmzState *gS_ptr;
 #define dotime (gS.dotime)
 #define dotime204 (gS.dotime204)
 #define dotime_buf (gS.dotime_buf)
-#define downshift (gS.downshift)
+#define downshift GlobalTop
 #define drawline_flag (gS.drawline_flag)
 #define dropped_cnt (gS.dropped_cnt)
 #define dropped_count (gS.dropped_count)
@@ -5779,7 +5779,7 @@ extern RealmzState *gS_ptr;
 #define showreg (gS.showreg)
 #define showserial (gS.showserial)
 #define showspell (gS.showspell)
-#define showspellhelp_a4a8 (gS.showspellhelp_a4a8)
+#define showspellhelp_a4a8 showdescript
 #define site_buf explored
 #define sizestore (gS.sizestore)
 #define skip_s (gS.skip_s)
@@ -5845,7 +5845,7 @@ extern RealmzState *gS_ptr;
 #define thief_tumblers (gS.thief_tumblers)
 #define tile_base (gS.tile_base)
 #define tile_custom4 (gS.tile_custom4)
-#define tile_flag_s (gS.tile_flag_s)
+#define tile_flag_s back_saved
 #define tile_road (gS.tile_road)
 #define tile_spec1 (gS.tile_spec1)
 #define tile_spec2 (gS.tile_spec2)
@@ -5928,7 +5928,7 @@ extern RealmzState *gS_ptr;
 #define tile_base_515 base_tile_515
 #define custom_party_icon_515 (gS.custom_party_icon_515)
 #define tile_alt_515 custom_party_icon_515
-#define fog_flag_515 (gS.fog_flag_515)
+#define fog_flag_515 (randlevel.tail[0])
 #define party_icon_alt_515 (gS.party_icon_alt_515)
 #define res_file_403a (gS.res_file_403a)
 #define res_file_403c (gS.res_file_403c)

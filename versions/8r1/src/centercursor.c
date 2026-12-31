@@ -432,7 +432,41 @@ void ToolBoxInit(void)
 	}
 	fclose(race_caste_fp);
 
-	/* Removed in 6.1.2: :Data Files:Combat Data moved into The Family Jewels */
+	/* Loaded in 6.1.2+: PICT 302 (tiles 201..400 incl. fog tile 252) from The Family Jewels into gthePixels bottom half */
+	{
+		PicHandle pic302 = GetPicture(302);
+		if (pic302 != 0L) {
+			Rect srcR, dstR;
+			GWorldPtr gw302;
+			CGrafPtr oldP;
+			GDHandle oldD;
+			SetRect(&srcR, 0, 0, 640, 320);
+			SetRect(&dstR, 0, 320, 640, 640);
+			GetGWorld(&oldP, &oldD);
+			if (NewGWorld(&gw302, 8, &srcR, 0L, 0L, 0L) == noErr && gw302 != 0L) {
+				PixMapHandle pm302 = gw302->portPixMap;
+				SetGWorld(gw302, 0L);
+				ForeColor(blackColor);
+				BackColor(whiteColor);
+				LockPixels(pm302);
+				DrawPicture(pic302, &srcR);
+				{
+					short row, srcRB = (**pm302).rowBytes & 0x3FFF;
+					short dstRB = (**gthePixels).rowBytes & 0x3FFF;
+					char *sp = (**pm302).baseAddr;
+					char *dp = (**gthePixels).baseAddr + (long)dstRB * 320L;
+					for (row = 0; row < 320; row++)
+						BlockMove(sp + (long)row * srcRB, dp + (long)row * dstRB, 640L);
+				}
+				UnlockPixels(pm302);
+				SetGWorld(oldP, oldD);
+				DisposeGWorld(gw302);
+			} else {
+				SetGWorld(oldP, oldD);
+			}
+			ReleaseResource((Handle)pic302);
+		}
+	}
 	if ((fp = fopen(":Data Files:Combat Data BD", "rb")) == 0L)
 		scratch(412);
 	fread(tiledef2_515, 0x1F68, 1, fp);
