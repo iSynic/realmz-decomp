@@ -19,75 +19,98 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 # Chronological release table:
-# (version, tag, approx_release_date, headline, bullets)
+# (version, tag, approx_release_date, compiler, ppro_lib, headline, bullets)
 RELEASES = [
     ("1.2.2", "v1.2.2", "1994-11-15T12:00:00-0600",
+     "THINK C 5.0.1 (68k, 10-slot segmented)", None,
      "Realmz 1.2.2",
      ["Initial Classic Mac 68k C89 baseline (THINK C 5.0.1, Sound Manager SFX)."]),
     ("1.5.4", "v1.5.4", "1994-12-20T12:00:00-0600",
+     "THINK C 5.0.1 (68k, 10-slot segmented)", None,
      "Realmz 1.5.4",
      ["Compressed resource support and early gameplay/UI fixes."]),
     ("1.6.2", "v1.6.2", "1995-02-15T12:00:00-0600",
+     "THINK C 5.0.1 (68k, 10-slot segmented)", None,
      "Realmz 1.6.2",
      ["Desktop backdrop preference handling and scenario polish."]),
     ("2.0.4", "v2.0.4", "1995-05-15T12:00:00-0600",
+     "THINK C 5.0.1 (68k, 10-slot segmented)", None,
      "Realmz 2.0.4",
      ["Expanded 2.x engine mechanics, preferences, and scenario support."]),
     ("2.2", "v2.2", "1995-07-15T12:00:00-0600",
+     "THINK C 5.0.1 (68k, 10-slot segmented)", "playerpro4",
      "Realmz 2.2",
-     ["Added background MOD/MAD music support via PlayerPRO."]),
+     ["Added background MOD/MAD music support via PlayerPRO 4."]),
     ("2.2.2", "v2.2.2", "1995-08-15T12:00:00-0600",
+     "THINK C 5.0.1 (68k, 10-slot segmented)", "playerpro4",
      "Realmz 2.2.2",
      ["2.2.x maintenance updates and music segment adjustments."]),
     ("2.4", "v2.4", "1995-11-15T12:00:00-0600",
+     "THINK C 5.0.1 (68k, 10-slot segmented)", "playerpro4",
      "Realmz 2.4",
      ["Support for Destroy the Necronomicon and Data S spell loading."]),
     ("2.5", "v2.5", "1996-02-15T12:00:00-0600",
+     "THINK C 6 (68k, 15-slot segmented)", "playerpro4",
      "Realmz 2.5",
      ["Major engine transition (expanded map/scenario structures and THINK C 6 layout)."]),
     ("3.0", "v3.0", "1996-05-15T12:00:00-0600",
+     "THINK C 6 / Symantec C 7 (68k, 15-slot segmented)", "playerpro4",
      "Realmz 3.0",
-     ["3.x map architecture (0x7110 stride), expanded menus, and updated PlayerPRO 4 audio."]),
+     ["3.x map architecture (0x7110 stride), expanded menus, and full PlayerPRO 4 ('BGGB') audio."]),
     ("3.1", "v3.1", "1996-07-15T12:00:00-0600",
+     "THINK C 6 / Symantec C 7 (68k, 15-slot segmented)", "playerpro4",
      "Realmz 3.1",
      ["3.1 engine refinements across combat, spells, and scenario handling."]),
     ("3.3", "v3.3", "1996-11-15T12:00:00-0600",
+     "THINK C 6 / Symantec C 7 (68k, 15-slot segmented)", "playerpro4",
      "Realmz 3.3",
      ["Alternate Realmz Interface (PixPat), Bag of Holding, Data I2, and PC Editor 3.2 support."]),
     ("4.1.2", "v4.1.2", "1997-04-15T12:00:00-0600",
+     "THINK C 6 / Symantec C 7 (68020+, 15-slot segmented)", "playerpro4",
      "Realmz 4.1.2",
      ["Character conversion utilities, 68020+ build target, and 4.x scenario expansions."]),
     ("4.2", "v4.2", "1997-07-15T12:00:00-0600",
+     "THINK C 6 / Symantec C 7 (68020+, 15-slot segmented)", "playerpro4",
      "Realmz 4.2",
      ["Combat Haste/possession fixes and Divinity Bag of Holding path support."]),
     ("4.3.4", "v4.3.4", "1997-11-15T12:00:00-0600",
+     "THINK C 6 / Symantec C 7 (68k, 15-slot segmented, separate STRS 0)", "playerpro4",
      "Realmz 4.3.4",
      ["64-byte preferences (Finder tags), Desert tileset, Portraits/Tacticals folders, and Data Solids."]),
     ("5.1", "v5.1", "1998-06-15T12:00:00-0600",
+     "THINK C 6 / Symantec C 7 (68k, 15-slot segmented, separate STRS 0)", "playerpro4",
      "Realmz 5.1",
      ["Custom race/caste loading (Data Race / Data Caste) and 5.x gameplay updates."]),
     ("5.1.5", "v5.1.5", "1998-10-15T12:00:00-0600",
+     "THINK C 6 / Symantec C 7 (68k, 15-slot segmented, separate STRS 0)", "playerpro4",
      "Realmz 5.1.5",
      ["Snow tileset, per-scenario Data Spell/Race/Caste overrides, and final THINK C release."]),
     ("6.1.2", "v6.1.2", "1999-04-15T12:00:00-0600",
+     "Metrowerks CodeWarrior 68k Far-Model (CODE 1)", "playerpro5",
      "Realmz 6.1.2",
      ["CodeWarrior 68k Far-Model port, The Family Jewels resource split, and PlayerPRO 5 (MADH)."]),
     ("6.2", "v6.2", "1999-08-15T12:00:00-0600",
+     "Metrowerks CodeWarrior 68k Far-Model (CODE 1)", "playerpro5",
      "Realmz 6.2",
      ["20-deep AP subroutine call stack, new AP opcodes (76-78, 105, 111-112), and new spell animations."]),
     ("7.0.4", "v7.0.4", "2000-03-15T12:00:00-0600",
+     "Metrowerks CodeWarrior 68k Far-Model (CODE 1)", "playerpro5",
      "Realmz 7.0.4",
      ["Myriad Myr* portability wrappers, stat cap raised to 30, and extended attacks/round."]),
     ("7.0.9", "v7.0.9", "2000-06-15T12:00:00-0600",
+     "Metrowerks CodeWarrior 68k Far-Model (CODE 1, Divine Right DVRT)", "playerpro5",
      "Realmz 7.0.9 (Divine Right)",
      ["Divine Right 7.0.9 scenario-testing and developer engine extensions."]),
     ("7.1.2", "v7.1.2", "2000-10-15T12:00:00-0600",
+     "Metrowerks CodeWarrior 68k Far-Model (CODE 1)", "playerpro5",
      "Realmz 7.1.2",
      ["Realmz Update Gems 1-7 support, 6000-entry journal, and final 640x480 release."]),
     ("8.0.7-beta", "v8.0.7-beta", "2002-04-15T12:00:00-0600",
+     "Metrowerks CodeWarrior 68k Far-Model (CODE 1 + CODE 2 ANSI, 800x600)", None,
      "Realmz 8.0.7 Beta",
      ["800x600 widescreen UI overhaul (15x13 viewport), QuickInfo bar, and PlayerPRO music removal."]),
     ("8r1", "v8r1", "2002-06-15T12:00:00-0600",
+     "Metrowerks CodeWarrior 68k Far-Model (CODE 1 + CODE 2 ANSI, 800x600)", None,
      "Realmz 8r1 (v8.0.7)",
      ["Final Classic Mac 68k release (800x600 engine, 16-byte death queue, opcode 105)."]),
 ]
@@ -278,17 +301,76 @@ def export_version_src(ver_src: Path, dst_src: Path) -> int:
     return written
 
 
-def build_readme(ver: str, idx: int, total: int) -> str:
+def copy_tree_normalized(src: Path, dst: Path) -> None:
+    if not src.exists():
+        return
+    for item in sorted(src.rglob("*")):
+        if item.is_file():
+            rel = item.relative_to(src)
+            out = dst / rel
+            out.parent.mkdir(parents=True, exist_ok=True)
+            if item.suffix.lower() in {".c", ".h", ".md", ".txt", ".json"}:
+                data = item.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+                out.write_bytes(data)
+            else:
+                shutil.copy2(item, out)
+
+
+def build_classic_notes(ver: str, compiler: str, ppro_lib: str | None) -> str:
+    is_cw = ver in ("6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2", "8.0.7-beta", "8r1")
+    audio_section = (
+        f"- **PlayerPRO Audio (`libs/{ppro_lib}/`)**: Compile and link all C89 sources under `libs/{ppro_lib}/src/` "
+        f"with `libs/{ppro_lib}/include/` on the include path (provides `RInitMusic`, `RLoadMusic`, `RPlayMusic`, etc.).\n"
+        if ppro_lib
+        else "- **Audio**: Sound Manager SFX only (no PlayerPRO music library required in this version).\n"
+    )
+    res_section = (
+        "- **Runtime Assets**: Merge `resources/Realmz_resources.rsrc` into the application's resource fork. "
+        "At runtime, place the app alongside Realmz's `Data Files/` (including `Data Files/The Family Jewels`) and `Scenarios/`.\n"
+        if is_cw
+        else "- **Runtime Assets**: Merge `resources/Realmz_resources.rsrc` into the application's resource fork "
+        "(in THINK C, name it `<Project>.π.rsrc`). At runtime, place the app alongside Realmz's `Data Files/` and `Scenarios/`.\n"
+    )
+    seg_note = (
+        "- **Code Model**: Original binary was built with Metrowerks CodeWarrior 68k Far-Model (32-bit code & far data; "
+        "link against MacOS Toolbox + MSL/ANSI 68k Far libraries).\n"
+        if is_cw
+        else "- **Code Model**: Original binary was built with THINK C / Symantec C 68k segmented model "
+        "(split `.c` files across segments `< 32 KB` each, enable Far Data / Separate `STRS`, link against `MacTraps` and `ANSI`).\n"
+    )
+    return f"""# Building Realmz `{ver}` (Classic Mac 68k)
+
+## Target Environment
+- **Original Compiler / ABI**: {compiler}
+- **Game Sources**: `src/realmz_orig/*.c` and `src/realmz_orig/*.h` (strict C89)
+- **Resources**: `resources/Realmz_resources.rsrc` (Classic Mac resource fork, non-CODE resources)
+
+## Dependencies & Linking
+{seg_note}{audio_section}{res_section}
+## Automated Build & Verification
+For an automated, one-command Classic Mac 68k build (via THINK C 5.0.1 in Systemless) and differential verification against the original `{ver}` binary, see [iSynic/realmz-decomp](https://github.com/iSynic/realmz-decomp):
+
+```bash
+python tools/build_unified_app.py {ver}
+```
+"""
+
+
+def build_readme(ver: str, idx: int, total: int, compiler: str, ppro_lib: str | None) -> str:
     rows = []
-    for r_ver, r_tag, r_date, r_head, r_bullets in RELEASES[: idx + 1]:
+    for r_ver, r_tag, r_date, _c, _p, _h, r_bullets in RELEASES[: idx + 1]:
         rows.append(f"| `{r_tag}` | {r_date[:4]} | {r_bullets[0]} |")
     table = "\n".join(rows)
+    ppro_line = f"`libs/{ppro_lib}/`" if ppro_lib else "None (Sound Manager SFX only)"
     return f"""# Realmz Source Reconstruction (`{ver}`)
 
 Clean, chronological C89 source-code reconstruction of **Realmz** (1994–2002) under `src/realmz_orig/`, organized to align directly with [Realmz-Castle/realmz](https://github.com/Realmz-Castle/realmz).
 
 - **Snapshot**: `{ver}` ({idx + 1} / {total})
-- **Decompilation & binary verification tooling**: [iSynic/realmz-decomp](https://github.com/iSynic/realmz-decomp)
+- **Original Compiler**: {compiler}
+- **Audio Dependency**: {ppro_line}
+- **Build Notes**: See [`BUILD_CLASSIC.md`](BUILD_CLASSIC.md)
+- **Decompilation & automated verification suite**: [iSynic/realmz-decomp](https://github.com/iSynic/realmz-decomp)
 
 ## Version History
 
@@ -342,7 +424,7 @@ def main() -> None:
     license_src = REPO_ROOT / "LICENSE"
     total = len(RELEASES)
 
-    for idx, (ver, tag, rel_date, headline, bullets) in enumerate(RELEASES):
+    for idx, (ver, tag, rel_date, compiler, ppro_lib, headline, bullets) in enumerate(RELEASES):
         ver_dir = REPO_ROOT / "versions" / ver
         if not ver_dir.exists():
             raise SystemExit(f"Missing version directory: {ver_dir}")
@@ -352,10 +434,19 @@ def main() -> None:
         if license_src.exists():
             data = license_src.read_bytes().replace(b"\r\n", b"\n")
             (out_dir / "LICENSE").write_bytes(data)
-        (out_dir / "README.md").write_text(build_readme(ver, idx, total), encoding="utf-8", newline="\n")
+        (out_dir / "README.md").write_text(
+            build_readme(ver, idx, total, compiler, ppro_lib), encoding="utf-8", newline="\n"
+        )
+        (out_dir / "BUILD_CLASSIC.md").write_text(
+            build_classic_notes(ver, compiler, ppro_lib), encoding="utf-8", newline="\n"
+        )
         (out_dir / ".gitattributes").write_text("* text=auto eol=lf\n*.rsrc binary\n", encoding="utf-8", newline="\n")
 
         file_count = export_version_src(ver_dir / "src", out_dir / "src" / "realmz_orig")
+
+        # Include standalone PlayerPRO library for the versions that require it
+        if ppro_lib:
+            copy_tree_normalized(REPO_ROOT / "libs" / ppro_lib, out_dir / "libs" / ppro_lib)
 
         # Include only the app's Classic Mac resource fork (no manifest/decomp dumps)
         rsrc_dir = ver_dir / "resources"
