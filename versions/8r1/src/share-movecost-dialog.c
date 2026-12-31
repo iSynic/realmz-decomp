@@ -16,7 +16,7 @@ void shareware(void)
 		getpref();
 		regserial = regnum;
 		BitClr(&regserial, 6L);
-		NumToString(regnum, tempstr);
+		NumToString(regserial, tempstr);
 		if (BitTst(&regnum, 6L)) {
 			ParamText(tempstr, "\pUnregistered", versionstr, "\pX");
 		} else {

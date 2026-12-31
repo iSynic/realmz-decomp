@@ -160,14 +160,13 @@ void getpref(void)
 	blank9 = prefs->blank9;
 	blank10 = prefs->blank10;
 
-	if (!serial || BitTst(&serial, 8)) {
+	if (!serial || !BitTst(&serial, 8)) {
 		serial = Rand(21987);
 		serial *= Rand(666);
 		serial += Rand(32000);
-		appnum = serial;
 		BitSet(&serial, 6);
 		BitSet(&serial, 8);
-		serial = appnum;
+		appnum = serial;
 
 		getappname();
 		if ((gfp = fopen((char *)tempstr, "r+b")) != NULL) {

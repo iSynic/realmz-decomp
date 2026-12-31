@@ -11,7 +11,7 @@ void savegame(short mode)
 
 	choice = CountResources('RLMZ') - 1;
 	/* Changed in 4.1.2: unconditional scenario check */
-	if (choice != currentscenario) {
+	if (currentscenario < 20 && choice != currentscenario - 5 && choice != 0) {
 		warn(92);
 		scratch(-501);
 	}
