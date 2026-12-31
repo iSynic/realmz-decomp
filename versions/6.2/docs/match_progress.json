@@ -1,0 +1,60 @@
+{
+  "version": "6.2",
+  "binary_name": "Realmz 6.2",
+  "compiler": "Metrowerks CodeWarrior 68k Far-Model",
+  "source_rsrc": "c:\\Users\\erich\\Documents\\Realmz 1.2.2\\build\\extracted_62\\unpacked\\Realmz 6.2\\Realmz 6.2.rsrc",
+  "source_sha256": "f9f828d0715107ab77525272ad43e6c8d5966b1c657cd8b6da766d0db4d68407",
+  "summary": {
+    "code0_size": 24,
+    "code1_size": 475360,
+    "game_code_size": 403964,
+    "data0_size": 51343,
+    "below_a5_size": 8008,
+    "above_a5_size": 258968,
+    "relocs_total": 26813,
+    "reloc_counts": {
+      "data_to_a5": 25,
+      "data_to_code1": 10,
+      "data_to_self": 0,
+      "code1_to_a5": 26387,
+      "code1_to_code1": 391,
+      "code1_to_self": 0
+    },
+    "macsbug_total": 319,
+    "game_functions": 311,
+    "runtime_macsbug_functions": 8,
+    "added_vs_612": 3,
+    "removed_vs_612": 0,
+    "size_changed_vs_612": 22,
+    "same_size_code_changed_vs_612": 9,
+    "same_size_string_changed_vs_612": 1,
+    "byte_identical_vs_612": 276,
+    "matched_functions": 311,
+    "match_percentage": 100.0,
+    "exported_resources": 107,
+    "ghidra_functions_discovered": 674,
+    "ghidra_atraps_annotated": 5988,
+    "c89_tus": 60,
+    "c89_compile_errors": 0,
+    "c89_duplicate_symbols": 0
+  },
+  "runtime_verified": {
+    "CODE_00": {
+      "size": 24,
+      "aboveA5": "0x3F398",
+      "belowA5": "0x1F48",
+      "status": "verified"
+    },
+    "CODE_01": {
+      "size": 475360,
+      "game_region_start": "0x116E4",
+      "game_region_end": "0x740E0",
+      "status": "verified"
+    },
+    "DATA_00": {
+      "size": 51343,
+      "decoded_bytes": 51343,
+      "status": "verified"
+    }
+  }
+}

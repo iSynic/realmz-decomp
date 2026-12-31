@@ -45,9 +45,10 @@ if str(TOOLS_DIR) not in sys.path:
 import cw68k_unpack
 import thinkc_unpack
 
-ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2"]
+ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2"]
 EARLY_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4"]
-LATE_VERSIONS = ["2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2"]
+LATE_VERSIONS = ["2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2"]
+CW68K_VERSIONS = {"6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2"}
 
 # Base C / Mac Toolbox sizes under THINK C 5.0.1 (68k, 16-bit int)
 BASE_TYPE_SIZES: dict[str, int] = {
@@ -263,8 +264,9 @@ def load_rsrc_fork(ver: str, rebuilt: bool = False) -> tuple[bytes | None, str]:
     candidates: list[Path] = []
     for base_dir in (ROOT / "build" / f"realmz_{vshort}_stage", ROOT / "build" / f"extracted_{vshort}"):
         if base_dir.exists():
-            for p in sorted(base_dir.rglob(f"Realmz {ver}.rsrc"), key=lambda x: -x.stat().st_size):
-                candidates.append(p)
+            for pat in (f"Realmz {ver}.rsrc", f"Divine Right {ver}.rsrc"):
+                for p in sorted(base_dir.rglob(pat), key=lambda x: -x.stat().st_size):
+                    candidates.append(p)
     candidates.extend([
         ROOT / "Ref" / f"Realmz {ver}" / f"Realmz {ver}.rsrc",
         Path(r"F:\Unarchiver") / f"Realmz {ver}" / f"Realmz {ver}.rsrc",
@@ -318,16 +320,21 @@ def decompress_a5_data(ver: str, rebuilt: bool = False) -> tuple[bytes | None, i
                 buf, _, _ = cw68k_unpack.decompress_cw_data0(d0, below_a5, above_a5)
                 return bytes(buf), below_a5, label
 
-    # Fallback for 6.1.2 or extracted directories
+    # Fallback for CW 68k Far or extracted directories
     if not rebuilt:
         vshort = ver.replace(".", "")
-        if ver == "6.1.2":
-            p = ROOT / "extracted_612" / "relocated" / "a5_data.bin"
-            m = ROOT / "extracted_612" / "manifest.json"
-            if p.exists() and m.exists():
-                meta = json.loads(m.read_text(encoding="utf-8"))
-                ba5 = meta.get("below_a5", 0x1F48)
-                return p.read_bytes(), ba5, str(p.relative_to(ROOT))
+        if ver in CW68K_VERSIONS:
+            for edir in (
+                ROOT / f"extracted_{vshort}",
+                ROOT / "build" / f"extracted_{vshort}" / "extracted",
+                ROOT / "build" / f"extracted_{vshort}",
+            ):
+                p = edir / "relocated" / "a5_data.bin"
+                m = edir / "manifest.json"
+                if p.exists() and m.exists():
+                    meta = json.loads(m.read_text(encoding="utf-8"))
+                    ba5 = meta.get("below_a5", 0x1F48)
+                    return p.read_bytes(), ba5, str(p.relative_to(ROOT))
         else:
             edir = ROOT / ("extracted" if ver == "1.2.2" else f"extracted_{vshort}")
             p = edir / "relocated" / "globals_below_a5.bin"

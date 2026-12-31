@@ -1,0 +1,30 @@
+{
+  "version": "7.1.2",
+  "compiler": "Metrowerks CodeWarrior 68k Far-Model",
+  "total_game_functions": 333,
+  "matched_functions": 333,
+  "runtime_macsbug_functions": 8,
+  "total_macsbug_functions": 341,
+  "match_percent": 100.0,
+  "identical_to_612": 184,
+  "changed_vs_612": 122,
+  "added_in_712": 27,
+  "removed_from_612": 2,
+  "code1_size": 485276,
+  "data0_size": 55884,
+  "below_a5_size": 8008,
+  "above_a5_size": 259448,
+  "relocations_total": 27288,
+  "reloc_counts": {
+    "data_to_a5": 25,
+    "data_to_code1": 10,
+    "data_to_self": 0,
+    "code1_to_a5": 26862,
+    "code1_to_code1": 391,
+    "code1_to_self": 0
+  },
+  "exported_resources": 108,
+  "c89_host_compile_errors": 0,
+  "c89_host_duplicate_symbols": 0,
+  "ghidra_smoke": "build/ghidra_smoke_712.txt"
+}

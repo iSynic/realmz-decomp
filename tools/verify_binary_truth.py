@@ -21,7 +21,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2"]
+ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2"]
 
 
 def load_orig_bytes(version: str) -> tuple[bytes, list[str]]:
@@ -51,7 +51,7 @@ def load_orig_bytes(version: str) -> tuple[bytes, list[str]]:
                         low = base.lower()
                         if (
                             info.file_size > 10000
-                            and base.startswith("._Realmz")
+                            and (base.startswith("._Realmz") or base.startswith("._Divine Right"))
                             and not any(k in low for k in ("manual", "tips", "editor", "spell", "music"))
                         ):
                             chosen = info.filename
@@ -73,8 +73,9 @@ def load_orig_bytes(version: str) -> tuple[bytes, list[str]]:
         ]
         for base_dir in (ROOT / "build" / f"realmz_{vshort}_stage", ROOT / "build" / f"extracted_{vshort}"):
             if base_dir.exists():
-                for p in sorted(base_dir.rglob(f"Realmz {version}.rsrc")):
-                    rsrc_candidates.insert(0, p)
+                for pat in (f"Realmz {version}.rsrc", f"Divine Right {version}.rsrc"):
+                    for p in sorted(base_dir.rglob(pat)):
+                        rsrc_candidates.insert(0, p)
         for cand in rsrc_candidates:
             if cand.exists() and cand.is_file():
                 data = cand.read_bytes()
@@ -92,6 +93,7 @@ def load_orig_bytes(version: str) -> tuple[bytes, list[str]]:
     supp_candidates = [
         ROOT / f"extracted_{vshort}" / f"realmz_{vshort}.elf",
         ROOT / "build" / f"extracted_{vshort}" / f"realmz_{vshort}.elf",
+        ROOT / "build" / f"extracted_{vshort}" / "extracted" / f"realmz_{vshort}.elf",
         ROOT / "build" / f"realmz_{vshort}.elf",
         ROOT / f"extracted_{vshort}" / "relocated" / "a5_data.bin",
         ROOT / "build" / f"extracted_{vshort}" / "extracted" / "relocated" / "a5_data.bin",
