@@ -45,10 +45,10 @@ if str(TOOLS_DIR) not in sys.path:
 import cw68k_unpack
 import thinkc_unpack
 
-ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2"]
+ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2", "8.0.7-beta", "8r1"]
 EARLY_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4"]
-LATE_VERSIONS = ["2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2"]
-CW68K_VERSIONS = {"6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2"}
+LATE_VERSIONS = ["2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2", "8.0.7-beta", "8r1"]
+CW68K_VERSIONS = {"6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2", "8.0.7-beta", "8r1"}
 
 # Base C / Mac Toolbox sizes under THINK C 5.0.1 (68k, 16-bit int)
 BASE_TYPE_SIZES: dict[str, int] = {
@@ -254,7 +254,7 @@ def _unwrap_appledouble(raw: bytes) -> bytes:
 
 
 def load_rsrc_fork(ver: str, rebuilt: bool = False) -> tuple[bytes | None, str]:
-    vshort = ver.replace(".", "")
+    vshort = ver.replace(".", "").replace("-beta", "b")
     if rebuilt:
         p = ROOT / "build" / f"Realmz_{ver}_rebuilt.rsrc"
         if p.exists():
@@ -264,7 +264,7 @@ def load_rsrc_fork(ver: str, rebuilt: bool = False) -> tuple[bytes | None, str]:
     candidates: list[Path] = []
     for base_dir in (ROOT / "build" / f"realmz_{vshort}_stage", ROOT / "build" / f"extracted_{vshort}"):
         if base_dir.exists():
-            for pat in (f"Realmz {ver}.rsrc", f"Divine Right {ver}.rsrc"):
+            for pat in (f"Realmz {ver}.rsrc", f"Divine Right {ver}.rsrc", f"Realmz {ver.replace('-beta', '')}.rsrc", "Realmz 8.r1.rsrc"):
                 for p in sorted(base_dir.rglob(pat), key=lambda x: -x.stat().st_size):
                     candidates.append(p)
     candidates.extend([
@@ -322,7 +322,7 @@ def decompress_a5_data(ver: str, rebuilt: bool = False) -> tuple[bytes | None, i
 
     # Fallback for CW 68k Far or extracted directories
     if not rebuilt:
-        vshort = ver.replace(".", "")
+        vshort = ver.replace(".", "").replace("-beta", "b")
         if ver in CW68K_VERSIONS:
             for edir in (
                 ROOT / f"extracted_{vshort}",

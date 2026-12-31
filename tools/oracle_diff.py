@@ -179,6 +179,20 @@ VERSION_DEFAULTS = {
         "app_name": "Realmz 7.1.2",
         "scenario": Path(r"tools\oracle_scenarios\realmz_712_boot.json"),
     },
+    "8.0.7-beta": {
+        "orig_rsrc": Path(r"build\extracted_807b\Realmz 8.0.7 Beta\Realmz 8.0.7.rsrc"),
+        "rebuilt_rsrc": Path(r"build\Realmz_8.0.7-beta_rebuilt.rsrc"),
+        "data_dir": Path(r"build\extracted_807b\Realmz 8.0.7 Beta"),
+        "app_name": "Realmz 8.0.7",
+        "scenario": Path(r"tools\oracle_scenarios\realmz_807b_boot.json"),
+    },
+    "8r1": {
+        "orig_rsrc": Path(r"build\extracted_8r1\Realmz 8r1\Realmz 8.r1.rsrc"),
+        "rebuilt_rsrc": Path(r"build\Realmz_8r1_rebuilt.rsrc"),
+        "data_dir": Path(r"build\extracted_8r1\Realmz 8r1"),
+        "app_name": "Realmz 8.r1",
+        "scenario": Path(r"tools\oracle_scenarios\realmz_8r1_boot.json"),
+    },
 }
 
 TRAP_KEEP_RE = re.compile(
@@ -193,7 +207,7 @@ REFNUM_RE = re.compile(r"refnum=\d+")
 ERROR_CODE_RE = re.compile(r"\bEL\d{2,4}\b")
 SCRATCH_RE = re.compile(r"\bscratch\b", re.IGNORECASE)
 
-VERSION_ORDER = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2"]
+VERSION_ORDER = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2", "8.0.7-beta", "8r1"]
 
 
 def extract_error_dialogs(stdout_text: str, stderr_text: str, state: dict) -> list[str]:

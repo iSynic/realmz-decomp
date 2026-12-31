@@ -21,7 +21,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2"]
+ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2", "8.0.7-beta", "8r1"]
 
 
 def load_orig_bytes(version: str) -> tuple[bytes, list[str]]:
@@ -31,7 +31,7 @@ def load_orig_bytes(version: str) -> tuple[bytes, list[str]]:
     with decompressed extracted ELF / A5 data when available (important for 6.1.2 where
     DATA 0 in the resource fork is compressed).
     """
-    vshort = version.replace(".", "")
+    vshort = version.replace(".", "").replace("-beta", "b")
     chunks: list[bytes] = []
     sources: list[str] = []
 
@@ -73,7 +73,7 @@ def load_orig_bytes(version: str) -> tuple[bytes, list[str]]:
         ]
         for base_dir in (ROOT / "build" / f"realmz_{vshort}_stage", ROOT / "build" / f"extracted_{vshort}"):
             if base_dir.exists():
-                for pat in (f"Realmz {version}.rsrc", f"Divine Right {version}.rsrc"):
+                for pat in (f"Realmz {version}.rsrc", f"Divine Right {version}.rsrc", f"Realmz {version.replace('-beta', '')}.rsrc", "Realmz 8.r1.rsrc"):
                     for p in sorted(base_dir.rglob(pat)):
                         rsrc_candidates.insert(0, p)
         for cand in rsrc_candidates:

@@ -1,8 +1,8 @@
 # Realmz Decompilation (`realmz-decomp`)
 
-C89 source reconstruction, automated Classic Mac 68k build pipeline, and Systemless differential verification for **Realmz** (1994–2000) by Tim Phillips / Fantasoft.
+C89 source reconstruction, automated Classic Mac 68k build pipeline, and Systemless differential verification for **Realmz** (1994–2002) by Tim Phillips / Fantasoft.
 
-All **21 reconstructed versions** (**6,700 / 6,700 functions**) compile cleanly into bootable Classic Mac applications using headless **THINK C 5.0.1** inside [Systemless](https://github.com/benletchford/systemless) and pass automated side-by-side pixel/state differential oracles against the original binaries.
+All **23 reconstructed versions** (**7,362 / 7,362 functions**) compile cleanly into bootable Classic Mac applications using headless **THINK C 5.0.1** inside [Systemless](https://github.com/benletchford/systemless) and pass automated side-by-side pixel/state differential oracles against the original binaries.
 
 ---
 
@@ -30,7 +30,9 @@ All **21 reconstructed versions** (**6,700 / 6,700 functions**) compile cleanly 
 | **[6.2](versions/6.2/DIFF_VS_612.md)** | 1999 | CodeWarrior 68k Far | 311 / 311 | 20-deep AP call stack (`pushonstack`/`pulloffstack`), `updatecanlist`, 5 spell anims | **PASS** (`0.000%` title, `0.061%` overland) |
 | **[7.0.4](versions/7.0.4/DIFF_VS_612.md)** | 1999 | CodeWarrior 68k Far | 333 / 333 | Myriad `Myr*` cross-platform layer, `DoQuitRealmz`, stat cap 30, +4 scenarios | **PASS** (`0.000%` title, `0.061%` overland) |
 | **[7.0.9](versions/7.0.9/DIFF_VS_612.md)** | 2000 | CodeWarrior 68k Far | 339 / 339 | *Divine Right 7.0.9* (`DVRT`) engine + Divinity scenario-testing extensions (`warp`) | **PASS** (`0.000%` exact, 10/10 ckpts) |
-| **[7.1.2](versions/7.1.2/DIFF_VS_612.md)** | 2000 | CodeWarrior 68k Far | 333 / 333 | Final 68k Realmz release; 5,999-line journal, Update Gems 1..7, custom scen reg | **PASS** (`0.000%` title, `0.061%` overland) |
+| **[7.1.2](versions/7.1.2/DIFF_VS_612.md)** | 2000 | CodeWarrior 68k Far | 333 / 333 | Final 640×480 68k release; 5,999-line journal, Update Gems 1..7, custom scen reg | **PASS** (`0.000%` title, `0.061%` overland) |
+| **[8.0.7-beta](versions/8.0.7-beta/DIFF_VS_712.md)** | 2002 | CodeWarrior 68k Far | 331 / 331 | 800×600 widescreen UI (`15×13` viewport), `quickinfo`/`updateshopwings`, PlayerPRO removed (`CODE 2` ANSI) | **PASS** (`0.000%` title/items, `0.061%` overland) |
+| **[8r1](versions/8r1/DIFF_VS_712.md)** | 2002 | CodeWarrior 68k Far | 331 / 331 | Final Classic Mac 68k release (`v8.0.7`); 800×600 UI, `quickinfo` bar, 16B `DeathQueueEntry`, opcode 105 | **PASS** (`0.000%` title, `0.061%` overland) |
 
 > See **[`docs/VERSIONS.md`](docs/VERSIONS.md)** for full per-segment match tables, version diffs, function maps, and the complete `tools/` index.
 
@@ -41,13 +43,13 @@ All **21 reconstructed versions** (**6,700 / 6,700 functions**) compile cleanly 
 Full build, IDE (THINK C 5/6/7, CodeWarrior Pro, Retro68K), and verification instructions live in **[`BUILD.md`](BUILD.md)**.
 
 ```bash
-# 1. Fast (<1s) host C89 syntax & cross-TU pre-check across all 21 versions
+# 1. Fast (<1s) host C89 syntax & cross-TU pre-check across all 23 versions
 python tools/check_c89_host.py --all
 
-# 2. Build a bootable unified Classic Mac 68k app (1.2.2 .. 7.1.2)
+# 2. Build a bootable unified Classic Mac 68k app (1.2.2 .. 8r1)
 python tools/build_unified_app.py 1.2.2
 
-# 3. Run side-by-side Systemless differential oracles (original vs rebuilt) across all 21 versions
+# 3. Run side-by-side Systemless differential oracles (original vs rebuilt) across all 23 versions
 python tools/oracle_diff.py --all --repackage
 
 # 4. Run the binary-truth static auditors (jump tables, A5 globals, DATA 0, I/O, click coords)

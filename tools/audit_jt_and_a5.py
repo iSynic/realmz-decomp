@@ -52,8 +52,8 @@ if str(TOOLS_DIR) not in sys.path:
 import cw68k_unpack
 import thinkc_unpack
 
-ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2"]
-CW68K_VERSIONS = {"6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2"}
+ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2", "8.0.7-beta", "8r1"]
+CW68K_VERSIONS = {"6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2", "8.0.7-beta", "8r1"}
 
 # Priority UI / combat event loop files for Pillar 3
 PRIORITY_UI_FILES = {
@@ -476,7 +476,7 @@ class UnionFind:
 class VersionContext:
     def __init__(self, ver: str) -> None:
         self.ver = ver
-        self.vshort = ver.replace(".", "")
+        self.vshort = ver.replace(".", "").replace("-beta", "b")
         self.is_cw68k = (ver in CW68K_VERSIONS)
         self.src_dir = ROOT / "versions" / ver / "src"
         self.docs_dir = ROOT / "versions" / ver / "docs"

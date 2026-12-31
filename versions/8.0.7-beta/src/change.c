@@ -1,0 +1,83 @@
+/* Realmz 8.0.7 Beta -- change.c */
+
+/****************************** change (0xA001FF9E, 1100B) *********************************/
+/* Updated in 8.0.7 Beta: 800x600 extrax/2 centering, updateshopwings(), shopswapbut. */
+void change(short play, short mode)
+{
+	Rect shade;
+
+	chr.left = extrax / 2 + 17;
+	chr.top = 402;
+	chr.bottom = chr.top + 32;
+	SetPort(gshop);
+	updateport(cl, cr);
+	updateshopwings((short)cl, (short)cr);
+	characterl = c[cl];
+	if (cr != -1) characterr = c[cr];
+	RGBBackColor(&greycolor);
+	if (mode) displaytag = 1;
+	if (play) sound(141);
+
+	if (theControl == rightarrow) {
+		chr.left = extrax / 2 + 375;
+		shop_s = 1;
+		chr.right = chr.left + 32;
+		theControl = shopitemsvert;
+		if (!mode) {
+			SetCtlMax(shopitemsvert, 0);
+			SetCtlValue(shopitemsvert, 0);
+			TextSize(16);
+			TextMode(srcOr);
+			show_shop_name_pos(1);
+			ForeColor(yellowColor);
+			if (cr == -1) {
+				SetCtlMax(shopitemsvert, 191);
+				shade = (**rightcharacter).contrlRect;
+				pict(0, shade);
+				ploticon3(2005, chr);
+				DrawString("\pShop Keeper");
+			} else {
+				MyrDrawCString(c[cr].name);
+				pict(0, (**shopctl_f17e).contrlRect);
+			}
+		}
+		if (cr > -1) {
+			shop_s = 0;
+			shade = (**rightcharacter).contrlRect;
+			pict(0, shade);
+			plotportrait(characterr.portrait, chr, characterr.caste, cr);
+			if (characterr.stamina < 1) ploticon3(2019, shade);
+			if (characterr.stamina < -9) ploticon3(2015, chr);
+			if (characterr.numitems > 9) SetCtlMax(shopitemsvert, characterr.numitems - 9);
+		}
+		Display(mode);
+	} else {
+		chr.right = chr.left + 32;
+		shade = (**leftcharacter).contrlRect;
+		pict(0, shade);
+		TextSize(16);
+		TextMode(srcOr);
+		show_shop_name_pos(0);
+		ForeColor(yellowColor);
+		CtoPstr(characterl.name);
+		DrawString((StringPtr)characterl.name);
+		PtoCstr((StringPtr)characterl.name);
+		plotportrait(characterl.portrait, chr, characterl.caste, cl);
+		if (characterl.stamina < 1) ploticon3(2019, shade);
+		if (characterl.stamina < -9) ploticon3(2015, chr);
+		if (!mode) {
+			SetCtlValue(charitemsvert, 0);
+			SetCtlMax(charitemsvert, 0);
+		}
+	}
+
+	if (!first_s || theControl == leftarrow) {
+		if (characterl.numitems > 9) SetCtlMax(charitemsvert, characterl.numitems - 9);
+		theControl = charitemsvert;
+		first_s = 1;
+		skip_s = 1;
+		Display(0);
+		skip_s = 0;
+		theControl = 0L;
+	}
+}

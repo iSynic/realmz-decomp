@@ -103,6 +103,12 @@ SLOT_ASSIGNMENT_7XX = {
     "seg03_b.c": 0,      # Move from Slot 3 (00s04.c, 32.4+ KB) -> Slot 0 (00s01.c, ~10 KB -> ~18 KB)
 }
 
+SLOT_ASSIGNMENT_8XX = {
+    **SLOT_ASSIGNMENT_7XX,
+    "seg14_a_p2.c": 0,   # Move from Slot 14 (windowUtils.c) -> Slot 0 (00s01.c, 17.9 KB headroom) after quickinfo/new_8r1 added
+    "seg14_b_p2.c": 0,   # Move from Slot 10 (00s11.c, 1.5 KB headroom) -> Slot 0 (00s01.c) after 800x600 UI growth
+}
+
 CLEAN_C_SLOTS = [
     "00s3.c",            # Slot 0 (Seg 1, CODE 2):  globals_1.c (main) + mactraps_glue.c + CODE 2a
     "00s4.c",            # Slot 1 (Seg 3, CODE 4):  globals_2.c + CODE 2b
@@ -454,7 +460,9 @@ def build_13_slot_wrappers_33(ver_dir: Path, thinkc_dir: Path = build_thinkc5.DE
     buckets[0].append("globals_1.c")
     buckets[1].append("globals_2.c")
     buckets[2].append("globals_3.c")
-    if ver_dir.name in ("6.2", "7.0.4", "7.0.9", "7.1.2"):
+    if ver_dir.name in ("8.0.7-beta", "8r1"):
+        slot_map = SLOT_ASSIGNMENT_8XX
+    elif ver_dir.name in ("6.2", "7.0.4", "7.0.9", "7.1.2"):
         slot_map = SLOT_ASSIGNMENT_7XX
     elif ver_dir.name == "6.1.2":
         slot_map = SLOT_ASSIGNMENT_612
@@ -603,7 +611,7 @@ def build_unified_app(
     work_dir = Path(f"build/_unified_{ver}")
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    is_33 = ver in ("2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2")
+    is_33 = ver in ("2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2", "8.0.7-beta", "8r1")
     slot_wrappers = build_13_slot_wrappers_33(ver_dir, thinkc_dir) if is_33 else build_10_slot_wrappers(ver_dir, thinkc_dir)
     # IMPORTANT: m68020=False is required for unified builds! THINK C 5.0.1's 68020
     # emitter has a compiler bug where &(*gS_ptr).array[i] computes the index in a3
@@ -612,7 +620,7 @@ def build_unified_app(
     # codegen avoids 68020 memory-indirect addressing completely and is 100% clean.
     cfg = build_thinkc5.CompilerConfig(
         m68020=False,
-        separate_strs=(ver in ("1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2")),
+        separate_strs=(ver in ("1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2", "8.0.7-beta", "8r1")),
     )
     proj_rsrc = build_clean_appl_project_rsrc(thinkc_dir, cfg)
     n_segs = len(slot_wrappers) + 1

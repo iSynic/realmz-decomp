@@ -652,7 +652,7 @@ def main() -> int:
     ap.add_argument("--raw", action="store_true", help="Print un-deduplicated compiler error lines")
     args = ap.parse_args()
 
-    versions = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2"] if args.all else args.versions
+    versions = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2", "8.0.7-beta", "8r1"] if args.all else args.versions
     if not versions:
         ap.error("Specify one or more versions (e.g. 1.2.2) or --all")
 
