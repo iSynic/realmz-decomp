@@ -1,0 +1,553 @@
+0x0021: Specials are unknown.
+0x0037: Discovering magical items.
+0x0053: Identifying items.
+0x0069: ------------
+0x0076: :Scenarios:
+0x0082: :Scenario
+0x0094: Not Installed
+0x00A3: :Data Files:Data S
+0x00B6: Unknown ???
+0x00C3: :Realmz Character Editor 4.3.2
+0x00E3: :Realmz Character Editor 4.3
+0x0101: :Realmz PC Editor 4.2.1
+0x0119: :Realmz Character Editor
+0x0132: Not Installed
+0x0140: Data MENU
+0x014E: Data MD
+0x015B: Loading and sorting bestiary.
+0x017A: Data MENU
+0x0188: scen
+0x0194: :Scenarios:
+0x01A4: :Scenario
+0x01B2: Data Solids
+0x01D9: Shop Keeper
+0x01E5: Not Enough Spell Points.
+0x01FF:   X 
+0x0205: Undefined Spell
+0x021C: :Data Files:Data Race
+0x0237: Need To Select Target
+0x024D:     Out Of Range
+0x025F: Target Is Blocked
+0x0271:   Not A Valid Target
+0x0287:   Too Many Targets
+0x029A: Data BD
+0x02A6: HYou have suprise on your side!            You move first.  (Click Mouse)
+0x02F0: HThey have suprised you!                   They move first. (Click Mouse)
+0x033B: Stay and Fight
+0x034B: Choose Cowardice
+0x035D: Select character to bandage.
+0x037D:   X 
+0x0383: Undefined Spell
+0x0393: Bandaging wounded character.
+0x03B0: .Attempting to turn any undead or nether spawn.
+0x03E0: Data MD
+0x03EC: 9Sorry...This PCs position forces him to flee from battle.
+0x0427: Stay and Fight
+0x0437: Choose Cowardice
+0x0448: Attack Friend
+0x0457: Swap Positions
+0x0466: Do Not Attack
+0x0475: Attack Your Friend
+0x0489:  Blocked
+0x0493:  Blocked
+0x04B0: :Save:Game Descriptions
+0x04C9: No Game Description
+0x04DD: No Game Descriptionw+b
+0x04F4: :Save:Game Descriptions
+0x050C: save
+0x0512: :Save:Game Descriptions
+0x052A: :Save:Game 
+0x0562: Data I1
+0x056E: No saved game here.
+0x0586: :Save:Game Descriptions
+0x059E: Data A1
+0x05A6: Data B1
+0x05AE: Data C1
+0x05B6: Data D1
+0x05BE: Data E1
+0x05C6: Data F1
+0x05CE: Data G1
+0x05D6: Data H1
+0x05DE: Data I1
+0x05E6: Data TD3
+0x05F1: Range = 
+0x05FE: :Data Files:CD
+0x0612: :Data Files:CL
+0x0622: Data ED3
+0x0630: Data ED3
+0x064B: Your friend has bled to death!
+0x066A: FYour friend is bleeding and will die if you do not bandage the wounds!
+0x06B2: Next round...
+0x06C5: Male
+0x06CD: Female
+0x06D5: Select Character Combat Icon
+0x06FD: Male
+0x0703: Female
+0x070B: Misc. Humanoid
+0x071B: Male
+0x0721: Female
+0x0729: The Packers Rock!ySelect targets.                                   Hit 'A' to abort spell.                        Hit space to cast early.
+0x07B7: Death!
+0x07BF: Unconscious!
+0x07D0: :Data Files:Data Race
+0x07E7: 0 / 1
+0x07ED: 1 / 2
+0x07F3: 1 / 1
+0x07F9: 3 / 2
+0x07FF: 2 / 1
+0x0805: 5 / 2
+0x080B: 3 / 1
+0x0811: 7 / 2
+0x0817: 4 / 1
+0x081D: 9 / 2
+0x0823: 5 / 1
+0x0829: 11 / 2
+0x0831: 6 / 1:Save:Game 
+0x086A: Data I1
+0x0877: Loading......Please wait.4Reverting to a previously saved game, please wait...
+0x08C6: Data I1
+0x08D4: :Scenarios:City of Bywater:
+0x08F2: :Scenarios:City of Bywater:
+0x0910: Data H1
+0x0920: :Data Files:CT
+0x0930: Data TD3
+0x0942: :Data Files:CTD3
+0x0954: Data F1
+0x0964: :Data Files:CE
+0x0974: Data G1
+0x0984: :Data Files:CE2
+0x0994: Data D1
+0x09A4: :Data Files:DN
+0x09B4: Data C1
+0x09C4: :Data Files:WN
+0x09D4: Data B1
+0x09E4: :Data Files:CD
+0x09F4: Data A1
+0x0A04: :Data Files:CL
+0x0A14: Data E1
+0x0A20: :Data Files:CS
+0x0A3E: :Data Files:CS
+0x0A52: :Data Files:CS
+0x0A66: :Data Files:CS
+0x0A7A: save
+0x0A84: :Data Files:CD
+0x0A98: :Data Files:CL
+0x0AAC: :Data Files:Data P
+0x0AC4: :Data Files:Data I1
+0x0ADC: :Data Files:Data I2
+0x0AF4: :Data Files:Data SUB
+0x0B0E: :Data Files:Data Castle
+0x0B2A: :Data Files:Data Desert
+0x0B46: :Data Files:Data Desert2
+0x0B64: :Data Files:Data RI
+0x0B7E: Data NI
+0x0B8A: Data A
+0x0B96: Data MD2
+0x0BA5: Click Mouse:Character Files:
+0x0BCA: Data MD
+0x0BD6: <Sorry, you cannot enter this area until you have registered.
+0x0C14: Data MD
+0x0C20: 8You regain your ability to turn undead and nether spawn.
+0x0C5A: <You may not use your ability to turn undead or nether spawn.
+0x0C9C: :Data Files:CE
+0x0CB0: :Data Files:CE2
+0x0CC0: Data TD
+0x0CCD: Click Mouse;You gain a map, to view the map use Maps/Notes in the Menu.r+b
+0x0D18: :Data Files:CE
+0x0D28: Data TD
+0x0D34: -There is nobody left to collect any treasure.
+0x0D68: :Data Files:CTD3
+0x0D7E: :Character Files:
+0x0D94: cIf you play a saved game which has a character by this name, this one may change to match that one.r+b
+0x0DFC: :Character Files:Data CD
+0x0E1A: :Character Files:Data CD
+0x0E38: CDat
+0x0E3E: :Character Files:Data CD
+0x0E59: Enemies Left
+0x0E66: APPL
+0x0E70: :Character Files:Data CD
+0x0E8E: :Character Files:Data CD
+0x0EA8: CDat
+0x0EAE: :Character Files:Data CD
+0x0EC8: IYour Data CD file may be damaged or missing. You need to IMPORT your PCs.rb
+0x0F1F: None
+0x0F2A: :Character Files:Data CD
+0x0F4A: :Character Files:
+0x0F60: :Character Files:
+0x0F78: :Character Files:
+0x0F92: :Character Files:Data CD
+0x0FB0: :Character Files:Data CD
+0x0FCC: :Character Files:
+0x0FE2: :Character Files:Data CD
+0x1000: :Character Files:Data CD
+0x101F: Select Character Portrait
+0x103F: Male
+0x1045: Female
+0x104D: Misc. Humanoid
+0x1062: Data OD
+0x106E: Data SD2
+0x108C: :Data Files:Data Race
+0x10A6: :Data Files:Data Race
+0x10BF: Disease takes its toll!
+0x10D7: Poison takes its toll!
+0x10EE: 6Sorry, this battle has reached it's limit of monsters.
+0x1126: 4This spell affects all those friendly to the caster.
+0x115C: -This spell affects all enemies of the caster.
+0x118E: :Save:Game 
+0x119B: Saving Game ~ Please Wait.
+0x11DE: Data D1
+0x11EE: :Data Files:DN
+0x11FE: save
+0x1204: Data C1
+0x1214: :Data Files:WN
+0x1224: save
+0x122A: Data TD3
+0x123C: :Data Files:CTD3
+0x124E: save
+0x1254: Data H1
+0x1264: :Data Files:CT
+0x1274: save
+0x127A: Data F1
+0x128A: :Data Files:CE
+0x129A: save
+0x12A0: Data G1
+0x12B0: :Data Files:CE2
+0x12C0: save
+0x12C6: Data I1
+0x12D2: save
+0x12D8: Data B1
+0x12E8: :Data Files:CD
+0x12F8: save
+0x12FE: Data A1
+0x130A: :Data Files:CL
+0x131E: save
+0x1324: Data E1
+0x1332: :Data Files:CD
+0x1346: :Data Files:CL
+0x135A: :Data Files:CE
+0x136E: :Data Files:CE2
+0x137E: /Enter your registration name for this scenario.
+0x13B6: ]Now enter your registration number as it appears on your registration form for this scenario.
+0x1416: ]Please keep your registration name and number in a safe place.  We cannot stress this enough.`If you begin a NEW ADVENTURE, you will need to re-enter these codes at this point in the future.
+0x14D6: ^Do not distribute any saved game files beyond this point for any reason.  Thanks and have fun.
+0x1536: *Now might be a good time to save the game.
+0x1566: ::Divinity:Divinity
+0x157F:   X 
+0x1592: :Data Files:Data BM
+0x15B6: :Realmz PC Editor
+0x15C8: :Realmz PC Editor 4.3.2
+0x15E0: :Realmz PC Editor 4.3
+0x15F6: :Realmz PC Editor 4.0
+0x160C: :Realmz PC Editor 4.2.1
+0x1624: :Realmz PC Editor 4.1.2
+0x163C: :Realmz PC Editor 3.2
+0x1652: :Realmz PC Editor 3.0
+0x1668: :Realmz PC Editor copy
+0x1680: :Realmz 4.2.1 copy
+0x1694: :Realmz 4.2
+0x16A0: :Realmz 4.3 copy
+0x16B2: :Realmz 4.1
+0x16BE: :Realmz 4.0.1
+0x16CC: :Realmz 4.0
+0x16D8: :Realmz Copy
+0x16E6: <Sharing Owner Name>
+0x16FC: <Sharing Machine Name>
+0x1714: John Bennett
+0x1722: Nigel Davies
+0x1730: Stuart Amelio
+0x173E: Kevin Williams
+0x174E: Hugh Banks
+0x175A: Terry Oyston
+0x1768: Ethel Gibson
+0x1776: Matthew Thompson
+0x1788: Cliff Keegan
+0x1796: Lee Heseltine
+0x17A4: Nuouoldopvwq
+0x17B2: Tomdvrvvuayiynsu Wphvd
+0x17CA: Nf Krq Ptx
+0x17D6: moondark
+0x17E0: moon dark
+0x17EA: anonymouse
+0x17F6: anonymous
+0x1800: reverse engineering
+0x1814: doom
+0x181A: fieldr
+0x1822: waldmanb
+0x182C: no one
+0x1834: everyone
+0x183E: beta testers
+0x184C: beta tester
+0x1858: mac users
+0x1862: unregistered
+0x1870: macuser
+0x1878: macworld
+0x1882: macweek
+0x188A: hacker
+0x1892: pirate
+0x189A: mactech
+0x18A2: macattic
+0x18AC: copland
+0x18B4: gershwin
+0x18BE: microsoft
+0x18C8: bill gates
+0x18D4: the devil
+0x18DE: rupert murdoch
+0x18EE: the shadows
+0x18FA: fantasoft
+0x1904: apple
+0x190A: sean sayrs
+0x1916: pete hagen
+0x1922: tim phillips
+0x1930: jim foley
+0x193A: realmz
+0x1942: bratburdr
+0x194C: heidrichd
+0x1956: fieldr
+0x195E: waldmanb
+0x1968: ragonam
+0x1970: hillisj
+0x1978: fodorj
+0x1981: All Allies Are Affected
+0x1999:  Pts from Poison!
+0x19AB:  Pts Regeneration!
+0x19BF:  Pts Major Wound!
+0x19D1:     Pts from Behind!
+0x19E7:  Pts Sneak Attack!
+0x19FB:  Pts Major Wound!
+0x1A0D:  Pts from Behind!
+0x1A1F:  Points Damage
+0x1A2F:  Points Healing	Diseased!
+0x1A49: Frightened!
+Paralyzed!
+0x1A61: Cursed
+0x1A69: Stupid
+0x1A70: 	Entangled
+0x1A7B: You are poisoned
+0x1A8D: Confused
+0x1A97: CharmedResists Spell
+0x1AAD: DRVs Successful
+0x1ABD:  Pts Mental Damage
+0x1AD1:  Pts Chemical Burn
+0x1AE5:  Pts Shock Damage
+0x1AF7:  Pts Cold Damage
+0x1B09:  Pts Fire Damage
+0x1B1B: Lost Victory Points
+0x1B2F: Lost Spell Points
+0x1B41:  Pts from Disease
+0x1B53: Need Stronger Magic!
+0x1B69: Creature Disarms
+0x1B7B: Need Sharp Weapon
+0x1B8D: Need Blunt Weapon
+0x1B9F: Need Special Weapon
+0x1BB3: Fumbled Weapon
+0x1BC3: Fumble Disabled
+Goes Blind
+0x1BDF: Grows Older
+0x1BEB: Turned to Stone
+0x1BFB:  Destroyed!
+0x1C07:  Turned	 Summoned
+0x1C19:  Unconscious
+0x1C27:  Dodged Missile!
+0x1C39:  Spell Failed!
+0x1C49: Flees from Battle!
+0x1C5D:  Surrenders
+0x1C69:  Running Away!
+0x1C78: 	 Guarding
+0x1C83:  Immune
+0x1C8B:  Resisted Magic	    Death
+0x1CA5:  Miss from Behind!
+0x1CCF: Male
+0x1CD5: Female
+0x1CF5: Money Changing is available.
+0x1D12:  Money Changing is not available.
+0x1D3A: Data SD2
+0x1D47: Note Taken.r+b
+0x1D56: :Data Files:CTD3
+0x1D68: %I:%M %p
+0x1D72: >Something prevents you from passing through in that direction.
+0x1DB2: @Enter the name of the scenario you wish to install and click OK.
+0x1DFA: BEnter the name of the scenario you wish to uninstall and click OK.
+0x1E45: Scenario has been added.
+0x1E5E: bMaximum of 100 scenarios can be installed. You will have to remove one before you can add another.
+0x1EC4: jScenario has been removed, however, it will still appear in the menu until the next time you run Divinity.
+0x1F30: 9There is no scenario by that name so nothing has changed.Data EDCD
+0x1F82: ::Divinity:Divinity
+0x1F9C: :Divine Right
+0x1FB2: :Realmz PC Editor
+0x1FCA: :Realmz PC Editor 2.5.2
+0x1FE8: :Realmz PC Editor 4.1.2
+0x2006: :Realmz PC Editor 4.0
+0x2022: :Realmz PC Editor 4.2.1
+0x2040: :Realmz PC Editor 3.2
+0x205C: :Realmz PC Editor 2.3
+0x2078: :Realmz PC Editor 3.0
+0x2098: :Data Files: Data I1
+0x20B4: :Data Files: Data  I2
+0x20D0: :Data Files: Data  R1
+0x20FE: kNote: You are low on hard drive space and this is likely the cause.  Free up some more space and try again.
+0x217E: :Realmz PC Editor
+0x2196: :Realmz PC Editor 2.5.2
+0x21B4: :Realmz PC Editor 3.2
+0x21D0: :Realmz PC Editor 2.3
+0x21EC: :Realmz PC Editor 3.0
+0x220C: :Data Files: Data I1
+0x2228: :Data Files: Data  I2
+0x224C: :Character Files:
+0x2262: RLMZ
+0x2268: Figh
+0x226E: Monk
+0x2274: Pala
+0x227A: Rang
+0x2280: Thie
+0x2286: Magi
+0x228C: Cler
+0x2292: Ench
+0x2298: :Data Files:CTD3
+0x22AA: :Data Files:CE
+0x22BA: :Data Files:CLD
+0x22CA: :Data Files:CE2
+0x22DA: :Data Files:CL
+0x22EA: :Data Files:DN
+0x22FA: :Data Files:WN
+0x230A: :Data Files:CD
+0x231A: :Data Files:CT
+0x232A: :Data Files:CS
+0x233A: :Data Files:CU
+0x234E: :Data Files:Data AD
+0x2366: :Data Files:Data S
+0x237C: Data MD
+0x2389: 0   1
+0x238F: 1   2
+0x2395: 1   1
+0x239B: 3   2
+0x23A1: 2   1
+0x23A7: 5   2
+0x23AD: 3   1
+0x23BA: VThis characters Brawn is not valid.  Please enter what it should be.  Between 3 and 25
+0x2412: ZThis characters Knowledge is not valid.  Please enter what it should be.  Between 3 and 25
+0x246E: YThis characters Judgment is not valid.  Please enter what it should be.  Between 3 and 25XThis characters Agility is not valid.  Please enter what it should be.  Between 3 and 25
+0x2522: YThis characters Vitality is not valid.  Please enter what it should be.  Between 3 and 25UThis characters Luck is not valid.  Please enter what it should be.  Between 3 and 25
+0x25D4: Data MD
+0x25E4: Data DES
+0x25F7: Weapon
+0x2603:     By
+0x260B: Weapon
+0x2613:    Type
+0x2623: No Special Attacks
+0x2636: Data MD
+0x2643: Space bar to toggle view.
+0x265D:        3D View Only.
+0x2673: Space bar to toggle view.
+0x268D:        3D View Only.
+0x26A3: Disks
+0x26AF:    Overseas disk postage     $
+0x26D2: 	Sales Tax
+0x26E4: Exchange Rate
+0x26F3: x	Sub Total
+0x271D: Finder Tag Preferences
+0x2737: Select New Indoor Party Icon
+0x275A: AYou have already bagged your limit -OR- there is no monster here.
+0x279E: OThis creature may be important to the scenario.  Leave behind at your own risk.
+0x27F1:  Data BD
+0x27FE: Data MD
+0x280B: Damage 
+0x2813:  to 
+0x2819:  + Special  
+0x282B: Damage +
+0x2839: Hit +
+0x2849: Armor +2This character may choose new spells at this time.
+0x288A: :Data Files:Data Race
+0x28A0: TSome of these characters have invalid items.  Those items have been deleted. (Click)
+0x28F6: aSome of these characters are of the old format and have been converted to the new format. (Click)@You may need to change their portraits and combat icons. (Click)
+0x299E: :Data Files:CT
+0x29B4: :Data Files:CT
+0x29C8: :Data Files Data:CE
+0x29DC: home
+0x29E6: give item
+0x29F1: Item ID Number:
+0x2A02: alter land
+0x2A0F: Land level: X: Y: ID/Bit:
+0x2A2A: reset door
+0x2A37: Land Level:   Door Number:
+0x2A54: Data DDD
+0x2A5E: Data DD
+0x2A6A: activate door
+0x2A78: *Land Level:   Door Number:    New Percent:
+0x2AA6: trigger time
+0x2AB5: Time Encounter:
+0x2ACA: :Data Files:CTD3
+0x2AE0: :Data Files:CTD3
+0x2AF2: trigger simple
+0x2B03: Simple Encounter:
+0x2B16: trigger complex
+0x2B27: Complex Encounter:
+0x2B3C: set quest
+0x2B47: Quest ID:   1 = Set, 0 = Clear
+0x2B68: give creature
+0x2B76: pCreature ID:
+0x2B86: Data MD
+0x2B96: :Data Files:CT
+0x2BA7: :Alternate Realmz InterfaceUSorry, this monitor is not displaying 640 X 480 pixels or greater.  This will not do.
+0x2C22: :Realmz Manual
+0x2C33: Sorry, The file 'Realmz Manual' is a required file for Realmz to run.  Please make sure the file 'Realmz Manual' is in the same folder as Realmz.
+0x2CCE: :Data Files:Data CD
+0x2CE2: |We made a change!  Please move the file named DATA CD, from the DATA FILES folder to the CHARACTER FILES folder and restart.
+0x2D66: }Could not allocate all the requested sound channels.  Sounds may backlog or play out of sequence.  This is not fatal however.
+0x2DEB: Loading......Please wait.rb
+0x2E08: :Data Files:Data ID
+0x2E1D: :Data Files:Custom Names
+0x2E37: :Realmz Sounds
+0x2E47: :Data Files:Data 1
+0x2E5A: :Realmz Aux A:Realmz Aux B
+0x2E77: :Data Files:Portraits
+0x2E8D: :Data Files:Tacticals
+0x2EA3: :Data Files:Data ID
+0x2EB7: :Divine Development X-tras
+0x2ED2: *:Divine Scenarios:City of Bywater:Scenario
+0x2EFE: This copy is registered to                 
+0x2F2A: :Data Files:Data I1
+0x2F3E: :Data Files: Data I1
+0x2F54: :Data Files:Data I2
+0x2F68: :Data Files: Data  I2
+0x2F7E: :Data Files:Data RI
+0x2F92: :Data Files: Data  R1
+0x2FA9: Music Disabled In PreferencesRLMZ
+0x2FD0: :Data Files:Data AD
+0x2FE8: :Data Files:Data S
+0x3000: :Data Files:Combat Data
+0x301C: :Data Files:Data Race
+0x3040: :Data Files:Data Race
+0x3062: :Data Files:DN
+0x3076: :Data Files:WN
+0x308A: :Data Files:DN
+0x309E: :Data Files:WN
+0x30AE: 6Sorry....You can only edit a note you are standing on.
+0x30E6: Data SD2
+0x30F3: Unregistered
+0x3106: BEnter the SERIAL NUMBER, (Not registration code) of your old copy.
+0x3150: dResetting this copy to the old serial number.  You may now register with your old registration code.
+0x31B6: \You will now have to run Realmz again in order to register using your old registration code.
+0x3214: &Enter the code you got from Fantasoft.
+0x323E:  You should now restart the game.
+0x3260: gCopy down your Serial Number and Registration Code.  You will need them to re-register future versions.`We are really serious. You will NEED those codes. Copy them down and put them under your pillow.
+0x332F: Building.....Please wait.w+b
+0x334C: :Data Files:DN
+0x3360: :Data Files:WN
+0x3374: :Data Files:CL
+0x3384: Data DD
+0x3390: Data LD
+0x339C: Data RD
+0x33AC: :Data Files:CD
+0x33BC: Data DDD
+0x33CA: Data DL
+0x33D6: Data RDD
+0x33E4: Data SD
+0x33F4: :Data Files:CS
+0x3404: Data TD2
+0x3416: :Data Files:CT
+0x3426: Data TD3
+0x3438: :Data Files:CTD3
+0x344A: Data ED
+0x345A: :Data Files:CE
+0x346A: Data ED2
+0x347C: :Data Files:CE2

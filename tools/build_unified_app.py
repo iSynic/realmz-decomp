@@ -81,6 +81,11 @@ SLOT_ASSIGNMENT_515 = {
     "seg08_b_p2.c": 9,   # Move from Slot 14 (windowUtils.c) -> Slot 9 (00s10.c)
 }
 
+SLOT_ASSIGNMENT_51 = {
+    **SLOT_ASSIGNMENT_515,
+    "seg10_a_p2.c": 8,   # Balance Slot 2 (00s03.c) -> Slot 8 (00s09.c) after temple.c moved to seg10_a.c
+}
+
 SLOT_ASSIGNMENT_612 = {
     **SLOT_ASSIGNMENT_515,
     "seg14_b.c": 1,      # Move from Slot 4 -> Slot 1 (00s02.c)
@@ -441,6 +446,8 @@ def build_13_slot_wrappers_33(ver_dir: Path, thinkc_dir: Path = build_thinkc5.DE
     buckets[2].append("globals_3.c")
     if ver_dir.name == "6.1.2":
         slot_map = SLOT_ASSIGNMENT_612
+    elif ver_dir.name == "5.1":
+        slot_map = SLOT_ASSIGNMENT_51
     elif ver_dir.name == "5.1.5":
         slot_map = SLOT_ASSIGNMENT_515
     else:
@@ -584,7 +591,7 @@ def build_unified_app(
     work_dir = Path(f"build/_unified_{ver}")
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    is_33 = ver in ("2.5", "3.0", "3.1", "3.3", "4.1.2", "5.1.5", "6.1.2")
+    is_33 = ver in ("2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2")
     slot_wrappers = build_13_slot_wrappers_33(ver_dir, thinkc_dir) if is_33 else build_10_slot_wrappers(ver_dir, thinkc_dir)
     # IMPORTANT: m68020=False is required for unified builds! THINK C 5.0.1's 68020
     # emitter has a compiler bug where &(*gS_ptr).array[i] computes the index in a3
@@ -593,7 +600,7 @@ def build_unified_app(
     # codegen avoids 68020 memory-indirect addressing completely and is 100% clean.
     cfg = build_thinkc5.CompilerConfig(
         m68020=False,
-        separate_strs=(ver in ("1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "5.1.5", "6.1.2")),
+        separate_strs=(ver in ("1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2")),
     )
     proj_rsrc = build_clean_appl_project_rsrc(thinkc_dir, cfg)
     n_segs = len(slot_wrappers) + 1

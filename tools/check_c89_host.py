@@ -647,12 +647,12 @@ def run_version(comp: dict, ver: str, show_toolbox: bool = False, raw: bool = Fa
 def main() -> int:
     ap = argparse.ArgumentParser(description="Fast host C89 syntax, type, and cross-TU symbol pre-checker")
     ap.add_argument("versions", nargs="*", help="Version(s) to check (e.g. 1.2.2 2.0.4 3.3)")
-    ap.add_argument("--all", action="store_true", help="Check 1.2.2, 1.5.4, 1.6.2, 2.0.4, 2.2, 2.2.2, 2.4, 2.5, 3.0, 3.1, 3.3, 4.1.2, 5.1.5, and 6.1.2")
+    ap.add_argument("--all", action="store_true", help="Check 1.2.2, 1.5.4, 1.6.2, 2.0.4, 2.2, 2.2.2, 2.4, 2.5, 3.0, 3.1, 3.3, 4.1.2, 4.2, 4.3.4, 5.1, 5.1.5, and 6.1.2")
     ap.add_argument("--show-toolbox", action="store_true", help="Also list resolved Mac Toolbox externals")
     ap.add_argument("--raw", action="store_true", help="Print un-deduplicated compiler error lines")
     args = ap.parse_args()
 
-    versions = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "5.1.5", "6.1.2"] if args.all else args.versions
+    versions = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2"] if args.all else args.versions
     if not versions:
         ap.error("Specify one or more versions (e.g. 1.2.2) or --all")
 

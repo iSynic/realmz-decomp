@@ -116,6 +116,27 @@ VERSION_DEFAULTS = {
         "app_name": "Realmz 4.1.2",
         "scenario": Path(r"tools\oracle_scenarios\realmz_412_boot.json"),
     },
+    "4.2": {
+        "orig_rsrc": Path(r"build\extracted_42\unpacked\Realmz™ 4.2\Realmz 4.2.rsrc"),
+        "rebuilt_rsrc": Path(r"build\Realmz_4.2_rebuilt.rsrc"),
+        "data_dir": Path(r"build\extracted_42\unpacked\Realmz™ 4.2"),
+        "app_name": "Realmz 4.2",
+        "scenario": Path(r"tools\oracle_scenarios\realmz_42_boot.json"),
+    },
+    "4.3.4": {
+        "orig_rsrc": Path(r"build\extracted_434\Realmz™ 4.3.4\Realmz 4.3.4.rsrc"),
+        "rebuilt_rsrc": Path(r"build\Realmz_4.3.4_rebuilt.rsrc"),
+        "data_dir": Path(r"build\extracted_434\Realmz™ 4.3.4"),
+        "app_name": "Realmz 4.3.4",
+        "scenario": Path(r"tools\oracle_scenarios\realmz_434_boot.json"),
+    },
+    "5.1": {
+        "orig_rsrc": Path(r"build\extracted_51\unpacked\Realmz 5.1\Realmz 5.1.rsrc"),
+        "rebuilt_rsrc": Path(r"build\Realmz_5.1_rebuilt.rsrc"),
+        "data_dir": Path(r"build\extracted_51\unpacked\Realmz 5.1"),
+        "app_name": "Realmz 5.1",
+        "scenario": Path(r"tools\oracle_scenarios\realmz_51_boot.json"),
+    },
     "5.1.5": {
         "orig_rsrc": Path(r"build\realmz_515_stage\Realmz 5.1.5ƒ\Realmz 5.1.5.rsrc"),
         "rebuilt_rsrc": Path(r"build\Realmz_5.1.5_rebuilt.rsrc"),
@@ -144,7 +165,7 @@ REFNUM_RE = re.compile(r"refnum=\d+")
 ERROR_CODE_RE = re.compile(r"\bEL\d{2,4}\b")
 SCRATCH_RE = re.compile(r"\bscratch\b", re.IGNORECASE)
 
-VERSION_ORDER = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "5.1.5", "6.1.2"]
+VERSION_ORDER = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2"]
 
 
 def extract_error_dialogs(stdout_text: str, stderr_text: str, state: dict) -> list[str]:

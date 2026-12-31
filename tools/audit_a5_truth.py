@@ -45,9 +45,9 @@ if str(TOOLS_DIR) not in sys.path:
 import cw68k_unpack
 import thinkc_unpack
 
-ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "5.1.5", "6.1.2"]
+ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2"]
 EARLY_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4"]
-LATE_VERSIONS = ["2.5", "3.0", "3.1", "3.3", "4.1.2", "5.1.5", "6.1.2"]
+LATE_VERSIONS = ["2.5", "3.0", "3.1", "3.3", "4.1.2", "4.2", "4.3.4", "5.1", "5.1.5", "6.1.2"]
 
 # Base C / Mac Toolbox sizes under THINK C 5.0.1 (68k, 16-bit int)
 BASE_TYPE_SIZES: dict[str, int] = {
@@ -263,7 +263,7 @@ def load_rsrc_fork(ver: str, rebuilt: bool = False) -> tuple[bytes | None, str]:
     candidates: list[Path] = []
     for base_dir in (ROOT / "build" / f"realmz_{vshort}_stage", ROOT / "build" / f"extracted_{vshort}"):
         if base_dir.exists():
-            for p in sorted(base_dir.rglob(f"Realmz {ver}.rsrc")):
+            for p in sorted(base_dir.rglob(f"Realmz {ver}.rsrc"), key=lambda x: -x.stat().st_size):
                 candidates.append(p)
     candidates.extend([
         ROOT / "Ref" / f"Realmz {ver}" / f"Realmz {ver}.rsrc",

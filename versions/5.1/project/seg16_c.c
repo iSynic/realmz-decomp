@@ -1,0 +1,28 @@
+/* Realmz 3.3 -- seg16_c.c (CODE 16) */
+#include "variables.h"
+#include "prototypes.h"
+
+#define insOld prevIns
+
+#include "playerpro_seg16.c"
+#include "MIDINoteOff.c"
+#include "MIDINoteOn.c"
+#include "KillVolTable.c"
+#include "InitVolTable.c"
+#include "MADChangeTracks.c"
+#include "KillFreqTable.c"
+#include "LoadPeriodTable.c"
+#include "InitFreqTable.c"
+#include "MADPlaySoundData.c"
+#include "ASCSoundEnable.c"
+#include "ASCSoundWait.c"
+#include "ASCSoundClear.c"
+#include "MADAttachDriver.c"
+#include "DecompressMAD1.c"
+#include "CompressMAD1.c"
+#include "MACEExpand.c"
+#include "MADIdentity.c"
+#include "AWACReset.c"
+#include "AWACInterrupt.c"
+#include "VBLSoundProc.c"
+#include "MADDirectSave.c"
