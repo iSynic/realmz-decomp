@@ -1,0 +1,17 @@
+/* Realmz 3.3 -- seg11_c.c (CODE 11) */
+#include "variables.h"
+#include "prototypes.h"
+
+#include "updatemoney.c"
+#include "updatearrow.c"
+#include "updatebooty.c"
+#include "updatechar.c"
+#include "updatecharinfo.c"
+#include "updatecharshort.c"
+#include "updatecontrols.c"
+#include "updatefat.c"
+#include "updateitems.c"
+#include "updatelight.c"
+#include "updatepictbox.c"
+#include "new_515_seg11.c"
+#include "new_8r1.c"

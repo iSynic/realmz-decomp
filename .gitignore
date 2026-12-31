@@ -1,0 +1,13 @@
+# Build artifacts and temporary staging directories
+build/
+**/__pycache__/
+*.pyc
+*.pyo
+*.obj
+*.o
+*.log
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.swp
