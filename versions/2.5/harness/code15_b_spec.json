@@ -1,0 +1,6 @@
+[
+  {"name": "checkcomputer", "orig_off": "0x2090", "orig_len": 208},
+  {"name": "cansee", "orig_off": "0x2160", "orig_len": 614},
+  {"name": "cansee2", "orig_off": "0x23c6", "orig_len": 592},
+  {"name": "combatsetup", "orig_off": "0x2616", "orig_len": 4982}
+]

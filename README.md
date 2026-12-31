@@ -2,7 +2,7 @@
 
 C89 source reconstruction, automated Classic Mac 68k build pipeline, and Systemless differential verification for **Realmz** (1994–1999) by Tim Phillips / Fantasoft.
 
-All **8 reconstructed versions** (**2,403 / 2,403 functions**) compile cleanly into bootable Classic Mac applications using headless **THINK C 5.0.1** inside [Systemless](https://github.com/benletchford/systemless) and pass automated side-by-side pixel/state differential oracles against the original binaries.
+All **12 reconstructed versions** (**3,559 / 3,559 functions**) compile cleanly into bootable Classic Mac applications using headless **THINK C 5.0.1** inside [Systemless](https://github.com/benletchford/systemless) and pass automated side-by-side pixel/state differential oracles against the original binaries.
 
 ---
 
@@ -14,6 +14,10 @@ All **8 reconstructed versions** (**2,403 / 2,403 functions**) compile cleanly i
 | **[1.5.4](versions/1.5.4/DIFF_VS_122.md)** | 1994 | THINK C 5.0.1 | 224 / 224 | 210-byte `Monster204`, 32-byte `Realmz Preferences`, `DLOG 167` | **PASS** (`0.060%` overland, `0.107%` items) |
 | **[1.6.2](versions/1.6.2/DIFF_VS_122.md)** | 1995 | THINK C 5.0.1 | 226 / 226 | Expanded `CODE 2..12` engine, `MENU 130` scenarios, Note Keeper | **PASS** (`0.060%` overland, `0.023%` items) |
 | **[2.0.4](versions/2.0.4/docs/diff_204_vs_122_modern.md)** | 1995 | THINK C 5.0.1 | 241 / 241 | Offscreen `GWorld` 3D dungeon renderer | **PASS** (`0.060%` overland, `0.029%` items) |
+| **[2.2](versions/2.2/DIFF_VS_204.md)** | 1995 | THINK C 5.0.1 | 310 / 310 | `:Data Files:*` layout, MAD1/PlayerPRO music, `MENU 145/146` | **PASS** (`0.060%` overland, `0.274%` items) |
+| **[2.2.2](versions/2.2.2/DIFF_VS_204.md)** | 1995 | THINK C 5.0.1 | 279 / 279 | 2.2 bugfix release, MAD1 tables, 61-row combat tiles | **PASS** (`0.157%` overland, `0.274%` items) |
+| **[2.4](versions/2.4/DIFF_VS_204.md)** | 1995 | THINK C 6 / Symantec 7 | 242 / 242 | `:Character Files:Data CD`, `:Realmz Aux A/B`, 40-byte `PRFN 128` | **PASS** (`0.194%` overland, `0.441%` items) |
+| **[2.5](versions/2.5/DIFF_VS_204.md)** | 1996 | THINK C 6 / Symantec 7 | 325 / 325 | 307 KB engine, 57-byte `PRFN 128`, `CODE 14/15` GWorld/NPCs | **PASS** (`0.193%` overland, `0.392%` items) |
 | **[3.3](versions/3.3/docs/diff_33_vs_204.md)** | 1996 | THINK C 6 / Symantec 7 | 377 / 377 | PlayerPRO 4 MOD music, fog-of-war, `scrolltext` | **PASS** (Bywater + brothel combat) |
 | **[4.1.2](versions/4.1.2/DIFF_VS_33.md)** | 1997 | THINK C 6 / Symantec 7 | 382 / 382 | 6-attribute system, ascending AC, custom names | **PASS** (`0.061%` overland) |
 | **[5.1.5](versions/5.1.5/DIFF_VS_412.md)** | 1998 | THINK C 6 / Symantec 7 | 418 / 418 | Final 68k THINK C release; data-driven races/castes/tiles | **PASS** (`0.061%` overland) |
@@ -28,13 +32,13 @@ All **8 reconstructed versions** (**2,403 / 2,403 functions**) compile cleanly i
 Full build, IDE (THINK C 5/6/7, CodeWarrior Pro, Retro68K), and verification instructions live in **[`BUILD.md`](BUILD.md)**.
 
 ```bash
-# 1. Fast (<1s) host C89 syntax & cross-TU pre-check across all 8 versions
+# 1. Fast (<1s) host C89 syntax & cross-TU pre-check across all 12 versions
 python tools/check_c89_host.py --all
 
-# 2. Build a bootable unified Classic Mac 68k app (1.2.2, 1.5.4, 1.6.2, 2.0.4, 3.3, 4.1.2, 5.1.5, or 6.1.2)
+# 2. Build a bootable unified Classic Mac 68k app (1.2.2, 1.5.4, 1.6.2, 2.0.4, 2.2, 2.2.2, 2.4, 2.5, 3.3, 4.1.2, 5.1.5, or 6.1.2)
 python tools/build_unified_app.py 1.2.2
 
-# 3. Run side-by-side Systemless differential oracles (original vs rebuilt) across all 8 versions
+# 3. Run side-by-side Systemless differential oracles (original vs rebuilt) across all 12 versions
 python tools/oracle_diff.py --all --repackage
 
 # 4. Run the binary-truth static auditors (jump tables, A5 globals, DATA 0, I/O, click coords)

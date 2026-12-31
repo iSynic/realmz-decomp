@@ -1,0 +1,3046 @@
+{
+  "version": "2.5",
+  "runtime_verified": {
+    "CODE_01": {
+      "size": 1234,
+      "library": "THINK C 6/7 / Symantec C startup loader",
+      "status": "identified"
+    },
+    "CODE_13": {
+      "size": 25266,
+      "library": "THINK C 6/7 / Symantec C ANSI library (0 CRELs)",
+      "status": "library_exact"
+    }
+  },
+  "segments": [
+    {
+      "segment": 2,
+      "vaddr": "0xA0020000",
+      "size": 32106,
+      "crel_count": 1683,
+      "functions": [
+        {
+          "address": "0xa0020004",
+          "offset": "0x0004",
+          "size": 920,
+          "name": "seg02_0004",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 02 (JT)"
+        },
+        {
+          "address": "0xa002039c",
+          "offset": "0x039C",
+          "size": 3410,
+          "name": "seg02_039c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 02 (JT)"
+        },
+        {
+          "address": "0xa00210ee",
+          "offset": "0x10EE",
+          "size": 8562,
+          "name": "seg02_10ee",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 02 (JT)"
+        },
+        {
+          "address": "0xa0023260",
+          "offset": "0x3260",
+          "size": 2334,
+          "name": "seg02_3260",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 02 (JT)"
+        },
+        {
+          "address": "0xa0023b7e",
+          "offset": "0x3B7E",
+          "size": 370,
+          "name": "seg02_3b7e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 02 (JT)"
+        },
+        {
+          "address": "0xa0023cf0",
+          "offset": "0x3CF0",
+          "size": 340,
+          "name": "seg02_3cf0",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 02 (JT)"
+        },
+        {
+          "address": "0xa0023e44",
+          "offset": "0x3E44",
+          "size": 10820,
+          "name": "seg02_3e44",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 02 (JT)"
+        },
+        {
+          "address": "0xa0026888",
+          "offset": "0x6888",
+          "size": 254,
+          "name": "seg02_6888",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 02 (local)"
+        },
+        {
+          "address": "0xa0026986",
+          "offset": "0x6986",
+          "size": 5092,
+          "name": "seg02_6986",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 02 (JT)"
+        }
+      ]
+    },
+    {
+      "segment": 3,
+      "vaddr": "0xA0030000",
+      "size": 31420,
+      "crel_count": 2437,
+      "functions": [
+        {
+          "address": "0xa0030004",
+          "offset": "0x0004",
+          "size": 6546,
+          "name": "seg03_0004",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa0031996",
+          "offset": "0x1996",
+          "size": 120,
+          "name": "seg03_1996",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (local)"
+        },
+        {
+          "address": "0xa0031a0e",
+          "offset": "0x1A0E",
+          "size": 2498,
+          "name": "seg03_1a0e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa00323d0",
+          "offset": "0x23D0",
+          "size": 750,
+          "name": "seg03_23d0",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa00326be",
+          "offset": "0x26BE",
+          "size": 1818,
+          "name": "seg03_26be",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa0032dd8",
+          "offset": "0x2DD8",
+          "size": 328,
+          "name": "seg03_2dd8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa0032f20",
+          "offset": "0x2F20",
+          "size": 1084,
+          "name": "seg03_2f20",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa003335c",
+          "offset": "0x335C",
+          "size": 1680,
+          "name": "seg03_335c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa00339ec",
+          "offset": "0x39EC",
+          "size": 626,
+          "name": "seg03_39ec",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa0033c5e",
+          "offset": "0x3C5E",
+          "size": 128,
+          "name": "seg03_3c5e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa0033cde",
+          "offset": "0x3CDE",
+          "size": 974,
+          "name": "seg03_3cde",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa00340ac",
+          "offset": "0x40AC",
+          "size": 150,
+          "name": "seg03_40ac",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa0034142",
+          "offset": "0x4142",
+          "size": 356,
+          "name": "seg03_4142",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa00342a6",
+          "offset": "0x42A6",
+          "size": 280,
+          "name": "seg03_42a6",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa00343be",
+          "offset": "0x43BE",
+          "size": 4184,
+          "name": "seg03_43be",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa0035416",
+          "offset": "0x5416",
+          "size": 594,
+          "name": "seg03_5416",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa0035668",
+          "offset": "0x5668",
+          "size": 514,
+          "name": "seg03_5668",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa003586a",
+          "offset": "0x586A",
+          "size": 8574,
+          "name": "seg03_586a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        },
+        {
+          "address": "0xa00379e8",
+          "offset": "0x79E8",
+          "size": 212,
+          "name": "seg03_79e8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 03 (JT)"
+        }
+      ]
+    },
+    {
+      "segment": 4,
+      "vaddr": "0xA0040000",
+      "size": 28388,
+      "crel_count": 2104,
+      "functions": [
+        {
+          "address": "0xa0040004",
+          "offset": "0x0004",
+          "size": 328,
+          "name": "seg04_0004",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 04 (JT)"
+        },
+        {
+          "address": "0xa004014c",
+          "offset": "0x014C",
+          "size": 56,
+          "name": "seg04_014c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 04 (JT)"
+        },
+        {
+          "address": "0xa0040184",
+          "offset": "0x0184",
+          "size": 18148,
+          "name": "seg04_0184",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 04 (JT)"
+        },
+        {
+          "address": "0xa0044868",
+          "offset": "0x4868",
+          "size": 306,
+          "name": "seg04_4868",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 04 (JT)"
+        },
+        {
+          "address": "0xa004499a",
+          "offset": "0x499A",
+          "size": 48,
+          "name": "seg04_499a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 04 (JT)"
+        },
+        {
+          "address": "0xa00449ca",
+          "offset": "0x49CA",
+          "size": 524,
+          "name": "seg04_49ca",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 04 (JT)"
+        },
+        {
+          "address": "0xa0044bd6",
+          "offset": "0x4BD6",
+          "size": 618,
+          "name": "seg04_4bd6",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 04 (JT)"
+        },
+        {
+          "address": "0xa0044e40",
+          "offset": "0x4E40",
+          "size": 2652,
+          "name": "seg04_4e40",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 04 (JT)"
+        },
+        {
+          "address": "0xa004589c",
+          "offset": "0x589C",
+          "size": 622,
+          "name": "seg04_589c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 04 (JT)"
+        },
+        {
+          "address": "0xa0045b0a",
+          "offset": "0x5B0A",
+          "size": 5082,
+          "name": "seg04_5b0a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 04 (JT)"
+        }
+      ]
+    },
+    {
+      "segment": 5,
+      "vaddr": "0xA0050000",
+      "size": 27858,
+      "crel_count": 2009,
+      "functions": [
+        {
+          "address": "0xa0050004",
+          "offset": "0x0004",
+          "size": 3094,
+          "name": "seg05_0004",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa0050c1a",
+          "offset": "0x0C1A",
+          "size": 290,
+          "name": "seg05_0c1a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa0050d3c",
+          "offset": "0x0D3C",
+          "size": 2276,
+          "name": "seg05_0d3c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa0051620",
+          "offset": "0x1620",
+          "size": 232,
+          "name": "seg05_1620",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa0051708",
+          "offset": "0x1708",
+          "size": 1988,
+          "name": "seg05_1708",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa0051ecc",
+          "offset": "0x1ECC",
+          "size": 224,
+          "name": "seg05_1ecc",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (local)"
+        },
+        {
+          "address": "0xa0051fac",
+          "offset": "0x1FAC",
+          "size": 150,
+          "name": "seg05_1fac",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa0052042",
+          "offset": "0x2042",
+          "size": 158,
+          "name": "seg05_2042",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa00520e0",
+          "offset": "0x20E0",
+          "size": 102,
+          "name": "seg05_20e0",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (local)"
+        },
+        {
+          "address": "0xa0052146",
+          "offset": "0x2146",
+          "size": 502,
+          "name": "seg05_2146",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa005233c",
+          "offset": "0x233C",
+          "size": 760,
+          "name": "seg05_233c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa0052634",
+          "offset": "0x2634",
+          "size": 992,
+          "name": "seg05_2634",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa0052a14",
+          "offset": "0x2A14",
+          "size": 746,
+          "name": "seg05_2a14",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa0052cfe",
+          "offset": "0x2CFE",
+          "size": 804,
+          "name": "seg05_2cfe",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa0053022",
+          "offset": "0x3022",
+          "size": 2198,
+          "name": "seg05_3022",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa00538b8",
+          "offset": "0x38B8",
+          "size": 28,
+          "name": "seg05_38b8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa00538d4",
+          "offset": "0x38D4",
+          "size": 4464,
+          "name": "seg05_38d4",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa0054a44",
+          "offset": "0x4A44",
+          "size": 224,
+          "name": "seg05_4a44",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa0054b24",
+          "offset": "0x4B24",
+          "size": 652,
+          "name": "seg05_4b24",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa0054db0",
+          "offset": "0x4DB0",
+          "size": 5806,
+          "name": "seg05_4db0",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa005645e",
+          "offset": "0x645E",
+          "size": 398,
+          "name": "seg05_645e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa00565ec",
+          "offset": "0x65EC",
+          "size": 1636,
+          "name": "seg05_65ec",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        },
+        {
+          "address": "0xa0056c50",
+          "offset": "0x6C50",
+          "size": 130,
+          "name": "seg05_6c50",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 05 (JT)"
+        }
+      ]
+    },
+    {
+      "segment": 6,
+      "vaddr": "0xA0060000",
+      "size": 23952,
+      "crel_count": 1588,
+      "functions": [
+        {
+          "address": "0xa0060004",
+          "offset": "0x0004",
+          "size": 10604,
+          "name": "seg06_0004",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 06 (JT)"
+        },
+        {
+          "address": "0xa0062970",
+          "offset": "0x2970",
+          "size": 1726,
+          "name": "seg06_2970",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 06 (JT)"
+        },
+        {
+          "address": "0xa006302e",
+          "offset": "0x302E",
+          "size": 1960,
+          "name": "seg06_302e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 06 (JT)"
+        },
+        {
+          "address": "0xa00637d6",
+          "offset": "0x37D6",
+          "size": 4102,
+          "name": "seg06_37d6",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 06 (JT)"
+        },
+        {
+          "address": "0xa00647dc",
+          "offset": "0x47DC",
+          "size": 156,
+          "name": "seg06_47dc",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 06 (JT)"
+        },
+        {
+          "address": "0xa0064878",
+          "offset": "0x4878",
+          "size": 300,
+          "name": "seg06_4878",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 06 (JT)"
+        },
+        {
+          "address": "0xa00649a4",
+          "offset": "0x49A4",
+          "size": 252,
+          "name": "seg06_49a4",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 06 (JT)"
+        },
+        {
+          "address": "0xa0064aa0",
+          "offset": "0x4AA0",
+          "size": 244,
+          "name": "seg06_4aa0",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 06 (JT)"
+        },
+        {
+          "address": "0xa0064b94",
+          "offset": "0x4B94",
+          "size": 320,
+          "name": "seg06_4b94",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 06 (JT)"
+        },
+        {
+          "address": "0xa0064cd4",
+          "offset": "0x4CD4",
+          "size": 140,
+          "name": "seg06_4cd4",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 06 (JT)"
+        },
+        {
+          "address": "0xa0064d60",
+          "offset": "0x4D60",
+          "size": 66,
+          "name": "seg06_4d60",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 06 (JT)"
+        },
+        {
+          "address": "0xa0064da2",
+          "offset": "0x4DA2",
+          "size": 2106,
+          "name": "seg06_4da2",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 06 (JT)"
+        },
+        {
+          "address": "0xa00655dc",
+          "offset": "0x55DC",
+          "size": 290,
+          "name": "seg06_55dc",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 06 (local)"
+        },
+        {
+          "address": "0xa00656fe",
+          "offset": "0x56FE",
+          "size": 386,
+          "name": "seg06_56fe",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 06 (JT)"
+        },
+        {
+          "address": "0xa0065880",
+          "offset": "0x5880",
+          "size": 1296,
+          "name": "seg06_5880",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 06 (JT)"
+        }
+      ]
+    },
+    {
+      "segment": 7,
+      "vaddr": "0xA0070000",
+      "size": 23600,
+      "crel_count": 1808,
+      "functions": [
+        {
+          "address": "0xa0070004",
+          "offset": "0x0004",
+          "size": 346,
+          "name": "seg07_0004",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 07 (JT)"
+        },
+        {
+          "address": "0xa007015e",
+          "offset": "0x015E",
+          "size": 156,
+          "name": "seg07_015e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 07 (JT)"
+        },
+        {
+          "address": "0xa00701fa",
+          "offset": "0x01FA",
+          "size": 338,
+          "name": "seg07_01fa",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 07 (local)"
+        },
+        {
+          "address": "0xa007034c",
+          "offset": "0x034C",
+          "size": 5966,
+          "name": "seg07_034c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 07 (JT)"
+        },
+        {
+          "address": "0xa0071a9a",
+          "offset": "0x1A9A",
+          "size": 360,
+          "name": "seg07_1a9a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 07 (JT)"
+        },
+        {
+          "address": "0xa0071c02",
+          "offset": "0x1C02",
+          "size": 16430,
+          "name": "seg07_1c02",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 07 (JT)"
+        }
+      ]
+    },
+    {
+      "segment": 8,
+      "vaddr": "0xA0080000",
+      "size": 26388,
+      "crel_count": 1892,
+      "functions": [
+        {
+          "address": "0xa0080004",
+          "offset": "0x0004",
+          "size": 1616,
+          "name": "seg08_0004",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa0080654",
+          "offset": "0x0654",
+          "size": 986,
+          "name": "seg08_0654",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa0080a2e",
+          "offset": "0x0A2E",
+          "size": 3242,
+          "name": "seg08_0a2e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa00816d8",
+          "offset": "0x16D8",
+          "size": 86,
+          "name": "seg08_16d8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa008172e",
+          "offset": "0x172E",
+          "size": 5744,
+          "name": "seg08_172e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa0082d9e",
+          "offset": "0x2D9E",
+          "size": 570,
+          "name": "seg08_2d9e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa0082fd8",
+          "offset": "0x2FD8",
+          "size": 302,
+          "name": "seg08_2fd8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa0083106",
+          "offset": "0x3106",
+          "size": 86,
+          "name": "seg08_3106",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa008315c",
+          "offset": "0x315C",
+          "size": 56,
+          "name": "seg08_315c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa0083194",
+          "offset": "0x3194",
+          "size": 468,
+          "name": "seg08_3194",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa0083368",
+          "offset": "0x3368",
+          "size": 326,
+          "name": "seg08_3368",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa00834ae",
+          "offset": "0x34AE",
+          "size": 280,
+          "name": "seg08_34ae",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa00835c6",
+          "offset": "0x35C6",
+          "size": 206,
+          "name": "seg08_35c6",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa0083694",
+          "offset": "0x3694",
+          "size": 304,
+          "name": "seg08_3694",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa00837c4",
+          "offset": "0x37C4",
+          "size": 222,
+          "name": "seg08_37c4",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa00838a2",
+          "offset": "0x38A2",
+          "size": 1636,
+          "name": "seg08_38a2",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa0083f06",
+          "offset": "0x3F06",
+          "size": 826,
+          "name": "seg08_3f06",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa0084240",
+          "offset": "0x4240",
+          "size": 468,
+          "name": "seg08_4240",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa0084414",
+          "offset": "0x4414",
+          "size": 570,
+          "name": "seg08_4414",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa008464e",
+          "offset": "0x464E",
+          "size": 736,
+          "name": "seg08_464e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa008492e",
+          "offset": "0x492E",
+          "size": 956,
+          "name": "seg08_492e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa0084cea",
+          "offset": "0x4CEA",
+          "size": 722,
+          "name": "seg08_4cea",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa0084fbc",
+          "offset": "0x4FBC",
+          "size": 898,
+          "name": "seg08_4fbc",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        },
+        {
+          "address": "0xa008533e",
+          "offset": "0x533E",
+          "size": 1034,
+          "name": "seg08_533e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (local)"
+        },
+        {
+          "address": "0xa0085748",
+          "offset": "0x5748",
+          "size": 4044,
+          "name": "seg08_5748",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 08 (JT)"
+        }
+      ]
+    },
+    {
+      "segment": 9,
+      "vaddr": "0xA0090000",
+      "size": 15940,
+      "crel_count": 1008,
+      "functions": [
+        {
+          "address": "0xa0090004",
+          "offset": "0x0004",
+          "size": 2880,
+          "name": "seg09_0004",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0090b44",
+          "offset": "0x0B44",
+          "size": 202,
+          "name": "seg09_0b44",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0090c0e",
+          "offset": "0x0C0E",
+          "size": 488,
+          "name": "seg09_0c0e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0090df6",
+          "offset": "0x0DF6",
+          "size": 200,
+          "name": "seg09_0df6",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0090ebe",
+          "offset": "0x0EBE",
+          "size": 188,
+          "name": "seg09_0ebe",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0090f7a",
+          "offset": "0x0F7A",
+          "size": 736,
+          "name": "seg09_0f7a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa009125a",
+          "offset": "0x125A",
+          "size": 2568,
+          "name": "seg09_125a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0091c62",
+          "offset": "0x1C62",
+          "size": 288,
+          "name": "seg09_1c62",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0091d82",
+          "offset": "0x1D82",
+          "size": 56,
+          "name": "seg09_1d82",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0091dba",
+          "offset": "0x1DBA",
+          "size": 78,
+          "name": "seg09_1dba",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0091e08",
+          "offset": "0x1E08",
+          "size": 80,
+          "name": "seg09_1e08",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0091e58",
+          "offset": "0x1E58",
+          "size": 50,
+          "name": "seg09_1e58",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0091e8a",
+          "offset": "0x1E8A",
+          "size": 202,
+          "name": "seg09_1e8a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0091f54",
+          "offset": "0x1F54",
+          "size": 410,
+          "name": "seg09_1f54",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa00920ee",
+          "offset": "0x20EE",
+          "size": 70,
+          "name": "seg09_20ee",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0092134",
+          "offset": "0x2134",
+          "size": 1364,
+          "name": "seg09_2134",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0092688",
+          "offset": "0x2688",
+          "size": 138,
+          "name": "seg09_2688",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0092712",
+          "offset": "0x2712",
+          "size": 100,
+          "name": "seg09_2712",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0092776",
+          "offset": "0x2776",
+          "size": 982,
+          "name": "seg09_2776",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0092b4c",
+          "offset": "0x2B4C",
+          "size": 476,
+          "name": "seg09_2b4c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0092d28",
+          "offset": "0x2D28",
+          "size": 448,
+          "name": "seg09_2d28",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0092ee8",
+          "offset": "0x2EE8",
+          "size": 106,
+          "name": "seg09_2ee8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0092f52",
+          "offset": "0x2F52",
+          "size": 924,
+          "name": "seg09_2f52",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa00932ee",
+          "offset": "0x32EE",
+          "size": 268,
+          "name": "seg09_32ee",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa00933fa",
+          "offset": "0x33FA",
+          "size": 1086,
+          "name": "seg09_33fa",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0093838",
+          "offset": "0x3838",
+          "size": 322,
+          "name": "seg09_3838",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa009397a",
+          "offset": "0x397A",
+          "size": 590,
+          "name": "seg09_397a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        },
+        {
+          "address": "0xa0093bc8",
+          "offset": "0x3BC8",
+          "size": 636,
+          "name": "seg09_3bc8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 09 (JT)"
+        }
+      ]
+    },
+    {
+      "segment": 10,
+      "vaddr": "0xA00A0000",
+      "size": 30820,
+      "crel_count": 1988,
+      "functions": [
+        {
+          "address": "0xa00a0004",
+          "offset": "0x0004",
+          "size": 948,
+          "name": "seg10_0004",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a03b8",
+          "offset": "0x03B8",
+          "size": 2944,
+          "name": "seg10_03b8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a0f38",
+          "offset": "0x0F38",
+          "size": 520,
+          "name": "seg10_0f38",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a1140",
+          "offset": "0x1140",
+          "size": 834,
+          "name": "seg10_1140",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a1482",
+          "offset": "0x1482",
+          "size": 1332,
+          "name": "seg10_1482",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a19b6",
+          "offset": "0x19B6",
+          "size": 442,
+          "name": "seg10_19b6",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a1b70",
+          "offset": "0x1B70",
+          "size": 1772,
+          "name": "seg10_1b70",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a225c",
+          "offset": "0x225C",
+          "size": 606,
+          "name": "seg10_225c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a24ba",
+          "offset": "0x24BA",
+          "size": 5594,
+          "name": "seg10_24ba",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a3a94",
+          "offset": "0x3A94",
+          "size": 1342,
+          "name": "seg10_3a94",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a3fd2",
+          "offset": "0x3FD2",
+          "size": 2604,
+          "name": "seg10_3fd2",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a49fe",
+          "offset": "0x49FE",
+          "size": 226,
+          "name": "seg10_49fe",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a4ae0",
+          "offset": "0x4AE0",
+          "size": 2586,
+          "name": "seg10_4ae0",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a54fa",
+          "offset": "0x54FA",
+          "size": 660,
+          "name": "seg10_54fa",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a578e",
+          "offset": "0x578E",
+          "size": 2252,
+          "name": "seg10_578e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a605a",
+          "offset": "0x605A",
+          "size": 512,
+          "name": "seg10_605a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a625a",
+          "offset": "0x625A",
+          "size": 124,
+          "name": "seg10_625a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (local)"
+        },
+        {
+          "address": "0xa00a62d6",
+          "offset": "0x62D6",
+          "size": 3766,
+          "name": "seg10_62d6",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a718c",
+          "offset": "0x718C",
+          "size": 316,
+          "name": "seg10_718c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a72c8",
+          "offset": "0x72C8",
+          "size": 288,
+          "name": "seg10_72c8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a73e8",
+          "offset": "0x73E8",
+          "size": 120,
+          "name": "seg10_73e8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a7460",
+          "offset": "0x7460",
+          "size": 136,
+          "name": "seg10_7460",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a74e8",
+          "offset": "0x74E8",
+          "size": 274,
+          "name": "seg10_74e8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a75fa",
+          "offset": "0x75FA",
+          "size": 258,
+          "name": "seg10_75fa",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a76fc",
+          "offset": "0x76FC",
+          "size": 66,
+          "name": "seg10_76fc",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        },
+        {
+          "address": "0xa00a773e",
+          "offset": "0x773E",
+          "size": 294,
+          "name": "seg10_773e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 10 (JT)"
+        }
+      ]
+    },
+    {
+      "segment": 11,
+      "vaddr": "0xA00B0000",
+      "size": 22942,
+      "crel_count": 1444,
+      "functions": [
+        {
+          "address": "0xa00b0004",
+          "offset": "0x0004",
+          "size": 80,
+          "name": "seg11_0004",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (local)"
+        },
+        {
+          "address": "0xa00b0054",
+          "offset": "0x0054",
+          "size": 114,
+          "name": "seg11_0054",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (local)"
+        },
+        {
+          "address": "0xa00b00c6",
+          "offset": "0x00C6",
+          "size": 184,
+          "name": "seg11_00c6",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (local)"
+        },
+        {
+          "address": "0xa00b017e",
+          "offset": "0x017E",
+          "size": 428,
+          "name": "seg11_017e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (local)"
+        },
+        {
+          "address": "0xa00b032a",
+          "offset": "0x032A",
+          "size": 128,
+          "name": "seg11_032a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b03aa",
+          "offset": "0x03AA",
+          "size": 70,
+          "name": "seg11_03aa",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b03f0",
+          "offset": "0x03F0",
+          "size": 1484,
+          "name": "seg11_03f0",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b09bc",
+          "offset": "0x09BC",
+          "size": 954,
+          "name": "seg11_09bc",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b0d76",
+          "offset": "0x0D76",
+          "size": 116,
+          "name": "seg11_0d76",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b0dea",
+          "offset": "0x0DEA",
+          "size": 68,
+          "name": "seg11_0dea",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b0e2e",
+          "offset": "0x0E2E",
+          "size": 30,
+          "name": "seg11_0e2e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b0e4c",
+          "offset": "0x0E4C",
+          "size": 32,
+          "name": "seg11_0e4c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b0e6c",
+          "offset": "0x0E6C",
+          "size": 102,
+          "name": "seg11_0e6c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b0ed2",
+          "offset": "0x0ED2",
+          "size": 30,
+          "name": "seg11_0ed2",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (local)"
+        },
+        {
+          "address": "0xa00b0ef0",
+          "offset": "0x0EF0",
+          "size": 48,
+          "name": "seg11_0ef0",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b0f20",
+          "offset": "0x0F20",
+          "size": 30,
+          "name": "seg11_0f20",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b0f3e",
+          "offset": "0x0F3E",
+          "size": 236,
+          "name": "seg11_0f3e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b102a",
+          "offset": "0x102A",
+          "size": 752,
+          "name": "seg11_102a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b131a",
+          "offset": "0x131A",
+          "size": 312,
+          "name": "seg11_131a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b1452",
+          "offset": "0x1452",
+          "size": 210,
+          "name": "seg11_1452",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (local)"
+        },
+        {
+          "address": "0xa00b1524",
+          "offset": "0x1524",
+          "size": 74,
+          "name": "seg11_1524",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b156e",
+          "offset": "0x156E",
+          "size": 334,
+          "name": "seg11_156e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b16bc",
+          "offset": "0x16BC",
+          "size": 2742,
+          "name": "seg11_16bc",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b2172",
+          "offset": "0x2172",
+          "size": 414,
+          "name": "seg11_2172",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b2310",
+          "offset": "0x2310",
+          "size": 82,
+          "name": "seg11_2310",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b2362",
+          "offset": "0x2362",
+          "size": 184,
+          "name": "seg11_2362",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (local)"
+        },
+        {
+          "address": "0xa00b241a",
+          "offset": "0x241A",
+          "size": 146,
+          "name": "seg11_241a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b24ac",
+          "offset": "0x24AC",
+          "size": 1786,
+          "name": "seg11_24ac",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b2ba6",
+          "offset": "0x2BA6",
+          "size": 760,
+          "name": "seg11_2ba6",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b2e9e",
+          "offset": "0x2E9E",
+          "size": 600,
+          "name": "seg11_2e9e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b30f6",
+          "offset": "0x30F6",
+          "size": 238,
+          "name": "seg11_30f6",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b31e4",
+          "offset": "0x31E4",
+          "size": 274,
+          "name": "seg11_31e4",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b32f6",
+          "offset": "0x32F6",
+          "size": 322,
+          "name": "seg11_32f6",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b3438",
+          "offset": "0x3438",
+          "size": 1120,
+          "name": "seg11_3438",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b3898",
+          "offset": "0x3898",
+          "size": 948,
+          "name": "seg11_3898",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b3c4c",
+          "offset": "0x3C4C",
+          "size": 550,
+          "name": "seg11_3c4c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b3e72",
+          "offset": "0x3E72",
+          "size": 890,
+          "name": "seg11_3e72",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b41ec",
+          "offset": "0x41EC",
+          "size": 402,
+          "name": "seg11_41ec",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b437e",
+          "offset": "0x437E",
+          "size": 428,
+          "name": "seg11_437e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b452a",
+          "offset": "0x452A",
+          "size": 142,
+          "name": "seg11_452a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b45b8",
+          "offset": "0x45B8",
+          "size": 338,
+          "name": "seg11_45b8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b470a",
+          "offset": "0x470A",
+          "size": 734,
+          "name": "seg11_470a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b49e8",
+          "offset": "0x49E8",
+          "size": 304,
+          "name": "seg11_49e8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b4b18",
+          "offset": "0x4B18",
+          "size": 1740,
+          "name": "seg11_4b18",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        },
+        {
+          "address": "0xa00b51e4",
+          "offset": "0x51E4",
+          "size": 1978,
+          "name": "seg11_51e4",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 11 (JT)"
+        }
+      ]
+    },
+    {
+      "segment": 12,
+      "vaddr": "0xA00C0000",
+      "size": 11292,
+      "crel_count": 839,
+      "functions": [
+        {
+          "address": "0xa00c0e96",
+          "offset": "0x0E96",
+          "size": 206,
+          "name": "seg12_0e96",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c0f64",
+          "offset": "0x0F64",
+          "size": 284,
+          "name": "seg12_0f64",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c1080",
+          "offset": "0x1080",
+          "size": 502,
+          "name": "seg12_1080",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (local)"
+        },
+        {
+          "address": "0xa00c1276",
+          "offset": "0x1276",
+          "size": 616,
+          "name": "seg12_1276",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c14de",
+          "offset": "0x14DE",
+          "size": 338,
+          "name": "seg12_14de",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c1630",
+          "offset": "0x1630",
+          "size": 762,
+          "name": "seg12_1630",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c192a",
+          "offset": "0x192A",
+          "size": 1098,
+          "name": "seg12_192a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c1d74",
+          "offset": "0x1D74",
+          "size": 206,
+          "name": "seg12_1d74",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c1e42",
+          "offset": "0x1E42",
+          "size": 308,
+          "name": "seg12_1e42",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (local)"
+        },
+        {
+          "address": "0xa00c1f76",
+          "offset": "0x1F76",
+          "size": 176,
+          "name": "seg12_1f76",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c2026",
+          "offset": "0x2026",
+          "size": 272,
+          "name": "seg12_2026",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c2136",
+          "offset": "0x2136",
+          "size": 258,
+          "name": "seg12_2136",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c2238",
+          "offset": "0x2238",
+          "size": 240,
+          "name": "seg12_2238",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c2328",
+          "offset": "0x2328",
+          "size": 700,
+          "name": "seg12_2328",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (local)"
+        },
+        {
+          "address": "0xa00c25e4",
+          "offset": "0x25E4",
+          "size": 158,
+          "name": "seg12_25e4",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c2682",
+          "offset": "0x2682",
+          "size": 366,
+          "name": "seg12_2682",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c27f0",
+          "offset": "0x27F0",
+          "size": 38,
+          "name": "seg12_27f0",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c2816",
+          "offset": "0x2816",
+          "size": 118,
+          "name": "seg12_2816",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c288c",
+          "offset": "0x288C",
+          "size": 144,
+          "name": "seg12_288c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c291c",
+          "offset": "0x291C",
+          "size": 362,
+          "name": "seg12_291c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c2a86",
+          "offset": "0x2A86",
+          "size": 74,
+          "name": "seg12_2a86",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        },
+        {
+          "address": "0xa00c2ad0",
+          "offset": "0x2AD0",
+          "size": 332,
+          "name": "seg12_2ad0",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 12 (JT)"
+        }
+      ]
+    },
+    {
+      "segment": 14,
+      "vaddr": "0xA00E0000",
+      "size": 27694,
+      "crel_count": 900,
+      "functions": [
+        {
+          "address": "0xa00e0004",
+          "offset": "0x0004",
+          "size": 690,
+          "name": "seg14_0004",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e02b6",
+          "offset": "0x02B6",
+          "size": 1754,
+          "name": "seg14_02b6",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e0990",
+          "offset": "0x0990",
+          "size": 202,
+          "name": "seg14_0990",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e0a5a",
+          "offset": "0x0A5A",
+          "size": 522,
+          "name": "seg14_0a5a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e0c64",
+          "offset": "0x0C64",
+          "size": 1406,
+          "name": "seg14_0c64",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e11e2",
+          "offset": "0x11E2",
+          "size": 3440,
+          "name": "seg14_11e2",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e1f52",
+          "offset": "0x1F52",
+          "size": 62,
+          "name": "seg14_1f52",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e1f90",
+          "offset": "0x1F90",
+          "size": 114,
+          "name": "seg14_1f90",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e2002",
+          "offset": "0x2002",
+          "size": 514,
+          "name": "seg14_2002",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e2204",
+          "offset": "0x2204",
+          "size": 718,
+          "name": "seg14_2204",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e24d2",
+          "offset": "0x24D2",
+          "size": 276,
+          "name": "seg14_24d2",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e25e6",
+          "offset": "0x25E6",
+          "size": 332,
+          "name": "seg14_25e6",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e2732",
+          "offset": "0x2732",
+          "size": 354,
+          "name": "seg14_2732",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e2894",
+          "offset": "0x2894",
+          "size": 86,
+          "name": "seg14_2894",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e28ea",
+          "offset": "0x28EA",
+          "size": 70,
+          "name": "seg14_28ea",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e2930",
+          "offset": "0x2930",
+          "size": 34,
+          "name": "seg14_2930",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e2952",
+          "offset": "0x2952",
+          "size": 274,
+          "name": "seg14_2952",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e2a64",
+          "offset": "0x2A64",
+          "size": 60,
+          "name": "seg14_2a64",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e2aa0",
+          "offset": "0x2AA0",
+          "size": 376,
+          "name": "seg14_2aa0",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e2c18",
+          "offset": "0x2C18",
+          "size": 242,
+          "name": "seg14_2c18",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e2d0a",
+          "offset": "0x2D0A",
+          "size": 64,
+          "name": "seg14_2d0a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e2d4a",
+          "offset": "0x2D4A",
+          "size": 174,
+          "name": "seg14_2d4a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e2df8",
+          "offset": "0x2DF8",
+          "size": 1630,
+          "name": "seg14_2df8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e3456",
+          "offset": "0x3456",
+          "size": 66,
+          "name": "seg14_3456",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e3498",
+          "offset": "0x3498",
+          "size": 186,
+          "name": "seg14_3498",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e3552",
+          "offset": "0x3552",
+          "size": 58,
+          "name": "seg14_3552",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e358c",
+          "offset": "0x358C",
+          "size": 174,
+          "name": "seg14_358c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e363a",
+          "offset": "0x363A",
+          "size": 114,
+          "name": "seg14_363a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e36ac",
+          "offset": "0x36AC",
+          "size": 270,
+          "name": "seg14_36ac",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e37ba",
+          "offset": "0x37BA",
+          "size": 302,
+          "name": "seg14_37ba",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e38e8",
+          "offset": "0x38E8",
+          "size": 388,
+          "name": "seg14_38e8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e3a6c",
+          "offset": "0x3A6C",
+          "size": 64,
+          "name": "seg14_3a6c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e3aac",
+          "offset": "0x3AAC",
+          "size": 76,
+          "name": "seg14_3aac",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e3af8",
+          "offset": "0x3AF8",
+          "size": 266,
+          "name": "seg14_3af8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e3c02",
+          "offset": "0x3C02",
+          "size": 102,
+          "name": "seg14_3c02",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e3c68",
+          "offset": "0x3C68",
+          "size": 550,
+          "name": "seg14_3c68",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e3e8e",
+          "offset": "0x3E8E",
+          "size": 602,
+          "name": "seg14_3e8e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e40e8",
+          "offset": "0x40E8",
+          "size": 80,
+          "name": "seg14_40e8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e4138",
+          "offset": "0x4138",
+          "size": 194,
+          "name": "seg14_4138",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e41fa",
+          "offset": "0x41FA",
+          "size": 174,
+          "name": "seg14_41fa",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e42a8",
+          "offset": "0x42A8",
+          "size": 658,
+          "name": "seg14_42a8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e453a",
+          "offset": "0x453A",
+          "size": 104,
+          "name": "seg14_453a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e45a2",
+          "offset": "0x45A2",
+          "size": 480,
+          "name": "seg14_45a2",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e4782",
+          "offset": "0x4782",
+          "size": 52,
+          "name": "seg14_4782",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e47b6",
+          "offset": "0x47B6",
+          "size": 34,
+          "name": "seg14_47b6",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e47d8",
+          "offset": "0x47D8",
+          "size": 80,
+          "name": "seg14_47d8",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e4828",
+          "offset": "0x4828",
+          "size": 112,
+          "name": "seg14_4828",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e4898",
+          "offset": "0x4898",
+          "size": 220,
+          "name": "seg14_4898",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e4974",
+          "offset": "0x4974",
+          "size": 60,
+          "name": "seg14_4974",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e49b0",
+          "offset": "0x49B0",
+          "size": 106,
+          "name": "seg14_49b0",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e4a1a",
+          "offset": "0x4A1A",
+          "size": 68,
+          "name": "seg14_4a1a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e4a5e",
+          "offset": "0x4A5E",
+          "size": 836,
+          "name": "seg14_4a5e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e4da2",
+          "offset": "0x4DA2",
+          "size": 1212,
+          "name": "seg14_4da2",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e525e",
+          "offset": "0x525E",
+          "size": 928,
+          "name": "seg14_525e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e55fe",
+          "offset": "0x55FE",
+          "size": 944,
+          "name": "seg14_55fe",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e59ae",
+          "offset": "0x59AE",
+          "size": 60,
+          "name": "seg14_59ae",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e59ea",
+          "offset": "0x59EA",
+          "size": 176,
+          "name": "seg14_59ea",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e5a9a",
+          "offset": "0x5A9A",
+          "size": 2674,
+          "name": "seg14_5a9a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e650c",
+          "offset": "0x650C",
+          "size": 34,
+          "name": "seg14_650c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e652e",
+          "offset": "0x652E",
+          "size": 538,
+          "name": "seg14_652e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e6748",
+          "offset": "0x6748",
+          "size": 548,
+          "name": "seg14_6748",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e696c",
+          "offset": "0x696C",
+          "size": 274,
+          "name": "seg14_696c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        },
+        {
+          "address": "0xa00e6a7e",
+          "offset": "0x6A7E",
+          "size": 160,
+          "name": "seg14_6a7e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (local)"
+        },
+        {
+          "address": "0xa00e6b1e",
+          "offset": "0x6B1E",
+          "size": 272,
+          "name": "seg14_6b1e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 14 (JT)"
+        }
+      ]
+    },
+    {
+      "segment": 15,
+      "vaddr": "0xA00F0000",
+      "size": 11924,
+      "crel_count": 589,
+      "functions": [
+        {
+          "address": "0xa00f0004",
+          "offset": "0x0004",
+          "size": 1950,
+          "name": "seg15_0004",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f07a2",
+          "offset": "0x07A2",
+          "size": 316,
+          "name": "seg15_07a2",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (local)"
+        },
+        {
+          "address": "0xa00f08de",
+          "offset": "0x08DE",
+          "size": 176,
+          "name": "seg15_08de",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f098e",
+          "offset": "0x098E",
+          "size": 622,
+          "name": "seg15_098e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f0bfc",
+          "offset": "0x0BFC",
+          "size": 4960,
+          "name": "seg15_0bfc",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f1f5c",
+          "offset": "0x1F5C",
+          "size": 356,
+          "name": "seg15_1f5c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f20c0",
+          "offset": "0x20C0",
+          "size": 74,
+          "name": "seg15_20c0",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f210a",
+          "offset": "0x210A",
+          "size": 28,
+          "name": "seg15_210a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f2126",
+          "offset": "0x2126",
+          "size": 26,
+          "name": "seg15_2126",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f2140",
+          "offset": "0x2140",
+          "size": 526,
+          "name": "seg15_2140",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f234e",
+          "offset": "0x234E",
+          "size": 14,
+          "name": "seg15_234e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f235c",
+          "offset": "0x235C",
+          "size": 20,
+          "name": "seg15_235c",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f2370",
+          "offset": "0x2370",
+          "size": 64,
+          "name": "seg15_2370",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f23b0",
+          "offset": "0x23B0",
+          "size": 26,
+          "name": "seg15_23b0",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f23ca",
+          "offset": "0x23CA",
+          "size": 6,
+          "name": "seg15_23ca",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f23d0",
+          "offset": "0x23D0",
+          "size": 66,
+          "name": "seg15_23d0",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (local)"
+        },
+        {
+          "address": "0xa00f2412",
+          "offset": "0x2412",
+          "size": 66,
+          "name": "seg15_2412",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f2454",
+          "offset": "0x2454",
+          "size": 54,
+          "name": "seg15_2454",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f248a",
+          "offset": "0x248A",
+          "size": 34,
+          "name": "seg15_248a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f24ac",
+          "offset": "0x24AC",
+          "size": 32,
+          "name": "seg15_24ac",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f24cc",
+          "offset": "0x24CC",
+          "size": 58,
+          "name": "seg15_24cc",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f2506",
+          "offset": "0x2506",
+          "size": 34,
+          "name": "seg15_2506",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f2528",
+          "offset": "0x2528",
+          "size": 38,
+          "name": "seg15_2528",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f254e",
+          "offset": "0x254E",
+          "size": 6,
+          "name": "seg15_254e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f2554",
+          "offset": "0x2554",
+          "size": 38,
+          "name": "seg15_2554",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (local)"
+        },
+        {
+          "address": "0xa00f257a",
+          "offset": "0x257A",
+          "size": 6,
+          "name": "seg15_257a",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f2580",
+          "offset": "0x2580",
+          "size": 20,
+          "name": "seg15_2580",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f2594",
+          "offset": "0x2594",
+          "size": 18,
+          "name": "seg15_2594",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f25a6",
+          "offset": "0x25A6",
+          "size": 22,
+          "name": "seg15_25a6",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f25bc",
+          "offset": "0x25BC",
+          "size": 70,
+          "name": "seg15_25bc",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f2602",
+          "offset": "0x2602",
+          "size": 350,
+          "name": "seg15_2602",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f2760",
+          "offset": "0x2760",
+          "size": 1758,
+          "name": "seg15_2760",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        },
+        {
+          "address": "0xa00f2e3e",
+          "offset": "0x2E3E",
+          "size": 86,
+          "name": "seg15_2e3e",
+          "status": "semantic_exact",
+          "source": "versions/2.5/src/",
+          "notes": "Realmz 2.5 CODE 15 (JT)"
+        }
+      ]
+    }
+  ]
+}

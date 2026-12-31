@@ -1,0 +1,10 @@
+[
+  {"name": "beast", "orig_off": "0x0004", "orig_len": 2352},
+  {"name": "buildmonster", "orig_off": "0x0934", "orig_len": 700},
+  {"name": "GWorldInit", "orig_off": "0x0BF0", "orig_len": 1736},
+  {"name": "HideMenuBar+ShowMenuBar", "orig_off": "0x12B8", "orig_len": 136},
+  {"name": "updatecompass", "orig_off": "0x1340", "orig_len": 202},
+  {"name": "UpdateWindow", "orig_off": "0x140A", "orig_len": 522},
+  {"name": "Render", "orig_off": "0x1614", "orig_len": 1406},
+  {"name": "SetViewVariables", "orig_off": "0x1B92", "orig_len": 3398}
+]

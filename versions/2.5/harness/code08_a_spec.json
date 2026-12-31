@@ -1,0 +1,6 @@
+[
+  {"name": "movemonster", "orig_off": "0x0004", "orig_len": 1616},
+  {"name": "Name", "orig_off": "0x0654", "orig_len": 1006},
+  {"name": "newcharacter", "orig_off": "0x0a42", "orig_len": 3244},
+  {"name": "partyselect", "orig_off": "0x1744", "orig_len": 5780}
+]

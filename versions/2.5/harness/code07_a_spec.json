@@ -1,0 +1,8 @@
+[
+  {"name": "modify", "orig_off": "0x0004", "orig_len": 346},
+  {"name": "cancast", "orig_off": "0x015e", "orig_len": 156},
+  {"name": "itemcost", "orig_off": "0x01fa", "orig_len": 338},
+  {"name": "moveicon", "orig_off": "0x034c", "orig_len": 5720},
+  {"name": "moveparty", "orig_off": "0x19a4", "orig_len": 384},
+  {"name": "scrolltext", "orig_off": "0x1b24", "orig_len": 658}
+]

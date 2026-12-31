@@ -114,7 +114,9 @@ public class RealmzMac68kPostImport extends GhidraScript {
         }
         decomp.dispose();
 
-        Path outPath = repoRoot.resolve("build").resolve("ghidra_smoke.txt");
+        String[] sargs = getScriptArgs();
+        String smokeName = (sargs != null && sargs.length > 0 && !sargs[0].isEmpty()) ? sargs[0] : "ghidra_smoke.txt";
+        Path outPath = repoRoot.resolve("build").resolve(smokeName);
         Files.writeString(outPath, sb.toString(), StandardCharsets.UTF_8);
         println("Wrote Ghidra smoke report to " + outPath + " (functions=" + funcCount + ", traps=" + annotated + ")");
     }

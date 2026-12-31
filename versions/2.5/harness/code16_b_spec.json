@@ -1,0 +1,22 @@
+[
+  {"name": "fade_gamma", "orig_off": "0x2000", "orig_len": 78},
+  {"name": "show_splash", "orig_off": "0x204E", "orig_len": 286},
+  {"name": "delay", "orig_off": "0x216C", "orig_len": 58},
+  {"name": "DoVolSlide", "orig_off": "0x21A6", "orig_len": 62},
+  {"name": "CheckPeriod", "orig_off": "0x21E4", "orig_len": 106},
+  {"name": "DoEffect", "orig_off": "0x224E", "orig_len": 690},
+  {"name": "SetUpEffect", "orig_off": "0x2500", "orig_len": 816},
+  {"name": "InitMixBuf", "orig_off": "0x2830", "orig_len": 168},
+  {"name": "CloseMixBuf", "orig_off": "0x28D8", "orig_len": 60},
+  {"name": "SampleInt8Stereo16", "orig_off": "0x2914", "orig_len": 386},
+  {"name": "SampleInt16Stereo16", "orig_off": "0x2A96", "orig_len": 390},
+  {"name": "SampleStereo16", "orig_off": "0x2C1C", "orig_len": 50},
+  {"name": "DirectSaveStereo16", "orig_off": "0x2C4E", "orig_len": 102},
+  {"name": "SampleInt8Stereo8", "orig_off": "0x2CB4", "orig_len": 374},
+  {"name": "SampleInt16Stereo8", "orig_off": "0x2E2A", "orig_len": 386},
+  {"name": "SampleStereo8", "orig_off": "0x2FAC", "orig_len": 50},
+  {"name": "DirectSaveStereo8", "orig_off": "0x2FDE", "orig_len": 80},
+  {"name": "GetMADCommand", "orig_off": "0x302E", "orig_len": 64},
+  {"name": "CleanDriver", "orig_off": "0x306E", "orig_len": 182},
+  {"name": "RInitMusic", "orig_off": "0x3124", "orig_len": 1670}
+]

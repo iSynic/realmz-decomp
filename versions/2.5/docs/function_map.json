@@ -1,0 +1,6221 @@
+{
+  "reference_source": "versions\\2.5\\src",
+  "segments": [
+    {
+      "segment_id": 1,
+      "vaddr": "0xA0010000",
+      "size": 1234,
+      "crel_count": 0,
+      "jump_table_entries": 10,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 2,
+      "vaddr": "0xA0020000",
+      "size": 32106,
+      "crel_count": 1683,
+      "jump_table_entries": 8,
+      "string_refs_count": 11,
+      "candidate_source_files": [
+        {
+          "file": "beast.c",
+          "string_matches": 9,
+          "sample_strings": [
+            "Data MD",
+            "Data DES",
+            "Vs. Sm/Md",
+            "Vs. Large"
+          ]
+        },
+        {
+          "file": "code07_b_part2.h",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "combatinfo-combatchoice.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "combatsetup.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "encounters.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "handlemenuchoice.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "mapstuff.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "menuinit.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "spellselect.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "booty.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Detecting magical items."
+          ]
+        },
+        {
+          "file": "combat.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Weapon"
+          ]
+        },
+        {
+          "file": "showresults_seg10.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Weapon"
+          ]
+        }
+      ],
+      "string_refs": [
+        {
+          "code_offset": "0x33C0",
+          "vaddr": "0x7FFD0768",
+          "kind": "cstring",
+          "text": "Data MD",
+          "matched_files": [
+            "beast.c",
+            "combatinfo-combatchoice.c",
+            "combatsetup.c",
+            "encounters.c",
+            "handlemenuchoice.c",
+            "mapstuff.c",
+            "menuinit.c",
+            "spellselect.c",
+            "code07_b_part2.h"
+          ]
+        },
+        {
+          "code_offset": "0x352E",
+          "vaddr": "0x7FFD0778",
+          "kind": "cstring",
+          "text": "Data DES",
+          "matched_files": [
+            "beast.c"
+          ]
+        },
+        {
+          "code_offset": "0x3662",
+          "vaddr": "0x7FFD078A",
+          "kind": "pascal",
+          "text": "Vs. Sm/Md",
+          "matched_files": [
+            "beast.c"
+          ]
+        },
+        {
+          "code_offset": "0x3670",
+          "vaddr": "0x7FFD0794",
+          "kind": "pascal",
+          "text": "Vs. Large",
+          "matched_files": [
+            "beast.c"
+          ]
+        },
+        {
+          "code_offset": "0x36F4",
+          "vaddr": "0x7FFD07A0",
+          "kind": "pascal",
+          "text": "    By",
+          "matched_files": [
+            "beast.c"
+          ]
+        },
+        {
+          "code_offset": "0x3702",
+          "vaddr": "0x7FFD07A8",
+          "kind": "pascal",
+          "text": "Weapon",
+          "matched_files": [
+            "beast.c",
+            "combat.c",
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x3710",
+          "vaddr": "0x7FFD07B0",
+          "kind": "pascal",
+          "text": "   Type",
+          "matched_files": [
+            "beast.c"
+          ]
+        },
+        {
+          "code_offset": "0x37EC",
+          "vaddr": "0x7FFD07C0",
+          "kind": "pascal",
+          "text": "No Special Attacks",
+          "matched_files": [
+            "beast.c"
+          ]
+        },
+        {
+          "code_offset": "0x3A74",
+          "vaddr": "0x7FFD07D4",
+          "kind": "cstring",
+          "text": "Data MD",
+          "matched_files": [
+            "beast.c",
+            "combatinfo-combatchoice.c",
+            "combatsetup.c",
+            "encounters.c",
+            "handlemenuchoice.c",
+            "mapstuff.c",
+            "menuinit.c",
+            "spellselect.c",
+            "code07_b_part2.h"
+          ]
+        },
+        {
+          "code_offset": "0x5EB8",
+          "vaddr": "0x7FFD07F0",
+          "kind": "pascal",
+          "text": "Detecting magical items.",
+          "matched_files": [
+            "booty.c"
+          ]
+        },
+        {
+          "code_offset": "0x5ED4",
+          "vaddr": "0x7FFD080A",
+          "kind": "pascal",
+          "text": "Identifying items.",
+          "matched_files": []
+        }
+      ]
+    },
+    {
+      "segment_id": 3,
+      "vaddr": "0xA0030000",
+      "size": 31420,
+      "crel_count": 2437,
+      "jump_table_entries": 18,
+      "string_refs_count": 10,
+      "candidate_source_files": [
+        {
+          "file": "combat.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data BD",
+            "Select character to bandage."
+          ]
+        },
+        {
+          "file": "combaterrors.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Need To Select Target",
+            "Target Is Blocked"
+          ]
+        },
+        {
+          "file": "combatsetup.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data BD"
+          ]
+        }
+      ],
+      "string_refs": [
+        {
+          "code_offset": "0x306C",
+          "vaddr": "0x7FFD5654",
+          "kind": "cstring",
+          "text": "$                                    ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x58BA",
+          "vaddr": "0x7FFD56B2",
+          "kind": "cstring",
+          "text": "Data BD",
+          "matched_files": [
+            "combat.c",
+            "combatsetup.c"
+          ]
+        },
+        {
+          "code_offset": "0x59AC",
+          "vaddr": "0x7FFD56BE",
+          "kind": "cstring",
+          "text": "FYou have suprise on your side!          You move first.  (Click Mouse)",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x59C6",
+          "vaddr": "0x7FFD5706",
+          "kind": "cstring",
+          "text": "FThey have suprised you!                 They move first. (Click Mouse)",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x6F76",
+          "vaddr": "0x7FFD574E",
+          "kind": "pascal",
+          "text": "Select character to bandage.",
+          "matched_files": [
+            "combat.c"
+          ]
+        },
+        {
+          "code_offset": "0x7A44",
+          "vaddr": "0x7FFD576E",
+          "kind": "pascal",
+          "text": "Need To Select Target",
+          "matched_files": [
+            "combaterrors.c"
+          ]
+        },
+        {
+          "code_offset": "0x7A4E",
+          "vaddr": "0x7FFD5784",
+          "kind": "pascal",
+          "text": "    Out Of Range",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x7A58",
+          "vaddr": "0x7FFD5796",
+          "kind": "pascal",
+          "text": "Target Is Blocked",
+          "matched_files": [
+            "combaterrors.c"
+          ]
+        },
+        {
+          "code_offset": "0x7A62",
+          "vaddr": "0x7FFD57A8",
+          "kind": "pascal",
+          "text": "  Not A Valid Target",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x7A6C",
+          "vaddr": "0x7FFD57BE",
+          "kind": "pascal",
+          "text": "  Too Many Targets",
+          "matched_files": []
+        }
+      ]
+    },
+    {
+      "segment_id": 4,
+      "vaddr": "0xA0040000",
+      "size": 28388,
+      "crel_count": 2104,
+      "jump_table_entries": 10,
+      "string_refs_count": 32,
+      "candidate_source_files": [
+        {
+          "file": "encounters.c",
+          "string_matches": 26,
+          "sample_strings": [
+            "Data MD",
+            ":Data Files:CT",
+            ":Data Files:CT",
+            "give item"
+          ]
+        },
+        {
+          "file": "setupnewgame.c",
+          "string_matches": 7,
+          "sample_strings": [
+            ":Data Files:CT",
+            ":Data Files:CT",
+            "Data DDD",
+            "Data DD"
+          ]
+        },
+        {
+          "file": "code07_b_part1.h",
+          "string_matches": 5,
+          "sample_strings": [
+            ":Data Files:CT",
+            ":Data Files:CT",
+            ":Data Files:CTD3",
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "loadsavedgame_seg06.c",
+          "string_matches": 5,
+          "sample_strings": [
+            ":Data Files:CT",
+            ":Data Files:CT",
+            ":Data Files:CTD3",
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "quitgame.c",
+          "string_matches": 5,
+          "sample_strings": [
+            ":Data Files:CT",
+            ":Data Files:CT",
+            ":Data Files:CTD3",
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "save-direction-order.c",
+          "string_matches": 5,
+          "sample_strings": [
+            ":Data Files:CT",
+            ":Data Files:CT",
+            ":Data Files:CTD3",
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "textbox-time.c",
+          "string_matches": 5,
+          "sample_strings": [
+            ":Data Files:CT",
+            ":Data Files:CT",
+            ":Data Files:CTD3",
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "encounters_seg16.c",
+          "string_matches": 4,
+          "sample_strings": [
+            ":Data Files:CT",
+            ":Data Files:CT",
+            ":Data Files Data:CE",
+            ":Data Files:CT"
+          ]
+        },
+        {
+          "file": "combatinfo-combatchoice.c",
+          "string_matches": 3,
+          "sample_strings": [
+            "Bandaging wounded character.",
+            "Data MD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "beast.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "code07_b_part2.h",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "combatsetup.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "handlemenuchoice.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "mapstuff.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "menuinit.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "spellselect.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            "Data MD"
+          ]
+        }
+      ],
+      "string_refs": [
+        {
+          "code_offset": "0x074A",
+          "vaddr": "0x7FFDA5F2",
+          "kind": "pascal",
+          "text": "Bandaging wounded character.",
+          "matched_files": [
+            "combatinfo-combatchoice.c"
+          ]
+        },
+        {
+          "code_offset": "0x08B8",
+          "vaddr": "0x7FFDA610",
+          "kind": "cstring",
+          "text": ".Attempting to turn any undead or nether spawn.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x1672",
+          "vaddr": "0x7FFDA640",
+          "kind": "cstring",
+          "text": "Data MD",
+          "matched_files": [
+            "beast.c",
+            "combatinfo-combatchoice.c",
+            "combatsetup.c",
+            "encounters.c",
+            "handlemenuchoice.c",
+            "mapstuff.c",
+            "menuinit.c",
+            "spellselect.c",
+            "code07_b_part2.h"
+          ]
+        },
+        {
+          "code_offset": "0x3F48",
+          "vaddr": "0x7FFDA64C",
+          "kind": "cstring",
+          "text": "9Sorry...This PCs position forces him to flee from battle.rb",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x4F64",
+          "vaddr": "0x7FFDA68A",
+          "kind": "cstring",
+          "text": ":Data Files:CT",
+          "matched_files": [
+            "encounters.c",
+            "encounters_seg16.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "textbox-time.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x5732",
+          "vaddr": "0x7FFDA6A0",
+          "kind": "cstring",
+          "text": ":Data Files:CT",
+          "matched_files": [
+            "encounters.c",
+            "encounters_seg16.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "textbox-time.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x58DC",
+          "vaddr": "0x7FFDA6B4",
+          "kind": "cstring",
+          "text": ":Data Files Data:CE",
+          "matched_files": [
+            "encounters_seg16.c"
+          ]
+        },
+        {
+          "code_offset": "0x5F30",
+          "vaddr": "0x7FFDA6C8",
+          "kind": "cstring",
+          "text": "home",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x6014",
+          "vaddr": "0x7FFDA6D2",
+          "kind": "cstring",
+          "text": "give item",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x6038",
+          "vaddr": "0x7FFDA6DC",
+          "kind": "pascal",
+          "text": "Item ID Number:",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x60BC",
+          "vaddr": "0x7FFDA6EE",
+          "kind": "cstring",
+          "text": "alter land",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x610A",
+          "vaddr": "0x7FFDA6FA",
+          "kind": "pascal",
+          "text": "Land level: X: Y: ID/Bit:",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x6232",
+          "vaddr": "0x7FFDA716",
+          "kind": "cstring",
+          "text": "reset door",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x6280",
+          "vaddr": "0x7FFDA722",
+          "kind": "pascal",
+          "text": "Land Level:   Door Number:",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x630E",
+          "vaddr": "0x7FFDA740",
+          "kind": "cstring",
+          "text": "Data DDD",
+          "matched_files": [
+            "encounters.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x631C",
+          "vaddr": "0x7FFDA74A",
+          "kind": "cstring",
+          "text": "Data DD",
+          "matched_files": [
+            "encounters.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x6424",
+          "vaddr": "0x7FFDA756",
+          "kind": "cstring",
+          "text": "activate door",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x646A",
+          "vaddr": "0x7FFDA764",
+          "kind": "cstring",
+          "text": "*Land Level:   Door Number:    New Percent:",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x6550",
+          "vaddr": "0x7FFDA792",
+          "kind": "cstring",
+          "text": "trigger time",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x6574",
+          "vaddr": "0x7FFDA7A0",
+          "kind": "pascal",
+          "text": "Time Encounter:",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x65AE",
+          "vaddr": "0x7FFDA7B6",
+          "kind": "cstring",
+          "text": ":Data Files:CTD3",
+          "matched_files": [
+            "encounters.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "textbox-time.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x662A",
+          "vaddr": "0x7FFDA7CC",
+          "kind": "cstring",
+          "text": ":Data Files:CTD3",
+          "matched_files": [
+            "encounters.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "textbox-time.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x6674",
+          "vaddr": "0x7FFDA7DE",
+          "kind": "cstring",
+          "text": "trigger simple",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x6696",
+          "vaddr": "0x7FFDA7EE",
+          "kind": "pascal",
+          "text": "Simple Encounter:",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x66F8",
+          "vaddr": "0x7FFDA802",
+          "kind": "cstring",
+          "text": "trigger complex",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x671A",
+          "vaddr": "0x7FFDA812",
+          "kind": "pascal",
+          "text": "Complex Encounter:",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x677C",
+          "vaddr": "0x7FFDA828",
+          "kind": "cstring",
+          "text": "set quest",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x679E",
+          "vaddr": "0x7FFDA832",
+          "kind": "pascal",
+          "text": "Quest ID:   1 = Set, 0 = Clear",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x680A",
+          "vaddr": "0x7FFDA854",
+          "kind": "cstring",
+          "text": "give npc",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x682E",
+          "vaddr": "0x7FFDA85E",
+          "kind": "cstring",
+          "text": "pNPC ID:",
+          "matched_files": [
+            "encounters.c"
+          ]
+        },
+        {
+          "code_offset": "0x6868",
+          "vaddr": "0x7FFDA86A",
+          "kind": "cstring",
+          "text": "Data MD",
+          "matched_files": [
+            "beast.c",
+            "combatinfo-combatchoice.c",
+            "combatsetup.c",
+            "encounters.c",
+            "handlemenuchoice.c",
+            "mapstuff.c",
+            "menuinit.c",
+            "spellselect.c",
+            "code07_b_part2.h"
+          ]
+        },
+        {
+          "code_offset": "0x69C6",
+          "vaddr": "0x7FFDA87A",
+          "kind": "cstring",
+          "text": ":Data Files:CT",
+          "matched_files": [
+            "encounters.c",
+            "encounters_seg16.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "textbox-time.c",
+            "code07_b_part1.h"
+          ]
+        }
+      ]
+    },
+    {
+      "segment_id": 5,
+      "vaddr": "0xA0050000",
+      "size": 27858,
+      "crel_count": 2009,
+      "jump_table_entries": 21,
+      "string_refs_count": 38,
+      "candidate_source_files": [
+        {
+          "file": "fileprep.c",
+          "string_matches": 18,
+          "sample_strings": [
+            ":Save:Game Descriptions",
+            "No Game Description",
+            ":Save:Game Descriptions",
+            ":Save:Game Descriptions"
+          ]
+        },
+        {
+          "file": "loadsavedgame_seg06.c",
+          "string_matches": 18,
+          "sample_strings": [
+            ":Save:Game ",
+            "Data I1",
+            "Data A1",
+            "Data B1"
+          ]
+        },
+        {
+          "file": "save-direction-order.c",
+          "string_matches": 18,
+          "sample_strings": [
+            ":Save:Game ",
+            "Data I1",
+            "Data A1",
+            "Data B1"
+          ]
+        },
+        {
+          "file": "setupnewgame.c",
+          "string_matches": 7,
+          "sample_strings": [
+            "Data TD3",
+            ":Data Files:CD",
+            ":Data Files:CL",
+            ":Data Files:DN"
+          ]
+        },
+        {
+          "file": "quitgame.c",
+          "string_matches": 6,
+          "sample_strings": [
+            ":Data Files:CD",
+            ":Data Files:CL",
+            ":Data Files:DN",
+            ":Data Files:WN"
+          ]
+        },
+        {
+          "file": "centercursor.c",
+          "string_matches": 5,
+          "sample_strings": [
+            ":Save:Game Descriptions",
+            ":Save:Game Descriptions",
+            ":Save:Game Descriptions",
+            ":Save:Game "
+          ]
+        },
+        {
+          "file": "flashrange-loaddoor.c",
+          "string_matches": 5,
+          "sample_strings": [
+            "Range = ",
+            ":Data Files:CD",
+            ":Data Files:CL",
+            "Data ED3"
+          ]
+        },
+        {
+          "file": "handlemenuchoice.c",
+          "string_matches": 4,
+          "sample_strings": [
+            ":Data Files:DN",
+            ":Data Files:WN",
+            ":Data Files:DN",
+            ":Data Files:WN"
+          ]
+        },
+        {
+          "file": "loadland-loadpixmap.c",
+          "string_matches": 4,
+          "sample_strings": [
+            "Data I1",
+            "Data I1",
+            ":Data Files:CD",
+            ":Data Files:CL"
+          ]
+        },
+        {
+          "file": "combaterrors.c",
+          "string_matches": 2,
+          "sample_strings": [
+            " Blocked",
+            " Blocked"
+          ]
+        },
+        {
+          "file": "combatupdate-2.c",
+          "string_matches": 2,
+          "sample_strings": [
+            " Blocked",
+            " Blocked"
+          ]
+        },
+        {
+          "file": "getup.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Your friend has bled to death!",
+            "Next round..."
+          ]
+        },
+        {
+          "file": "misc_seg11.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data I1",
+            "Data I1"
+          ]
+        },
+        {
+          "file": "getword-gender.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Female"
+          ]
+        },
+        {
+          "file": "items.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Female"
+          ]
+        },
+        {
+          "file": "partyselect.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Select Character Combat Icon"
+          ]
+        },
+        {
+          "file": "showstats.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Female"
+          ]
+        },
+        {
+          "file": "textbox-time.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Data Files:Journal"
+          ]
+        }
+      ],
+      "string_refs": [
+        {
+          "code_offset": "0x0E2E",
+          "vaddr": "0x7FFDEFD6",
+          "kind": "pascal",
+          "text": " Blocked",
+          "matched_files": [
+            "combaterrors.c",
+            "combatupdate-2.c"
+          ]
+        },
+        {
+          "code_offset": "0x0E84",
+          "vaddr": "0x7FFDEFE0",
+          "kind": "pascal",
+          "text": " Blocked",
+          "matched_files": [
+            "combaterrors.c",
+            "combatupdate-2.c"
+          ]
+        },
+        {
+          "code_offset": "0x1832",
+          "vaddr": "0x7FFE3E1E",
+          "kind": "cstring",
+          "text": ":Save:Game Descriptions",
+          "matched_files": [
+            "centercursor.c",
+            "fileprep.c"
+          ]
+        },
+        {
+          "code_offset": "0x1886",
+          "vaddr": "0x7FFE3E36",
+          "kind": "pascal",
+          "text": "No Game Description",
+          "matched_files": [
+            "fileprep.c"
+          ]
+        },
+        {
+          "code_offset": "0x18B4",
+          "vaddr": "0x7FFE3E62",
+          "kind": "cstring",
+          "text": ":Save:Game Descriptions",
+          "matched_files": [
+            "centercursor.c",
+            "fileprep.c"
+          ]
+        },
+        {
+          "code_offset": "0x18CE",
+          "vaddr": "0x7FFE3E7A",
+          "kind": "cstring",
+          "text": "save",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x18D4",
+          "vaddr": "0x7FFE3E80",
+          "kind": "cstring",
+          "text": ":Save:Game Descriptions",
+          "matched_files": [
+            "centercursor.c",
+            "fileprep.c"
+          ]
+        },
+        {
+          "code_offset": "0x18E4",
+          "vaddr": "0x7FFE3E98",
+          "kind": "cstring",
+          "text": ":Save:Game ",
+          "matched_files": [
+            "centercursor.c",
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x19E4",
+          "vaddr": "0x7FFE3ED0",
+          "kind": "cstring",
+          "text": "Data I1",
+          "matched_files": [
+            "fileprep.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "misc_seg11.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x1A10",
+          "vaddr": "0x7FFE3EDC",
+          "kind": "cstring",
+          "text": "No saved game here.",
+          "matched_files": [
+            "fileprep.c"
+          ]
+        },
+        {
+          "code_offset": "0x1B1A",
+          "vaddr": "0x7FFE3EF4",
+          "kind": "cstring",
+          "text": ":Save:Game Descriptions",
+          "matched_files": [
+            "centercursor.c",
+            "fileprep.c"
+          ]
+        },
+        {
+          "code_offset": "0x1BA0",
+          "vaddr": "0x7FFE3F0C",
+          "kind": "cstring",
+          "text": "Data A1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x1BC8",
+          "vaddr": "0x7FFE3F14",
+          "kind": "cstring",
+          "text": "Data B1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x1BF0",
+          "vaddr": "0x7FFE3F1C",
+          "kind": "cstring",
+          "text": "Data C1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x1C18",
+          "vaddr": "0x7FFE3F24",
+          "kind": "cstring",
+          "text": "Data D1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x1C40",
+          "vaddr": "0x7FFE3F2C",
+          "kind": "cstring",
+          "text": "Data E1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x1C68",
+          "vaddr": "0x7FFE3F34",
+          "kind": "cstring",
+          "text": "Data F1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x1C90",
+          "vaddr": "0x7FFE3F3C",
+          "kind": "cstring",
+          "text": "Data G1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x1CB8",
+          "vaddr": "0x7FFE3F44",
+          "kind": "cstring",
+          "text": "Data H1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x1CE4",
+          "vaddr": "0x7FFE3F4C",
+          "kind": "cstring",
+          "text": "Data I1",
+          "matched_files": [
+            "fileprep.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "misc_seg11.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x1D0C",
+          "vaddr": "0x7FFE3F54",
+          "kind": "cstring",
+          "text": "Data TD3",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x1F90",
+          "vaddr": "0x7FFE3F5E",
+          "kind": "pascal",
+          "text": "Range = ",
+          "matched_files": [
+            "flashrange-loaddoor.c"
+          ]
+        },
+        {
+          "code_offset": "0x1FC4",
+          "vaddr": "0x7FFE3F6C",
+          "kind": "cstring",
+          "text": ":Data Files:CD",
+          "matched_files": [
+            "flashrange-loaddoor.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x1FE8",
+          "vaddr": "0x7FFE3F80",
+          "kind": "cstring",
+          "text": ":Data Files:CL",
+          "matched_files": [
+            "flashrange-loaddoor.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x204C",
+          "vaddr": "0x7FFE3F90",
+          "kind": "cstring",
+          "text": "Data ED3",
+          "matched_files": [
+            "flashrange-loaddoor.c"
+          ]
+        },
+        {
+          "code_offset": "0x20EA",
+          "vaddr": "0x7FFE3F9E",
+          "kind": "cstring",
+          "text": "Data ED3",
+          "matched_files": [
+            "flashrange-loaddoor.c"
+          ]
+        },
+        {
+          "code_offset": "0x3C56",
+          "vaddr": "0x7FFE4D14",
+          "kind": "pascal",
+          "text": "Your friend has bled to death!",
+          "matched_files": [
+            "getup.c"
+          ]
+        },
+        {
+          "code_offset": "0x3FD2",
+          "vaddr": "0x7FFE4D34",
+          "kind": "cstring",
+          "text": "FYour friend is bleeding and will die if you do not bandage the wounds!",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3FF4",
+          "vaddr": "0x7FFE4D7C",
+          "kind": "pascal",
+          "text": "Next round...",
+          "matched_files": [
+            "getup.c"
+          ]
+        },
+        {
+          "code_offset": "0x4BD8",
+          "vaddr": "0x7FFE4D8E",
+          "kind": "pascal",
+          "text": "Male",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x4C30",
+          "vaddr": "0x7FFE4D96",
+          "kind": "pascal",
+          "text": "Female",
+          "matched_files": [
+            "getword-gender.c",
+            "items.c",
+            "showstats.c"
+          ]
+        },
+        {
+          "code_offset": "0x554A",
+          "vaddr": "0x7FFE4DA6",
+          "kind": "cstring",
+          "text": ":Data Files:DN",
+          "matched_files": [
+            "handlemenuchoice.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x558E",
+          "vaddr": "0x7FFE4DBA",
+          "kind": "cstring",
+          "text": ":Data Files:WN",
+          "matched_files": [
+            "handlemenuchoice.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x57A2",
+          "vaddr": "0x7FFE4DCE",
+          "kind": "cstring",
+          "text": ":Data Files:DN",
+          "matched_files": [
+            "handlemenuchoice.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x57C6",
+          "vaddr": "0x7FFE4DE2",
+          "kind": "cstring",
+          "text": ":Data Files:WN",
+          "matched_files": [
+            "handlemenuchoice.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x5916",
+          "vaddr": "0x7FFE4DF2",
+          "kind": "cstring",
+          "text": "6Sorry....You can only edit a note you are standing on.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x5E08",
+          "vaddr": "0x7FFE4E2E",
+          "kind": "cstring",
+          "text": ":Data Files:Journal",
+          "matched_files": [
+            "textbox-time.c"
+          ]
+        },
+        {
+          "code_offset": "0x6610",
+          "vaddr": "0x7FFE4E42",
+          "kind": "pascal",
+          "text": "Select Character Combat Icon",
+          "matched_files": [
+            "partyselect.c"
+          ]
+        }
+      ]
+    },
+    {
+      "segment_id": 6,
+      "vaddr": "0xA0060000",
+      "size": 23952,
+      "crel_count": 1588,
+      "jump_table_entries": 14,
+      "string_refs_count": 53,
+      "candidate_source_files": [
+        {
+          "file": "loadsavedgame_seg06.c",
+          "string_matches": 28,
+          "sample_strings": [
+            "Data I1",
+            "Data I1",
+            ":Scenarios:City of Bywater:",
+            ":Scenarios:City of Bywater:"
+          ]
+        },
+        {
+          "file": "save-direction-order.c",
+          "string_matches": 23,
+          "sample_strings": [
+            "Data I1",
+            "Data I1",
+            "Journal",
+            "Data H1"
+          ]
+        },
+        {
+          "file": "setupnewgame.c",
+          "string_matches": 15,
+          "sample_strings": [
+            ":Data Files:CT",
+            "Data TD3",
+            ":Data Files:CTD3",
+            ":Data Files:CE"
+          ]
+        },
+        {
+          "file": "quitgame.c",
+          "string_matches": 14,
+          "sample_strings": [
+            ":Data Files:CT",
+            ":Data Files:CTD3",
+            ":Data Files:CE",
+            ":Data Files:CE2"
+          ]
+        },
+        {
+          "file": "fileprep.c",
+          "string_matches": 12,
+          "sample_strings": [
+            "Data I1",
+            "Data I1",
+            "Data H1",
+            "Data TD3"
+          ]
+        },
+        {
+          "file": "loadland-loadpixmap.c",
+          "string_matches": 11,
+          "sample_strings": [
+            "Data I1",
+            "Data I1",
+            ":Data Files:CD",
+            ":Data Files:CL"
+          ]
+        },
+        {
+          "file": "centercursor.c",
+          "string_matches": 4,
+          "sample_strings": [
+            ":Scenarios:City of Bywater:",
+            ":Scenarios:City of Bywater:",
+            ":Data Files:Data ID",
+            "Data A"
+          ]
+        },
+        {
+          "file": "code07_b_part1.h",
+          "string_matches": 4,
+          "sample_strings": [
+            ":Data Files:CT",
+            ":Data Files:CTD3",
+            ":Data Files:CE",
+            ":Data Files:CE2"
+          ]
+        },
+        {
+          "file": "flashrange-loaddoor.c",
+          "string_matches": 4,
+          "sample_strings": [
+            ":Data Files:CD",
+            ":Data Files:CL",
+            ":Data Files:CD",
+            ":Data Files:CL"
+          ]
+        },
+        {
+          "file": "loadsavedgame.c",
+          "string_matches": 4,
+          "sample_strings": [
+            ":Data Files:CS",
+            ":Data Files:CS",
+            ":Data Files:CS",
+            ":Data Files:CS"
+          ]
+        },
+        {
+          "file": "textbox-time.c",
+          "string_matches": 4,
+          "sample_strings": [
+            "Journal",
+            ":Data Files:Journal",
+            ":Data Files:CT",
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "handlemenuchoice.c",
+          "string_matches": 3,
+          "sample_strings": [
+            "Journal",
+            ":Data Files:DN",
+            ":Data Files:WN"
+          ]
+        },
+        {
+          "file": "mapstuff.c",
+          "string_matches": 3,
+          "sample_strings": [
+            "Data NI",
+            "Data A",
+            "Data MD2"
+          ]
+        },
+        {
+          "file": "encounters.c",
+          "string_matches": 2,
+          "sample_strings": [
+            ":Data Files:CT",
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "encounters_seg16.c",
+          "string_matches": 2,
+          "sample_strings": [
+            ":Data Files:CT",
+            ":Data Files:CE"
+          ]
+        },
+        {
+          "file": "killbody.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Death!",
+            "Unconscious!"
+          ]
+        },
+        {
+          "file": "misc_seg11.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data I1",
+            "Data I1"
+          ]
+        },
+        {
+          "file": "getword-gender.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Female"
+          ]
+        },
+        {
+          "file": "items.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Female"
+          ]
+        },
+        {
+          "file": "showstats.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Female"
+          ]
+        }
+      ],
+      "string_refs": [
+        {
+          "code_offset": "0x05DE",
+          "vaddr": "0x7FFE4E66",
+          "kind": "pascal",
+          "text": "Male",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x05F0",
+          "vaddr": "0x7FFE4E6C",
+          "kind": "pascal",
+          "text": "Female",
+          "matched_files": [
+            "getword-gender.c",
+            "items.c",
+            "showstats.c"
+          ]
+        },
+        {
+          "code_offset": "0x2EEA",
+          "vaddr": "0x7FFE9D22",
+          "kind": "pascal",
+          "text": "Death!",
+          "matched_files": [
+            "killbody.c"
+          ]
+        },
+        {
+          "code_offset": "0x2EF4",
+          "vaddr": "0x7FFE9D2A",
+          "kind": "pascal",
+          "text": "Unconscious!",
+          "matched_files": [
+            "killbody.c"
+          ]
+        },
+        {
+          "code_offset": "0x361A",
+          "vaddr": "0x7FFE9D38",
+          "kind": "pascal",
+          "text": "0 / 1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x362E",
+          "vaddr": "0x7FFE9D3E",
+          "kind": "pascal",
+          "text": "1 / 2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3640",
+          "vaddr": "0x7FFE9D44",
+          "kind": "pascal",
+          "text": "1 / 1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3652",
+          "vaddr": "0x7FFE9D4A",
+          "kind": "pascal",
+          "text": "3 / 2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3664",
+          "vaddr": "0x7FFE9D50",
+          "kind": "pascal",
+          "text": "2 / 1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3676",
+          "vaddr": "0x7FFE9D56",
+          "kind": "pascal",
+          "text": "5 / 2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3688",
+          "vaddr": "0x7FFE9D5C",
+          "kind": "pascal",
+          "text": "3 / 1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x369A",
+          "vaddr": "0x7FFE9D62",
+          "kind": "pascal",
+          "text": "7 / 2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3938",
+          "vaddr": "0x7FFE9DA2",
+          "kind": "cstring",
+          "text": "Data I1",
+          "matched_files": [
+            "fileprep.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "misc_seg11.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x3A2C",
+          "vaddr": "0x7FFE9DFE",
+          "kind": "cstring",
+          "text": "Data I1",
+          "matched_files": [
+            "fileprep.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "misc_seg11.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x3BD6",
+          "vaddr": "0x7FFE9E0C",
+          "kind": "cstring",
+          "text": "dThis is a registered saved game file.  Please do not distribute or upload it to electronic services.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3BF2",
+          "vaddr": "0x7FFE9E72",
+          "kind": "cstring",
+          "text": "dThis is a registered saved game file.  Please do not distribute or upload it to electronic services.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3C2A",
+          "vaddr": "0x7FFE9ED8",
+          "kind": "cstring",
+          "text": ":Scenarios:City of Bywater:",
+          "matched_files": [
+            "centercursor.c",
+            "loadsavedgame_seg06.c"
+          ]
+        },
+        {
+          "code_offset": "0x3C96",
+          "vaddr": "0x7FFE9EF4",
+          "kind": "cstring",
+          "text": ":Scenarios:City of Bywater:",
+          "matched_files": [
+            "centercursor.c",
+            "loadsavedgame_seg06.c"
+          ]
+        },
+        {
+          "code_offset": "0x3E44",
+          "vaddr": "0x7FFE9F10",
+          "kind": "cstring",
+          "text": "Journal",
+          "matched_files": [
+            "handlemenuchoice.c",
+            "save-direction-order.c",
+            "textbox-time.c"
+          ]
+        },
+        {
+          "code_offset": "0x3E70",
+          "vaddr": "0x7FFE9F20",
+          "kind": "cstring",
+          "text": ":Data Files:Journal",
+          "matched_files": [
+            "textbox-time.c"
+          ]
+        },
+        {
+          "code_offset": "0x3EEA",
+          "vaddr": "0x7FFE9F34",
+          "kind": "cstring",
+          "text": "Data H1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x3F22",
+          "vaddr": "0x7FFE9F44",
+          "kind": "cstring",
+          "text": ":Data Files:CT",
+          "matched_files": [
+            "encounters.c",
+            "encounters_seg16.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "textbox-time.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x3F9A",
+          "vaddr": "0x7FFE9F54",
+          "kind": "cstring",
+          "text": "Data TD3",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x3FD0",
+          "vaddr": "0x7FFE9F66",
+          "kind": "cstring",
+          "text": ":Data Files:CTD3",
+          "matched_files": [
+            "encounters.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "textbox-time.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x4048",
+          "vaddr": "0x7FFE9F78",
+          "kind": "cstring",
+          "text": "Data F1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x407E",
+          "vaddr": "0x7FFE9F88",
+          "kind": "cstring",
+          "text": ":Data Files:CE",
+          "matched_files": [
+            "encounters_seg16.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x415C",
+          "vaddr": "0x7FFE9F98",
+          "kind": "cstring",
+          "text": "Data G1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x4192",
+          "vaddr": "0x7FFE9FA8",
+          "kind": "cstring",
+          "text": ":Data Files:CE2",
+          "matched_files": [
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x4270",
+          "vaddr": "0x7FFE9FB8",
+          "kind": "cstring",
+          "text": "Data D1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x42A6",
+          "vaddr": "0x7FFE9FC8",
+          "kind": "cstring",
+          "text": ":Data Files:DN",
+          "matched_files": [
+            "handlemenuchoice.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x431E",
+          "vaddr": "0x7FFE9FD8",
+          "kind": "cstring",
+          "text": "Data C1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x4354",
+          "vaddr": "0x7FFE9FE8",
+          "kind": "cstring",
+          "text": ":Data Files:WN",
+          "matched_files": [
+            "handlemenuchoice.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x43CE",
+          "vaddr": "0x7FFE9FF8",
+          "kind": "cstring",
+          "text": "Data B1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x4404",
+          "vaddr": "0x7FFEA008",
+          "kind": "cstring",
+          "text": ":Data Files:CD",
+          "matched_files": [
+            "flashrange-loaddoor.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x4502",
+          "vaddr": "0x7FFEA018",
+          "kind": "cstring",
+          "text": "Data A1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x4538",
+          "vaddr": "0x7FFEA028",
+          "kind": "cstring",
+          "text": ":Data Files:CL",
+          "matched_files": [
+            "flashrange-loaddoor.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x4634",
+          "vaddr": "0x7FFEA038",
+          "kind": "cstring",
+          "text": "Data E1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x4648",
+          "vaddr": "0x7FFEA044",
+          "kind": "cstring",
+          "text": ":Data Files:CS",
+          "matched_files": [
+            "loadsavedgame.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x47FC",
+          "vaddr": "0x7FFEA062",
+          "kind": "cstring",
+          "text": ":Data Files:CS",
+          "matched_files": [
+            "loadsavedgame.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x4892",
+          "vaddr": "0x7FFEA076",
+          "kind": "cstring",
+          "text": ":Data Files:CS",
+          "matched_files": [
+            "loadsavedgame.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x48F2",
+          "vaddr": "0x7FFEA08A",
+          "kind": "cstring",
+          "text": ":Data Files:CS",
+          "matched_files": [
+            "loadsavedgame.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x497E",
+          "vaddr": "0x7FFEA09E",
+          "kind": "cstring",
+          "text": "save",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x4ACA",
+          "vaddr": "0x7FFEA0A8",
+          "kind": "cstring",
+          "text": ":Data Files:CD",
+          "matched_files": [
+            "flashrange-loaddoor.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x4AEE",
+          "vaddr": "0x7FFEA0BC",
+          "kind": "cstring",
+          "text": ":Data Files:CL",
+          "matched_files": [
+            "flashrange-loaddoor.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x4BD2",
+          "vaddr": "0x7FFEA0D0",
+          "kind": "cstring",
+          "text": ":Data Files:Data P",
+          "matched_files": [
+            "loadland-loadpixmap.c"
+          ]
+        },
+        {
+          "code_offset": "0x4BF6",
+          "vaddr": "0x7FFEA0E8",
+          "kind": "cstring",
+          "text": ":Data Files:Data I1",
+          "matched_files": [
+            "loadland-loadpixmap.c"
+          ]
+        },
+        {
+          "code_offset": "0x4C1A",
+          "vaddr": "0x7FFEA100",
+          "kind": "cstring",
+          "text": ":Data Files:Data I2",
+          "matched_files": [
+            "loadland-loadpixmap.c"
+          ]
+        },
+        {
+          "code_offset": "0x4C3E",
+          "vaddr": "0x7FFEA118",
+          "kind": "cstring",
+          "text": ":Data Files:Data SUB",
+          "matched_files": [
+            "loadland-loadpixmap.c"
+          ]
+        },
+        {
+          "code_offset": "0x4C86",
+          "vaddr": "0x7FFEA132",
+          "kind": "cstring",
+          "text": ":Data Files:Data RI",
+          "matched_files": [
+            "loadland-loadpixmap.c"
+          ]
+        },
+        {
+          "code_offset": "0x5772",
+          "vaddr": "0x7FFED2A6",
+          "kind": "cstring",
+          "text": ":Data Files:Data ID",
+          "matched_files": [
+            "centercursor.c"
+          ]
+        },
+        {
+          "code_offset": "0x57E4",
+          "vaddr": "0x7FFED2BA",
+          "kind": "cstring",
+          "text": "Data NI",
+          "matched_files": [
+            "mapstuff.c"
+          ]
+        },
+        {
+          "code_offset": "0x5808",
+          "vaddr": "0x7FFED2C6",
+          "kind": "cstring",
+          "text": "Data A",
+          "matched_files": [
+            "centercursor.c",
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "mapstuff.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x589E",
+          "vaddr": "0x7FFED2D2",
+          "kind": "cstring",
+          "text": "Data MD2",
+          "matched_files": [
+            "mapstuff.c"
+          ]
+        }
+      ]
+    },
+    {
+      "segment_id": 7,
+      "vaddr": "0xA0070000",
+      "size": 23600,
+      "crel_count": 1808,
+      "jump_table_entries": 5,
+      "string_refs_count": 24,
+      "candidate_source_files": [
+        {
+          "file": "centercursor.c",
+          "string_matches": 7,
+          "sample_strings": [
+            "           ",
+            "           ",
+            "           ",
+            "           "
+          ]
+        },
+        {
+          "file": "combat.c",
+          "string_matches": 7,
+          "sample_strings": [
+            "           ",
+            "           ",
+            "           ",
+            "           "
+          ]
+        },
+        {
+          "file": "getscroll.c",
+          "string_matches": 7,
+          "sample_strings": [
+            "           ",
+            "           ",
+            "           ",
+            "           "
+          ]
+        },
+        {
+          "file": "items.c",
+          "string_matches": 7,
+          "sample_strings": [
+            "           ",
+            "           ",
+            "           ",
+            "           "
+          ]
+        },
+        {
+          "file": "realmz_globals.h",
+          "string_matches": 7,
+          "sample_strings": [
+            "           ",
+            "           ",
+            "           ",
+            "           "
+          ]
+        },
+        {
+          "file": "variables.h",
+          "string_matches": 7,
+          "sample_strings": [
+            "           ",
+            "           ",
+            "           ",
+            "           "
+          ]
+        },
+        {
+          "file": "code07_b_part1.h",
+          "string_matches": 6,
+          "sample_strings": [
+            ":Data Files:CE",
+            ":Data Files:CE2",
+            "Data TD",
+            ":Data Files:CE"
+          ]
+        },
+        {
+          "file": "loadsavedgame_seg06.c",
+          "string_matches": 6,
+          "sample_strings": [
+            ":Data Files:CE",
+            ":Data Files:CE2",
+            "Data TD",
+            ":Data Files:CE"
+          ]
+        },
+        {
+          "file": "save-direction-order.c",
+          "string_matches": 6,
+          "sample_strings": [
+            ":Data Files:CE",
+            ":Data Files:CE2",
+            "Data TD",
+            ":Data Files:CE"
+          ]
+        },
+        {
+          "file": "setupnewgame.c",
+          "string_matches": 6,
+          "sample_strings": [
+            ":Data Files:CE",
+            ":Data Files:CE2",
+            "Data TD",
+            ":Data Files:CE"
+          ]
+        },
+        {
+          "file": "quitgame.c",
+          "string_matches": 4,
+          "sample_strings": [
+            ":Data Files:CE",
+            ":Data Files:CE2",
+            ":Data Files:CE",
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "encounters.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "encounters_seg16.c",
+          "string_matches": 2,
+          "sample_strings": [
+            ":Data Files:CE",
+            ":Data Files:CE"
+          ]
+        },
+        {
+          "file": "fileprep.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data TD",
+            "Data TD"
+          ]
+        },
+        {
+          "file": "beast.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "code07_b_part2.h",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "combatinfo-combatchoice.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "combatsetup.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "handlemenuchoice.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "mapstuff.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "menuinit.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "spellselect.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "textbox-time.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Data Files:CTD3"
+          ]
+        }
+      ],
+      "string_refs": [
+        {
+          "code_offset": "0x079C",
+          "vaddr": "0x7FFED306",
+          "kind": "cstring",
+          "text": ".                                              ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0970",
+          "vaddr": "0x7FFED336",
+          "kind": "cstring",
+          "text": ".                                              ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x09D8",
+          "vaddr": "0x7FFED366",
+          "kind": "pascal",
+          "text": "           ",
+          "matched_files": [
+            "centercursor.c",
+            "combat.c",
+            "getscroll.c",
+            "items.c",
+            "realmz_globals.h",
+            "variables.h"
+          ]
+        },
+        {
+          "code_offset": "0x09E8",
+          "vaddr": "0x7FFED372",
+          "kind": "pascal",
+          "text": "           ",
+          "matched_files": [
+            "centercursor.c",
+            "combat.c",
+            "getscroll.c",
+            "items.c",
+            "realmz_globals.h",
+            "variables.h"
+          ]
+        },
+        {
+          "code_offset": "0x09F8",
+          "vaddr": "0x7FFED37E",
+          "kind": "pascal",
+          "text": "           ",
+          "matched_files": [
+            "centercursor.c",
+            "combat.c",
+            "getscroll.c",
+            "items.c",
+            "realmz_globals.h",
+            "variables.h"
+          ]
+        },
+        {
+          "code_offset": "0x0AB8",
+          "vaddr": "0x7FFED38A",
+          "kind": "pascal",
+          "text": "           ",
+          "matched_files": [
+            "centercursor.c",
+            "combat.c",
+            "getscroll.c",
+            "items.c",
+            "realmz_globals.h",
+            "variables.h"
+          ]
+        },
+        {
+          "code_offset": "0x0D10",
+          "vaddr": "0x7FFED3D2",
+          "kind": "pascal",
+          "text": "           ",
+          "matched_files": [
+            "centercursor.c",
+            "combat.c",
+            "getscroll.c",
+            "items.c",
+            "realmz_globals.h",
+            "variables.h"
+          ]
+        },
+        {
+          "code_offset": "0x0D20",
+          "vaddr": "0x7FFED3DE",
+          "kind": "pascal",
+          "text": "           ",
+          "matched_files": [
+            "centercursor.c",
+            "combat.c",
+            "getscroll.c",
+            "items.c",
+            "realmz_globals.h",
+            "variables.h"
+          ]
+        },
+        {
+          "code_offset": "0x0D30",
+          "vaddr": "0x7FFED3EA",
+          "kind": "pascal",
+          "text": "           ",
+          "matched_files": [
+            "centercursor.c",
+            "combat.c",
+            "getscroll.c",
+            "items.c",
+            "realmz_globals.h",
+            "variables.h"
+          ]
+        },
+        {
+          "code_offset": "0x27E2",
+          "vaddr": "0x7FFF8E98",
+          "kind": "cstring",
+          "text": "WEnter your registration name as it appears on your registration form for this scenario.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x28E0",
+          "vaddr": "0x7FFF8EF6",
+          "kind": "cstring",
+          "text": "]Now enter your registration number as it appears on your registration form for this scenario.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x29D2",
+          "vaddr": "0x7FFF8F56",
+          "kind": "cstring",
+          "text": "]Please keep your registration name and number in a safe place.  We cannot stress this enough.`If you begin a NEW ADVENTURE, you will need to re-enter these codes at this point in the future.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x29FA",
+          "vaddr": "0x7FFF9016",
+          "kind": "cstring",
+          "text": "^Do not distribute any saved game files beyond this point for any reason.  Thanks and have fun.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2A0E",
+          "vaddr": "0x7FFF9076",
+          "kind": "cstring",
+          "text": "*Now might be a good time to save the game.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2A38",
+          "vaddr": "0x7FFF90A2",
+          "kind": "cstring",
+          "text": "<Sorry, you cannot enter this area until you have registered.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2DBA",
+          "vaddr": "0x7FFF90E0",
+          "kind": "cstring",
+          "text": "Data MD",
+          "matched_files": [
+            "beast.c",
+            "combatinfo-combatchoice.c",
+            "combatsetup.c",
+            "encounters.c",
+            "handlemenuchoice.c",
+            "mapstuff.c",
+            "menuinit.c",
+            "spellselect.c",
+            "code07_b_part2.h"
+          ]
+        },
+        {
+          "code_offset": "0x33A0",
+          "vaddr": "0x7FFF90EC",
+          "kind": "cstring",
+          "text": "AYou regain your clerical ability to turn undead and nether spawn.@You loose your clerical ability to turn undead and nether spawn.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3794",
+          "vaddr": "0x7FFF9174",
+          "kind": "cstring",
+          "text": ":Data Files:CE",
+          "matched_files": [
+            "encounters_seg16.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x395C",
+          "vaddr": "0x7FFF9188",
+          "kind": "cstring",
+          "text": ":Data Files:CE2",
+          "matched_files": [
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x3CAA",
+          "vaddr": "0x7FFF9198",
+          "kind": "cstring",
+          "text": "Data TD",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x4C02",
+          "vaddr": "0x7FFF91F0",
+          "kind": "cstring",
+          "text": ":Data Files:CE",
+          "matched_files": [
+            "encounters_seg16.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x4F46",
+          "vaddr": "0x7FFF9200",
+          "kind": "cstring",
+          "text": "Data TD",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x4FC4",
+          "vaddr": "0x7FFF920C",
+          "kind": "cstring",
+          "text": "-There is nobody left to collect any treasure.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x551A",
+          "vaddr": "0x7FFF9240",
+          "kind": "cstring",
+          "text": ":Data Files:CTD3",
+          "matched_files": [
+            "encounters.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "textbox-time.c",
+            "code07_b_part1.h"
+          ]
+        }
+      ]
+    },
+    {
+      "segment_id": 8,
+      "vaddr": "0xA0080000",
+      "size": 26388,
+      "crel_count": 1892,
+      "jump_table_entries": 24,
+      "string_refs_count": 37,
+      "candidate_source_files": [
+        {
+          "file": "addcharlist.c",
+          "string_matches": 14,
+          "sample_strings": [
+            ":Character Files:",
+            ":Character Files:Data CD",
+            ":Character Files:Data CD",
+            ":Character Files:Data CD"
+          ]
+        },
+        {
+          "file": "name.c",
+          "string_matches": 14,
+          "sample_strings": [
+            ":Character Files:",
+            ":Character Files:Data CD",
+            ":Character Files:Data CD",
+            ":Character Files:Data CD"
+          ]
+        },
+        {
+          "file": "partyselect_seg08.c",
+          "string_matches": 14,
+          "sample_strings": [
+            ":Character Files:",
+            ":Character Files:Data CD",
+            ":Character Files:Data CD",
+            ":Character Files:Data CD"
+          ]
+        },
+        {
+          "file": "files.c",
+          "string_matches": 5,
+          "sample_strings": [
+            ":Character Files:",
+            ":Character Files:",
+            ":Character Files:",
+            ":Character Files:"
+          ]
+        },
+        {
+          "file": "modify-cancast.c",
+          "string_matches": 5,
+          "sample_strings": [
+            ":Character Files:",
+            ":Character Files:",
+            ":Character Files:",
+            ":Character Files:"
+          ]
+        },
+        {
+          "file": "ploticon.c",
+          "string_matches": 4,
+          "sample_strings": [
+            "Fighter",
+            "Paladin",
+            "Ranger",
+            "Enchan"
+          ]
+        },
+        {
+          "file": "levelup.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Fighter",
+            "Enchan"
+          ]
+        },
+        {
+          "file": "reduce.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Disease takes it's toll!",
+            "Poison takes it's toll!"
+          ]
+        },
+        {
+          "file": "number.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Enemies Left"
+          ]
+        },
+        {
+          "file": "portrait-picklock.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Select Character Portrait"
+          ]
+        },
+        {
+          "file": "question.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data OD"
+          ]
+        }
+      ],
+      "string_refs": [
+        {
+          "code_offset": "0x0876",
+          "vaddr": "0x7FFED3FA",
+          "kind": "cstring",
+          "text": ":Character Files:",
+          "matched_files": [
+            "addcharlist.c",
+            "files.c",
+            "modify-cancast.c",
+            "name.c",
+            "partyselect_seg08.c"
+          ]
+        },
+        {
+          "code_offset": "0x08C2",
+          "vaddr": "0x7FFED410",
+          "kind": "cstring",
+          "text": "cIf you play a saved game which has a PC by this name, this new PC will change to the saved game PC.r+b",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x08F6",
+          "vaddr": "0x7FFED478",
+          "kind": "cstring",
+          "text": ":Character Files:Data CD",
+          "matched_files": [
+            "addcharlist.c",
+            "name.c",
+            "partyselect_seg08.c"
+          ]
+        },
+        {
+          "code_offset": "0x090E",
+          "vaddr": "0x7FFED496",
+          "kind": "cstring",
+          "text": ":Character Files:Data CD",
+          "matched_files": [
+            "addcharlist.c",
+            "name.c",
+            "partyselect_seg08.c"
+          ]
+        },
+        {
+          "code_offset": "0x09D0",
+          "vaddr": "0x7FFED4B4",
+          "kind": "cstring",
+          "text": "CDat",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x09D6",
+          "vaddr": "0x7FFED4BA",
+          "kind": "cstring",
+          "text": ":Character Files:Data CD",
+          "matched_files": [
+            "addcharlist.c",
+            "name.c",
+            "partyselect_seg08.c"
+          ]
+        },
+        {
+          "code_offset": "0x0A56",
+          "vaddr": "0x7FFED514",
+          "kind": "raw",
+          "text": "-2277(#22--77<-2<(#(7<A27---7AA27(#(7AA2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x1704",
+          "vaddr": "0x7FFED5B6",
+          "kind": "pascal",
+          "text": "Enemies Left",
+          "matched_files": [
+            "number.c"
+          ]
+        },
+        {
+          "code_offset": "0x173C",
+          "vaddr": "0x7FFED5C4",
+          "kind": "cstring",
+          "text": "APPL",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x17E4",
+          "vaddr": "0x7FFED5CE",
+          "kind": "cstring",
+          "text": ":Character Files:Data CD",
+          "matched_files": [
+            "addcharlist.c",
+            "name.c",
+            "partyselect_seg08.c"
+          ]
+        },
+        {
+          "code_offset": "0x17FC",
+          "vaddr": "0x7FFED5EC",
+          "kind": "cstring",
+          "text": ":Character Files:Data CD",
+          "matched_files": [
+            "addcharlist.c",
+            "name.c",
+            "partyselect_seg08.c"
+          ]
+        },
+        {
+          "code_offset": "0x181E",
+          "vaddr": "0x7FFED606",
+          "kind": "cstring",
+          "text": "CDat",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x1824",
+          "vaddr": "0x7FFED60C",
+          "kind": "cstring",
+          "text": ":Character Files:Data CD",
+          "matched_files": [
+            "addcharlist.c",
+            "name.c",
+            "partyselect_seg08.c"
+          ]
+        },
+        {
+          "code_offset": "0x1838",
+          "vaddr": "0x7FFED626",
+          "kind": "cstring",
+          "text": "IYour Data CD file may be damaged or missing. You need to IMPORT your PCs.rb",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x1C8A",
+          "vaddr": "0x7FFED67C",
+          "kind": "pascal",
+          "text": "None",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x1E5E",
+          "vaddr": "0x7FFED688",
+          "kind": "cstring",
+          "text": ":Character Files:Data CD",
+          "matched_files": [
+            "addcharlist.c",
+            "name.c",
+            "partyselect_seg08.c"
+          ]
+        },
+        {
+          "code_offset": "0x2344",
+          "vaddr": "0x7FFED6A8",
+          "kind": "cstring",
+          "text": ":Character Files:",
+          "matched_files": [
+            "addcharlist.c",
+            "files.c",
+            "modify-cancast.c",
+            "name.c",
+            "partyselect_seg08.c"
+          ]
+        },
+        {
+          "code_offset": "0x24CA",
+          "vaddr": "0x7FFED6BE",
+          "kind": "cstring",
+          "text": ":Character Files:",
+          "matched_files": [
+            "addcharlist.c",
+            "files.c",
+            "modify-cancast.c",
+            "name.c",
+            "partyselect_seg08.c"
+          ]
+        },
+        {
+          "code_offset": "0x2B7E",
+          "vaddr": "0x7FFED6D6",
+          "kind": "cstring",
+          "text": ":Character Files:",
+          "matched_files": [
+            "addcharlist.c",
+            "files.c",
+            "modify-cancast.c",
+            "name.c",
+            "partyselect_seg08.c"
+          ]
+        },
+        {
+          "code_offset": "0x3434",
+          "vaddr": "0x7FFED6EC",
+          "kind": "pascal",
+          "text": "Fighter",
+          "matched_files": [
+            "levelup.c",
+            "ploticon.c"
+          ]
+        },
+        {
+          "code_offset": "0x343E",
+          "vaddr": "0x7FFED6F4",
+          "kind": "pascal",
+          "text": "  Monk ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3448",
+          "vaddr": "0x7FFED6FC",
+          "kind": "pascal",
+          "text": "Paladin",
+          "matched_files": [
+            "ploticon.c"
+          ]
+        },
+        {
+          "code_offset": "0x3452",
+          "vaddr": "0x7FFED704",
+          "kind": "pascal",
+          "text": "Ranger",
+          "matched_files": [
+            "ploticon.c"
+          ]
+        },
+        {
+          "code_offset": "0x345C",
+          "vaddr": "0x7FFED70C",
+          "kind": "pascal",
+          "text": "  Thief ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3466",
+          "vaddr": "0x7FFED716",
+          "kind": "pascal",
+          "text": " Magic ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3470",
+          "vaddr": "0x7FFED71E",
+          "kind": "pascal",
+          "text": " Cleric",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x347A",
+          "vaddr": "0x7FFED726",
+          "kind": "pascal",
+          "text": "Enchan",
+          "matched_files": [
+            "levelup.c",
+            "ploticon.c"
+          ]
+        },
+        {
+          "code_offset": "0x35DA",
+          "vaddr": "0x7FFED732",
+          "kind": "cstring",
+          "text": ":Character Files:Data CD",
+          "matched_files": [
+            "addcharlist.c",
+            "name.c",
+            "partyselect_seg08.c"
+          ]
+        },
+        {
+          "code_offset": "0x36A2",
+          "vaddr": "0x7FFED74E",
+          "kind": "cstring",
+          "text": ":Character Files:",
+          "matched_files": [
+            "addcharlist.c",
+            "files.c",
+            "modify-cancast.c",
+            "name.c",
+            "partyselect_seg08.c"
+          ]
+        },
+        {
+          "code_offset": "0x36DC",
+          "vaddr": "0x7FFED764",
+          "kind": "cstring",
+          "text": ":Character Files:Data CD",
+          "matched_files": [
+            "addcharlist.c",
+            "name.c",
+            "partyselect_seg08.c"
+          ]
+        },
+        {
+          "code_offset": "0x38C6",
+          "vaddr": "0x7FFED782",
+          "kind": "pascal",
+          "text": "Select Character Portrait",
+          "matched_files": [
+            "portrait-picklock.c"
+          ]
+        },
+        {
+          "code_offset": "0x4476",
+          "vaddr": "0x7FFED7A8",
+          "kind": "cstring",
+          "text": "Data OD",
+          "matched_files": [
+            "question.c"
+          ]
+        },
+        {
+          "code_offset": "0x4B58",
+          "vaddr": "0x7FFED802",
+          "kind": "pascal",
+          "text": "Disease takes it's toll!",
+          "matched_files": [
+            "reduce.c"
+          ]
+        },
+        {
+          "code_offset": "0x4BE6",
+          "vaddr": "0x7FFED81C",
+          "kind": "pascal",
+          "text": "Poison takes it's toll!",
+          "matched_files": [
+            "reduce.c"
+          ]
+        },
+        {
+          "code_offset": "0x5E24",
+          "vaddr": "0x7FFED86E",
+          "kind": "cstring",
+          "text": "6Sorry, this battle has reached it's limit of monsters.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x5E74",
+          "vaddr": "0x7FFED8A6",
+          "kind": "cstring",
+          "text": "4This spell affects all those friendly to the caster.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x5EAA",
+          "vaddr": "0x7FFED8DC",
+          "kind": "cstring",
+          "text": "-This spell affects all enemies of the caster.",
+          "matched_files": []
+        }
+      ]
+    },
+    {
+      "segment_id": 9,
+      "vaddr": "0xA0090000",
+      "size": 15940,
+      "crel_count": 1008,
+      "jump_table_entries": 28,
+      "string_refs_count": 64,
+      "candidate_source_files": [
+        {
+          "file": "save-direction-order.c",
+          "string_matches": 34,
+          "sample_strings": [
+            ":Save:Game ",
+            "Saving Game ~ Please Wait.",
+            "Data D1",
+            ":Data Files:DN"
+          ]
+        },
+        {
+          "file": "loadsavedgame_seg06.c",
+          "string_matches": 33,
+          "sample_strings": [
+            ":Save:Game ",
+            "Data D1",
+            ":Data Files:DN",
+            "Data C1"
+          ]
+        },
+        {
+          "file": "setupnewgame.c",
+          "string_matches": 33,
+          "sample_strings": [
+            ":Data Files:DN",
+            ":Data Files:WN",
+            "Data TD3",
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "quitgame.c",
+          "string_matches": 21,
+          "sample_strings": [
+            ":Data Files:DN",
+            ":Data Files:WN",
+            ":Data Files:CTD3",
+            ":Data Files:CT"
+          ]
+        },
+        {
+          "file": "fileprep.c",
+          "string_matches": 12,
+          "sample_strings": [
+            ":Save:Game ",
+            "Data D1",
+            "Data C1",
+            "Data TD3"
+          ]
+        },
+        {
+          "file": "code07_b_part1.h",
+          "string_matches": 10,
+          "sample_strings": [
+            ":Data Files:CTD3",
+            ":Data Files:CT",
+            ":Data Files:CE",
+            ":Data Files:CE2"
+          ]
+        },
+        {
+          "file": "flashrange-loaddoor.c",
+          "string_matches": 7,
+          "sample_strings": [
+            ":Data Files:CD",
+            ":Data Files:CL",
+            ":Data Files:CD",
+            ":Data Files:CL"
+          ]
+        },
+        {
+          "file": "loadland-loadpixmap.c",
+          "string_matches": 7,
+          "sample_strings": [
+            "Data I1",
+            ":Data Files:CD",
+            ":Data Files:CL",
+            ":Data Files:CD"
+          ]
+        },
+        {
+          "file": "textbox-time.c",
+          "string_matches": 7,
+          "sample_strings": [
+            ":Data Files:CTD3",
+            "Journal",
+            ":Data Files:Journal",
+            ":Data Files:CT"
+          ]
+        },
+        {
+          "file": "encounters.c",
+          "string_matches": 6,
+          "sample_strings": [
+            ":Data Files:CTD3",
+            ":Data Files:CT",
+            "Data DD",
+            "Data DDD"
+          ]
+        },
+        {
+          "file": "encounters_seg16.c",
+          "string_matches": 5,
+          "sample_strings": [
+            ":Data Files:CT",
+            ":Data Files:CE",
+            ":Data Files:CE",
+            ":Data Files:CT"
+          ]
+        },
+        {
+          "file": "handlemenuchoice.c",
+          "string_matches": 5,
+          "sample_strings": [
+            ":Data Files:DN",
+            ":Data Files:WN",
+            "Journal",
+            ":Data Files:DN"
+          ]
+        },
+        {
+          "file": "misc_seg11.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data I1",
+            "Data ED"
+          ]
+        },
+        {
+          "file": "centercursor.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Save:Game "
+          ]
+        },
+        {
+          "file": "loadsavedgame.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Data Files:CS"
+          ]
+        },
+        {
+          "file": "share-movecost-dialog.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Unregistered"
+          ]
+        },
+        {
+          "file": "showresults_seg09.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Data Files:Data BM"
+          ]
+        }
+      ],
+      "string_refs": [
+        {
+          "code_offset": "0x00CC",
+          "vaddr": "0x7FFED90E",
+          "kind": "cstring",
+          "text": ":Save:Game ",
+          "matched_files": [
+            "centercursor.c",
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x00E6",
+          "vaddr": "0x7FFED91A",
+          "kind": "pascal",
+          "text": "Saving Game ~ Please Wait.",
+          "matched_files": [
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x01CE",
+          "vaddr": "0x7FFED95E",
+          "kind": "cstring",
+          "text": "Data D1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x0208",
+          "vaddr": "0x7FFED96E",
+          "kind": "cstring",
+          "text": ":Data Files:DN",
+          "matched_files": [
+            "handlemenuchoice.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x0266",
+          "vaddr": "0x7FFED97E",
+          "kind": "cstring",
+          "text": "save",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0284",
+          "vaddr": "0x7FFED984",
+          "kind": "cstring",
+          "text": "Data C1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x02BE",
+          "vaddr": "0x7FFED994",
+          "kind": "cstring",
+          "text": ":Data Files:WN",
+          "matched_files": [
+            "handlemenuchoice.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x031C",
+          "vaddr": "0x7FFED9A4",
+          "kind": "cstring",
+          "text": "save",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x033A",
+          "vaddr": "0x7FFED9AA",
+          "kind": "cstring",
+          "text": "Data TD3",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x0374",
+          "vaddr": "0x7FFED9BC",
+          "kind": "cstring",
+          "text": ":Data Files:CTD3",
+          "matched_files": [
+            "encounters.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "textbox-time.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x03D2",
+          "vaddr": "0x7FFED9CE",
+          "kind": "cstring",
+          "text": "save",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x03F0",
+          "vaddr": "0x7FFED9D4",
+          "kind": "cstring",
+          "text": "Journal",
+          "matched_files": [
+            "handlemenuchoice.c",
+            "save-direction-order.c",
+            "textbox-time.c"
+          ]
+        },
+        {
+          "code_offset": "0x040A",
+          "vaddr": "0x7FFED9E0",
+          "kind": "cstring",
+          "text": ":Data Files:Journal",
+          "matched_files": [
+            "textbox-time.c"
+          ]
+        },
+        {
+          "code_offset": "0x0482",
+          "vaddr": "0x7FFED9F8",
+          "kind": "cstring",
+          "text": "save",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x04A2",
+          "vaddr": "0x7FFED9FE",
+          "kind": "cstring",
+          "text": "Data H1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x04DC",
+          "vaddr": "0x7FFEDA0E",
+          "kind": "cstring",
+          "text": ":Data Files:CT",
+          "matched_files": [
+            "encounters.c",
+            "encounters_seg16.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "textbox-time.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x053A",
+          "vaddr": "0x7FFEDA1E",
+          "kind": "cstring",
+          "text": "save",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0558",
+          "vaddr": "0x7FFEDA24",
+          "kind": "cstring",
+          "text": "Data F1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x0592",
+          "vaddr": "0x7FFEDA34",
+          "kind": "cstring",
+          "text": ":Data Files:CE",
+          "matched_files": [
+            "encounters_seg16.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x0646",
+          "vaddr": "0x7FFEDA44",
+          "kind": "cstring",
+          "text": "save",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0664",
+          "vaddr": "0x7FFEDA4A",
+          "kind": "cstring",
+          "text": "Data G1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x069E",
+          "vaddr": "0x7FFEDA5A",
+          "kind": "cstring",
+          "text": ":Data Files:CE2",
+          "matched_files": [
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x0752",
+          "vaddr": "0x7FFEDA6A",
+          "kind": "cstring",
+          "text": "save",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0770",
+          "vaddr": "0x7FFEDA70",
+          "kind": "cstring",
+          "text": "Data I1",
+          "matched_files": [
+            "fileprep.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "misc_seg11.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x088A",
+          "vaddr": "0x7FFEDA7C",
+          "kind": "cstring",
+          "text": "save",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x08A8",
+          "vaddr": "0x7FFEDA82",
+          "kind": "cstring",
+          "text": "Data B1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x08E2",
+          "vaddr": "0x7FFEDA92",
+          "kind": "cstring",
+          "text": ":Data Files:CD",
+          "matched_files": [
+            "flashrange-loaddoor.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x099E",
+          "vaddr": "0x7FFEDAA2",
+          "kind": "cstring",
+          "text": "save",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x09BC",
+          "vaddr": "0x7FFEDAA8",
+          "kind": "cstring",
+          "text": "Data A1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x09D2",
+          "vaddr": "0x7FFEDAB4",
+          "kind": "cstring",
+          "text": ":Data Files:CL",
+          "matched_files": [
+            "flashrange-loaddoor.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x0AA6",
+          "vaddr": "0x7FFEDAC8",
+          "kind": "cstring",
+          "text": "save",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0AEE",
+          "vaddr": "0x7FFEDACE",
+          "kind": "cstring",
+          "text": "Data E1",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c"
+          ]
+        },
+        {
+          "code_offset": "0x0B6E",
+          "vaddr": "0x7FFEDADC",
+          "kind": "cstring",
+          "text": ":Data Files:CD",
+          "matched_files": [
+            "flashrange-loaddoor.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x0B92",
+          "vaddr": "0x7FFEDAF0",
+          "kind": "cstring",
+          "text": ":Data Files:CL",
+          "matched_files": [
+            "flashrange-loaddoor.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x0ED6",
+          "vaddr": "0x7FFEDB04",
+          "kind": "cstring",
+          "text": ":Data Files:CE",
+          "matched_files": [
+            "encounters_seg16.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x0F2A",
+          "vaddr": "0x7FFEDB18",
+          "kind": "cstring",
+          "text": ":Data Files:CE2",
+          "matched_files": [
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x1368",
+          "vaddr": "0x7FFEDB46",
+          "kind": "cstring",
+          "text": ":Data Files:DN",
+          "matched_files": [
+            "handlemenuchoice.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x1392",
+          "vaddr": "0x7FFEDB5A",
+          "kind": "cstring",
+          "text": ":Data Files:WN",
+          "matched_files": [
+            "handlemenuchoice.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x13BA",
+          "vaddr": "0x7FFEDB6E",
+          "kind": "cstring",
+          "text": ":Data Files:CL",
+          "matched_files": [
+            "flashrange-loaddoor.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x13D6",
+          "vaddr": "0x7FFEDB7E",
+          "kind": "cstring",
+          "text": "Data DD",
+          "matched_files": [
+            "encounters.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x1402",
+          "vaddr": "0x7FFEDB8A",
+          "kind": "cstring",
+          "text": "Data LD",
+          "matched_files": [
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x142E",
+          "vaddr": "0x7FFEDB96",
+          "kind": "cstring",
+          "text": "Data RD",
+          "matched_files": [
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x1534",
+          "vaddr": "0x7FFEDBA6",
+          "kind": "cstring",
+          "text": ":Data Files:CD",
+          "matched_files": [
+            "flashrange-loaddoor.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x1550",
+          "vaddr": "0x7FFEDBB6",
+          "kind": "cstring",
+          "text": "Data DDD",
+          "matched_files": [
+            "encounters.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x157C",
+          "vaddr": "0x7FFEDBC4",
+          "kind": "cstring",
+          "text": "Data DL",
+          "matched_files": [
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x15A8",
+          "vaddr": "0x7FFEDBD0",
+          "kind": "cstring",
+          "text": "Data RDD",
+          "matched_files": [
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x16A8",
+          "vaddr": "0x7FFEDBDE",
+          "kind": "cstring",
+          "text": "Data SD",
+          "matched_files": [
+            "setupnewgame.c",
+            "textbox-time.c"
+          ]
+        },
+        {
+          "code_offset": "0x16DA",
+          "vaddr": "0x7FFEDBEE",
+          "kind": "cstring",
+          "text": ":Data Files:CS",
+          "matched_files": [
+            "loadsavedgame.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x1746",
+          "vaddr": "0x7FFEDBFE",
+          "kind": "cstring",
+          "text": "Data TD2",
+          "matched_files": [
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x1778",
+          "vaddr": "0x7FFEDC10",
+          "kind": "cstring",
+          "text": ":Data Files:CT",
+          "matched_files": [
+            "encounters.c",
+            "encounters_seg16.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "textbox-time.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x17E4",
+          "vaddr": "0x7FFEDC20",
+          "kind": "cstring",
+          "text": "Data TD3",
+          "matched_files": [
+            "fileprep.c",
+            "loadsavedgame_seg06.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x1816",
+          "vaddr": "0x7FFEDC32",
+          "kind": "cstring",
+          "text": ":Data Files:CTD3",
+          "matched_files": [
+            "encounters.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "textbox-time.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x1882",
+          "vaddr": "0x7FFEDC44",
+          "kind": "cstring",
+          "text": "Data ED",
+          "matched_files": [
+            "flashrange-loaddoor.c",
+            "misc_seg11.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x18B4",
+          "vaddr": "0x7FFEDC54",
+          "kind": "cstring",
+          "text": ":Data Files:CE",
+          "matched_files": [
+            "encounters_seg16.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x19AA",
+          "vaddr": "0x7FFEDC64",
+          "kind": "cstring",
+          "text": "Data ED2",
+          "matched_files": [
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x19DC",
+          "vaddr": "0x7FFEDC76",
+          "kind": "cstring",
+          "text": ":Data Files:CE2",
+          "matched_files": [
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x218A",
+          "vaddr": "0x7FFEDC8C",
+          "kind": "pascal",
+          "text": "Unregistered",
+          "matched_files": [
+            "share-movecost-dialog.c"
+          ]
+        },
+        {
+          "code_offset": "0x239E",
+          "vaddr": "0x7FFEDCA0",
+          "kind": "cstring",
+          "text": "BEnter the SERIAL NUMBER, (Not registration code) of your old copy.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x249C",
+          "vaddr": "0x7FFEDCEA",
+          "kind": "cstring",
+          "text": "dResetting this copy to the old serial number.  You may now register with your old registration code.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x24AE",
+          "vaddr": "0x7FFEDD50",
+          "kind": "cstring",
+          "text": "\\You will now have to run Realmz again in order to register using your old registration code.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2586",
+          "vaddr": "0x7FFEDDAE",
+          "kind": "cstring",
+          "text": "gCopy down your Serial Number and Registration Code.  You will need them to re-register future versions.`We are really serious. You will NEED those codes. Copy them down and put them under your pillow.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2746",
+          "vaddr": "0x7FFEDE7C",
+          "kind": "pascal",
+          "text": "  X ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x275C",
+          "vaddr": "0x7FFEDE86",
+          "kind": "pascal",
+          "text": "  X ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2F00",
+          "vaddr": "0x7FFEDE9A",
+          "kind": "cstring",
+          "text": ":Data Files:Data BM",
+          "matched_files": [
+            "showresults_seg09.c"
+          ]
+        }
+      ]
+    },
+    {
+      "segment_id": 10,
+      "vaddr": "0xA00A0000",
+      "size": 30820,
+      "crel_count": 1988,
+      "jump_table_entries": 25,
+      "string_refs_count": 94,
+      "candidate_source_files": [
+        {
+          "file": "showresults_seg10.c",
+          "string_matches": 36,
+          "sample_strings": [
+            " Points Damage",
+            " Points Healing",
+            "Frightened!",
+            "Paralyzed!"
+          ]
+        },
+        {
+          "file": "textbox-time.c",
+          "string_matches": 4,
+          "sample_strings": [
+            "Data SD2",
+            ":Data Files:Journal",
+            ":Data Files:CTD3",
+            "%I:%M %p"
+          ]
+        },
+        {
+          "file": "encounters.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data MD",
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "menuinit.c",
+          "string_matches": 2,
+          "sample_strings": [
+            ":Realmz PC Editor",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "beast.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "code07_b_part1.h",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "code07_b_part2.h",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "combatinfo-combatchoice.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "combatsetup.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "getword-gender.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Female"
+          ]
+        },
+        {
+          "file": "handlemenuchoice.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "items.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Female"
+          ]
+        },
+        {
+          "file": "loadsavedgame_seg06.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "mapstuff.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "misc_seg11.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Realmz PC Editor"
+          ]
+        },
+        {
+          "file": "quitgame.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "save-direction-order.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "setupnewgame.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Data Files:CTD3"
+          ]
+        },
+        {
+          "file": "showstats.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Female"
+          ]
+        },
+        {
+          "file": "spellselect.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "swap.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Money Changing is available."
+          ]
+        }
+      ],
+      "string_refs": [
+        {
+          "code_offset": "0x0268",
+          "vaddr": "0x7FFEE226",
+          "kind": "cstring",
+          "text": ":Realmz PC Editor",
+          "matched_files": [
+            "menuinit.c",
+            "misc_seg11.c"
+          ]
+        },
+        {
+          "code_offset": "0x0272",
+          "vaddr": "0x7FFEE238",
+          "kind": "cstring",
+          "text": "::Data Files:Data AD",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x027C",
+          "vaddr": "0x7FFEE24E",
+          "kind": "cstring",
+          "text": ":Realmz 2.4",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0286",
+          "vaddr": "0x7FFEE25A",
+          "kind": "cstring",
+          "text": ":Realmz 2.3.3",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0290",
+          "vaddr": "0x7FFEE268",
+          "kind": "cstring",
+          "text": ":Realmz 2.3.2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x029A",
+          "vaddr": "0x7FFEE276",
+          "kind": "cstring",
+          "text": ":Realmz 2.3.1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x02A4",
+          "vaddr": "0x7FFEE284",
+          "kind": "cstring",
+          "text": ":Realmz 2.3",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x02AE",
+          "vaddr": "0x7FFEE290",
+          "kind": "cstring",
+          "text": ":Realmz 2.2.2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x02B8",
+          "vaddr": "0x7FFEE29E",
+          "kind": "cstring",
+          "text": ":Realmz 2.2.1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x02C2",
+          "vaddr": "0x7FFEE2AC",
+          "kind": "cstring",
+          "text": ":Realmz 2.2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x02CC",
+          "vaddr": "0x7FFEE2B8",
+          "kind": "cstring",
+          "text": ":Realmz 2.1.1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x02D6",
+          "vaddr": "0x7FFEE2C6",
+          "kind": "cstring",
+          "text": ":Realmz 2.0.4",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x02E0",
+          "vaddr": "0x7FFEE2D4",
+          "kind": "cstring",
+          "text": ":Realmz 2.0.3",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x02EA",
+          "vaddr": "0x7FFEE2E2",
+          "kind": "cstring",
+          "text": ":Realmz 2.0.2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x02F4",
+          "vaddr": "0x7FFEE2F0",
+          "kind": "cstring",
+          "text": ":Realmz 2.0.1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x02FE",
+          "vaddr": "0x7FFEE2FE",
+          "kind": "cstring",
+          "text": ":Realmz 2.0.2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0308",
+          "vaddr": "0x7FFEE30C",
+          "kind": "cstring",
+          "text": ":Realmz 1.6.3",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0312",
+          "vaddr": "0x7FFEE31A",
+          "kind": "cstring",
+          "text": ":Realmz 1.6.2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x031C",
+          "vaddr": "0x7FFEE328",
+          "kind": "cstring",
+          "text": ":Realmz 1.6.1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0326",
+          "vaddr": "0x7FFEE336",
+          "kind": "cstring",
+          "text": ":Realmz 1.6",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0330",
+          "vaddr": "0x7FFEE342",
+          "kind": "cstring",
+          "text": ":Realmz 1.5.5",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x033A",
+          "vaddr": "0x7FFEE350",
+          "kind": "cstring",
+          "text": ":Realmz 1.5.4",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0344",
+          "vaddr": "0x7FFEE35E",
+          "kind": "cstring",
+          "text": ":Realmz 1.5.3",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x034E",
+          "vaddr": "0x7FFEE36C",
+          "kind": "cstring",
+          "text": ":Realmz 1.5.2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0358",
+          "vaddr": "0x7FFEE37A",
+          "kind": "cstring",
+          "text": ":Realmz 1.5.1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0362",
+          "vaddr": "0x7FFEE388",
+          "kind": "cstring",
+          "text": ":Realmz 1.5",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x036C",
+          "vaddr": "0x7FFEE394",
+          "kind": "cstring",
+          "text": ":Realmz 1.3",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0376",
+          "vaddr": "0x7FFEE3A0",
+          "kind": "cstring",
+          "text": ":Realmz 1.3.1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0380",
+          "vaddr": "0x7FFEE3AE",
+          "kind": "cstring",
+          "text": ":Realmz 1.3.2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x038A",
+          "vaddr": "0x7FFEE3BC",
+          "kind": "cstring",
+          "text": ":Realmz 1.2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0394",
+          "vaddr": "0x7FFEE3C8",
+          "kind": "cstring",
+          "text": ":Realmz 1.2.1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x039E",
+          "vaddr": "0x7FFEE3D6",
+          "kind": "cstring",
+          "text": ":Realmz 1.2.2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x05B6",
+          "vaddr": "0x7FFEE3E4",
+          "kind": "pascal",
+          "text": " Pts From Poison!",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x05E8",
+          "vaddr": "0x7FFEE3F6",
+          "kind": "pascal",
+          "text": " Pts Regeneration!",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0720",
+          "vaddr": "0x7FFEE40A",
+          "kind": "pascal",
+          "text": " Pts Critical Hit!",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x072A",
+          "vaddr": "0x7FFEE41E",
+          "kind": "pascal",
+          "text": "    Pts From Behind!",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0750",
+          "vaddr": "0x7FFEE434",
+          "kind": "pascal",
+          "text": " Pts Backstabing!",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x075A",
+          "vaddr": "0x7FFEE446",
+          "kind": "pascal",
+          "text": " Pts Critical Hit!",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x07AC",
+          "vaddr": "0x7FFEE45A",
+          "kind": "pascal",
+          "text": " Pts From Behind!",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x07C0",
+          "vaddr": "0x7FFEE46C",
+          "kind": "pascal",
+          "text": " Points Damage",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x07D2",
+          "vaddr": "0x7FFEE47C",
+          "kind": "pascal",
+          "text": " Points Healing",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x08BA",
+          "vaddr": "0x7FFEE48C",
+          "kind": "pascal",
+          "text": "Diseased!",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x08D4",
+          "vaddr": "0x7FFEE496",
+          "kind": "pascal",
+          "text": "Frightened!",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x08EE",
+          "vaddr": "0x7FFEE4A2",
+          "kind": "pascal",
+          "text": "Paralyzed!",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0908",
+          "vaddr": "0x7FFEE4AE",
+          "kind": "pascal",
+          "text": "Cursed",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0922",
+          "vaddr": "0x7FFEE4B6",
+          "kind": "pascal",
+          "text": "Stupid",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x093C",
+          "vaddr": "0x7FFEE4BE",
+          "kind": "pascal",
+          "text": "Entangled",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0956",
+          "vaddr": "0x7FFEE4C8",
+          "kind": "pascal",
+          "text": "You are poisoned",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0970",
+          "vaddr": "0x7FFEE4DA",
+          "kind": "pascal",
+          "text": "Confused",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x098A",
+          "vaddr": "0x7FFEE4E4",
+          "kind": "pascal",
+          "text": "Charmed",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x09A4",
+          "vaddr": "0x7FFEE4EC",
+          "kind": "pascal",
+          "text": "Resists Spell",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x09EA",
+          "vaddr": "0x7FFEE4FA",
+          "kind": "pascal",
+          "text": "Save Vs Successful",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0A40",
+          "vaddr": "0x7FFEE50E",
+          "kind": "pascal",
+          "text": " Pts Mental Damage",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0A62",
+          "vaddr": "0x7FFEE522",
+          "kind": "pascal",
+          "text": " Pts Chemical Burn",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0A84",
+          "vaddr": "0x7FFEE536",
+          "kind": "pascal",
+          "text": " Pts Shock Damage",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0AA6",
+          "vaddr": "0x7FFEE548",
+          "kind": "pascal",
+          "text": " Pts Cold Damage",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0AC8",
+          "vaddr": "0x7FFEE55A",
+          "kind": "pascal",
+          "text": " Pts Fire Damage",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0ADA",
+          "vaddr": "0x7FFEE56C",
+          "kind": "pascal",
+          "text": "Lost Experience",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0AF8",
+          "vaddr": "0x7FFEE57C",
+          "kind": "pascal",
+          "text": "Lost Spell Points",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0B26",
+          "vaddr": "0x7FFEE58E",
+          "kind": "pascal",
+          "text": " Pts from Disease",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0B56",
+          "vaddr": "0x7FFEE5A0",
+          "kind": "pascal",
+          "text": "Need Stronger Magic!",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0B74",
+          "vaddr": "0x7FFEE5B6",
+          "kind": "pascal",
+          "text": "Need Sharp Weapon",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0B92",
+          "vaddr": "0x7FFEE5C8",
+          "kind": "pascal",
+          "text": "Need Blunt Weapon",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0BB0",
+          "vaddr": "0x7FFEE5DA",
+          "kind": "pascal",
+          "text": "Need Special Weapon",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0BD6",
+          "vaddr": "0x7FFEE5EE",
+          "kind": "pascal",
+          "text": "Fumbled Weapon",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0BE0",
+          "vaddr": "0x7FFEE5FE",
+          "kind": "pascal",
+          "text": "Fumble Disabled",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0BF6",
+          "vaddr": "0x7FFEE60E",
+          "kind": "pascal",
+          "text": "Goes Blind",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0C14",
+          "vaddr": "0x7FFEE61A",
+          "kind": "pascal",
+          "text": "Grows Older",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0C32",
+          "vaddr": "0x7FFEE626",
+          "kind": "pascal",
+          "text": "Turned to Stone",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0C50",
+          "vaddr": "0x7FFEE636",
+          "kind": "pascal",
+          "text": " Destroyed!",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0C5E",
+          "vaddr": "0x7FFEE642",
+          "kind": "pascal",
+          "text": " Turned",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0C72",
+          "vaddr": "0x7FFEE64A",
+          "kind": "pascal",
+          "text": " Summoned",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0C8C",
+          "vaddr": "0x7FFEE654",
+          "kind": "pascal",
+          "text": " Unconscious",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0CC4",
+          "vaddr": "0x7FFEE662",
+          "kind": "pascal",
+          "text": " Dodged Missile!",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0CE2",
+          "vaddr": "0x7FFEE674",
+          "kind": "pascal",
+          "text": " Spell Failed!",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0CEE",
+          "vaddr": "0x7FFEE684",
+          "kind": "pascal",
+          "text": "Flees From Battle!",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0CFA",
+          "vaddr": "0x7FFEE698",
+          "kind": "pascal",
+          "text": " Surrenders",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0D06",
+          "vaddr": "0x7FFEE6A4",
+          "kind": "pascal",
+          "text": " Running Away!",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0D12",
+          "vaddr": "0x7FFEE6B4",
+          "kind": "pascal",
+          "text": " Guarding",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0D1E",
+          "vaddr": "0x7FFEE6BE",
+          "kind": "pascal",
+          "text": " Immune",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0D44",
+          "vaddr": "0x7FFEE6C6",
+          "kind": "pascal",
+          "text": " Resisted Magic",
+          "matched_files": [
+            "showresults_seg10.c"
+          ]
+        },
+        {
+          "code_offset": "0x0D62",
+          "vaddr": "0x7FFEE6D6",
+          "kind": "pascal",
+          "text": "    Death",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0D88",
+          "vaddr": "0x7FFEE6E0",
+          "kind": "pascal",
+          "text": " Miss",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0D9E",
+          "vaddr": "0x7FFEE6E6",
+          "kind": "pascal",
+          "text": " From Behind!",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x169C",
+          "vaddr": "0x7FFEE70A",
+          "kind": "pascal",
+          "text": "Male",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x16AE",
+          "vaddr": "0x7FFEE710",
+          "kind": "pascal",
+          "text": "Female",
+          "matched_files": [
+            "getword-gender.c",
+            "items.c",
+            "showstats.c"
+          ]
+        },
+        {
+          "code_offset": "0x2B98",
+          "vaddr": "0x7FFEE72C",
+          "kind": "cstring",
+          "text": "Data MD",
+          "matched_files": [
+            "beast.c",
+            "combatinfo-combatchoice.c",
+            "combatsetup.c",
+            "encounters.c",
+            "handlemenuchoice.c",
+            "mapstuff.c",
+            "menuinit.c",
+            "spellselect.c",
+            "code07_b_part2.h"
+          ]
+        },
+        {
+          "code_offset": "0x444E",
+          "vaddr": "0x7FFEE738",
+          "kind": "pascal",
+          "text": "Money Changing is available.",
+          "matched_files": [
+            "swap.c"
+          ]
+        },
+        {
+          "code_offset": "0x4460",
+          "vaddr": "0x7FFEE756",
+          "kind": "cstring",
+          "text": " Money Changing is not available.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x5582",
+          "vaddr": "0x7FFEE790",
+          "kind": "cstring",
+          "text": "Data SD2",
+          "matched_files": [
+            "textbox-time.c"
+          ]
+        },
+        {
+          "code_offset": "0x5710",
+          "vaddr": "0x7FFEE7A0",
+          "kind": "cstring",
+          "text": ":Data Files:Journal",
+          "matched_files": [
+            "textbox-time.c"
+          ]
+        },
+        {
+          "code_offset": "0x59D8",
+          "vaddr": "0x7FFEE7C4",
+          "kind": "cstring",
+          "text": ":Data Files:CTD3",
+          "matched_files": [
+            "encounters.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "textbox-time.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x5D46",
+          "vaddr": "0x7FFEE7D6",
+          "kind": "cstring",
+          "text": "%I:%M %p",
+          "matched_files": [
+            "textbox-time.c"
+          ]
+        },
+        {
+          "code_offset": "0x6F86",
+          "vaddr": "0x7FFEE7EA",
+          "kind": "cstring",
+          "text": ">Something prevents you from passing through in that direction.",
+          "matched_files": []
+        }
+      ]
+    },
+    {
+      "segment_id": 11,
+      "vaddr": "0xA00B0000",
+      "size": 22942,
+      "crel_count": 1444,
+      "jump_table_entries": 38,
+      "string_refs_count": 44,
+      "candidate_source_files": [
+        {
+          "file": "menuinit.c",
+          "string_matches": 12,
+          "sample_strings": [
+            ":Realmz PC Editor",
+            ":Realmz PC Editor",
+            "------------",
+            ":Scenarios:"
+          ]
+        },
+        {
+          "file": "centercursor.c",
+          "string_matches": 3,
+          "sample_strings": [
+            ":Scenarios:",
+            ":Scenario",
+            ":Data Files:Data S"
+          ]
+        },
+        {
+          "file": "loadsavedgame_seg06.c",
+          "string_matches": 2,
+          "sample_strings": [
+            ":Scenarios:",
+            ":Scenario"
+          ]
+        },
+        {
+          "file": "misc_seg11.c",
+          "string_matches": 2,
+          "sample_strings": [
+            ":Realmz PC Editor",
+            ":Realmz PC Editor"
+          ]
+        },
+        {
+          "file": "openscenario.c",
+          "string_matches": 2,
+          "sample_strings": [
+            ":Scenarios:",
+            ":Scenario"
+          ]
+        },
+        {
+          "file": "addcharlist.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Character Files:"
+          ]
+        },
+        {
+          "file": "beast.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "code07_b_part2.h",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "combatinfo-combatchoice.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "combatsetup.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "encounters.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "files.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Character Files:"
+          ]
+        },
+        {
+          "file": "handlemenuchoice.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "loadland-loadpixmap.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Data Files:Data S"
+          ]
+        },
+        {
+          "file": "mapstuff.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "modify-cancast.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Character Files:"
+          ]
+        },
+        {
+          "file": "name.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Character Files:"
+          ]
+        },
+        {
+          "file": "partyselect_seg08.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Character Files:"
+          ]
+        },
+        {
+          "file": "spellselect.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        }
+      ],
+      "string_refs": [
+        {
+          "code_offset": "0x15A4",
+          "vaddr": "0x7FFF38CE",
+          "kind": "pascal",
+          "text": "     ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x15E2",
+          "vaddr": "0x7FFF38D4",
+          "kind": "pascal",
+          "text": "     ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x1638",
+          "vaddr": "0x7FFF38DA",
+          "kind": "pascal",
+          "text": "     ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x168A",
+          "vaddr": "0x7FFF38E0",
+          "kind": "pascal",
+          "text": "    ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2292",
+          "vaddr": "0x7FFF38E6",
+          "kind": "cstring",
+          "text": ":Character Files:",
+          "matched_files": [
+            "addcharlist.c",
+            "files.c",
+            "modify-cancast.c",
+            "name.c",
+            "partyselect_seg08.c"
+          ]
+        },
+        {
+          "code_offset": "0x233E",
+          "vaddr": "0x7FFF38FC",
+          "kind": "cstring",
+          "text": "RLMZ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2386",
+          "vaddr": "0x7FFF3902",
+          "kind": "cstring",
+          "text": "Figh",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2396",
+          "vaddr": "0x7FFF3908",
+          "kind": "cstring",
+          "text": "Monk",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x23A6",
+          "vaddr": "0x7FFF390E",
+          "kind": "cstring",
+          "text": "Pala",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x23B6",
+          "vaddr": "0x7FFF3914",
+          "kind": "cstring",
+          "text": "Rang",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x23C6",
+          "vaddr": "0x7FFF391A",
+          "kind": "cstring",
+          "text": "Thie",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x23D6",
+          "vaddr": "0x7FFF3920",
+          "kind": "cstring",
+          "text": "Magi",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x23E6",
+          "vaddr": "0x7FFF3926",
+          "kind": "cstring",
+          "text": "Cler",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x23F6",
+          "vaddr": "0x7FFF392C",
+          "kind": "cstring",
+          "text": "Ench",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2C08",
+          "vaddr": "0x7FFF3940",
+          "kind": "cstring",
+          "text": ":Realmz PC Editor",
+          "matched_files": [
+            "menuinit.c",
+            "misc_seg11.c"
+          ]
+        },
+        {
+          "code_offset": "0x2C6C",
+          "vaddr": "0x7FFF395A",
+          "kind": "cstring",
+          "text": "-CS ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2CA0",
+          "vaddr": "0x7FFF3960",
+          "kind": "cstring",
+          "text": "-LL ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2CD0",
+          "vaddr": "0x7FFF3966",
+          "kind": "cstring",
+          "text": "-XL ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2D08",
+          "vaddr": "0x7FFF396C",
+          "kind": "cstring",
+          "text": "-YL ",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2DE8",
+          "vaddr": "0x7FFF397A",
+          "kind": "cstring",
+          "text": "kNote: You are low on hard drive space and this is likely the cause.  Free up some more space and try again.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2E74",
+          "vaddr": "0x7FFF39F0",
+          "kind": "cstring",
+          "text": "WWe can try and save the game. CAUTION: DO NOT! save over a saved game you wish to keep.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x2F10",
+          "vaddr": "0x7FFF3A56",
+          "kind": "cstring",
+          "text": ":Realmz PC Editor",
+          "matched_files": [
+            "menuinit.c",
+            "misc_seg11.c"
+          ]
+        },
+        {
+          "code_offset": "0x30CA",
+          "vaddr": "0x7FFF3A78",
+          "kind": "raw",
+          "text": "WWe can try and save the game. CAUTION: DO NOT! save over a saved game you wish to keep.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0532",
+          "vaddr": "0x7FFF3654",
+          "kind": "pascal",
+          "text": "------------",
+          "matched_files": [
+            "menuinit.c"
+          ]
+        },
+        {
+          "code_offset": "0x0610",
+          "vaddr": "0x7FFF3662",
+          "kind": "cstring",
+          "text": ":Scenarios:",
+          "matched_files": [
+            "centercursor.c",
+            "loadsavedgame_seg06.c",
+            "menuinit.c",
+            "openscenario.c"
+          ]
+        },
+        {
+          "code_offset": "0x0630",
+          "vaddr": "0x7FFF366E",
+          "kind": "cstring",
+          "text": ":Scenario",
+          "matched_files": [
+            "centercursor.c",
+            "loadsavedgame_seg06.c",
+            "menuinit.c",
+            "openscenario.c"
+          ]
+        },
+        {
+          "code_offset": "0x06DE",
+          "vaddr": "0x7FFF3680",
+          "kind": "cstring",
+          "text": "Not Installed",
+          "matched_files": [
+            "menuinit.c"
+          ]
+        },
+        {
+          "code_offset": "0x0828",
+          "vaddr": "0x7FFF36B0",
+          "kind": "pascal",
+          "text": ":Data Files:Data S",
+          "matched_files": [
+            "centercursor.c",
+            "loadland-loadpixmap.c",
+            "menuinit.c"
+          ]
+        },
+        {
+          "code_offset": "0x0882",
+          "vaddr": "0x7FFF36C4",
+          "kind": "cstring",
+          "text": "Unknown ???",
+          "matched_files": [
+            "menuinit.c"
+          ]
+        },
+        {
+          "code_offset": "0x09E2",
+          "vaddr": "0x7FFF36F0",
+          "kind": "cstring",
+          "text": "Data MENU",
+          "matched_files": [
+            "menuinit.c"
+          ]
+        },
+        {
+          "code_offset": "0x0A42",
+          "vaddr": "0x7FFF36FE",
+          "kind": "cstring",
+          "text": "Data MD",
+          "matched_files": [
+            "beast.c",
+            "combatinfo-combatchoice.c",
+            "combatsetup.c",
+            "encounters.c",
+            "handlemenuchoice.c",
+            "mapstuff.c",
+            "menuinit.c",
+            "spellselect.c",
+            "code07_b_part2.h"
+          ]
+        },
+        {
+          "code_offset": "0x0B3A",
+          "vaddr": "0x7FFF370A",
+          "kind": "pascal",
+          "text": "Loading and sorting bestiary.",
+          "matched_files": [
+            "menuinit.c"
+          ]
+        },
+        {
+          "code_offset": "0x0CEC",
+          "vaddr": "0x7FFF372A",
+          "kind": "cstring",
+          "text": "Data MENU",
+          "matched_files": [
+            "menuinit.c"
+          ]
+        },
+        {
+          "code_offset": "0x0D32",
+          "vaddr": "0x7FFF3738",
+          "kind": "cstring",
+          "text": "scen",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x373C",
+          "vaddr": "0x7FFF3AD0",
+          "kind": "pascal",
+          "text": "0   1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3748",
+          "vaddr": "0x7FFF3AD6",
+          "kind": "pascal",
+          "text": "1   2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3754",
+          "vaddr": "0x7FFF3ADC",
+          "kind": "pascal",
+          "text": "1   1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3760",
+          "vaddr": "0x7FFF3AE2",
+          "kind": "pascal",
+          "text": "3   2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x376C",
+          "vaddr": "0x7FFF3AE8",
+          "kind": "pascal",
+          "text": "2   1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3778",
+          "vaddr": "0x7FFF3AEE",
+          "kind": "pascal",
+          "text": "5   2",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x3784",
+          "vaddr": "0x7FFF3AF4",
+          "kind": "pascal",
+          "text": "3   1",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x4D44",
+          "vaddr": "0x7FFF3D80",
+          "kind": "cstring",
+          "text": "YThis characters strength is not valid.  Please enter what it should be.  Between 3 and 25]This characters intelligence is not valid.  Please enter what it should be.  Between 3 and 25WThis characters wisdom is not valid.  Please enter what it should be.  Between 3 and 25ZThis characters dexterity is not valid.  Please enter what it should be.  Between 3 and 25",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x4DB0",
+          "vaddr": "0x7FFF3EEC",
+          "kind": "cstring",
+          "text": "]This characters constitution is not valid.  Please enter what it should be.  Between 3 and 25XThis characters karisma is not valid.  Please enter what it should be.  Between 3 and 25",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x4DE4",
+          "vaddr": "0x7FFF3FA4",
+          "kind": "cstring",
+          "text": "UThis characters luck is not valid.  Please enter what it should be.  Between 3 and 25",
+          "matched_files": []
+        }
+      ]
+    },
+    {
+      "segment_id": 12,
+      "vaddr": "0xA00C0000",
+      "size": 11292,
+      "crel_count": 839,
+      "jump_table_entries": 19,
+      "string_refs_count": 36,
+      "candidate_source_files": [
+        {
+          "file": "centercursor.c",
+          "string_matches": 21,
+          "sample_strings": [
+            ":Data Files:Data D",
+            ":Data Files:Data D",
+            ":Data Files:Data D",
+            ":Data Files:Realmz Preferences"
+          ]
+        },
+        {
+          "file": "loadsavedgame_seg06.c",
+          "string_matches": 12,
+          "sample_strings": [
+            "Loading......Please wait.",
+            ":Data Files:CTD3",
+            ":Data Files:CE",
+            ":Data Files:CE2"
+          ]
+        },
+        {
+          "file": "quitgame.c",
+          "string_matches": 10,
+          "sample_strings": [
+            ":Data Files:CTD3",
+            ":Data Files:CE",
+            ":Data Files:CLD",
+            ":Data Files:CE2"
+          ]
+        },
+        {
+          "file": "setupnewgame.c",
+          "string_matches": 9,
+          "sample_strings": [
+            ":Data Files:CTD3",
+            ":Data Files:CE",
+            ":Data Files:CE2",
+            ":Data Files:CL"
+          ]
+        },
+        {
+          "file": "save-direction-order.c",
+          "string_matches": 8,
+          "sample_strings": [
+            ":Data Files:CTD3",
+            ":Data Files:CE",
+            ":Data Files:CE2",
+            ":Data Files:CL"
+          ]
+        },
+        {
+          "file": "code07_b_part1.h",
+          "string_matches": 4,
+          "sample_strings": [
+            ":Data Files:CTD3",
+            ":Data Files:CE",
+            ":Data Files:CE2",
+            ":Data Files:CT"
+          ]
+        },
+        {
+          "file": "encounters_seg16.c",
+          "string_matches": 4,
+          "sample_strings": [
+            "          ",
+            "          ",
+            ":Data Files:CE",
+            ":Data Files:CT"
+          ]
+        },
+        {
+          "file": "loadland-loadpixmap.c",
+          "string_matches": 3,
+          "sample_strings": [
+            ":Data Files:Data S",
+            ":Data Files:CL",
+            ":Data Files:CD"
+          ]
+        },
+        {
+          "file": "menuinit.c",
+          "string_matches": 3,
+          "sample_strings": [
+            ":Data Files:Data S",
+            ":Scenarios:",
+            ":Scenario"
+          ]
+        },
+        {
+          "file": "textbox-time.c",
+          "string_matches": 3,
+          "sample_strings": [
+            ":Data Files:CTD3",
+            ":Data Files:CT",
+            ":Data Files:Journal"
+          ]
+        },
+        {
+          "file": "combat.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "          ",
+            "          "
+          ]
+        },
+        {
+          "file": "encounters.c",
+          "string_matches": 2,
+          "sample_strings": [
+            ":Data Files:CTD3",
+            ":Data Files:CT"
+          ]
+        },
+        {
+          "file": "fileprep.c",
+          "string_matches": 2,
+          "sample_strings": [
+            ":Save:Game Descriptions",
+            ":Save:Game Descriptions"
+          ]
+        },
+        {
+          "file": "flashrange-loaddoor.c",
+          "string_matches": 2,
+          "sample_strings": [
+            ":Data Files:CL",
+            ":Data Files:CD"
+          ]
+        },
+        {
+          "file": "getscroll.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "          ",
+            "          "
+          ]
+        },
+        {
+          "file": "handlemenuchoice.c",
+          "string_matches": 2,
+          "sample_strings": [
+            ":Data Files:DN",
+            ":Data Files:WN"
+          ]
+        },
+        {
+          "file": "items.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "          ",
+            "          "
+          ]
+        },
+        {
+          "file": "openscenario.c",
+          "string_matches": 2,
+          "sample_strings": [
+            ":Scenarios:",
+            ":Scenario"
+          ]
+        },
+        {
+          "file": "realmz_globals.h",
+          "string_matches": 2,
+          "sample_strings": [
+            "          ",
+            "          "
+          ]
+        },
+        {
+          "file": "variables.h",
+          "string_matches": 2,
+          "sample_strings": [
+            "          ",
+            "          "
+          ]
+        },
+        {
+          "file": "loadsavedgame.c",
+          "string_matches": 1,
+          "sample_strings": [
+            ":Data Files:CS"
+          ]
+        }
+      ],
+      "string_refs": [
+        {
+          "code_offset": "0x0044",
+          "vaddr": "0x7FFF845A",
+          "kind": "cstring",
+          "text": ":Data Files:Data D",
+          "matched_files": [
+            "centercursor.c"
+          ]
+        },
+        {
+          "code_offset": "0x006E",
+          "vaddr": "0x7FFF8472",
+          "kind": "cstring",
+          "text": ":Data Files:Data D",
+          "matched_files": [
+            "centercursor.c"
+          ]
+        },
+        {
+          "code_offset": "0x00CE",
+          "vaddr": "0x7FFF8486",
+          "kind": "cstring",
+          "text": ":Data Files:Data D",
+          "matched_files": [
+            "centercursor.c"
+          ]
+        },
+        {
+          "code_offset": "0x014E",
+          "vaddr": "0x7FFF84A2",
+          "kind": "cstring",
+          "text": ":Data Files:Realmz Preferences",
+          "matched_files": [
+            "centercursor.c"
+          ]
+        },
+        {
+          "code_offset": "0x0182",
+          "vaddr": "0x7FFF84C6",
+          "kind": "cstring",
+          "text": ":Save:Game Descriptions",
+          "matched_files": [
+            "centercursor.c",
+            "fileprep.c"
+          ]
+        },
+        {
+          "code_offset": "0x0202",
+          "vaddr": "0x7FFF84DE",
+          "kind": "cstring",
+          "text": "save",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0208",
+          "vaddr": "0x7FFF84E4",
+          "kind": "cstring",
+          "text": ":Save:Game Descriptions",
+          "matched_files": [
+            "centercursor.c",
+            "fileprep.c"
+          ]
+        },
+        {
+          "code_offset": "0x021C",
+          "vaddr": "0x7FFF84FC",
+          "kind": "cstring",
+          "text": ":Data Files:Realmz Preferences",
+          "matched_files": [
+            "centercursor.c"
+          ]
+        },
+        {
+          "code_offset": "0x03CE",
+          "vaddr": "0x7FFF851C",
+          "kind": "cstring",
+          "text": "USorry, this monitor is not displaying 640 X 480 pixels or greater.  This will not do.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x045E",
+          "vaddr": "0x7FFF857C",
+          "kind": "cstring",
+          "text": ":Realmz Manual",
+          "matched_files": [
+            "centercursor.c"
+          ]
+        },
+        {
+          "code_offset": "0x0472",
+          "vaddr": "0x7FFF858C",
+          "kind": "pascal",
+          "text": "Sorry, The file 'Realmz Manual' is a required file for Realmz to run.  Please make sure the file 'Realmz Manual' is in the same folder as Realmz.",
+          "matched_files": [
+            "centercursor.c"
+          ]
+        },
+        {
+          "code_offset": "0x04FC",
+          "vaddr": "0x7FFF8628",
+          "kind": "cstring",
+          "text": ":Data Files:Data CD",
+          "matched_files": [
+            "centercursor.c"
+          ]
+        },
+        {
+          "code_offset": "0x0510",
+          "vaddr": "0x7FFF863C",
+          "kind": "cstring",
+          "text": "|We made a change!  Please move the file named DATA CD, from the DATA FILES folder to the CHARACTER FILES folder and restart.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x061A",
+          "vaddr": "0x7FFF86C0",
+          "kind": "cstring",
+          "text": "}Could not allocate all the requested sound channels.  Sounds may backlog or play out of sequence.  This is not fatal however.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0758",
+          "vaddr": "0x7FFF8744",
+          "kind": "pascal",
+          "text": "Loading......Please wait.",
+          "matched_files": [
+            "centercursor.c",
+            "loadsavedgame_seg06.c"
+          ]
+        },
+        {
+          "code_offset": "0x07C8",
+          "vaddr": "0x7FFF875E",
+          "kind": "pascal",
+          "text": ":Data Files:Data 1",
+          "matched_files": [
+            "centercursor.c"
+          ]
+        },
+        {
+          "code_offset": "0x07D2",
+          "vaddr": "0x7FFF8772",
+          "kind": "pascal",
+          "text": ":Realmz Portraits",
+          "matched_files": [
+            "centercursor.c"
+          ]
+        },
+        {
+          "code_offset": "0x07DC",
+          "vaddr": "0x7FFF8784",
+          "kind": "pascal",
+          "text": ":Realmz Sounds",
+          "matched_files": [
+            "centercursor.c"
+          ]
+        },
+        {
+          "code_offset": "0x07E6",
+          "vaddr": "0x7FFF8794",
+          "kind": "pascal",
+          "text": ":Realmz Aux A",
+          "matched_files": [
+            "centercursor.c"
+          ]
+        },
+        {
+          "code_offset": "0x0E04",
+          "vaddr": "0x7FFF8828",
+          "kind": "cstring",
+          "text": ":Data Files:Data AD",
+          "matched_files": [
+            "centercursor.c"
+          ]
+        },
+        {
+          "code_offset": "0x0E4C",
+          "vaddr": "0x7FFF8840",
+          "kind": "cstring",
+          "text": ":Data Files:Data S",
+          "matched_files": [
+            "centercursor.c",
+            "loadland-loadpixmap.c",
+            "menuinit.c"
+          ]
+        },
+        {
+          "code_offset": "0x12CE",
+          "vaddr": "0x7FFF885A",
+          "kind": "pascal",
+          "text": "          ",
+          "matched_files": [
+            "centercursor.c",
+            "combat.c",
+            "encounters_seg16.c",
+            "getscroll.c",
+            "items.c",
+            "realmz_globals.h",
+            "variables.h"
+          ]
+        },
+        {
+          "code_offset": "0x12DE",
+          "vaddr": "0x7FFF8866",
+          "kind": "pascal",
+          "text": "          ",
+          "matched_files": [
+            "centercursor.c",
+            "combat.c",
+            "encounters_seg16.c",
+            "getscroll.c",
+            "items.c",
+            "realmz_globals.h",
+            "variables.h"
+          ]
+        },
+        {
+          "code_offset": "0x26EA",
+          "vaddr": "0x7FFF88A4",
+          "kind": "cstring",
+          "text": ":Data Files:CTD3",
+          "matched_files": [
+            "encounters.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "textbox-time.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x26F4",
+          "vaddr": "0x7FFF88B6",
+          "kind": "cstring",
+          "text": ":Data Files:CE",
+          "matched_files": [
+            "encounters_seg16.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x26FE",
+          "vaddr": "0x7FFF88C6",
+          "kind": "cstring",
+          "text": ":Data Files:CLD",
+          "matched_files": [
+            "quitgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x2708",
+          "vaddr": "0x7FFF88D6",
+          "kind": "cstring",
+          "text": ":Data Files:CE2",
+          "matched_files": [
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x2712",
+          "vaddr": "0x7FFF88E6",
+          "kind": "cstring",
+          "text": ":Data Files:CL",
+          "matched_files": [
+            "flashrange-loaddoor.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x271C",
+          "vaddr": "0x7FFF88F6",
+          "kind": "cstring",
+          "text": ":Data Files:DN",
+          "matched_files": [
+            "handlemenuchoice.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x2726",
+          "vaddr": "0x7FFF8906",
+          "kind": "cstring",
+          "text": ":Data Files:WN",
+          "matched_files": [
+            "handlemenuchoice.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x2730",
+          "vaddr": "0x7FFF8916",
+          "kind": "cstring",
+          "text": ":Data Files:CD",
+          "matched_files": [
+            "flashrange-loaddoor.c",
+            "loadland-loadpixmap.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x273A",
+          "vaddr": "0x7FFF8926",
+          "kind": "cstring",
+          "text": ":Data Files:CT",
+          "matched_files": [
+            "encounters.c",
+            "encounters_seg16.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "save-direction-order.c",
+            "setupnewgame.c",
+            "textbox-time.c",
+            "code07_b_part1.h"
+          ]
+        },
+        {
+          "code_offset": "0x2744",
+          "vaddr": "0x7FFF8936",
+          "kind": "cstring",
+          "text": ":Data Files:CS",
+          "matched_files": [
+            "loadsavedgame.c",
+            "loadsavedgame_seg06.c",
+            "quitgame.c",
+            "setupnewgame.c"
+          ]
+        },
+        {
+          "code_offset": "0x274E",
+          "vaddr": "0x7FFF8946",
+          "kind": "cstring",
+          "text": ":Data Files:Journal",
+          "matched_files": [
+            "textbox-time.c"
+          ]
+        },
+        {
+          "code_offset": "0x29AC",
+          "vaddr": "0x7FFF895E",
+          "kind": "cstring",
+          "text": ":Scenarios:",
+          "matched_files": [
+            "centercursor.c",
+            "loadsavedgame_seg06.c",
+            "menuinit.c",
+            "openscenario.c"
+          ]
+        },
+        {
+          "code_offset": "0x29FE",
+          "vaddr": "0x7FFF896E",
+          "kind": "cstring",
+          "text": ":Scenario",
+          "matched_files": [
+            "centercursor.c",
+            "loadsavedgame_seg06.c",
+            "menuinit.c",
+            "openscenario.c"
+          ]
+        }
+      ]
+    },
+    {
+      "segment_id": 13,
+      "vaddr": "0xA00D0000",
+      "size": 25266,
+      "crel_count": 0,
+      "jump_table_entries": 29,
+      "string_refs_count": 0,
+      "candidate_source_files": [],
+      "string_refs": []
+    },
+    {
+      "segment_id": 14,
+      "vaddr": "0xA00E0000",
+      "size": 27694,
+      "crel_count": 900,
+      "jump_table_entries": 19,
+      "string_refs_count": 11,
+      "candidate_source_files": [
+        {
+          "file": "MacrocosmMain.c",
+          "string_matches": 4,
+          "sample_strings": [
+            "Space bar to toggle view.",
+            "       3D View Only.",
+            "Space bar to toggle view.",
+            "       3D View Only."
+          ]
+        },
+        {
+          "file": "orderform.c",
+          "string_matches": 4,
+          "sample_strings": [
+            "   Overseas disk postage  $",
+            "Sales Tax",
+            "Exchange Rate",
+            "Sub Total"
+          ]
+        },
+        {
+          "file": "music.c",
+          "string_matches": 2,
+          "sample_strings": [
+            ":Realmz Music:Default Music",
+            ":Realmz Music:Default Music"
+          ]
+        },
+        {
+          "file": "pref_seg14.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "C&N Prefs"
+          ]
+        }
+      ],
+      "string_refs": [
+        {
+          "code_offset": "0x6B98",
+          "vaddr": "0x7FFF8A88",
+          "kind": "pascal",
+          "text": "C&N Prefs",
+          "matched_files": [
+            "pref_seg14.c"
+          ]
+        },
+        {
+          "code_offset": "0x0B80",
+          "vaddr": "0x7FFF897C",
+          "kind": "pascal",
+          "text": "Space bar to toggle view.",
+          "matched_files": [
+            "MacrocosmMain.c"
+          ]
+        },
+        {
+          "code_offset": "0x0B92",
+          "vaddr": "0x7FFF8996",
+          "kind": "pascal",
+          "text": "       3D View Only.",
+          "matched_files": [
+            "MacrocosmMain.c"
+          ]
+        },
+        {
+          "code_offset": "0x0BCA",
+          "vaddr": "0x7FFF89AC",
+          "kind": "pascal",
+          "text": "Space bar to toggle view.",
+          "matched_files": [
+            "MacrocosmMain.c"
+          ]
+        },
+        {
+          "code_offset": "0x0BDC",
+          "vaddr": "0x7FFF89C6",
+          "kind": "pascal",
+          "text": "       3D View Only.",
+          "matched_files": [
+            "MacrocosmMain.c"
+          ]
+        },
+        {
+          "code_offset": "0x5824",
+          "vaddr": "0x7FFF89E6",
+          "kind": "pascal",
+          "text": ":Realmz Music:Default Music",
+          "matched_files": [
+            "music.c"
+          ]
+        },
+        {
+          "code_offset": "0x5836",
+          "vaddr": "0x7FFF8A02",
+          "kind": "pascal",
+          "text": ":Realmz Music:Default Music",
+          "matched_files": [
+            "music.c"
+          ]
+        },
+        {
+          "code_offset": "0x5F80",
+          "vaddr": "0x7FFF8A1E",
+          "kind": "pascal",
+          "text": "   Overseas disk postage  $",
+          "matched_files": [
+            "orderform.c"
+          ]
+        },
+        {
+          "code_offset": "0x606E",
+          "vaddr": "0x7FFF8A3E",
+          "kind": "pascal",
+          "text": "Sales Tax",
+          "matched_files": [
+            "orderform.c"
+          ]
+        },
+        {
+          "code_offset": "0x60DA",
+          "vaddr": "0x7FFF8A50",
+          "kind": "pascal",
+          "text": "Exchange Rate",
+          "matched_files": [
+            "orderform.c"
+          ]
+        },
+        {
+          "code_offset": "0x60F6",
+          "vaddr": "0x7FFF8A60",
+          "kind": "pascal",
+          "text": "Sub Total",
+          "matched_files": [
+            "orderform.c"
+          ]
+        }
+      ]
+    },
+    {
+      "segment_id": 15,
+      "vaddr": "0xA00F0000",
+      "size": 11924,
+      "crel_count": 589,
+      "jump_table_entries": 30,
+      "string_refs_count": 3,
+      "candidate_source_files": [
+        {
+          "file": "combatsetup.c",
+          "string_matches": 2,
+          "sample_strings": [
+            "Data BD",
+            "Data MD"
+          ]
+        },
+        {
+          "file": "beast.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "code07_b_part2.h",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "combat.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data BD"
+          ]
+        },
+        {
+          "file": "combatinfo-combatchoice.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "encounters.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "handlemenuchoice.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "mapstuff.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "menuinit.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        },
+        {
+          "file": "spellselect.c",
+          "string_matches": 1,
+          "sample_strings": [
+            "Data MD"
+          ]
+        }
+      ],
+      "string_refs": [
+        {
+          "code_offset": "0x0512",
+          "vaddr": "0x7FFF8AE0",
+          "kind": "cstring",
+          "text": "JThis NPC may be important to the scenario.  Leave behind at your own risk.",
+          "matched_files": []
+        },
+        {
+          "code_offset": "0x0D30",
+          "vaddr": "0x7FFF8C3E",
+          "kind": "cstring",
+          "text": "Data BD",
+          "matched_files": [
+            "combat.c",
+            "combatsetup.c"
+          ]
+        },
+        {
+          "code_offset": "0x15B6",
+          "vaddr": "0x7FFF8C4A",
+          "kind": "cstring",
+          "text": "Data MD",
+          "matched_files": [
+            "beast.c",
+            "combatinfo-combatchoice.c",
+            "combatsetup.c",
+            "encounters.c",
+            "handlemenuchoice.c",
+            "mapstuff.c",
+            "menuinit.c",
+            "spellselect.c",
+            "code07_b_part2.h"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[
+  {"name": "bodycount", "orig_off": "0x0004", "orig_len": 2080},
+  {"name": "monsterupdate", "orig_off": "0x0824", "orig_len": 316},
+  {"name": "updatenpcmenu", "orig_off": "0x0960", "orig_len": 208},
+  {"name": "buttonchoice", "orig_off": "0x0a30", "orig_len": 5728}
+]

@@ -1,0 +1,5 @@
+[
+  {"name": "thiefenc", "orig_off": "0x0004", "orig_len": 2432},
+  {"name": "encounter", "orig_off": "0x0984", "orig_len": 642},
+  {"name": "encounter2", "orig_off": "0x0C06", "orig_len": 5114}
+]

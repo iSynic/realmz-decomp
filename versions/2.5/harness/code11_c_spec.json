@@ -1,0 +1,77 @@
+[
+  {
+    "name": "updatemoney",
+    "orig_off": "0x2f9a",
+    "orig_len": 238
+  },
+  {
+    "name": "updatearrow",
+    "orig_off": "0x3088",
+    "orig_len": 274
+  },
+  {
+    "name": "updatebooty",
+    "orig_off": "0x319a",
+    "orig_len": 332
+  },
+  {
+    "name": "updatechar",
+    "orig_off": "0x32e6",
+    "orig_len": 1152
+  },
+  {
+    "name": "updatecharinfo",
+    "orig_off": "0x3766",
+    "orig_len": 972
+  },
+  {
+    "name": "updatecharshort",
+    "orig_off": "0x3b32",
+    "orig_len": 586
+  },
+  {
+    "name": "updatecontrols",
+    "orig_off": "0x3d7c",
+    "orig_len": 890
+  },
+  {
+    "name": "updatefat",
+    "orig_off": "0x40f6",
+    "orig_len": 414
+  },
+  {
+    "name": "updateitems",
+    "orig_off": "0x4294",
+    "orig_len": 428
+  },
+  {
+    "name": "updatelight",
+    "orig_off": "0x4440",
+    "orig_len": 142
+  },
+  {
+    "name": "updatepictbox",
+    "orig_off": "0x44ce",
+    "orig_len": 338
+  },
+  {
+    "name": "updatespec",
+    "orig_off": "0x4620",
+    "orig_len": 734
+  },
+  {
+    "name": "updatespell",
+    "orig_off": "0x48fe",
+    "orig_len": 304
+  },
+  {
+    "name": "viewcharacter",
+    "orig_off": "0x4a2e",
+    "orig_len": 1760
+  },
+  {
+    "name": "wear",
+    "orig_off": "0x510e",
+    "orig_len": 1978
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {"name": "killbody", "orig_off": "0x29dc", "orig_len": 1750},
+  {"name": "levelup", "orig_off": "0x30b2", "orig_len": 1962},
+  {"name": "loadsavedgame", "orig_off": "0x385c", "orig_len": 4192},
+  {"name": "loadlog", "orig_off": "0x48bc", "orig_len": 156},
+  {"name": "savelog", "orig_off": "0x4958", "orig_len": 300},
+  {"name": "loaditem", "orig_off": "0x4a84", "orig_len": 252},
+  {"name": "loadland", "orig_off": "0x4b80", "orig_len": 308},
+  {"name": "loadpixmap", "orig_off": "0x4cb4", "orig_len": 370},
+  {"name": "loadspell2", "orig_off": "0x4e26", "orig_len": 140},
+  {"name": "loadspell", "orig_off": "0x4eb2", "orig_len": 66},
+  {"name": "makescroll", "orig_off": "0x4ef4", "orig_len": 2134},
+  {"name": "fastplotmap", "orig_off": "0x574a", "orig_len": 404},
+  {"name": "setspellsmenu", "orig_off": "0x58de", "orig_len": 264},
+  {"name": "showmap", "orig_off": "0x59e6", "orig_len": 1370}
+]

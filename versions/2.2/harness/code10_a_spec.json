@@ -1,0 +1,13 @@
+[
+  {"name": "showresults", "orig_off": "0x0004", "orig_len": 2548},
+  {"name": "showspellinfo", "orig_off": "0x09f8", "orig_len": 520},
+  {"name": "spellinfoupdate", "orig_off": "0x0c00", "orig_len": 834},
+  {"name": "ShowStats", "orig_off": "0x0f42", "orig_len": 1322},
+  {"name": "showtargets_10", "orig_off": "0x146c", "orig_len": 442},
+  {"name": "spelllist", "orig_off": "0x1626", "orig_len": 1772},
+  {"name": "spelleffect", "orig_off": "0x1d12", "orig_len": 604},
+  {"name": "Spellselect", "orig_off": "0x1f6e", "orig_len": 4832},
+  {"name": "spelltargets", "orig_off": "0x324e", "orig_len": 1402},
+  {"name": "swap", "orig_off": "0x37c8", "orig_len": 2540},
+  {"name": "takegold", "orig_off": "0x41b4", "orig_len": 226}
+]

@@ -1,0 +1,2595 @@
+{
+  "version": "2.2",
+  "runtime_verified": false,
+  "summary": {
+    "total_segments": 13,
+    "total_functions": 310,
+    "matched_from_204": 212
+  },
+  "segments": [
+    {
+      "segment": 2,
+      "vaddr": "0xa0020000",
+      "size": 31044,
+      "crel_count": 1650,
+      "functions": [
+        {
+          "address": "0xa0020004",
+          "offset": "0x0004",
+          "size": 920,
+          "name": "actionpicker",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa002039c",
+          "offset": "0x039c",
+          "size": 2784,
+          "name": "attack",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0020e7c",
+          "offset": "0x0e7c",
+          "size": 7316,
+          "name": "attack2",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0022b10",
+          "offset": "0x2b10",
+          "size": 2232,
+          "name": "beast",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00233c8",
+          "offset": "0x33c8",
+          "size": 256,
+          "name": "bodyfield",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00234c8",
+          "offset": "0x34c8",
+          "size": 344,
+          "name": "bodyground",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0023620",
+          "offset": "0x3620",
+          "size": 9398,
+          "name": "booty",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0025ad6",
+          "offset": "0x5ad6",
+          "size": 254,
+          "name": "updatebootymoney",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0025bd4",
+          "offset": "0x5bd4",
+          "size": 4806,
+          "name": "buttonchoice",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0026e9a",
+          "offset": "0x6e9a",
+          "size": 630,
+          "name": "cansee",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0027110",
+          "offset": "0x7110",
+          "size": 1628,
+          "name": "code02_fn_7110",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa002776c",
+          "offset": "0x776c",
+          "size": 314,
+          "name": "code02_fn_776c",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00278a6",
+          "offset": "0x78a6",
+          "size": 158,
+          "name": "code02_fn_78a6",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        }
+      ]
+    },
+    {
+      "segment": 3,
+      "vaddr": "0xa0030000",
+      "size": 32626,
+      "crel_count": 2434,
+      "functions": [
+        {
+          "address": "0xa0030004",
+          "offset": "0x0004",
+          "size": 5344,
+          "name": "castspell",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00314e4",
+          "offset": "0x14e4",
+          "size": 2468,
+          "name": "centerpict",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0031e88",
+          "offset": "0x1e88",
+          "size": 658,
+          "name": "centerfield",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa003211a",
+          "offset": "0x211a",
+          "size": 1802,
+          "name": "centerpict",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0032824",
+          "offset": "0x2824",
+          "size": 286,
+          "name": "nexttarget",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0032942",
+          "offset": "0x2942",
+          "size": 1082,
+          "name": "change",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0032d7c",
+          "offset": "0x2d7c",
+          "size": 1670,
+          "name": "checkforenemy",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0033402",
+          "offset": "0x3402",
+          "size": 622,
+          "name": "checkforsecret",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0033670",
+          "offset": "0x3670",
+          "size": 128,
+          "name": "checkfortype",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00336f0",
+          "offset": "0x36f0",
+          "size": 972,
+          "name": "code03_fn_36f0",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0033abc",
+          "offset": "0x3abc",
+          "size": 148,
+          "name": "code03_fn_3abc",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0033b50",
+          "offset": "0x3b50",
+          "size": 356,
+          "name": "checkrange",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0033cb4",
+          "offset": "0x3cb4",
+          "size": 280,
+          "name": "checkforitem",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0033dcc",
+          "offset": "0x3dcc",
+          "size": 4184,
+          "name": "shopchoice",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0034e24",
+          "offset": "0x4e24",
+          "size": 594,
+          "name": "chooseclass",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0035076",
+          "offset": "0x5076",
+          "size": 476,
+          "name": "collide",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0035252",
+          "offset": "0x5252",
+          "size": 8304,
+          "name": "combat",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00372c2",
+          "offset": "0x72c2",
+          "size": 212,
+          "name": "combaterror",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0037396",
+          "offset": "0x7396",
+          "size": 3036,
+          "name": "combatmap",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        }
+      ]
+    },
+    {
+      "segment": 4,
+      "vaddr": "0xa0040000",
+      "size": 31906,
+      "crel_count": 2387,
+      "functions": [
+        {
+          "address": "0xa0040004",
+          "offset": "0x0004",
+          "size": 328,
+          "name": "combatinfo",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa004014c",
+          "offset": "0x014c",
+          "size": 56,
+          "name": "checkdelay",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0040184",
+          "offset": "0x0184",
+          "size": 17250,
+          "name": "combatchoice",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00444e6",
+          "offset": "0x44e6",
+          "size": 4584,
+          "name": "combatsetup",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00456ce",
+          "offset": "0x56ce",
+          "size": 198,
+          "name": "combatupdate",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0045794",
+          "offset": "0x5794",
+          "size": 2122,
+          "name": "combatupdate2",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0045fde",
+          "offset": "0x5fde",
+          "size": 306,
+          "name": "compactitems",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0046110",
+          "offset": "0x6110",
+          "size": 48,
+          "name": "delay",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0046140",
+          "offset": "0x6140",
+          "size": 518,
+          "name": "Display",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0046346",
+          "offset": "0x6346",
+          "size": 618,
+          "name": "drawbody",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00465b0",
+          "offset": "0x65b0",
+          "size": 2652,
+          "name": "code04_fn_65b0",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa004700c",
+          "offset": "0x700c",
+          "size": 622,
+          "name": "encounter",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa004727a",
+          "offset": "0x727a",
+          "size": 2600,
+          "name": "encounter2",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        }
+      ]
+    },
+    {
+      "segment": 5,
+      "vaddr": "0xa0050000",
+      "size": 21798,
+      "crel_count": 1656,
+      "functions": [
+        {
+          "address": "0xa0050004",
+          "offset": "0x0004",
+          "size": 216,
+          "name": "fastplot",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00500dc",
+          "offset": "0x00dc",
+          "size": 1996,
+          "name": "fileprep",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00508a8",
+          "offset": "0x08a8",
+          "size": 224,
+          "name": "flashrange",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0050988",
+          "offset": "0x0988",
+          "size": 150,
+          "name": "loaddoor",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0050a1e",
+          "offset": "0x0a1e",
+          "size": 158,
+          "name": "loaddoor2",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0050abc",
+          "offset": "0x0abc",
+          "size": 102,
+          "name": "savedoor2",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0050b22",
+          "offset": "0x0b22",
+          "size": 484,
+          "name": "flashmessage",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0050d06",
+          "offset": "0x0d06",
+          "size": 760,
+          "name": "getbattleorder",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0050ffe",
+          "offset": "0x0ffe",
+          "size": 992,
+          "name": "getchoice",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00513de",
+          "offset": "0x13de",
+          "size": 744,
+          "name": "getnumspells",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00516c6",
+          "offset": "0x16c6",
+          "size": 804,
+          "name": "getrange",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00519ea",
+          "offset": "0x19ea",
+          "size": 2198,
+          "name": "getscroll",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0052280",
+          "offset": "0x2280",
+          "size": 28,
+          "name": "getselection",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa005229c",
+          "offset": "0x229c",
+          "size": 4088,
+          "name": "getup",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0053294",
+          "offset": "0x3294",
+          "size": 224,
+          "name": "getword",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0053374",
+          "offset": "0x3374",
+          "size": 652,
+          "name": "Gender",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0053600",
+          "offset": "0x3600",
+          "size": 5836,
+          "name": "HandleMenuChoice",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0054ccc",
+          "offset": "0x4ccc",
+          "size": 372,
+          "name": "heal",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0054e40",
+          "offset": "0x4e40",
+          "size": 1636,
+          "name": "iconselect",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00554a4",
+          "offset": "0x54a4",
+          "size": 130,
+          "name": "inwindow",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        }
+      ]
+    },
+    {
+      "segment": 6,
+      "vaddr": "0xa0060000",
+      "size": 23946,
+      "crel_count": 1591,
+      "functions": [
+        {
+          "address": "0xa0060004",
+          "offset": "0x0004",
+          "size": 10410,
+          "name": "items",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00628ae",
+          "offset": "0x28ae",
+          "size": 1076,
+          "name": "iteminfo",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0062ce2",
+          "offset": "0x2ce2",
+          "size": 1120,
+          "name": "killbody",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0063142",
+          "offset": "0x3142",
+          "size": 1982,
+          "name": "levelup",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0063900",
+          "offset": "0x3900",
+          "size": 3836,
+          "name": "loadsavedgame",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00647fc",
+          "offset": "0x47fc",
+          "size": 156,
+          "name": "loadlog",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0064898",
+          "offset": "0x4898",
+          "size": 300,
+          "name": "savelog",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00649c4",
+          "offset": "0x49c4",
+          "size": 252,
+          "name": "loaditem",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0064ac0",
+          "offset": "0x4ac0",
+          "size": 226,
+          "name": "loadland",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0064ba2",
+          "offset": "0x4ba2",
+          "size": 316,
+          "name": "loadpixmap",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0064cde",
+          "offset": "0x4cde",
+          "size": 200,
+          "name": "loadspell2",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0064da6",
+          "offset": "0x4da6",
+          "size": 120,
+          "name": "loadspell",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0064e1e",
+          "offset": "0x4e1e",
+          "size": 2106,
+          "name": "makescroll",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0065658",
+          "offset": "0x5658",
+          "size": 278,
+          "name": "fastplotmap",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa006576e",
+          "offset": "0x576e",
+          "size": 268,
+          "name": "setspellsmenu",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa006587a",
+          "offset": "0x587a",
+          "size": 1296,
+          "name": "showmap",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        }
+      ]
+    },
+    {
+      "segment": 7,
+      "vaddr": "0xa0070000",
+      "size": 32274,
+      "crel_count": 2322,
+      "functions": [
+        {
+          "address": "0xa0070004",
+          "offset": "0x0004",
+          "size": 116,
+          "name": "getexp",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0070078",
+          "offset": "0x0078",
+          "size": 68,
+          "name": "cleartarget",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00700bc",
+          "offset": "0x00bc",
+          "size": 30,
+          "name": "pict",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00700da",
+          "offset": "0x00da",
+          "size": 32,
+          "name": "string",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00700fa",
+          "offset": "0x00fa",
+          "size": 102,
+          "name": "loadextracode",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0070160",
+          "offset": "0x0160",
+          "size": 30,
+          "name": "tween",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa007017e",
+          "offset": "0x017e",
+          "size": 48,
+          "name": "twixt",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00701ae",
+          "offset": "0x01ae",
+          "size": 30,
+          "name": "randrange",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00701cc",
+          "offset": "0x01cc",
+          "size": 236,
+          "name": "updateprep",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00702b8",
+          "offset": "0x02b8",
+          "size": 752,
+          "name": "movecalc",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00705a8",
+          "offset": "0x05a8",
+          "size": 308,
+          "name": "strength",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00706dc",
+          "offset": "0x06dc",
+          "size": 210,
+          "name": "getcharrange",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00707ae",
+          "offset": "0x07ae",
+          "size": 74,
+          "name": "GetDialogNum",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00707f8",
+          "offset": "0x07f8",
+          "size": 334,
+          "name": "xy",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0070946",
+          "offset": "0x0946",
+          "size": 2262,
+          "name": "preferences",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa007121c",
+          "offset": "0x121c",
+          "size": 414,
+          "name": "savechar",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00713ba",
+          "offset": "0x13ba",
+          "size": 82,
+          "name": "setfiletype",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa007140c",
+          "offset": "0x140c",
+          "size": 184,
+          "name": "setfilekind",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00714c4",
+          "offset": "0x14c4",
+          "size": 146,
+          "name": "calcw",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0071556",
+          "offset": "0x1556",
+          "size": 1774,
+          "name": "scrollitems",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0071c44",
+          "offset": "0x1c44",
+          "size": 200,
+          "name": "scratch",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0071d0c",
+          "offset": "0x1d0c",
+          "size": 346,
+          "name": "modify",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0071e66",
+          "offset": "0x1e66",
+          "size": 156,
+          "name": "cancast",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0071f02",
+          "offset": "0x1f02",
+          "size": 338,
+          "name": "itemcost",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0072054",
+          "offset": "0x2054",
+          "size": 5888,
+          "name": "moveicon",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0073754",
+          "offset": "0x3754",
+          "size": 1536,
+          "name": "movemonster",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0073d54",
+          "offset": "0x3d54",
+          "size": 360,
+          "name": "code07_fn_3d54",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0073ebc",
+          "offset": "0x3ebc",
+          "size": 974,
+          "name": "Name",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa007428a",
+          "offset": "0x428a",
+          "size": 3082,
+          "name": "newcharacter",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0074e94",
+          "offset": "0x4e94",
+          "size": 12158,
+          "name": "newland",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        }
+      ]
+    },
+    {
+      "segment": 8,
+      "vaddr": "0xa0080000",
+      "size": 19754,
+      "crel_count": 1408,
+      "functions": [
+        {
+          "address": "0xa0080004",
+          "offset": "0x0004",
+          "size": 86,
+          "name": "number",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa008005a",
+          "offset": "0x005a",
+          "size": 5698,
+          "name": "partyselect",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa008169c",
+          "offset": "0x169c",
+          "size": 560,
+          "name": "partyloss",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00818cc",
+          "offset": "0x18cc",
+          "size": 302,
+          "name": "deletechar",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00819fa",
+          "offset": "0x19fa",
+          "size": 86,
+          "name": "ploticon",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0081a50",
+          "offset": "0x1a50",
+          "size": 56,
+          "name": "ploticon3",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0081a88",
+          "offset": "0x1a88",
+          "size": 406,
+          "name": "plotitem",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0081c1e",
+          "offset": "0x1c1e",
+          "size": 326,
+          "name": "plotportrait",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0081d64",
+          "offset": "0x1d64",
+          "size": 280,
+          "name": "updateport",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0081e7c",
+          "offset": "0x1e7c",
+          "size": 204,
+          "name": "addcharlist",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0081f48",
+          "offset": "0x1f48",
+          "size": 296,
+          "name": "code08_fn_1f48",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0082070",
+          "offset": "0x2070",
+          "size": 222,
+          "name": "poolmoney",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa008214e",
+          "offset": "0x214e",
+          "size": 1636,
+          "name": "pickportrait",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00827b2",
+          "offset": "0x27b2",
+          "size": 826,
+          "name": "picklock",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0082aec",
+          "offset": "0x2aec",
+          "size": 468,
+          "name": "yesno",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0082cc0",
+          "offset": "0x2cc0",
+          "size": 570,
+          "name": "choice2",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0082efa",
+          "offset": "0x2efa",
+          "size": 736,
+          "name": "pickrace",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00831da",
+          "offset": "0x31da",
+          "size": 906,
+          "name": "reduce",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0083564",
+          "offset": "0x3564",
+          "size": 722,
+          "name": "pickclass",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0083836",
+          "offset": "0x3836",
+          "size": 886,
+          "name": "resist",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0083bac",
+          "offset": "0x3bac",
+          "size": 954,
+          "name": "code08_fn_3bac",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0083f66",
+          "offset": "0x3f66",
+          "size": 3524,
+          "name": "resolvespell",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        }
+      ]
+    },
+    {
+      "segment": 9,
+      "vaddr": "0xa0090000",
+      "size": 15236,
+      "crel_count": 919,
+      "functions": [
+        {
+          "address": "0xa0090004",
+          "offset": "0x0004",
+          "size": 2768,
+          "name": "savegame",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0090ad4",
+          "offset": "0x0ad4",
+          "size": 182,
+          "name": "save_0b38",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0090b8a",
+          "offset": "0x0b8a",
+          "size": 488,
+          "name": "direction",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0090d72",
+          "offset": "0x0d72",
+          "size": 200,
+          "name": "order",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0090e3a",
+          "offset": "0x0e3a",
+          "size": 188,
+          "name": "code09_fn_0e3a",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0090ef6",
+          "offset": "0x0ef6",
+          "size": 736,
+          "name": "shoploop",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00911d6",
+          "offset": "0x11d6",
+          "size": 2504,
+          "name": "initscenario",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0091b9e",
+          "offset": "0x1b9e",
+          "size": 288,
+          "name": "dividemoney",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0091cbe",
+          "offset": "0x1cbe",
+          "size": 56,
+          "name": "Rand",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0091cf6",
+          "offset": "0x1cf6",
+          "size": 78,
+          "name": "DialogNumLong",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0091d44",
+          "offset": "0x1d44",
+          "size": 80,
+          "name": "DialogNum",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0091d94",
+          "offset": "0x1d94",
+          "size": 50,
+          "name": "DialogStr",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0091dc6",
+          "offset": "0x1dc6",
+          "size": 192,
+          "name": "seg09_15ae",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0091e86",
+          "offset": "0x1e86",
+          "size": 410,
+          "name": "scatter",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0092020",
+          "offset": "0x2020",
+          "size": 122,
+          "name": "checkdemo",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa009209a",
+          "offset": "0x209a",
+          "size": 1876,
+          "name": "shareware",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00927ee",
+          "offset": "0x27ee",
+          "size": 140,
+          "name": "showcharge",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa009287a",
+          "offset": "0x287a",
+          "size": 56,
+          "name": "showcharge2",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00928b2",
+          "offset": "0x28b2",
+          "size": 982,
+          "name": "showpartyinfo",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0092c88",
+          "offset": "0x2c88",
+          "size": 476,
+          "name": "showmoninfo",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0092e64",
+          "offset": "0x2e64",
+          "size": 448,
+          "name": "showresult",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0093024",
+          "offset": "0x3024",
+          "size": 106,
+          "name": "seg09_2396",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa009308e",
+          "offset": "0x308e",
+          "size": 924,
+          "name": "openshop",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa009342a",
+          "offset": "0x342a",
+          "size": 268,
+          "name": "showspecial",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0093536",
+          "offset": "0x3536",
+          "size": 388,
+          "name": "drawspellfields",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00936ba",
+          "offset": "0x36ba",
+          "size": 590,
+          "name": "showtargets",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0093908",
+          "offset": "0x3908",
+          "size": 636,
+          "name": "warn",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        }
+      ]
+    },
+    {
+      "segment": 10,
+      "vaddr": "0xa00a0000",
+      "size": 29462,
+      "crel_count": 1935,
+      "functions": [
+        {
+          "address": "0xa00a0004",
+          "offset": "0x0004",
+          "size": 2646,
+          "name": "showresults",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a0a5a",
+          "offset": "0x0a5a",
+          "size": 520,
+          "name": "showspellinfo",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a0c62",
+          "offset": "0x0c62",
+          "size": 834,
+          "name": "spellinfoupdate",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a0fa4",
+          "offset": "0x0fa4",
+          "size": 1332,
+          "name": "ShowStats",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a14d8",
+          "offset": "0x14d8",
+          "size": 442,
+          "name": "showtargets_10",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a1692",
+          "offset": "0x1692",
+          "size": 1772,
+          "name": "spelllist",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a1d7e",
+          "offset": "0x1d7e",
+          "size": 604,
+          "name": "spelleffect",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a1fda",
+          "offset": "0x1fda",
+          "size": 4926,
+          "name": "Spellselect",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a3318",
+          "offset": "0x3318",
+          "size": 1402,
+          "name": "spelltargets",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a3892",
+          "offset": "0x3892",
+          "size": 2602,
+          "name": "swap",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a42bc",
+          "offset": "0x42bc",
+          "size": 226,
+          "name": "takegold",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a439e",
+          "offset": "0x439e",
+          "size": 2584,
+          "name": "temple",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a4db6",
+          "offset": "0x4db6",
+          "size": 660,
+          "name": "textbox",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a504a",
+          "offset": "0x504a",
+          "size": 2202,
+          "name": "timeclick",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a58e4",
+          "offset": "0x58e4",
+          "size": 512,
+          "name": "updatewalls",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a5ae4",
+          "offset": "0x5ae4",
+          "size": 120,
+          "name": "plotwall",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a5b5c",
+          "offset": "0x5b5c",
+          "size": 3668,
+          "name": "code10_fn_5b5c",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a69b0",
+          "offset": "0x69b0",
+          "size": 298,
+          "name": "tickcheck",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a6ada",
+          "offset": "0x6ada",
+          "size": 288,
+          "name": "updatetorch",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a6bfa",
+          "offset": "0x6bfa",
+          "size": 120,
+          "name": "downbutton",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a6c72",
+          "offset": "0x6c72",
+          "size": 134,
+          "name": "upbutton",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a6cf8",
+          "offset": "0x6cf8",
+          "size": 274,
+          "name": "finddxdy",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a6e0a",
+          "offset": "0x6e0a",
+          "size": 250,
+          "name": "toweap",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a6f04",
+          "offset": "0x6f04",
+          "size": 118,
+          "name": "tomissle",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a6f7a",
+          "offset": "0x6f7a",
+          "size": 294,
+          "name": "missileset",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00a70a0",
+          "offset": "0x70a0",
+          "size": 630,
+          "name": "code10_fn_70a0",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        }
+      ]
+    },
+    {
+      "segment": 11,
+      "vaddr": "0xa00b0000",
+      "size": 12810,
+      "crel_count": 864,
+      "functions": [
+        {
+          "address": "0xa00b0004",
+          "offset": "0x0004",
+          "size": 80,
+          "name": "SetupFade",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b0054",
+          "offset": "0x0054",
+          "size": 114,
+          "name": "CalcFadeStep",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b00c6",
+          "offset": "0x00c6",
+          "size": 184,
+          "name": "FadeOut",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b017e",
+          "offset": "0x017e",
+          "size": 428,
+          "name": "FadeIn",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b032a",
+          "offset": "0x032a",
+          "size": 128,
+          "name": "FadeScreen",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b03aa",
+          "offset": "0x03aa",
+          "size": 70,
+          "name": "getversion",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b03f0",
+          "offset": "0x03f0",
+          "size": 594,
+          "name": "MenuInit",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b0642",
+          "offset": "0x0642",
+          "size": 938,
+          "name": "updatemonstermenu",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b09ec",
+          "offset": "0x09ec",
+          "size": 238,
+          "name": "updatemoney",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b0ada",
+          "offset": "0x0ada",
+          "size": 274,
+          "name": "updatearrow",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b0bec",
+          "offset": "0x0bec",
+          "size": 322,
+          "name": "updatebooty",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b0d2e",
+          "offset": "0x0d2e",
+          "size": 1120,
+          "name": "updatechar",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b118e",
+          "offset": "0x118e",
+          "size": 924,
+          "name": "updatecharinfo",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b152a",
+          "offset": "0x152a",
+          "size": 550,
+          "name": "updatecharshort",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b1750",
+          "offset": "0x1750",
+          "size": 872,
+          "name": "updatecontrols",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b1ab8",
+          "offset": "0x1ab8",
+          "size": 402,
+          "name": "updatefat",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b1c4a",
+          "offset": "0x1c4a",
+          "size": 422,
+          "name": "updateitems",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b1df0",
+          "offset": "0x1df0",
+          "size": 142,
+          "name": "updatelight",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b1e7e",
+          "offset": "0x1e7e",
+          "size": 338,
+          "name": "updatepictbox",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b1fd0",
+          "offset": "0x1fd0",
+          "size": 734,
+          "name": "updatespec",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b22ae",
+          "offset": "0x22ae",
+          "size": 304,
+          "name": "updatespell",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b23de",
+          "offset": "0x23de",
+          "size": 1738,
+          "name": "viewcharacter",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00b2aa8",
+          "offset": "0x2aa8",
+          "size": 1890,
+          "name": "wear",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        }
+      ]
+    },
+    {
+      "segment": 12,
+      "vaddr": "0xa00c0000",
+      "size": 10384,
+      "crel_count": 778,
+      "functions": [
+        {
+          "address": "0xa00c0be6",
+          "offset": "0x0be6",
+          "size": 190,
+          "name": "realmz_main",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c0ca4",
+          "offset": "0x0ca4",
+          "size": 52,
+          "name": "MainLoop",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c0cd8",
+          "offset": "0x0cd8",
+          "size": 506,
+          "name": "HandleEvent",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c0ed2",
+          "offset": "0x0ed2",
+          "size": 616,
+          "name": "code12_fn_0ed2",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c113a",
+          "offset": "0x113a",
+          "size": 336,
+          "name": "newcharacter",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c128a",
+          "offset": "0x128a",
+          "size": 762,
+          "name": "openmain",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c1584",
+          "offset": "0x1584",
+          "size": 1098,
+          "name": "mainloop2",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c19ce",
+          "offset": "0x19ce",
+          "size": 202,
+          "name": "updatemain",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c1a98",
+          "offset": "0x1a98",
+          "size": 308,
+          "name": "allocbuffers",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c1bcc",
+          "offset": "0x1bcc",
+          "size": 176,
+          "name": "openmain_sub",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c1c7c",
+          "offset": "0x1c7c",
+          "size": 272,
+          "name": "centeronwho",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c1d8c",
+          "offset": "0x1d8c",
+          "size": 258,
+          "name": "checksave",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c1e8e",
+          "offset": "0x1e8e",
+          "size": 240,
+          "name": "checkstat",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c1f7e",
+          "offset": "0x1f7e",
+          "size": 700,
+          "name": "initbuffers",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c223a",
+          "offset": "0x223a",
+          "size": 146,
+          "name": "drawline",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c22cc",
+          "offset": "0x22cc",
+          "size": 360,
+          "name": "quitgame",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c2434",
+          "offset": "0x2434",
+          "size": 38,
+          "name": "code12_fn_2434",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c245a",
+          "offset": "0x245a",
+          "size": 114,
+          "name": "saveback",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c24cc",
+          "offset": "0x24cc",
+          "size": 120,
+          "name": "restoreback",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c2544",
+          "offset": "0x2544",
+          "size": 496,
+          "name": "openscenario",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c2734",
+          "offset": "0x2734",
+          "size": 74,
+          "name": "quiet",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa00c277e",
+          "offset": "0x277e",
+          "size": 274,
+          "name": "sound",
+          "status": "matched_204",
+          "source": "versions/2.2/src/"
+        }
+      ]
+    },
+    {
+      "segment": 16,
+      "vaddr": "0xa0100000",
+      "size": 1210,
+      "crel_count": 0,
+      "functions": [
+        {
+          "address": "0xa0100004",
+          "offset": "0x0004",
+          "size": 28,
+          "name": "code16_fn_0004",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0100020",
+          "offset": "0x0020",
+          "size": 26,
+          "name": "code16_fn_0020",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa010003a",
+          "offset": "0x003a",
+          "size": 526,
+          "name": "code16_fn_003a",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0100248",
+          "offset": "0x0248",
+          "size": 14,
+          "name": "code16_fn_0248",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0100256",
+          "offset": "0x0256",
+          "size": 20,
+          "name": "code16_fn_0256",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa010026a",
+          "offset": "0x026a",
+          "size": 64,
+          "name": "code16_fn_026a",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01002aa",
+          "offset": "0x02aa",
+          "size": 26,
+          "name": "code16_fn_02aa",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01002c4",
+          "offset": "0x02c4",
+          "size": 6,
+          "name": "code16_fn_02c4",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01002ca",
+          "offset": "0x02ca",
+          "size": 66,
+          "name": "code16_fn_02ca",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa010030c",
+          "offset": "0x030c",
+          "size": 54,
+          "name": "code16_fn_030c",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0100342",
+          "offset": "0x0342",
+          "size": 34,
+          "name": "code16_fn_0342",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0100364",
+          "offset": "0x0364",
+          "size": 32,
+          "name": "code16_fn_0364",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0100384",
+          "offset": "0x0384",
+          "size": 58,
+          "name": "code16_fn_0384",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01003be",
+          "offset": "0x03be",
+          "size": 34,
+          "name": "code16_fn_03be",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01003e0",
+          "offset": "0x03e0",
+          "size": 38,
+          "name": "code16_fn_03e0",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0100406",
+          "offset": "0x0406",
+          "size": 6,
+          "name": "code16_fn_0406",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa010040c",
+          "offset": "0x040c",
+          "size": 38,
+          "name": "code16_fn_040c",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0100432",
+          "offset": "0x0432",
+          "size": 6,
+          "name": "code16_fn_0432",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0100438",
+          "offset": "0x0438",
+          "size": 20,
+          "name": "code16_fn_0438",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa010044c",
+          "offset": "0x044c",
+          "size": 18,
+          "name": "code16_fn_044c",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa010045e",
+          "offset": "0x045e",
+          "size": 22,
+          "name": "code16_fn_045e",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0100474",
+          "offset": "0x0474",
+          "size": 70,
+          "name": "code16_fn_0474",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        }
+      ]
+    },
+    {
+      "segment": 18,
+      "vaddr": "0xa0120000",
+      "size": 25120,
+      "crel_count": 724,
+      "functions": [
+        {
+          "address": "0xa012002e",
+          "offset": "0x002e",
+          "size": 62,
+          "name": "code18_fn_002e",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa012006c",
+          "offset": "0x006c",
+          "size": 114,
+          "name": "code18_fn_006c",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01200de",
+          "offset": "0x00de",
+          "size": 514,
+          "name": "code18_fn_00de",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01202e0",
+          "offset": "0x02e0",
+          "size": 718,
+          "name": "code18_fn_02e0",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01205ae",
+          "offset": "0x05ae",
+          "size": 276,
+          "name": "code18_fn_05ae",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01206c2",
+          "offset": "0x06c2",
+          "size": 332,
+          "name": "code18_fn_06c2",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa012080e",
+          "offset": "0x080e",
+          "size": 354,
+          "name": "code18_fn_080e",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0120970",
+          "offset": "0x0970",
+          "size": 86,
+          "name": "code18_fn_0970",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01209c6",
+          "offset": "0x09c6",
+          "size": 70,
+          "name": "code18_fn_09c6",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0120a0c",
+          "offset": "0x0a0c",
+          "size": 34,
+          "name": "code18_fn_0a0c",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0120a2e",
+          "offset": "0x0a2e",
+          "size": 274,
+          "name": "code18_fn_0a2e",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0120b40",
+          "offset": "0x0b40",
+          "size": 60,
+          "name": "code18_fn_0b40",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0120b7c",
+          "offset": "0x0b7c",
+          "size": 376,
+          "name": "code18_fn_0b7c",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0120cf4",
+          "offset": "0x0cf4",
+          "size": 242,
+          "name": "code18_fn_0cf4",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0120de6",
+          "offset": "0x0de6",
+          "size": 64,
+          "name": "code18_fn_0de6",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0120e26",
+          "offset": "0x0e26",
+          "size": 174,
+          "name": "code18_fn_0e26",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0120ed4",
+          "offset": "0x0ed4",
+          "size": 1630,
+          "name": "code18_fn_0ed4",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0121532",
+          "offset": "0x1532",
+          "size": 66,
+          "name": "code18_fn_1532",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0121574",
+          "offset": "0x1574",
+          "size": 186,
+          "name": "code18_fn_1574",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa012162e",
+          "offset": "0x162e",
+          "size": 58,
+          "name": "code18_fn_162e",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0121668",
+          "offset": "0x1668",
+          "size": 174,
+          "name": "code18_fn_1668",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0121716",
+          "offset": "0x1716",
+          "size": 114,
+          "name": "code18_fn_1716",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0121788",
+          "offset": "0x1788",
+          "size": 270,
+          "name": "code18_fn_1788",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0121896",
+          "offset": "0x1896",
+          "size": 302,
+          "name": "code18_fn_1896",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01219c4",
+          "offset": "0x19c4",
+          "size": 388,
+          "name": "code18_fn_19c4",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0121b48",
+          "offset": "0x1b48",
+          "size": 64,
+          "name": "code18_fn_1b48",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0121b88",
+          "offset": "0x1b88",
+          "size": 76,
+          "name": "code18_fn_1b88",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0121bd4",
+          "offset": "0x1bd4",
+          "size": 266,
+          "name": "code18_fn_1bd4",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0121cde",
+          "offset": "0x1cde",
+          "size": 102,
+          "name": "code18_fn_1cde",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0121d44",
+          "offset": "0x1d44",
+          "size": 550,
+          "name": "code18_fn_1d44",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0121f6a",
+          "offset": "0x1f6a",
+          "size": 602,
+          "name": "code18_fn_1f6a",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01221c4",
+          "offset": "0x21c4",
+          "size": 80,
+          "name": "code18_fn_21c4",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0122214",
+          "offset": "0x2214",
+          "size": 194,
+          "name": "code18_fn_2214",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01222d6",
+          "offset": "0x22d6",
+          "size": 174,
+          "name": "code18_fn_22d6",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0122384",
+          "offset": "0x2384",
+          "size": 658,
+          "name": "code18_fn_2384",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0122616",
+          "offset": "0x2616",
+          "size": 104,
+          "name": "code18_fn_2616",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa012267e",
+          "offset": "0x267e",
+          "size": 480,
+          "name": "code18_fn_267e",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa012285e",
+          "offset": "0x285e",
+          "size": 52,
+          "name": "code18_fn_285e",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0122892",
+          "offset": "0x2892",
+          "size": 34,
+          "name": "code18_fn_2892",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01228b4",
+          "offset": "0x28b4",
+          "size": 80,
+          "name": "code18_fn_28b4",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0122904",
+          "offset": "0x2904",
+          "size": 112,
+          "name": "code18_fn_2904",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0122974",
+          "offset": "0x2974",
+          "size": 220,
+          "name": "code18_fn_2974",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0122a50",
+          "offset": "0x2a50",
+          "size": 60,
+          "name": "code18_fn_2a50",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0122a8c",
+          "offset": "0x2a8c",
+          "size": 106,
+          "name": "code18_fn_2a8c",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0122af6",
+          "offset": "0x2af6",
+          "size": 68,
+          "name": "code18_fn_2af6",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0122b3a",
+          "offset": "0x2b3a",
+          "size": 836,
+          "name": "code18_fn_2b3a",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0122e7e",
+          "offset": "0x2e7e",
+          "size": 1212,
+          "name": "code18_fn_2e7e",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa012333a",
+          "offset": "0x333a",
+          "size": 928,
+          "name": "code18_fn_333a",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01236da",
+          "offset": "0x36da",
+          "size": 202,
+          "name": "code18_fn_36da",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01237a4",
+          "offset": "0x37a4",
+          "size": 522,
+          "name": "code18_fn_37a4",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01239ae",
+          "offset": "0x39ae",
+          "size": 1406,
+          "name": "code18_fn_39ae",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0123f2c",
+          "offset": "0x3f2c",
+          "size": 3398,
+          "name": "code18_fn_3f2c",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa0124c72",
+          "offset": "0x4c72",
+          "size": 1754,
+          "name": "code18_fn_4c72",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa012534c",
+          "offset": "0x534c",
+          "size": 934,
+          "name": "code18_fn_534c",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01256f2",
+          "offset": "0x56f2",
+          "size": 60,
+          "name": "code18_fn_56f2",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa012572e",
+          "offset": "0x572e",
+          "size": 176,
+          "name": "code18_fn_572e",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        },
+        {
+          "address": "0xa01257de",
+          "offset": "0x57de",
+          "size": 2626,
+          "name": "code18_fn_57de",
+          "status": "new_in_22",
+          "source": "versions/2.2/src/"
+        }
+      ]
+    }
+  ]
+}

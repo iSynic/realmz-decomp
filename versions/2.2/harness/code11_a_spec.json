@@ -1,0 +1,67 @@
+[
+  {
+    "name": "SetupFade",
+    "orig_off": "0x0004",
+    "orig_len": 80
+  },
+  {
+    "name": "CalcFadeStep",
+    "orig_off": "0x0054",
+    "orig_len": 114
+  },
+  {
+    "name": "FadeOut",
+    "orig_off": "0x00c6",
+    "orig_len": 184
+  },
+  {
+    "name": "FadeIn",
+    "orig_off": "0x017e",
+    "orig_len": 216
+  },
+  {
+    "name": "FadeBlack",
+    "orig_off": "0x0256",
+    "orig_len": 82
+  },
+  {
+    "name": "CleanupFade",
+    "orig_off": "0x02a8",
+    "orig_len": 130
+  },
+  {
+    "name": "FadeScreen",
+    "orig_off": "0x032a",
+    "orig_len": 128
+  },
+  {
+    "name": "getversion",
+    "orig_off": "0x03aa",
+    "orig_len": 68
+  },
+  {
+    "name": "MenuInit",
+    "orig_off": "0x03ee",
+    "orig_len": 510
+  },
+  {
+    "name": "updatemonstermenu",
+    "orig_off": "0x05ec",
+    "orig_len": 938
+  },
+  {
+    "name": "updatemoney",
+    "orig_off": "0x0996",
+    "orig_len": 238
+  },
+  {
+    "name": "updatearrow",
+    "orig_off": "0x0a84",
+    "orig_len": 274
+  },
+  {
+    "name": "updatebooty",
+    "orig_off": "0x0b96",
+    "orig_len": 322
+  }
+]

@@ -21,7 +21,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2"]
+ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.3", "4.1.2", "5.1.5", "6.1.2"]
 
 
 def load_orig_bytes(version: str) -> tuple[bytes, list[str]]:
@@ -68,6 +68,7 @@ def load_orig_bytes(version: str) -> tuple[bytes, list[str]]:
         rsrc_candidates = [
             ROOT / "Ref" / f"Realmz {version}" / f"Realmz {version}.rsrc",
             Path(r"F:\Unarchiver") / f"Realmz {version}" / f"Realmz {version}.rsrc",
+            Path(r"F:\Unarchiver") / f"Realmz™ {version} ƒ" / f"Realmz {version}.rsrc",
             ROOT / "build" / f"realmz_{vshort}.rsrc",
         ]
         stage_dir = ROOT / "build" / f"realmz_{vshort}_stage"

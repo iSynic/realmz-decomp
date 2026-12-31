@@ -45,9 +45,9 @@ if str(TOOLS_DIR) not in sys.path:
 import cw68k_unpack
 import thinkc_unpack
 
-ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2"]
-EARLY_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4"]
-LATE_VERSIONS = ["3.3", "4.1.2", "5.1.5", "6.1.2"]
+ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.3", "4.1.2", "5.1.5", "6.1.2"]
+EARLY_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4"]
+LATE_VERSIONS = ["2.5", "3.3", "4.1.2", "5.1.5", "6.1.2"]
 
 # Base C / Mac Toolbox sizes under THINK C 5.0.1 (68k, 16-bit int)
 BASE_TYPE_SIZES: dict[str, int] = {
@@ -268,6 +268,7 @@ def load_rsrc_fork(ver: str, rebuilt: bool = False) -> tuple[bytes | None, str]:
     candidates.extend([
         ROOT / "Ref" / f"Realmz {ver}" / f"Realmz {ver}.rsrc",
         Path(r"F:\Unarchiver") / f"Realmz {ver}" / f"Realmz {ver}.rsrc",
+        Path(r"F:\Unarchiver") / f"Realmz™ {ver} ƒ" / f"Realmz {ver}.rsrc",
         ROOT / "build" / f"realmz_{vshort}.rsrc",
     ])
     for cand in candidates:

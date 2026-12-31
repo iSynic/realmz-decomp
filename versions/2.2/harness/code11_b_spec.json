@@ -1,0 +1,67 @@
+[
+  {
+    "name": "updatechar",
+    "orig_off": "0x0cd8",
+    "orig_len": 1120
+  },
+  {
+    "name": "updatecharinfo",
+    "orig_off": "0x1138",
+    "orig_len": 924
+  },
+  {
+    "name": "updatecharshort",
+    "orig_off": "0x14d4",
+    "orig_len": 550
+  },
+  {
+    "name": "updatecontrols",
+    "orig_off": "0x16fa",
+    "orig_len": 872
+  },
+  {
+    "name": "updatefat",
+    "orig_off": "0x1a62",
+    "orig_len": 402
+  },
+  {
+    "name": "updateitems",
+    "orig_off": "0x1bf4",
+    "orig_len": 422
+  },
+  {
+    "name": "updatelight",
+    "orig_off": "0x1d9a",
+    "orig_len": 142
+  },
+  {
+    "name": "updatepictbox",
+    "orig_off": "0x1e28",
+    "orig_len": 338
+  },
+  {
+    "name": "updatespec",
+    "orig_off": "0x1f7a",
+    "orig_len": 626
+  },
+  {
+    "name": "updatespell",
+    "orig_off": "0x21ec",
+    "orig_len": 304
+  },
+  {
+    "name": "viewcharacter",
+    "orig_off": "0x231c",
+    "orig_len": 1688
+  },
+  {
+    "name": "wear",
+    "orig_off": "0x29b4",
+    "orig_len": 1954
+  },
+  {
+    "name": "setfree",
+    "orig_off": "0x3156",
+    "orig_len": 410
+  }
+]

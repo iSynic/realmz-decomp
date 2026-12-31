@@ -200,8 +200,8 @@ def build_10_slot_wrappers(ver_dir: Path, thinkc_dir: Path = build_thinkc5.DEFAU
     for seg in segments:
         fname = seg["file"]
         cid = int(seg["code_id"])
-        if ver_name in ("1.6.2", "2.0.4"):
-            # Balanced 10-slot packing for Realmz 1.6.2 / 2.0.4 (all slots < 28 KB, < 32 KB limit)
+        if ver_name in ("1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5"):
+            # Balanced 10-slot packing for Realmz 1.6.2 - 2.5 (all slots < 28 KB, < 32 KB limit)
             if cid == 2:
                 if "seg02_a" in fname:
                     buckets[0].append(fname)
@@ -584,7 +584,7 @@ def build_unified_app(
     work_dir = Path(f"build/_unified_{ver}")
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    is_33 = ver in ("3.3", "4.1.2", "5.1.5", "6.1.2")
+    is_33 = ver in ("2.5", "3.3", "4.1.2", "5.1.5", "6.1.2")
     slot_wrappers = build_13_slot_wrappers_33(ver_dir, thinkc_dir) if is_33 else build_10_slot_wrappers(ver_dir, thinkc_dir)
     # IMPORTANT: m68020=False is required for unified builds! THINK C 5.0.1's 68020
     # emitter has a compiler bug where &(*gS_ptr).array[i] computes the index in a3
@@ -593,7 +593,7 @@ def build_unified_app(
     # codegen avoids 68020 memory-indirect addressing completely and is 100% clean.
     cfg = build_thinkc5.CompilerConfig(
         m68020=False,
-        separate_strs=(ver in ("1.5.4", "1.6.2", "2.0.4", "3.3", "4.1.2", "5.1.5", "6.1.2")),
+        separate_strs=(ver in ("1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.3", "4.1.2", "5.1.5", "6.1.2")),
     )
     proj_rsrc = build_clean_appl_project_rsrc(thinkc_dir, cfg)
     n_segs = len(slot_wrappers) + 1

@@ -1,0 +1,6 @@
+[
+  {"name": "shopchoice", "orig_off": "0x4b38", "orig_len": 4270},
+  {"name": "chooseclass", "orig_off": "0x5be6", "orig_len": 614},
+  {"name": "collide", "orig_off": "0x5e4c", "orig_len": 516},
+  {"name": "combaterror", "orig_off": "0x6050", "orig_len": 212}
+]

@@ -1,0 +1,20 @@
+[
+  {"name": "centercursor", "orig_off": "0x0004", "orig_len": 48},
+  {"name": "ToolBoxInit", "orig_off": "0x0034", "orig_len": 4232},
+  {"name": "realmz_main", "orig_off": "0x10bc", "orig_len": 206},
+  {"name": "MainLoop", "orig_off": "0x118a", "orig_len": 284},
+  {"name": "HandleEvent", "orig_off": "0x12a6", "orig_len": 502},
+  {"name": "selectportrait", "orig_off": "0x149c", "orig_len": 466},
+  {"name": "newcharacter", "orig_off": "0x166e", "orig_len": 350},
+  {"name": "openmain", "orig_off": "0x17cc", "orig_len": 888},
+  {"name": "mainloop2", "orig_off": "0x1b44", "orig_len": 1146},
+  {"name": "updatemain", "orig_off": "0x1fbe", "orig_len": 210},
+  {"name": "allocbuffers", "orig_off": "0x2090", "orig_len": 428},
+  {"name": "memout", "orig_off": "0x223c", "orig_len": 50},
+  {"name": "initbuffers", "orig_off": "0x226e", "orig_len": 868},
+  {"name": "quiet", "orig_off": "0x25d2", "orig_len": 74},
+  {"name": "music", "orig_off": "0x261c", "orig_len": 1012},
+  {"name": "selectmusic", "orig_off": "0x2a10", "orig_len": 94},
+  {"name": "sound", "orig_off": "0x2a6e", "orig_len": 332},
+  {"name": "showitemstats", "orig_off": "0x2bba", "orig_len": 354}
+]

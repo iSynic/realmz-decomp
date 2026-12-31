@@ -1,0 +1,9 @@
+[
+  {"name": "combatinfo", "orig_off": "0x2752", "orig_len": 328},
+  {"name": "checkdelay", "orig_off": "0x289a", "orig_len": 56},
+  {"name": "compactitems", "orig_off": "0x7044", "orig_len": 306},
+  {"name": "delay", "orig_off": "0x7176", "orig_len": 48},
+  {"name": "Display", "orig_off": "0x71a6", "orig_len": 534},
+  {"name": "drawbody", "orig_off": "0x73bc", "orig_len": 618},
+  {"name": "dropitem", "orig_off": "0x7626", "orig_len": 246}
+]

@@ -1,0 +1,2628 @@
+{
+  "runtime_verified": {
+    "CODE_01": {
+      "size": 1214,
+      "library": "THINK C 5.0.x startup loader",
+      "status": "verified_exact"
+    },
+    "CODE_13": {
+      "size": 25206,
+      "library": "THINK C 5.0.x ANSI.rsrc",
+      "status": "library_exact"
+    },
+    "CODE_15": {
+      "size": 1276,
+      "library": "THINK C 5.0.x MacTraps/Sound glue",
+      "status": "library_exact"
+    }
+  },
+  "segments": [
+    {
+      "segment": 2,
+      "vaddr": "0xA0020000",
+      "size": 31052,
+      "crel_count": 1651,
+      "functions": [
+        {
+          "address": "0xa0020004",
+          "offset": "0x0004",
+          "size": 920,
+          "name": "actionpicker",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code02_a_segment.c + versions/2.2.2/src/code02_a_part2.c",
+          "notes": "size_diff_vs_204=-2B"
+        },
+        {
+          "address": "0xa002039c",
+          "offset": "0x039C",
+          "size": 2784,
+          "name": "attack",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code02_a_segment.c + versions/2.2.2/src/code02_a_part2.c",
+          "notes": "size_diff_vs_204=+264B"
+        },
+        {
+          "address": "0xa0020e7c",
+          "offset": "0x0E7C",
+          "size": 7316,
+          "name": "sub_02_0E7C",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0022b10",
+          "offset": "0x2B10",
+          "size": 2232,
+          "name": "beast",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code02_a_segment.c + versions/2.2.2/src/code02_a_part2.c",
+          "notes": "size_diff_vs_204=+196B"
+        },
+        {
+          "address": "0xa00233c8",
+          "offset": "0x33C8",
+          "size": 1588,
+          "name": "sub_02_33C8",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00239fc",
+          "offset": "0x39FC",
+          "size": 314,
+          "name": "sub_02_39FC",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0023b36",
+          "offset": "0x3B36",
+          "size": 158,
+          "name": "sub_02_3B36",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0023bd4",
+          "offset": "0x3BD4",
+          "size": 256,
+          "name": "sub_02_3BD4",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0023cd4",
+          "offset": "0x3CD4",
+          "size": 344,
+          "name": "bodyground",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code02_a_segment.c + versions/2.2.2/src/code02_a_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0023e2c",
+          "offset": "0x3E2C",
+          "size": 9700,
+          "name": "sub_02_3E2C",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0026410",
+          "offset": "0x6410",
+          "size": 4806,
+          "name": "sub_02_6410",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00276d6",
+          "offset": "0x76D6",
+          "size": 630,
+          "name": "sub_02_76D6",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        }
+      ]
+    },
+    {
+      "segment": 3,
+      "vaddr": "0xA0030000",
+      "size": 32638,
+      "crel_count": 2435,
+      "functions": [
+        {
+          "address": "0xa0030004",
+          "offset": "0x0004",
+          "size": 5344,
+          "name": "castspell",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code03_a_segment.c",
+          "notes": "size_diff_vs_204=+322B"
+        },
+        {
+          "address": "0xa00314e4",
+          "offset": "0x14E4",
+          "size": 2468,
+          "name": "centerpict",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code03_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0031e88",
+          "offset": "0x1E88",
+          "size": 658,
+          "name": "centerfield",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code03_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa003211a",
+          "offset": "0x211A",
+          "size": 1802,
+          "name": "centerpict",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code03_b_segment.c",
+          "notes": "size_diff_vs_204=+84B"
+        },
+        {
+          "address": "0xa0032824",
+          "offset": "0x2824",
+          "size": 286,
+          "name": "sub_03_2824",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0032942",
+          "offset": "0x2942",
+          "size": 1082,
+          "name": "change",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code03_b_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0032d7c",
+          "offset": "0x2D7C",
+          "size": 1670,
+          "name": "sub_03_2D7C",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0033402",
+          "offset": "0x3402",
+          "size": 622,
+          "name": "checkforsecret",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code03_b_segment.c",
+          "notes": "size_diff_vs_204=+12B"
+        },
+        {
+          "address": "0xa0033670",
+          "offset": "0x3670",
+          "size": 128,
+          "name": "sub_03_3670",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00336f0",
+          "offset": "0x36F0",
+          "size": 972,
+          "name": "sub_03_36F0",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0033abc",
+          "offset": "0x3ABC",
+          "size": 148,
+          "name": "sub_03_3ABC",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0033b50",
+          "offset": "0x3B50",
+          "size": 356,
+          "name": "checkrange",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code03_b_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0033cb4",
+          "offset": "0x3CB4",
+          "size": 280,
+          "name": "sub_03_3CB4",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0033dcc",
+          "offset": "0x3DCC",
+          "size": 4184,
+          "name": "shopchoice",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code03_c_segment.c",
+          "notes": "size_diff_vs_204=+128B"
+        },
+        {
+          "address": "0xa0034e24",
+          "offset": "0x4E24",
+          "size": 594,
+          "name": "chooseclass",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code03_c_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0035076",
+          "offset": "0x5076",
+          "size": 476,
+          "name": "collide",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code03_c_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0035252",
+          "offset": "0x5252",
+          "size": 8304,
+          "name": "combat",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code03_d_segment.c",
+          "notes": "size_diff_vs_204=+8B"
+        },
+        {
+          "address": "0xa00372c2",
+          "offset": "0x72C2",
+          "size": 212,
+          "name": "combaterror",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code03_c_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0037396",
+          "offset": "0x7396",
+          "size": 3048,
+          "name": "sub_03_7396",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        }
+      ]
+    },
+    {
+      "segment": 4,
+      "vaddr": "0xA0040000",
+      "size": 31912,
+      "crel_count": 2388,
+      "functions": [
+        {
+          "address": "0xa0040004",
+          "offset": "0x0004",
+          "size": 328,
+          "name": "combatinfo",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code04_b_segment.c + versions/2.2.2/src/code04_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa004014c",
+          "offset": "0x014C",
+          "size": 56,
+          "name": "checkdelay",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code04_b_segment.c + versions/2.2.2/src/code04_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0040184",
+          "offset": "0x0184",
+          "size": 17258,
+          "name": "combatchoice",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code04_a_segment.c",
+          "notes": "size_diff_vs_204=+150B"
+        },
+        {
+          "address": "0xa00444ee",
+          "offset": "0x44EE",
+          "size": 4584,
+          "name": "sub_04_44EE",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00456d6",
+          "offset": "0x56D6",
+          "size": 198,
+          "name": "combatupdate",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code04_b_segment.c + versions/2.2.2/src/code04_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa004579c",
+          "offset": "0x579C",
+          "size": 2122,
+          "name": "combatupdate2",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code04_b_segment.c + versions/2.2.2/src/code04_b_part2.c",
+          "notes": "size_diff_vs_204=+30B"
+        },
+        {
+          "address": "0xa0045fe6",
+          "offset": "0x5FE6",
+          "size": 306,
+          "name": "sub_04_5FE6",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0046118",
+          "offset": "0x6118",
+          "size": 48,
+          "name": "delay",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code04_b_segment.c + versions/2.2.2/src/code04_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0046148",
+          "offset": "0x6148",
+          "size": 518,
+          "name": "Display",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code04_b_segment.c + versions/2.2.2/src/code04_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa004634e",
+          "offset": "0x634E",
+          "size": 618,
+          "name": "drawbody",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code04_b_segment.c + versions/2.2.2/src/code04_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00465b8",
+          "offset": "0x65B8",
+          "size": 2652,
+          "name": "thiefenc",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code04_b_segment.c + versions/2.2.2/src/code04_b_part2.c",
+          "notes": "size_diff_vs_204=+194B"
+        },
+        {
+          "address": "0xa0047014",
+          "offset": "0x7014",
+          "size": 622,
+          "name": "encounter",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code04_b_segment.c + versions/2.2.2/src/code04_b_part2.c",
+          "notes": "size_diff_vs_204=+8B"
+        },
+        {
+          "address": "0xa0047282",
+          "offset": "0x7282",
+          "size": 2598,
+          "name": "encounter2",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code04_b_segment.c + versions/2.2.2/src/code04_b_part2.c",
+          "notes": "size_diff_vs_204=+2B"
+        }
+      ]
+    },
+    {
+      "segment": 5,
+      "vaddr": "0xA0050000",
+      "size": 21786,
+      "crel_count": 1656,
+      "functions": [
+        {
+          "address": "0xa0050004",
+          "offset": "0x0004",
+          "size": 216,
+          "name": "fastplot",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code05_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00500dc",
+          "offset": "0x00DC",
+          "size": 1996,
+          "name": "fileprep",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code05_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00508a8",
+          "offset": "0x08A8",
+          "size": 224,
+          "name": "flashrange",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code05_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0050988",
+          "offset": "0x0988",
+          "size": 150,
+          "name": "sub_05_0988",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0050a1e",
+          "offset": "0x0A1E",
+          "size": 158,
+          "name": "sub_05_0A1E",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0050abc",
+          "offset": "0x0ABC",
+          "size": 102,
+          "name": "sub_05_0ABC",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0050b22",
+          "offset": "0x0B22",
+          "size": 484,
+          "name": "flashmessage",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code05_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0050d06",
+          "offset": "0x0D06",
+          "size": 760,
+          "name": "sub_05_0D06",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0050ffe",
+          "offset": "0x0FFE",
+          "size": 992,
+          "name": "getchoice",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code05_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00513de",
+          "offset": "0x13DE",
+          "size": 744,
+          "name": "sub_05_13DE",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00516c6",
+          "offset": "0x16C6",
+          "size": 804,
+          "name": "getrange",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code05_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00519ea",
+          "offset": "0x19EA",
+          "size": 2198,
+          "name": "getscroll",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code05_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0052280",
+          "offset": "0x2280",
+          "size": 28,
+          "name": "sub_05_2280",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa005229c",
+          "offset": "0x229C",
+          "size": 4088,
+          "name": "sub_05_229C",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0053294",
+          "offset": "0x3294",
+          "size": 224,
+          "name": "getword",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code05_c_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0053374",
+          "offset": "0x3374",
+          "size": 652,
+          "name": "Gender",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code05_c_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0053600",
+          "offset": "0x3600",
+          "size": 5824,
+          "name": "HandleMenuChoice",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code05_c_segment.c",
+          "notes": "size_diff_vs_204=+202B"
+        },
+        {
+          "address": "0xa0054cc0",
+          "offset": "0x4CC0",
+          "size": 372,
+          "name": "sub_05_4CC0",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0054e34",
+          "offset": "0x4E34",
+          "size": 1636,
+          "name": "iconselect",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code05_c_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0055498",
+          "offset": "0x5498",
+          "size": 130,
+          "name": "inwindow",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code05_c_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        }
+      ]
+    },
+    {
+      "segment": 6,
+      "vaddr": "0xA0060000",
+      "size": 24016,
+      "crel_count": 1598,
+      "functions": [
+        {
+          "address": "0xa0060004",
+          "offset": "0x0004",
+          "size": 10410,
+          "name": "items",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code06_a_segment.c",
+          "notes": "size_diff_vs_204=-2B"
+        },
+        {
+          "address": "0xa00628ae",
+          "offset": "0x28AE",
+          "size": 1076,
+          "name": "iteminfo",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code06_b_segment.c + versions/2.2.2/src/code06_b_part2.c",
+          "notes": "size_diff_vs_204=+70B"
+        },
+        {
+          "address": "0xa0062ce2",
+          "offset": "0x2CE2",
+          "size": 1120,
+          "name": "killbody",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code06_b_segment.c + versions/2.2.2/src/code06_b_part2.c",
+          "notes": "size_diff_vs_204=+10B"
+        },
+        {
+          "address": "0xa0063142",
+          "offset": "0x3142",
+          "size": 1982,
+          "name": "levelup",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code06_b_segment.c + versions/2.2.2/src/code06_b_part2.c",
+          "notes": "size_diff_vs_204=-2B"
+        },
+        {
+          "address": "0xa0063900",
+          "offset": "0x3900",
+          "size": 3896,
+          "name": "loadsavedgame",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code06_b_segment.c + versions/2.2.2/src/code06_b_part2.c",
+          "notes": "size_diff_vs_204=+108B"
+        },
+        {
+          "address": "0xa0064838",
+          "offset": "0x4838",
+          "size": 156,
+          "name": "sub_06_4838",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00648d4",
+          "offset": "0x48D4",
+          "size": 300,
+          "name": "sub_06_48D4",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0064a00",
+          "offset": "0x4A00",
+          "size": 252,
+          "name": "sub_06_4A00",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0064afc",
+          "offset": "0x4AFC",
+          "size": 226,
+          "name": "sub_06_4AFC",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0064bde",
+          "offset": "0x4BDE",
+          "size": 316,
+          "name": "sub_06_4BDE",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0064d1a",
+          "offset": "0x4D1A",
+          "size": 200,
+          "name": "sub_06_4D1A",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0064de2",
+          "offset": "0x4DE2",
+          "size": 120,
+          "name": "sub_06_4DE2",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0064e5a",
+          "offset": "0x4E5A",
+          "size": 2106,
+          "name": "levelup",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code06_b_segment.c + versions/2.2.2/src/code06_b_part2.c",
+          "notes": "size_diff_vs_204=+122B"
+        },
+        {
+          "address": "0xa0065694",
+          "offset": "0x5694",
+          "size": 288,
+          "name": "sub_06_5694",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00657b4",
+          "offset": "0x57B4",
+          "size": 268,
+          "name": "sub_06_57B4",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00658c0",
+          "offset": "0x58C0",
+          "size": 1296,
+          "name": "sub_06_58C0",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        }
+      ]
+    },
+    {
+      "segment": 7,
+      "vaddr": "0xA0070000",
+      "size": 32308,
+      "crel_count": 2327,
+      "functions": [
+        {
+          "address": "0xa0070004",
+          "offset": "0x0004",
+          "size": 116,
+          "name": "sub_07_0004",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0070078",
+          "offset": "0x0078",
+          "size": 68,
+          "name": "sub_07_0078",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00700bc",
+          "offset": "0x00BC",
+          "size": 30,
+          "name": "pict",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code07_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00700da",
+          "offset": "0x00DA",
+          "size": 32,
+          "name": "string",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code07_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00700fa",
+          "offset": "0x00FA",
+          "size": 102,
+          "name": "sub_07_00FA",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0070160",
+          "offset": "0x0160",
+          "size": 30,
+          "name": "sub_07_0160",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa007017e",
+          "offset": "0x017E",
+          "size": 48,
+          "name": "sub_07_017E",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00701ae",
+          "offset": "0x01AE",
+          "size": 30,
+          "name": "sub_07_01AE",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00701cc",
+          "offset": "0x01CC",
+          "size": 236,
+          "name": "updateprep",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code07_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00702b8",
+          "offset": "0x02B8",
+          "size": 1270,
+          "name": "movecalc",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code07_a_segment.c",
+          "notes": "size_diff_vs_204=+518B"
+        },
+        {
+          "address": "0xa00707ae",
+          "offset": "0x07AE",
+          "size": 74,
+          "name": "GetDialogNum",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code07_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00707f8",
+          "offset": "0x07F8",
+          "size": 334,
+          "name": "xy",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code07_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0070946",
+          "offset": "0x0946",
+          "size": 2262,
+          "name": "preferences",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code07_a_segment.c",
+          "notes": "size_diff_vs_204=+144B"
+        },
+        {
+          "address": "0xa007121c",
+          "offset": "0x121C",
+          "size": 414,
+          "name": "sub_07_121C",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00713ba",
+          "offset": "0x13BA",
+          "size": 82,
+          "name": "sub_07_13BA",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa007140c",
+          "offset": "0x140C",
+          "size": 184,
+          "name": "sub_07_140C",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00714c4",
+          "offset": "0x14C4",
+          "size": 146,
+          "name": "sub_07_14C4",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0071556",
+          "offset": "0x1556",
+          "size": 1774,
+          "name": "scrollitems",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code07_b_segment.c + versions/2.2.2/src/code07_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0071c44",
+          "offset": "0x1C44",
+          "size": 240,
+          "name": "scratch",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code07_b_segment.c + versions/2.2.2/src/code07_b_part2.c",
+          "notes": "size_diff_vs_204=+40B"
+        },
+        {
+          "address": "0xa0071d34",
+          "offset": "0x1D34",
+          "size": 346,
+          "name": "sub_07_1D34",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0071e8e",
+          "offset": "0x1E8E",
+          "size": 156,
+          "name": "sub_07_1E8E",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0071f2a",
+          "offset": "0x1F2A",
+          "size": 338,
+          "name": "itemcost",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code07_b_segment.c + versions/2.2.2/src/code07_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa007207c",
+          "offset": "0x207C",
+          "size": 5888,
+          "name": "moveicon",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code07_b_segment.c + versions/2.2.2/src/code07_b_part2.c",
+          "notes": "size_diff_vs_204=-114B"
+        },
+        {
+          "address": "0xa007377c",
+          "offset": "0x377C",
+          "size": 1536,
+          "name": "sub_07_377C",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0073d7c",
+          "offset": "0x3D7C",
+          "size": 360,
+          "name": "sub_07_3D7C",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0073ee4",
+          "offset": "0x3EE4",
+          "size": 974,
+          "name": "Name",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code07_b_segment.c + versions/2.2.2/src/code07_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00742b2",
+          "offset": "0x42B2",
+          "size": 3082,
+          "name": "newcharacter",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code07_c_segment.c + versions/2.2.2/src/code07_c_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0074ebc",
+          "offset": "0x4EBC",
+          "size": 12152,
+          "name": "sub_07_4EBC",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        }
+      ]
+    },
+    {
+      "segment": 8,
+      "vaddr": "0xA0080000",
+      "size": 19754,
+      "crel_count": 1408,
+      "functions": [
+        {
+          "address": "0xa0080004",
+          "offset": "0x0004",
+          "size": 86,
+          "name": "number",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa008005a",
+          "offset": "0x005A",
+          "size": 5698,
+          "name": "partyselect",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+486B"
+        },
+        {
+          "address": "0xa008169c",
+          "offset": "0x169C",
+          "size": 560,
+          "name": "partyloss",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00818cc",
+          "offset": "0x18CC",
+          "size": 302,
+          "name": "sub_08_18CC",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00819fa",
+          "offset": "0x19FA",
+          "size": 86,
+          "name": "ploticon",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0081a50",
+          "offset": "0x1A50",
+          "size": 56,
+          "name": "ploticon3",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0081a88",
+          "offset": "0x1A88",
+          "size": 406,
+          "name": "plotitem",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+10B"
+        },
+        {
+          "address": "0xa0081c1e",
+          "offset": "0x1C1E",
+          "size": 326,
+          "name": "plotportrait",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0081d64",
+          "offset": "0x1D64",
+          "size": 280,
+          "name": "updateport",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0081e7c",
+          "offset": "0x1E7C",
+          "size": 204,
+          "name": "sub_08_1E7C",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0081f48",
+          "offset": "0x1F48",
+          "size": 296,
+          "name": "sub_08_1F48",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0082070",
+          "offset": "0x2070",
+          "size": 222,
+          "name": "sub_08_2070",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa008214e",
+          "offset": "0x214E",
+          "size": 1636,
+          "name": "pickportrait",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00827b2",
+          "offset": "0x27B2",
+          "size": 826,
+          "name": "picklock",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0082aec",
+          "offset": "0x2AEC",
+          "size": 468,
+          "name": "yesno",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0082cc0",
+          "offset": "0x2CC0",
+          "size": 570,
+          "name": "choice2",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0082efa",
+          "offset": "0x2EFA",
+          "size": 736,
+          "name": "pickrace",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00831da",
+          "offset": "0x31DA",
+          "size": 906,
+          "name": "reduce",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0083564",
+          "offset": "0x3564",
+          "size": 722,
+          "name": "pickclass",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0083836",
+          "offset": "0x3836",
+          "size": 886,
+          "name": "sub_08_3836",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0083bac",
+          "offset": "0x3BAC",
+          "size": 954,
+          "name": "sub_08_3BAC",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0083f66",
+          "offset": "0x3F66",
+          "size": 3524,
+          "name": "resolvespell",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code08_segment.c + versions/2.2.2/src/code08_part2.c",
+          "notes": "size_diff_vs_204=+100B"
+        }
+      ]
+    },
+    {
+      "segment": 9,
+      "vaddr": "0xA0090000",
+      "size": 15354,
+      "crel_count": 933,
+      "functions": [
+        {
+          "address": "0xa0090004",
+          "offset": "0x0004",
+          "size": 2828,
+          "name": "sub_09_0004",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0090b10",
+          "offset": "0x0B10",
+          "size": 182,
+          "name": "sub_09_0B10",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0090bc6",
+          "offset": "0x0BC6",
+          "size": 488,
+          "name": "direction",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0090dae",
+          "offset": "0x0DAE",
+          "size": 200,
+          "name": "order",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0090e76",
+          "offset": "0x0E76",
+          "size": 188,
+          "name": "sub_09_0E76",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0090f32",
+          "offset": "0x0F32",
+          "size": 736,
+          "name": "shoploop",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+62B"
+        },
+        {
+          "address": "0xa0091212",
+          "offset": "0x1212",
+          "size": 2562,
+          "name": "initscenario",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+70B"
+        },
+        {
+          "address": "0xa0091c14",
+          "offset": "0x1C14",
+          "size": 288,
+          "name": "sub_09_1C14",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0091d34",
+          "offset": "0x1D34",
+          "size": 56,
+          "name": "Rand",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0091d6c",
+          "offset": "0x1D6C",
+          "size": 78,
+          "name": "DialogNumLong",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0091dba",
+          "offset": "0x1DBA",
+          "size": 80,
+          "name": "DialogNumLong",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+2B"
+        },
+        {
+          "address": "0xa0091e0a",
+          "offset": "0x1E0A",
+          "size": 50,
+          "name": "DialogStr",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0091e3c",
+          "offset": "0x1E3C",
+          "size": 192,
+          "name": "sub_09_1E3C",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0091efc",
+          "offset": "0x1EFC",
+          "size": 410,
+          "name": "sub_09_1EFC",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0092096",
+          "offset": "0x2096",
+          "size": 122,
+          "name": "sub_09_2096",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0092110",
+          "offset": "0x2110",
+          "size": 1876,
+          "name": "shareware",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+4B"
+        },
+        {
+          "address": "0xa0092864",
+          "offset": "0x2864",
+          "size": 140,
+          "name": "showcharge2",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+84B"
+        },
+        {
+          "address": "0xa00928f0",
+          "offset": "0x28F0",
+          "size": 56,
+          "name": "showcharge2",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa0092928",
+          "offset": "0x2928",
+          "size": 982,
+          "name": "showpartyinfo",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+26B"
+        },
+        {
+          "address": "0xa0092cfe",
+          "offset": "0x2CFE",
+          "size": 476,
+          "name": "showmoninfo",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+10B"
+        },
+        {
+          "address": "0xa0092eda",
+          "offset": "0x2EDA",
+          "size": 448,
+          "name": "showresult",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+14B"
+        },
+        {
+          "address": "0xa009309a",
+          "offset": "0x309A",
+          "size": 106,
+          "name": "sub_09_309A",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0093104",
+          "offset": "0x3104",
+          "size": 924,
+          "name": "openshop",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00934a0",
+          "offset": "0x34A0",
+          "size": 268,
+          "name": "showspecial",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00935ac",
+          "offset": "0x35AC",
+          "size": 388,
+          "name": "sub_09_35AC",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa0093730",
+          "offset": "0x3730",
+          "size": 590,
+          "name": "showtargets",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa009397e",
+          "offset": "0x397E",
+          "size": 636,
+          "name": "warn",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code09_segment.c + versions/2.2.2/src/code09_part2.c",
+          "notes": "size_diff_vs_204=+10B"
+        }
+      ]
+    },
+    {
+      "segment": 10,
+      "vaddr": "0xA00A0000",
+      "size": 29532,
+      "crel_count": 1935,
+      "functions": [
+        {
+          "address": "0xa00a0004",
+          "offset": "0x0004",
+          "size": 700,
+          "name": "sub_10_0004",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00a02c0",
+          "offset": "0x02C0",
+          "size": 2646,
+          "name": "showresults",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_a_segment.c + versions/2.2.2/src/code10_a_part2.c",
+          "notes": "size_diff_vs_204=+98B"
+        },
+        {
+          "address": "0xa00a0d16",
+          "offset": "0x0D16",
+          "size": 520,
+          "name": "showspellinfo",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_a_segment.c + versions/2.2.2/src/code10_a_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00a0f1e",
+          "offset": "0x0F1E",
+          "size": 834,
+          "name": "spellinfoupdate",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_a_segment.c + versions/2.2.2/src/code10_a_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00a1260",
+          "offset": "0x1260",
+          "size": 1332,
+          "name": "ShowStats",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_a_segment.c + versions/2.2.2/src/code10_a_part2.c",
+          "notes": "size_diff_vs_204=+10B"
+        },
+        {
+          "address": "0xa00a1794",
+          "offset": "0x1794",
+          "size": 442,
+          "name": "showtargets_10",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_a_segment.c + versions/2.2.2/src/code10_a_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00a194e",
+          "offset": "0x194E",
+          "size": 1772,
+          "name": "spelllist",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_a_segment.c + versions/2.2.2/src/code10_a_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00a203a",
+          "offset": "0x203A",
+          "size": 604,
+          "name": "spelleffect",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_a_segment.c + versions/2.2.2/src/code10_a_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00a2296",
+          "offset": "0x2296",
+          "size": 4926,
+          "name": "sub_10_2296",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00a35d4",
+          "offset": "0x35D4",
+          "size": 1402,
+          "name": "sub_10_35D4",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00a3b4e",
+          "offset": "0x3B4E",
+          "size": 2602,
+          "name": "swap",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_a_segment.c + versions/2.2.2/src/code10_a_part2.c",
+          "notes": "size_diff_vs_204=+62B"
+        },
+        {
+          "address": "0xa00a4578",
+          "offset": "0x4578",
+          "size": 226,
+          "name": "sub_10_4578",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00a465a",
+          "offset": "0x465A",
+          "size": 2584,
+          "name": "temple",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_b_segment.c + versions/2.2.2/src/code10_b_part2.c",
+          "notes": "size_diff_vs_204=+134B"
+        },
+        {
+          "address": "0xa00a5072",
+          "offset": "0x5072",
+          "size": 660,
+          "name": "textbox",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_b_segment.c + versions/2.2.2/src/code10_b_part2.c",
+          "notes": "size_diff_vs_204=+14B"
+        },
+        {
+          "address": "0xa00a5306",
+          "offset": "0x5306",
+          "size": 2202,
+          "name": "sub_10_5306",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00a5ba0",
+          "offset": "0x5BA0",
+          "size": 512,
+          "name": "updatewalls",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_b_segment.c + versions/2.2.2/src/code10_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00a5da0",
+          "offset": "0x5DA0",
+          "size": 120,
+          "name": "plotwall",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_b_segment.c + versions/2.2.2/src/code10_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00a5e18",
+          "offset": "0x5E18",
+          "size": 3668,
+          "name": "sub_10_5E18",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00a6c6c",
+          "offset": "0x6C6C",
+          "size": 298,
+          "name": "tickcheck",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_b_segment.c + versions/2.2.2/src/code10_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00a6d96",
+          "offset": "0x6D96",
+          "size": 288,
+          "name": "updatetorch",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_b_segment.c + versions/2.2.2/src/code10_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00a6eb6",
+          "offset": "0x6EB6",
+          "size": 120,
+          "name": "downbutton",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_b_segment.c + versions/2.2.2/src/code10_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00a6f2e",
+          "offset": "0x6F2E",
+          "size": 134,
+          "name": "upbutton",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_b_segment.c + versions/2.2.2/src/code10_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00a6fb4",
+          "offset": "0x6FB4",
+          "size": 274,
+          "name": "finddxdy",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_b_segment.c + versions/2.2.2/src/code10_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00a70c6",
+          "offset": "0x70C6",
+          "size": 250,
+          "name": "sub_10_70C6",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00a71c0",
+          "offset": "0x71C0",
+          "size": 118,
+          "name": "sub_10_71C0",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00a7236",
+          "offset": "0x7236",
+          "size": 294,
+          "name": "missileset",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code10_b_segment.c + versions/2.2.2/src/code10_b_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        }
+      ]
+    },
+    {
+      "segment": 11,
+      "vaddr": "0xA00B0000",
+      "size": 12810,
+      "crel_count": 864,
+      "functions": [
+        {
+          "address": "0xa00b0004",
+          "offset": "0x0004",
+          "size": 80,
+          "name": "SetupFade",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b0054",
+          "offset": "0x0054",
+          "size": 114,
+          "name": "sub_11_0054",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00b00c6",
+          "offset": "0x00C6",
+          "size": 184,
+          "name": "FadeOut",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b017e",
+          "offset": "0x017E",
+          "size": 428,
+          "name": "CleanupFade",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_a_segment.c",
+          "notes": "size_diff_vs_204=+298B"
+        },
+        {
+          "address": "0xa00b032a",
+          "offset": "0x032A",
+          "size": 128,
+          "name": "FadeScreen",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b03aa",
+          "offset": "0x03AA",
+          "size": 70,
+          "name": "getversion",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_a_segment.c",
+          "notes": "size_diff_vs_204=+2B"
+        },
+        {
+          "address": "0xa00b03f0",
+          "offset": "0x03F0",
+          "size": 594,
+          "name": "MenuInit",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_a_segment.c",
+          "notes": "size_diff_vs_204=+84B"
+        },
+        {
+          "address": "0xa00b0642",
+          "offset": "0x0642",
+          "size": 938,
+          "name": "updatemonstermenu",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b09ec",
+          "offset": "0x09EC",
+          "size": 238,
+          "name": "updatemoney",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b0ada",
+          "offset": "0x0ADA",
+          "size": 274,
+          "name": "updatearrow",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b0bec",
+          "offset": "0x0BEC",
+          "size": 322,
+          "name": "updatebooty",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_a_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b0d2e",
+          "offset": "0x0D2E",
+          "size": 1120,
+          "name": "updatechar",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_b_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b118e",
+          "offset": "0x118E",
+          "size": 924,
+          "name": "updatecharinfo",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_b_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b152a",
+          "offset": "0x152A",
+          "size": 550,
+          "name": "updatecharshort",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_b_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b1750",
+          "offset": "0x1750",
+          "size": 872,
+          "name": "updatecontrols",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_b_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b1ab8",
+          "offset": "0x1AB8",
+          "size": 402,
+          "name": "updatefat",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_b_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b1c4a",
+          "offset": "0x1C4A",
+          "size": 422,
+          "name": "updateitems",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_b_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b1df0",
+          "offset": "0x1DF0",
+          "size": 142,
+          "name": "updatelight",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_b_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b1e7e",
+          "offset": "0x1E7E",
+          "size": 338,
+          "name": "updatepictbox",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_b_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b1fd0",
+          "offset": "0x1FD0",
+          "size": 734,
+          "name": "sub_11_1FD0",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00b22ae",
+          "offset": "0x22AE",
+          "size": 304,
+          "name": "updatespell",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_b_segment.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00b23de",
+          "offset": "0x23DE",
+          "size": 1738,
+          "name": "viewcharacter",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code11_b_segment.c",
+          "notes": "size_diff_vs_204=+50B"
+        },
+        {
+          "address": "0xa00b2aa8",
+          "offset": "0x2AA8",
+          "size": 1890,
+          "name": "sub_11_2AA8",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        }
+      ]
+    },
+    {
+      "segment": 12,
+      "vaddr": "0xA00C0000",
+      "size": 10404,
+      "crel_count": 780,
+      "functions": [
+        {
+          "address": "0xa00c0be6",
+          "offset": "0x0BE6",
+          "size": 190,
+          "name": "realmz_main",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00c0ca4",
+          "offset": "0x0CA4",
+          "size": 52,
+          "name": "MainLoop",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00c0cd8",
+          "offset": "0x0CD8",
+          "size": 506,
+          "name": "HandleEvent",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00c0ed2",
+          "offset": "0x0ED2",
+          "size": 616,
+          "name": "selectportrait",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+214B"
+        },
+        {
+          "address": "0xa00c113a",
+          "offset": "0x113A",
+          "size": 336,
+          "name": "newcharacter",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=-46B"
+        },
+        {
+          "address": "0xa00c128a",
+          "offset": "0x128A",
+          "size": 762,
+          "name": "openmain",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00c1584",
+          "offset": "0x1584",
+          "size": 1098,
+          "name": "mainloop2",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00c19ce",
+          "offset": "0x19CE",
+          "size": 202,
+          "name": "updatemain",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00c1a98",
+          "offset": "0x1A98",
+          "size": 308,
+          "name": "allocbuffers",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00c1bcc",
+          "offset": "0x1BCC",
+          "size": 176,
+          "name": "sub_12_1BCC",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00c1c7c",
+          "offset": "0x1C7C",
+          "size": 272,
+          "name": "memout",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+222B"
+        },
+        {
+          "address": "0xa00c1d8c",
+          "offset": "0x1D8C",
+          "size": 258,
+          "name": "sub_12_1D8C",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00c1e8e",
+          "offset": "0x1E8E",
+          "size": 940,
+          "name": "initbuffers",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+240B"
+        },
+        {
+          "address": "0xa00c223a",
+          "offset": "0x223A",
+          "size": 146,
+          "name": "drawline",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00c22cc",
+          "offset": "0x22CC",
+          "size": 360,
+          "name": "quitgame",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+36B"
+        },
+        {
+          "address": "0xa00c2434",
+          "offset": "0x2434",
+          "size": 38,
+          "name": "sub_12_2434",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00c245a",
+          "offset": "0x245A",
+          "size": 114,
+          "name": "saveback",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+8B"
+        },
+        {
+          "address": "0xa00c24cc",
+          "offset": "0x24CC",
+          "size": 140,
+          "name": "saveback",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+34B"
+        },
+        {
+          "address": "0xa00c2558",
+          "offset": "0x2558",
+          "size": 496,
+          "name": "openscenario",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00c2748",
+          "offset": "0x2748",
+          "size": 74,
+          "name": "quiet",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        },
+        {
+          "address": "0xa00c2792",
+          "offset": "0x2792",
+          "size": 274,
+          "name": "sound",
+          "status": "seeded_from_204",
+          "source": "versions/2.2.2/src/code12_segment.c + versions/2.2.2/src/code12_part2.c",
+          "notes": "size_diff_vs_204=+0B"
+        }
+      ]
+    },
+    {
+      "segment": 14,
+      "vaddr": "0xA00E0000",
+      "size": 25120,
+      "crel_count": 724,
+      "functions": [
+        {
+          "address": "0xa00e0004",
+          "offset": "0x0004",
+          "size": 1754,
+          "name": "sub_14_0004",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e06de",
+          "offset": "0x06DE",
+          "size": 202,
+          "name": "sub_14_06DE",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e07a8",
+          "offset": "0x07A8",
+          "size": 522,
+          "name": "sub_14_07A8",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e09b2",
+          "offset": "0x09B2",
+          "size": 1406,
+          "name": "sub_14_09B2",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e0f30",
+          "offset": "0x0F30",
+          "size": 3440,
+          "name": "sub_14_0F30",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e1ca0",
+          "offset": "0x1CA0",
+          "size": 62,
+          "name": "sub_14_1CA0",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e1cde",
+          "offset": "0x1CDE",
+          "size": 114,
+          "name": "sub_14_1CDE",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e1d50",
+          "offset": "0x1D50",
+          "size": 1508,
+          "name": "sub_14_1D50",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e2334",
+          "offset": "0x2334",
+          "size": 332,
+          "name": "sub_14_2334",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e2480",
+          "offset": "0x2480",
+          "size": 354,
+          "name": "sub_14_2480",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e25e2",
+          "offset": "0x25E2",
+          "size": 86,
+          "name": "sub_14_25E2",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e2638",
+          "offset": "0x2638",
+          "size": 70,
+          "name": "sub_14_2638",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e267e",
+          "offset": "0x267E",
+          "size": 34,
+          "name": "sub_14_267E",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e26a0",
+          "offset": "0x26A0",
+          "size": 274,
+          "name": "sub_14_26A0",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e27b2",
+          "offset": "0x27B2",
+          "size": 60,
+          "name": "sub_14_27B2",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e27ee",
+          "offset": "0x27EE",
+          "size": 376,
+          "name": "sub_14_27EE",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e2966",
+          "offset": "0x2966",
+          "size": 306,
+          "name": "sub_14_2966",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e2a98",
+          "offset": "0x2A98",
+          "size": 174,
+          "name": "sub_14_2A98",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e2b46",
+          "offset": "0x2B46",
+          "size": 1696,
+          "name": "sub_14_2B46",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e31e6",
+          "offset": "0x31E6",
+          "size": 186,
+          "name": "sub_14_31E6",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e32a0",
+          "offset": "0x32A0",
+          "size": 58,
+          "name": "sub_14_32A0",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e32da",
+          "offset": "0x32DA",
+          "size": 174,
+          "name": "sub_14_32DA",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e3388",
+          "offset": "0x3388",
+          "size": 114,
+          "name": "sub_14_3388",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e33fa",
+          "offset": "0x33FA",
+          "size": 270,
+          "name": "sub_14_33FA",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e3508",
+          "offset": "0x3508",
+          "size": 302,
+          "name": "sub_14_3508",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e3636",
+          "offset": "0x3636",
+          "size": 388,
+          "name": "sub_14_3636",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e37ba",
+          "offset": "0x37BA",
+          "size": 64,
+          "name": "sub_14_37BA",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e37fa",
+          "offset": "0x37FA",
+          "size": 76,
+          "name": "sub_14_37FA",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e3846",
+          "offset": "0x3846",
+          "size": 266,
+          "name": "sub_14_3846",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e3950",
+          "offset": "0x3950",
+          "size": 102,
+          "name": "sub_14_3950",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e39b6",
+          "offset": "0x39B6",
+          "size": 550,
+          "name": "sub_14_39B6",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e3bdc",
+          "offset": "0x3BDC",
+          "size": 602,
+          "name": "sub_14_3BDC",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e3e36",
+          "offset": "0x3E36",
+          "size": 80,
+          "name": "sub_14_3E36",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e3e86",
+          "offset": "0x3E86",
+          "size": 194,
+          "name": "sub_14_3E86",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e3f48",
+          "offset": "0x3F48",
+          "size": 174,
+          "name": "sub_14_3F48",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e3ff6",
+          "offset": "0x3FF6",
+          "size": 658,
+          "name": "sub_14_3FF6",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e4288",
+          "offset": "0x4288",
+          "size": 104,
+          "name": "sub_14_4288",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e42f0",
+          "offset": "0x42F0",
+          "size": 532,
+          "name": "sub_14_42F0",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e4504",
+          "offset": "0x4504",
+          "size": 34,
+          "name": "sub_14_4504",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e4526",
+          "offset": "0x4526",
+          "size": 80,
+          "name": "sub_14_4526",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e4576",
+          "offset": "0x4576",
+          "size": 112,
+          "name": "sub_14_4576",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e45e6",
+          "offset": "0x45E6",
+          "size": 220,
+          "name": "sub_14_45E6",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e46c2",
+          "offset": "0x46C2",
+          "size": 60,
+          "name": "sub_14_46C2",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e46fe",
+          "offset": "0x46FE",
+          "size": 106,
+          "name": "sub_14_46FE",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e4768",
+          "offset": "0x4768",
+          "size": 68,
+          "name": "sub_14_4768",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e47ac",
+          "offset": "0x47AC",
+          "size": 836,
+          "name": "sub_14_47AC",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e4af0",
+          "offset": "0x4AF0",
+          "size": 1212,
+          "name": "sub_14_4AF0",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e4fac",
+          "offset": "0x4FAC",
+          "size": 928,
+          "name": "sub_14_4FAC",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e534c",
+          "offset": "0x534C",
+          "size": 934,
+          "name": "sub_14_534C",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e56f2",
+          "offset": "0x56F2",
+          "size": 60,
+          "name": "sub_14_56F2",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e572e",
+          "offset": "0x572E",
+          "size": 176,
+          "name": "sub_14_572E",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        },
+        {
+          "address": "0xa00e57de",
+          "offset": "0x57DE",
+          "size": 2626,
+          "name": "sub_14_57DE",
+          "status": "new_222",
+          "source": "",
+          "notes": "new in 2.2.2"
+        }
+      ]
+    }
+  ]
+}
