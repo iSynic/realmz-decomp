@@ -105,14 +105,10 @@ RELEASES = [
      "Metrowerks CodeWarrior 68k Far-Model (CODE 1)", "playerpro5",
      "Realmz 7.1.2",
      ["Realmz Update Gems 1-7 support, 6000-entry journal, and final 640x480 release."]),
-    ("8.0.7-beta", "v8.0.7-beta", "2002-04-15T12:00:00-0600",
+    ("8r1", "v8.0.7", "2002-06-15T12:00:00-0600",
      "Metrowerks CodeWarrior 68k Far-Model (CODE 1 + CODE 2 ANSI, 800x600)", None,
-     "Realmz 8.0.7 Beta",
-     ["800x600 widescreen UI overhaul (15x13 viewport), QuickInfo bar, and PlayerPRO music removal."]),
-    ("8r1", "v8r1", "2002-06-15T12:00:00-0600",
-     "Metrowerks CodeWarrior 68k Far-Model (CODE 1 + CODE 2 ANSI, 800x600)", None,
-     "Realmz 8r1 (v8.0.7)",
-     ["Final Classic Mac 68k release (800x600 engine, 16-byte death queue, opcode 105)."]),
+     "Realmz 8.0.7",
+     ["Final Fantasoft Classic Mac 68k release (800x600 widescreen UI, 15x13 viewport, QuickInfo bar, 16-byte death queue, PlayerPRO removed)."]),
 ]
 
 # Decomp-only / third-party library / runtime glue files to exclude completely
@@ -317,7 +313,7 @@ def copy_tree_normalized(src: Path, dst: Path) -> None:
 
 
 def build_classic_notes(ver: str, compiler: str, ppro_lib: str | None) -> str:
-    is_cw = ver in ("6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2", "8.0.7-beta", "8r1")
+    is_cw = ver in ("6.1.2", "6.2", "7.0.4", "7.0.9", "7.1.2", "8.0.7", "8.0.7-beta", "8r1")
     audio_section = (
         f"- **PlayerPRO Audio (`libs/{ppro_lib}/`)**: Compile and link all C89 sources under `libs/{ppro_lib}/src/` "
         f"with `libs/{ppro_lib}/include/` on the include path (provides `RInitMusic`, `RLoadMusic`, `RPlayMusic`, etc.).\n"
@@ -434,11 +430,12 @@ def main() -> None:
         if license_src.exists():
             data = license_src.read_bytes().replace(b"\r\n", b"\n")
             (out_dir / "LICENSE").write_bytes(data)
+        display_ver = tag.lstrip("v")
         (out_dir / "README.md").write_text(
-            build_readme(ver, idx, total, compiler, ppro_lib), encoding="utf-8", newline="\n"
+            build_readme(display_ver, idx, total, compiler, ppro_lib), encoding="utf-8", newline="\n"
         )
         (out_dir / "BUILD_CLASSIC.md").write_text(
-            build_classic_notes(ver, compiler, ppro_lib), encoding="utf-8", newline="\n"
+            build_classic_notes(display_ver, compiler, ppro_lib), encoding="utf-8", newline="\n"
         )
         (out_dir / ".gitattributes").write_text("* text=auto eol=lf\n*.rsrc binary\n", encoding="utf-8", newline="\n")
 
@@ -448,8 +445,8 @@ def main() -> None:
         if ppro_lib:
             copy_tree_normalized(REPO_ROOT / "libs" / ppro_lib, out_dir / "libs" / ppro_lib)
 
-        # Include only the app's Classic Mac resource fork (no manifest/decomp dumps)
-        rsrc_dir = ver_dir / "resources"
+        # Include only the app's Classic Mac resource fork (use authentic Fantasoft 8.0.7 .rsrc for v8.0.7)
+        rsrc_dir = (REPO_ROOT / "versions" / "8.0.7-beta" / "resources") if tag == "v8.0.7" else (ver_dir / "resources")
         if rsrc_dir.exists():
             for item in sorted(rsrc_dir.iterdir()):
                 if item.is_file() and item.suffix.lower() == ".rsrc":
