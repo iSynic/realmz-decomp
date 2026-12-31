@@ -9,6 +9,10 @@
 
 static short profile_is_fast_mac(void)
 {
+#ifdef REALMZ_SDL_BUILD
+	gProfileScore = 99999L;
+	return 1;
+#else
 	long cpu;
 	unsigned long t0, t1;
 	register long iters;
@@ -40,6 +44,7 @@ static short profile_is_fast_mac(void)
 	(void)sink;
 	gProfileScore = iters;
 	return (iters >= FAST_MAC_ITER_THRESHOLD) ? 1 : 0;
+#endif
 }
 /* *** END CHANGES *** */
 

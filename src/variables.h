@@ -19,6 +19,10 @@
 #include "realmz_globals.h"
 #include "PlayerPRO5.h"
 
+#ifdef REALMZ_SDL_BUILD
+#pragma pack(push, 2)
+#endif
+
 typedef struct {
 	short battle[13][13];
 	char dist;
@@ -5579,7 +5583,9 @@ extern RealmzState *gS_ptr;
 #define quickrect (gS.quickrect)
 #define quickslot_b (gS.quickslot_b)
 #define quickspell (gS.quickspell)
+#ifndef REALMZ_SDL_BUILD
 #define randSeed (gS.randSeed)
+#endif
 #define rand_enabled flag_07cc /* unify canencounter random battles */
 #define rand_rect (gS.rand_rect)
 #define rand_tiles (gS.rand_tiles)
@@ -5635,7 +5641,9 @@ extern RealmzState *gS_ptr;
 #define scen_num_33 currentscenario /* unify currentscenario */
 #define scenario_md_num (gS.scenario_md_num)
 #define screen mainwin
+#ifndef REALMZ_SDL_BUILD
 #define screenBits (gS.screenBits)
+#endif
 #define screenHeight depth /* unify screen height */
 #define screenWidth width /* unify screen width */
 #define scribing33 scribing
@@ -5728,7 +5736,9 @@ extern RealmzState *gS_ptr;
 #define theItem (gS.theItem)
 #define theMenu (gS.theMenu)
 #define thePart (gS.thePart)
+#ifndef REALMZ_SDL_BUILD
 #define thePort (gS.thePort)
+#endif
 #define thief_mod (thief.modifer) /* unify thief.modifer */
 #define thief_tumblers (thief.tumblers) /* unify thief.tumblers */
 #define tile_base (gS.tile_base)
@@ -5914,4 +5924,7 @@ extern RealmzState *gS_ptr;
 #define music_track_mode_515 musictoggle
 #define save_opts musictoggle
 #define var_07d8 ((char *)musictoggle)
+#ifdef REALMZ_SDL_BUILD
+#pragma pack(pop)
+#endif
 #endif /* REALMZ_VARIABLES_H */

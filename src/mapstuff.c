@@ -53,6 +53,9 @@ void setspellsmenu(void)
 	if ((fp = fopen(filename, "rb")) == NULL) scratch(104);
 	fread(allsupply, 20000L, 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapItemTable(allsupply);
+#endif
 }
 
 /****************************** showmap (CODE 06 + 0x59E6, 1370B) ****************************/
@@ -80,6 +83,9 @@ void showmap(short mapnumber)
 	fseek(fp, mapnumber * (long)sizeof(themap), SEEK_SET);
 	fread(&themap, sizeof(themap), 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapMapRec(&themap);
+#endif
 
 	SelectWindow(look);
 	viewtype = -1;

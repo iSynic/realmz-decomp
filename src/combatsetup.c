@@ -51,6 +51,9 @@ short combatsetup(short mode, short suprise, short combatmode)
 	fseek(fp, abs(battlenum) * sizeof(battle), SEEK_SET);
 	fread(&battle, sizeof(battle), 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapBattleRec(&battle);
+#endif
 
 	messageafter = battle.messageafter;
 	special_enc = battle.battlemacro;
@@ -204,6 +207,9 @@ onemoretime:
 				monster33[nummon33].magtohit = 0;
 				fseek(fp, abs(battle.battle[t][tt]) * sizeof(monster33[0]), SEEK_SET);
 				fread(&monster33[nummon33], sizeof(monster33[0]), 1, fp);
+#ifdef REALMZ_SDL_BUILD
+				BE_SwapMonsterRec(&monster33[nummon33]);
+#endif
 
 				if (!monster33[nummon33].hd) goto skipmonster;
 

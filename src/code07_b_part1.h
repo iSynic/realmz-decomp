@@ -84,6 +84,9 @@ do_enc1:
 				if ((fp = fopen(":Data Files:CE", "rb")) == NULL) scratch(124);
 				fseek(fp, (long)i * 0x1AA, 0);
 				fread(&enc1, 0x6A, 1, fp);
+#ifdef REALMZ_SDL_BUILD
+				BE_SwapEnc1Rec(&enc1);
+#endif
 				for (idx = 0; idx < 4; idx++) {
 					GetIndString((StringPtr)str_buf[idx], 3, 1);
 					fread(str_buf[idx], 0x50, 1, fp);
@@ -127,6 +130,9 @@ do_enc2:
 				if ((fp = fopen(":Data Files:CE2", "rb")) == NULL) scratch(125);
 				fseek(fp, (long)i * 0x208, 0);
 				fread(&enc2, 0xA0, 1, fp);
+#ifdef REALMZ_SDL_BUILD
+				BE_SwapEnc2Rec(&enc2);
+#endif
 				for (idx = 0; idx < 9; idx++) {
 					GetIndString((StringPtr)str_buf[idx], 3, 1);
 					fread(str_buf[idx], 0x28, 1, fp);
@@ -203,6 +209,9 @@ do_enc2_loop:
 				fseek(fp, (long)i * 0x30, 0);
 				fread(treasure_data, 0x30, 1, fp);
 				fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+				BE_SwapTreasureRec(treasure_data);
+#endif
 				incombat_w = 0;
 				nummon_w = 0;
 				booty(1);
@@ -735,6 +744,9 @@ do_load_door:
 						if ((fp = fopen(filename, "rb")) == NULL) scratch(128);
 						fseek(fp, (long)extracode[4] * 0x30, 0);
 						fread(treasure_data, 0x30, 1, fp);
+#ifdef REALMZ_SDL_BUILD
+						BE_SwapTreasureRec(treasure_data);
+#endif
 						fclose(fp);
 						incombat_w = 0;
 						nummon_w = 0;

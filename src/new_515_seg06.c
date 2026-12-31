@@ -73,6 +73,11 @@ short loadtileset_515(short set)
 		fread(&tile_base_515[set], 2, 1, fp);
 		fread(&tile_alt_515[set], 2, 1, fp);
 		fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+		BE_SwapTileDefTable(tiledef_515);
+		BE_Swap16(&tile_base_515[set]);
+		BE_Swap16(&tile_alt_515[set]);
+#endif
 	}
 	lastpix = (char)set;
 	return 0;

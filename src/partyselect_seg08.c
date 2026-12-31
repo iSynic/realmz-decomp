@@ -52,6 +52,10 @@ void partyselect(short mode)
 	fread(&reclevel, sizeof(long), 1, fp);
 	fread(&maxlevel, sizeof(long), 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_Swap32(&reclevel);
+	BE_Swap32(&maxlevel);
+#endif
 	if (checkreg_515()) maxlevel = 0;
 	charselectnew = 0;
 	for (i = 0; i <= charnum; i++) c[i].inbattle = 1;
@@ -149,6 +153,9 @@ shortupdate:
 		else ForeColor(blackColor);
 		fread(name, 30, 1, fp);
 		fread(&level, 2, 1, fp);
+#ifdef REALMZ_SDL_BUILD
+		BE_Swap16(&level);
+#endif
 		CtoPstr(name);
 		if (!feof(fp)) {
 			DialogStr(i, (StringPtr)name);
@@ -167,6 +174,10 @@ shortupdate:
 		fread(scen_ri_desc_515, 256, 1, fp);
 		fread(&scen_maxchar_515, 2, 1, fp);
 		fread(&scen_maxlvl_515, 2, 1, fp);
+#ifdef REALMZ_SDL_BUILD
+		BE_Swap16(&scen_maxchar_515);
+		BE_Swap16(&scen_maxlvl_515);
+#endif
 		fread(scen_banrace_515, 30, 1, fp);
 		fread(scen_bancaste_515, 30, 1, fp);
 		fclose(fp);
@@ -274,6 +285,9 @@ charerror:
 					RGBBackColor(&greycolor);
 				} else {
 					fread(&characterl, sizeof(characterl), 1, fp);
+#ifdef REALMZ_SDL_BUILD
+					BE_SwapCharRecord(&characterl);
+#endif
 					fixup_char_read_612(&characterl);
 					fclose(fp);
 					addcharlist(characterl.name, characterl.level);
@@ -334,6 +348,9 @@ charerror:
 				}
 				characterr = c[0];
 				fread(&c[0], sizeof(c[0]), 1, fp);
+#ifdef REALMZ_SDL_BUILD
+				BE_SwapCharRecord(&c[0]);
+#endif
 				fixup_char_read_612(&c[0]);
 				fclose(fp);
 				viewcharacter(0, 1);
@@ -463,6 +480,9 @@ charerror:
 					goto charerror;
 				}
 				fread(&characterl, sizeof(characterl), 1, fp);
+#ifdef REALMZ_SDL_BUILD
+				BE_SwapCharRecord(&characterl);
+#endif
 				fixup_char_read_612(&characterl);
 				fclose(fp);
 				if (scen_maxlvl_515 && temp > scen_maxlvl_515) {
@@ -520,6 +540,9 @@ charerror:
 					goto update;
 				}
 				fread(&characterl, sizeof(characterl), 1, fp);
+#ifdef REALMZ_SDL_BUILD
+				BE_SwapCharRecord(&characterl);
+#endif
 				fixup_char_read_612(&characterl);
 				fclose(fp);
 				if (characterl.version > -3) {

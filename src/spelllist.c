@@ -175,6 +175,9 @@ short spelllist(short who, short special)
 			fread(&monster33[who - 10], sizeof(MonsterRecord), 1, fp);
 		} while ((savedmon.size != monster33[who - 10].size) || (!monster33[who - 10].hd) || (monster33[who - 10].cansum != 1));
 		fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+		BE_SwapMonsterRec(&monster33[who - 10]);
+#endif
 
 		for (t = 0; t < 40; t++) {
 			if (savedmon.condition[t] > -1)

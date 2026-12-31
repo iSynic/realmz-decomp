@@ -209,6 +209,9 @@ updatenewfile:
 		fclose(fp);
 		goto neednewfile;
 	}
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapMenuPos(&menupos, sizeof(menupos));
+#endif
 	quickload = true;
 	fclose(fp);
 
@@ -222,6 +225,9 @@ neednewfile:
 					count++;
 					fseek(fp, (long)(menupos[t] - 1) * sizeof(monpick), SEEK_SET);
 					fread(&monpick, sizeof(monpick), 1, fp);
+#ifdef REALMZ_SDL_BUILD
+					BE_SwapMonsterRec(&monpick);
+#endif
 					if (monpick.hd && !monpick.hidden) {
 						if (monpick.hd == -1) goto finish;
 						strcpy(gotword, monpick.monname);
@@ -273,7 +279,13 @@ finish:
 			}
 			getfilename("Data MENU");
 			if ((fp = fopen(filename, "w+b")) == NULL) scratch(117);
+#ifdef REALMZ_SDL_BUILD
+			BE_SwapMenuPos(&menupos, sizeof(menupos));
 			fwrite(&menupos, sizeof(menupos), 1, fp);
+			BE_SwapMenuPos(&menupos, sizeof(menupos));
+#else
+			fwrite(&menupos, sizeof(menupos), 1, fp);
+#endif
 			fclose(fp);
 			setfiletype(filename, "scen");
 			flashmessage("\p", 50, 70, -1, 0);

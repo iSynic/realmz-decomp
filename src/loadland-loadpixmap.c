@@ -49,6 +49,11 @@ Boolean mode;
 	fread(&randlevel, sizeof(randlevel), 1, fp);
 	if (!indung) fread(landmap, 0x1FA4, 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapDoorArray(door, 100);
+	BE_SwapShorts(&field, 90 * 90);
+	BE_SwapRandLevelRec(&randlevel);
+#endif
 	if (mode && !indung) {
 		loadpixmap(randlevel.landlook);
 	}

@@ -15,6 +15,9 @@ short thiefenc(void)
 	fseek(fp, enc2.thiefsuccess * sizeof(ThiefRecord), SEEK_SET);
 	fread(&thief, sizeof(ThiefRecord), 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapThiefRec(&thief);
+#endif
 
 	win = GetNewDialog(162, 0L, (WindowPtr)-1L);
 	MoveWindow(win, GlobalLeft + 7 + gHOffset / 2, GlobalTop + 7 + gVOffset / 2, FALSE);
@@ -186,7 +189,13 @@ update_char:
 			if (enc2.thiefsuccess) {
 				if ((fp = fopen(":Data Files:CT", "r+b")) == NULL) scratch(52);
 				fseek(fp, enc2.thiefsuccess * sizeof(ThiefRecord), SEEK_SET);
+#ifdef REALMZ_SDL_BUILD
+				BE_SwapThiefRec(&thief);
 				fwrite(&thief, sizeof(ThiefRecord), 1, fp);
+				BE_SwapThiefRec(&thief);
+#else
+				fwrite(&thief, sizeof(ThiefRecord), 1, fp);
+#endif
 				fclose(fp);
 			}
 			DisposDialog(win);
@@ -237,6 +246,9 @@ short encounter(short id, short mode)
 #endif
 		fseek(fp, id * (sizeof(EncRecord) + 320), SEEK_SET);
 		fread(&enc, sizeof(EncRecord), 1, fp);
+#ifdef REALMZ_SDL_BUILD
+		BE_SwapEnc1Rec(&enc);
+#endif
 		for (t = 0; t < 4; t++) {
 			GetIndString((unsigned char *)str_buf[t], 3, 1);
 			fread(str_buf[t], 80, 1, fp);

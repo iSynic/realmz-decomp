@@ -21,6 +21,9 @@ void partyloss(short mode)
 	if ((fp = fopen(filename, "rb")) != NULL) {
 		fread(globalmacro, sizeof(globalmacro), 1, fp);
 		fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+		BE_SwapShorts(globalmacro, sizeof(globalmacro) / 2);
+#endif
 		incombat = 0;
 		if (globalmacro[1]) {
 			updatemain(TRUE, -1);

@@ -31,6 +31,9 @@ void combat(short suprise, short mode)
 	fseek(fp, abs(battlenum) * 0x15aL, 0);
 	fread(&battle, 0x15a, 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapBattleRec(&battle);
+#endif
 
 	if (battle.messagebefore) textbox(-1, battle.messagebefore, 0, 0, 0);
 	textbox(3, 53, 0, 0, 0);

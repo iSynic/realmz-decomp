@@ -412,6 +412,9 @@ short HandleMenuChoice(void)
 				orignoteid++;
 				if (notenum > 500) goto newnote;
 				if (!fread(&note204, sizeof(NoteRecord204), 1, fp)) goto newnote;
+#ifdef REALMZ_SDL_BUILD
+				BE_SwapNoteRec(&note204);
+#endif
 				if (!StringWidth(note204.string)) {
 					if (!BitTst(&field[partyx + lookx][partyy + looky], 1)) {
 						note204.id = noteid;
@@ -504,7 +507,13 @@ short HandleMenuChoice(void)
 						GetDItem(info2, 2, &itemType, &itemHandle, &itemRect);
 						GetIText(itemHandle, note204.string);
 						fseek(fp, notenum * sizeof(NoteRecord204), SEEK_SET);
+#ifdef REALMZ_SDL_BUILD
+						BE_SwapNoteRec(&note204);
 						if (!fwrite(&note204, sizeof(NoteRecord204), 1, fp)) scratch(65);
+						BE_SwapNoteRec(&note204);
+#else
+						if (!fwrite(&note204, sizeof(NoteRecord204), 1, fp)) scratch(65);
+#endif
 					}
 					notenum--;
 					if (itemHit == 5) notenum += 2;
@@ -515,6 +524,9 @@ short HandleMenuChoice(void)
 						notenum--;
 						goto backupabit;
 					}
+#ifdef REALMZ_SDL_BUILD
+					BE_SwapNoteRec(&note204);
+#endif
 					GetDItem(info2, itemHit, &itemType, &itemHandle, &itemRect);
 					ploticon3(136, itemRect);
 					goto gotnote;
@@ -567,7 +579,13 @@ short HandleMenuChoice(void)
 					note204.y = looky + partyy;
 				}
 				if (!StringWidth(note204.string)) note204.id = 0;
+#ifdef REALMZ_SDL_BUILD
+				BE_SwapNoteRec(&note204);
 				if (!fwrite(&note204, sizeof(NoteRecord204), 1, fp)) scratch(65);
+				BE_SwapNoteRec(&note204);
+#else
+				if (!fwrite(&note204, sizeof(NoteRecord204), 1, fp)) scratch(65);
+#endif
 				if (indung) {
 					saveland(dunglevel);
 					loadland(dunglevel, 0);
@@ -706,6 +724,9 @@ short HandleMenuChoice(void)
 				if ((fp = fopen(filename, "rb")) != NULL) {
 					fread(global_data, 0x3C, 1, fp);
 					fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+					BE_SwapShorts(global_data, 30);
+#endif
 				}
 				mainscreeninit(0);
 				if (global_data[0]) {
@@ -729,6 +750,9 @@ short HandleMenuChoice(void)
 			if ((fp = fopen(filename, "rb")) != NULL) {
 				fread(global_data, 0x3C, 1, fp);
 				fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+				BE_SwapShorts(global_data, 30);
+#endif
 				if (global_data[2]) {
 					updatemain(0, -1);
 					newland(0, 0, 0, 0, 1, global_data[2], 0);

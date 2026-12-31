@@ -11,6 +11,10 @@
 #ifndef PLAYERPRO5_H
 #define PLAYERPRO5_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #ifndef REALMZ_UNIFIED_BUILD
 #include <Types.h>
 #include <Memory.h>
@@ -27,11 +31,13 @@ typedef VBLProcPtr           VBLUPP;
 typedef SndDoubleBackProcPtr SndDoubleBackUPP;
 #endif
 
+#ifndef __cplusplus
 #ifndef true
 #define true 1
 #endif
 #ifndef false
 #define false 0
+#endif
 #endif
 
 /* -------------------------------------------------------------------------
@@ -564,5 +570,9 @@ void SampleInt16Multi16(Channel *ch, short *dst, long stride, MADDriverRec *intD
 void Sample16Multi(Channel *ch, short *dst, long stride, MADDriverRec *intDriver);
 void Sampler16Multi(MADDriverRec *intDriver);
 void Sampler16Mono(MADDriverRec *intDriver);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* PLAYERPRO5_H */

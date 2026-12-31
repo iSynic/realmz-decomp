@@ -7,9 +7,17 @@ void centercursor(void)
 
 	newMousePosition.v = newMousePosition.h = 176;
 	LocalToGlobal(&newMousePosition);
+#ifdef REALMZ_SDL_BUILD
+	/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+	 * Native SDL build warps mouse via SDL instead of 68k low-memory globals.
+	 */
+	Platform_WarpMouse(newMousePosition.h, newMousePosition.v);
+	/* *** END CHANGES *** */
+#else
 	*(Point *)0x82c = newMousePosition;
 	*(Point *)0x828 = newMousePosition;
 	*(short *)0x8ce = 0xffff;
+#endif
 }
 
 /*************************** ToolBoxInit (CODE 17 + 0x0034, 4044B) ***************************/
@@ -24,7 +32,11 @@ void ToolBoxInit(void)
 	MoreMasters();
 	MoreMasters();
 	InitGraf(&thePort);
+#ifdef REALMZ_SDL_BUILD
+	randSeed = (long)time(0L);
+#else
 	randSeed = *(long *)0x20C;
+#endif
 	InitFonts();
 	InitWindows();
 	InitMenus();
@@ -223,11 +235,20 @@ void ToolBoxInit(void)
 	fread(allhelms33, 20000, 1, fp);
 	fread(allmagic33, 20000, 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapItemTable(allweapons33);
+	BE_SwapItemTable(allarmor33);
+	BE_SwapItemTable(allhelms33);
+	BE_SwapItemTable(allmagic33);
+#endif
 
 	if ((fp = fopen(":Scenarios:City of Bywater:Data NI", "rb")) == 0L)
 		scratch2(14);
 	fread((char *)allsupply, 20000, 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapItemTable(allsupply);
+#endif
 
 	OpenResFile("\p:Data Files:Custom Names");
 	customnames_ref = OpenResFile("\p:Data Files:Scenario Names");
@@ -415,6 +436,9 @@ void ToolBoxInit(void)
 	for (t = 0; t < 30; t++)
 	{
 		fread(race_rec_515, 0x198, 1, race_caste_fp);
+#ifdef REALMZ_SDL_BUILD
+		BE_SwapRaceRec(race_rec_515);
+#endif
 		race_maxage_515[t] = (char)(*(short *)(race_rec_515 + 0xC4));
 	}
 	fclose(race_caste_fp);
@@ -454,6 +478,11 @@ void ToolBoxInit(void)
 	fread(&base_tile_515[2], 2, 1, fp);
 	fread(&tile_alt_515[2], 2, 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapTileDefTable(tiledef2_515);
+	BE_Swap16(&base_tile_515[2]);
+	BE_Swap16(&tile_alt_515[2]);
+#endif
 
 	GWorldInit();
 }

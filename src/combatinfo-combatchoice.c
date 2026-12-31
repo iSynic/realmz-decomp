@@ -332,6 +332,9 @@ if(item.sp5)
 summonid=item.sp5;
 fseek(pickfile,(long)summonid*sizeof(MP),SEEK_SET);
 fread(&MP,sizeof(MP),1,pickfile);
+#ifdef REALMZ_SDL_BUILD
+BE_SwapMonsterRec(&MP);
+#endif
 break;
 }
 summonid=randrange(0,200);

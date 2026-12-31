@@ -124,10 +124,19 @@ void savegame(short mode)
 		strcat(filename, "Data I1");
 		if ((op = fopen(filename, "w+b")) == NULL) scratch(147);
 		for (ci = 0; ci < 6; ci++) fixup_char_write_612(&c[ci]);
+#ifdef REALMZ_SDL_BUILD
+		for (ci = 0; ci < 6; ci++) BE_SwapCharRecord(&c[ci]);
+#endif
 		fwrite(c, sizeof(CharRecord), 6, op);
+#ifdef REALMZ_SDL_BUILD
+		for (ci = 0; ci < 6; ci++) BE_SwapCharRecord(&c[ci]);
+#endif
 		for (ci = 0; ci < 6; ci++) fixup_char_read_612(&c[ci]);
 #ifdef REALMZ_UNIFIED_BUILD
 		{
+#ifdef REALMZ_SDL_BUILD
+#pragma pack(push, 2)
+#endif
 			/* Exact 556-byte Classic Mac Data I1 core block (26 + 8 + 446 + 76 bytes) */
 			struct {
 				short s_currentscenario, s_howhard, s_fat, s_partycondition[10];
@@ -146,6 +155,9 @@ void savegame(short mode)
 				long s_reclevel, s_maxlevel, s_landlevel, s_lookx, s_looky;
 				long s_fieldx, s_fieldy, s_floorx, s_floory, s_moneypool[3];
 			} sb;
+#ifdef REALMZ_SDL_BUILD
+#pragma pack(pop)
+#endif
 			memset(&sb, 0, sizeof(sb));
 			sb.s_currentscenario = currentscenario; sb.s_howhard = howhard; sb.s_fat = fat;
 			BlockMove(partycondition, sb.s_partycondition, 20L);
@@ -168,6 +180,9 @@ void savegame(short mode)
 			sb.s_landlevel = landlevel; sb.s_lookx = lookx; sb.s_looky = looky;
 			sb.s_fieldx = fieldx; sb.s_fieldy = fieldy; sb.s_floorx = floorx; sb.s_floory = floory;
 			BlockMove(moneypool, sb.s_moneypool, 12L);
+#ifdef REALMZ_SDL_BUILD
+			BE_SwapDataI1SB(&sb);
+#endif
 			fwrite(&sb, sizeof(sb), 1, op);
 		}
 #else
@@ -176,7 +191,13 @@ void savegame(short mode)
 		fwrite(&deltax, 1, 0x1BE, op);
 		fwrite(&x, 4, 19, op);
 #endif
+#ifdef REALMZ_SDL_BUILD
+		BE_SwapTyme(&tyme);
 		fwrite(&tyme, 18, 1, op);
+		BE_SwapTyme(&tyme);
+#else
+		fwrite(&tyme, 18, 1, op);
+#endif
 		extra_save33[0] = multiview;
 		extra_save33[1] = updatedir;
 		extra_save33[2] = monsterset;
@@ -185,6 +206,43 @@ void savegame(short mode)
 		BlockMove(&temple_id, &extra_save33[16], 2L);
 		extra_save33[18] = inboat;
 		extra_save33[20] = flag_07cc;
+#ifdef REALMZ_SDL_BUILD
+		BE_SwapExtraSave33(extra_save33);
+		fwrite(extra_save33, 1, 0x1E, op);
+		BE_SwapExtraSave33(extra_save33);
+		BE_SwapHoldover(var_51ba);
+		fwrite(var_51ba, 0x1068, 1, op);
+		BE_SwapHoldover(var_51ba);
+		var_56a6[0] = heldover;
+		BE_SwapShorts(var_56a6, 2);
+		fwrite(var_56a6, 2, 2, op);
+		BE_SwapShorts(var_56a6, 2);
+		BE_Swap32(&regserial);
+		fwrite(&regserial, 4, 1, op);
+		BE_Swap32(&regserial);
+		fwrite(&flag_07c1, 1, 1, op);
+		fwrite(var_07d8, 0x28, 1, op);
+		fwrite(var_3560, 6, 1, op);
+		BE_SwapQuickSpells(quickspells);
+		fwrite(quickspells, 0x1E0, 1, op);
+		BE_SwapQuickSpells(quickspells);
+		fwrite(var_081c, 3000, 1, op);
+		BE_SwapShorts(save_block_88ec, 10);
+		fwrite(save_block_88ec, 2, 10, op);
+		BE_SwapShorts(save_block_88ec, 10);
+		BE_SwapSaveBlock4442(save_block_4442);
+		fwrite(save_block_4442, 0x438, 1, op);
+		BE_SwapSaveBlock4442(save_block_4442);
+		BE_SwapShorts(save_block_487a, 6);
+		fwrite(save_block_487a, 0x0C, 1, op);
+		BE_SwapShorts(save_block_487a, 6);
+		BE_SwapShorts(var_41da, 20);
+		fwrite(var_41da, 0x28, 1, op);
+		BE_SwapShorts(var_41da, 20);
+		BE_Swap32(&checksum);
+		fwrite(&checksum, 4, 1, op);
+		BE_Swap32(&checksum);
+#else
 		fwrite(extra_save33, 1, 0x1E, op);
 		fwrite(var_51ba, 0x1068, 1, op);
 		var_56a6[0] = heldover;
@@ -200,6 +258,7 @@ void savegame(short mode)
 		fwrite(save_block_487a, 0x0C, 1, op);
 		fwrite(var_41da, 0x28, 1, op);
 		fwrite(&checksum, 4, 1, op);
+#endif
 		{
 			char tail4[4];
 			tail4[0] = tail4[1] = tail4[2] = tail4[3] = 0;
@@ -269,10 +328,20 @@ short saveland(long num)
 	}
 	if (!indung) fseek(fp, num * 0x7110L, 0);
 	else fseek(fp, num * 0x516cL, 0);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapDoorArray(door, 100);
+	BE_SwapShorts(&field, 90 * 90);
+	BE_SwapRandLevelRec(&randlevel);
+#endif
 	fwrite(&door, 4000, 1, fp);
 	fwrite(&field, 0x3F48, 1, fp);
 	fwrite(&randlevel, sizeof(randlevel), 1, fp);
 	if (!indung) fwrite(seen, 0x1FA4, 1, fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapDoorArray(door, 100);
+	BE_SwapShorts(&field, 90 * 90);
+	BE_SwapRandLevelRec(&randlevel);
+#endif
 	fclose(fp);
 	return 0;
 }

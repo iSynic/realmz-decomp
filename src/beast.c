@@ -63,6 +63,9 @@ void beast(short who, short mode, short specific)
 		else fseek(fp, (long)(menupos[who] - 1) * sizeof(monpick), 0);
 		fread(&monpick, sizeof(monpick), 1, fp);
 		fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+		BE_SwapMonsterRec(&monpick);
+#endif
 		index = who;
 	} else {
 		monpick = monster33[who - 10];
@@ -189,6 +192,9 @@ backup:
 			else fseek(fp, (long)(menupos[index] - 1) * sizeof(monpick), 0);
 			fread(&monpick, sizeof(monpick), 1, fp);
 			fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+			BE_SwapMonsterRec(&monpick);
+#endif
 			ploticon3(136, buttonrect);
 			goto backup;
 		}

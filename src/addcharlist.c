@@ -20,7 +20,13 @@ void addcharlist(char *name, short race)
 		if (!(short)strlen(tempname)) {
 			fseek(fp, (long)(t * 32), SEEK_SET);
 			fwrite(name, 30, 1, fp);
+#ifdef REALMZ_SDL_BUILD
+			BE_Swap16(&race);
 			fwrite(&race, 2, 1, fp);
+			BE_Swap16(&race);
+#else
+			fwrite(&race, 2, 1, fp);
+#endif
 			fclose(fp);
 			return;
 		}

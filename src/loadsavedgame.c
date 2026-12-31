@@ -14,6 +14,9 @@ void loadlog(short id)
 	fseek(fp, currentlog * (long)sizeof(logdata), SEEK_SET);
 	fread(&logdata, sizeof(logdata), 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapShopRec(&logdata);
+#endif
 	if (!id) logloaded = 1;
 	if (look && !id) {
 		updatecontrols();
@@ -36,7 +39,13 @@ char *destname;
 		if ((fp = fopen(":Data Files:Log", "r+b")) == NULL) scratch(100);
 #endif
 		fseek(fp, currentlog * (long)sizeof(logdata), SEEK_SET);
+#ifdef REALMZ_SDL_BUILD
+		BE_SwapShopRec(&logdata);
 		fwrite(&logdata, sizeof(logdata), 1, fp);
+		BE_SwapShopRec(&logdata);
+#else
+		fwrite(&logdata, sizeof(logdata), 1, fp);
+#endif
 		fclose(fp);
 	}
 	if (mode == 2) {
@@ -131,9 +140,15 @@ short load(void)
 
 	moneypool[2] = moneypool[1] = moneypool[0] = 0;
 	fread(c, 0x1470, 1, fp);
+#ifdef REALMZ_SDL_BUILD
+	for (t = 0; t < 6; t++) BE_SwapCharRecord(&c[t]);
+#endif
 	for (t = 0; t < 6; t++) fixup_char_read_612(&c[t]);
 #ifdef REALMZ_UNIFIED_BUILD
 	{
+#ifdef REALMZ_SDL_BUILD
+#pragma pack(push, 2)
+#endif
 		/* Exact 556-byte Classic Mac Data I1 core block (26 + 8 + 446 + 76 bytes) */
 		struct {
 			short s_currentscenario, s_howhard, s_fat, s_partycondition[10];
@@ -152,7 +167,13 @@ short load(void)
 			long s_reclevel, s_maxlevel, s_landlevel, s_lookx, s_looky;
 			long s_fieldx, s_fieldy, s_floorx, s_floory, s_moneypool[3];
 		} sb;
+#ifdef REALMZ_SDL_BUILD
+#pragma pack(pop)
+#endif
 		fread(&sb, sizeof(sb), 1, fp);
+#ifdef REALMZ_SDL_BUILD
+		BE_SwapDataI1SB(&sb);
+#endif
 		currentscenario = sb.s_currentscenario; howhard = sb.s_howhard; fat = sb.s_fat;
 		BlockMove(sb.s_partycondition, partycondition, 20L);
 		percent = sb.s_percent; hardpercent = sb.s_hardpercent;
@@ -184,6 +205,10 @@ short load(void)
 #endif
 	fread(&tyme, 18, 1, fp);
 	fread(extra_save33, 1, 30, fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapTyme(&tyme);
+	BE_SwapExtraSave33(extra_save33);
+#endif
 	multiview = extra_save33[0];
 	updatedir = extra_save33[1];
 	monsterset = extra_save33[2];
@@ -194,6 +219,10 @@ short load(void)
 	flag_07cc = extra_save33[20];
 	fread(save_extra2, 0x1068, 1, fp);
 	fread(save_extra3, 2, 2, fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapHoldover(save_extra2);
+	BE_SwapShorts(save_extra3, 2);
+#endif
 	heldover = save_extra3[0];
 	{
 		long savedserial;
@@ -210,6 +239,14 @@ short load(void)
 	fread(save_block_7f04, 0x28, 1, fp);
 	fread(&checksum, 4, 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapQuickSpells(quickspells);
+	BE_SwapShorts(save_block_88ec, 10);
+	BE_SwapSaveBlock4442(save_block_4442);
+	BE_SwapShorts(save_block_487a, 6);
+	BE_SwapShorts(save_block_7f04, 20);
+	BE_Swap32(&checksum);
+#endif
 
 	for (t = 0; t <= charnum; t++) {
 		characterl = c[t];

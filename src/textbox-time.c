@@ -108,7 +108,14 @@ char checkforrandom;
 	Point test;
 	char s[20];
 	Boolean tag = FALSE;
+#ifdef REALMZ_SDL_BUILD
+typedef struct MacTm18 {
+	short tm_sec, tm_min, tm_hour, tm_mday, tm_mon, tm_year, tm_wday, tm_yday, tm_isdst;
+} MacTm18;
+#define tmptr ((MacTm18 *)tyme)
+#else
 #define tmptr ((struct tm *)tyme)
+#endif
 #define rl ((RandLevelFull *)&randlevel)
 
 	/* Changed in 5.1.5: scale = 1 when tile_alt_515[land_type_515] != 0 */
@@ -183,6 +190,9 @@ char checkforrandom;
 					doday = FALSE;
 					do {
 						fread(&dotime204, sizeof(dotime204), 1, fp);
+#ifdef REALMZ_SDL_BUILD
+						BE_SwapDoTimeRec(&dotime204);
+#endif
 						timeindex++;
 						if (timeindex > 150) goto ctd3_done;
 						if (dotime204.day == tmptr->tm_yday) {
@@ -219,7 +229,13 @@ char checkforrandom;
 						}
 					} while (dotime204.day);
 					fseek(fp, timeindex * sizeof(dotime204), SEEK_SET);
+#ifdef REALMZ_SDL_BUILD
+					BE_SwapDoTimeRec(&dotime204);
 					fwrite(&dotime204, sizeof(dotime204), 1, fp);
+					BE_SwapDoTimeRec(&dotime204);
+#else
+					fwrite(&dotime204, sizeof(dotime204), 1, fp);
+#endif
 ctd3_done:
 					fclose(fp);
 				}
@@ -263,7 +279,24 @@ ctd3_done:
 	RGBBackColor(&greycolor);
 	ForeColor(yellowColor);
 	MoveTo(561 + gHOffset, 386 + gVOffset);
+#ifdef REALMZ_SDL_BUILD
+	{
+		struct tm host_tm;
+		memset(&host_tm, 0, sizeof(host_tm));
+		host_tm.tm_sec = (tmptr->tm_sec >= 0 && tmptr->tm_sec <= 59) ? tmptr->tm_sec : 0;
+		host_tm.tm_min = (tmptr->tm_min >= 0 && tmptr->tm_min <= 59) ? tmptr->tm_min : 0;
+		host_tm.tm_hour = (tmptr->tm_hour >= 0 && tmptr->tm_hour <= 23) ? tmptr->tm_hour : 0;
+		host_tm.tm_mday = (tmptr->tm_mday >= 1 && tmptr->tm_mday <= 31) ? tmptr->tm_mday : 1;
+		host_tm.tm_mon = (tmptr->tm_mon >= 0 && tmptr->tm_mon <= 11) ? tmptr->tm_mon : 0;
+		host_tm.tm_year = tmptr->tm_year;
+		host_tm.tm_wday = (tmptr->tm_wday >= 0 && tmptr->tm_wday <= 6) ? tmptr->tm_wday : 0;
+		host_tm.tm_yday = (tmptr->tm_yday >= 0 && tmptr->tm_yday <= 365) ? tmptr->tm_yday : 0;
+		host_tm.tm_isdst = tmptr->tm_isdst;
+		strftime(s, 20, "%I:%M %p", &host_tm);
+	}
+#else
 	strftime(s, 20, "%I:%M %p", tmptr);
+#endif
 	CtoPstr(s);
 	DrawString((StringPtr)s);
 

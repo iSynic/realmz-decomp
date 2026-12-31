@@ -15,6 +15,9 @@ void modify(short mode)
 	strcat(filename, name);
 	if ((fp = fopen(filename, "rb")) == NULL) scratch(119);
 	fread(&characterl, sizeof(characterl), 1, fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapCharRecord(&characterl);
+#endif
 	fixup_char_read_612(&characterl);
 	fclose(fp);
 	in();
@@ -36,7 +39,13 @@ void modify(short mode)
 
 	if ((fp = fopen(filename, "w+b")) == NULL) scratch(120);
 	fixup_char_write_612(&characterl);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapCharRecord(&characterl);
 	fwrite(&characterl, sizeof(characterl), 1, fp);
+	BE_SwapCharRecord(&characterl);
+#else
+	fwrite(&characterl, sizeof(characterl), 1, fp);
+#endif
 	fixup_char_read_612(&characterl);
 	fclose(fp);
 	warn(20);

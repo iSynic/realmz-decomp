@@ -122,6 +122,9 @@ tryagain:
 			if ((fp = fopen(filename, "rb")) == NULL) scratch(300);
 			fread(startinfo, 4, 5, fp);
 			fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+			BE_SwapLongs(startinfo, 5);
+#endif
 #ifdef REALMZ_UNIFIED_BUILD
 			reclevel[0] = startinfo[0];
 			maxlevel = startinfo[1];
@@ -216,6 +219,9 @@ tryagain:
 			fseek(fp, (freemem - 1) * 0x516cL + temp * 0x28L, SEEK_SET);
 			fread(&door_buf, 0x28, 1, fp);
 			fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+			BE_SwapDoorRec(&door_buf);
+#endif
 			for (tt = 0; tt < 8; tt++) {
 				doors[temp].codes1[tt] = door_buf.codes1[tt];
 				doors[temp].codes2[tt] = door_buf.codes2[tt];
@@ -256,12 +262,21 @@ tryagain:
 			fseek(fp, freemem * 0x28L, SEEK_SET);
 			fread(&timeenc, 0x28, 1, fp);
 			fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+			BE_SwapDoTimeRec(&timeenc);
+#endif
 			timeenc.day = tyme_day + 1;
 			timeenc.f08 = timeenc.f0a = timeenc.f0c = timeenc.f0e = timeenc.f10 = timeenc.f12 = -1;
 			timeenc.chance = 100;
 			fp = fopen(":Data Files:CTD3", "r+b");
 			fseek(fp, freemem * 0x28L, SEEK_SET);
+#ifdef REALMZ_SDL_BUILD
+			BE_SwapDoTimeRec(&timeenc);
 			fwrite(&timeenc, 0x28, 1, fp);
+			BE_SwapDoTimeRec(&timeenc);
+#else
+			fwrite(&timeenc, 0x28, 1, fp);
+#endif
 			fclose(fp);
 			centerpict();
 			in_func();
@@ -309,6 +324,9 @@ tryagain:
 			fseek(fp, temp * sizeof(MonsterRecord33), SEEK_SET);
 			fread(&temp_mon, sizeof(MonsterRecord33), 1, fp);
 			fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+			BE_SwapMonsterRec(&temp_mon);
+#endif
 			numnpc++;
 			temp_mon.stamina = temp_mon.staminamax = temp_mon.hd * 6 + temp_mon.bonus;
 #ifdef REALMZ_UNIFIED_BUILD
@@ -355,6 +373,9 @@ tryagain:
 			fseek(fp, enc2.thiefsuccess * sizeof(ThiefRecord), SEEK_SET);
 			fread(&thief, sizeof(ThiefRecord), 1, fp);
 			fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+			BE_SwapThiefRec(&thief);
+#endif
 
 			if (thief.sound[2] && spellinfo2.special == 65) {
 				if (Rand(100) < thief.sound[2] * powerlevel) {

@@ -315,6 +315,9 @@ short NEW_515_seg02_355C(short raceId, short casteId)
 			fseek(race_caste_fp, (long)(raceId - 1) * 0x198L, SEEK_SET);
 			fread(race_rec_515, 0x198, 1, race_caste_fp);
 			fclose(race_caste_fp);
+#ifdef REALMZ_SDL_BUILD
+			BE_SwapRaceRec(race_rec_515);
+#endif
 		}
 	}
 	if (casteId != 0) {
@@ -323,6 +326,9 @@ short NEW_515_seg02_355C(short raceId, short casteId)
 			fseek(race_caste_fp, (long)(casteId - 1) * 0x240L, SEEK_SET);
 			fread(caste_rec_515, 0x240, 1, race_caste_fp);
 			fclose(race_caste_fp);
+#ifdef REALMZ_SDL_BUILD
+			BE_SwapCasteRec(caste_rec_515);
+#endif
 		}
 	}
 	return 0;

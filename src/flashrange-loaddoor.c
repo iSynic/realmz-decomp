@@ -36,6 +36,9 @@ void loaddoor(long id, short index)
 	fseek(fp, (id * (sizeof(field) + sizeof(door) + sizeof(randlevel))) + (index * sizeof(infodoor)), SEEK_SET);
 	fread(&infodoor, sizeof(infodoor), 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapDoorRec(&infodoor);
+#endif
 }
 
 /********************************** loaddoor2 (CODE 05 + 0x0A1E, 158B) *******/
@@ -50,6 +53,9 @@ void loaddoor2(short id)
 	fseek(fp, id * sizeof(infodoor), SEEK_SET);
 	fread(&tempdoor, sizeof(tempdoor), 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapDoorRec(&tempdoor);
+#endif
 	tempdoor.landx = infodoor.landx;
 	tempdoor.landy = infodoor.landy;
 	tempdoor.percent = infodoor.percent;
@@ -67,6 +73,12 @@ void savedoor2(short id)
 	getfilename("Data ED3");
 	if ((fp = fopen(filename, "r+b")) == NULL) scratch(59);
 	fseek(fp, id * sizeof(infodoor), SEEK_SET);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapDoorRec(&infodoor);
 	fwrite(&infodoor, sizeof(infodoor), 1, fp);
+	BE_SwapDoorRec(&infodoor);
+#else
+	fwrite(&infodoor, sizeof(infodoor), 1, fp);
+#endif
 	fclose(fp);
 }

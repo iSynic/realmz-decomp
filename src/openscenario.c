@@ -66,6 +66,9 @@ char mode;
 		else
 		{
 			fread(scen_global_515, 1024L, 1, fp);
+#ifdef REALMZ_SDL_BUILD
+			BE_SwapShorts(scen_global_515, 512);
+#endif
 		}
 		if (fp) fclose(fp);
 

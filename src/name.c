@@ -95,7 +95,13 @@ over:
 							sound(6001);
 							fseek(fp, (long)(t * 32), 0);
 							fwrite(characterl.name, 30, 1, fp);
+#ifdef REALMZ_SDL_BUILD
+							BE_Swap16(&characterl.level);
 							fwrite(&characterl.level, 2, 1, fp);
+							BE_Swap16(&characterl.level);
+#else
+							fwrite(&characterl.level, 2, 1, fp);
+#endif
 							fclose(fp);
 							setfiletype(":Character Files:Data CD", "CDat");
 							goto out;

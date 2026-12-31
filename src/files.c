@@ -61,7 +61,13 @@ char who;
 		strcat(filename, tempchar.name);
 		if ((fp = fopen(filename, "w+b")) == NULL) scratch(2);
 		fixup_char_write_612(&tempchar);
+#ifdef REALMZ_SDL_BUILD
+		BE_SwapCharRecord(&tempchar);
 		fwrite(&tempchar, sizeof(tempchar), 1, fp);
+		BE_SwapCharRecord(&tempchar);
+#else
+		fwrite(&tempchar, sizeof(tempchar), 1, fp);
+#endif
 		if (fp) fclose(fp);
 		setfilekind(filename, tempchar.caste);
 	}

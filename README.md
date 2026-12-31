@@ -1,6 +1,10 @@
-# Realmz 8.0.7 (68k + Music)
+# Realmz 8.0.7 (68k Classic Mac & Native Windows/Linux SDL3)
 
-A standalone, buildable Classic Macintosh 68k reconstruction of **Realmz 8.0.7 (`8r1`)** that restores full **PlayerPRO 5 / MADLibrary 5** music playback, adds a **640×480 ↔ 800×600 dual-viewport toggle**, and backports all three tiers of **Realmz Castle** UI, crash/corruption, and combat/gameplay bugfixes — compiled cleanly into a pure 68k Classic Mac application with **THINK C 5.0.1** (18 CODE segments, all `< 32 KB`, `m68020=False`).
+A unified single-codebase reconstruction of **Realmz 8.0.7 (`8r1`)** that builds **both**:
+1. A standalone **Classic Macintosh 68k** application (THINK C 5.0.1, 18 CODE segments `< 32 KB`, `m68020=False`) with full **PlayerPRO 5 / MADLibrary 5** music playback, and
+2. A **native Windows / Linux (and macOS-compatible) SDL3** executable (`platform/sdl/`) built directly from the exact same shared pure-C89 `src/` tree — with **100% byte-compatible** retail Classic Mac `Data I1` saves (`14,731` bytes), `PRFN #128` preferences, authentic in-window Classic Mac menu bar, dual-viewport `800×600 ↔ 640×480`, and full SFX + `libxmp` tracker music (including an in-memory `MADG`→`MOD` converter for shipped `Outdoor Music`).
+
+Both builds include the **640×480 ↔ 800×600 dual-viewport toggle** and all three tiers of **Realmz Castle** UI, crash/corruption, and combat/gameplay bugfixes.
 
 ---
 
@@ -44,6 +48,40 @@ A standalone, buildable Classic Macintosh 68k reconstruction of **Realmz 8.0.7 (
 
 ---
 
+## Native Windows / Linux (SDL3) Build & Usage
+
+The native port under `platform/sdl/` compiles the exact same shared pure-C89 `src/` tree using a self-contained C++20 Classic Mac Toolbox layer (`QuickDraw`, `Window/Dialog/Control/TextEdit`, `Menu`, `Resource Fork`, `Sound`, `VFS`) and fetches its only three lightweight dependencies (`SDL3`, `libxmp`, `stb_truetype.h`) automatically via CMake `FetchContent`.
+
+### Building (Windows — Visual Studio 2022 + CMake + Ninja)
+```cmd
+call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
+cmake -S platform/sdl -B build/sdl -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build/sdl
+```
+
+### Building (Linux — GCC/Clang + CMake + Ninja)
+```bash
+cmake -S platform/sdl -B build/sdl -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build/sdl
+```
+
+### Running
+Point `--data-dir` at any unmodified Classic Mac **Realmz 8r1** folder (containing `Data Files/`, `Scenarios/`, `Realmz Music/`, and `Save/`). Your retail data folder is treated strictly **read-only**; all saves, preferences (`PRFN #128`), and temporary scratch files are automatically written to a separate writable user directory (`--user-dir`, defaulting to `SDL_GetPrefPath("Fantasoft", "Realmz")`).
+
+```powershell
+# Default 800x600 widescreen viewport
+./build/sdl/bin/Realmz --data-dir "F:\Unarchiver\Realmz 8r1"
+
+# Classic 640x480 viewport
+./build/sdl/bin/Realmz --data-dir "F:\Unarchiver\Realmz 8r1" --640
+```
+
+- **Controls**: `Ctrl+<key>` maps to Classic Mac `Cmd+<key>` (e.g., `Ctrl+L` Load, `Ctrl+S` Save, `Ctrl+F` Fast Save, `Ctrl+N` Note Keeper, `Ctrl+B` Begin Adventure). Press `F11` or `Alt+Enter` to toggle fullscreen.
+- **CLI Options**: `--data-dir <path>`, `--user-dir <path>`, `--app-res <path>`, `--640`, `--800`, `--headless`.
+- **Save Compatibility**: Saves written by `Realmz` on Windows/Linux are big-endian `14,731`-byte Classic Mac `Data I1` files and load directly in Classic Mac OS / Basilisk II / Systemless (and vice versa).
+
+---
+
 ## Installation (Classic Mac OS / Basilisk II / SheepShaver / Mini vMac / Systemless)
 
 Start with an existing **Realmz 8r1** folder containing `The Family Jewels`, `Data Files/`, `Scenarios/`, `Plugs/`, and `Realmz Music/`:
@@ -58,12 +96,13 @@ Start with an existing **Realmz 8r1** folder containing `The Family Jewels`, `Da
 ## Building & Verifying from Source
 
 ### Directory Layout
-- `src/` — Pure C89 game sources (`58` translation units + headers)
-- `libs/playerpro5/` — Reconstructed PlayerPRO 5 / MADLibrary 5 C89 library (`include/`, `src/`)
+- `src/` — Pure C89 game sources (`58` translation units + headers), shared by both 68k and SDL3 builds
+- `platform/sdl/` — Native cross-platform SDL3 Classic Mac Toolbox layer, big-endian `RecordIO`, `libxmp` + `MADG`→`MOD` music backend, and `CMakeLists.txt`
+- `libs/playerpro5/` — Reconstructed PlayerPRO 5 / MADLibrary 5 C89 library (`include/`, `src/`) for 68k Mac
 - `project/` — Segment wrapper `.c` files (`seg01..seg16_d`) and `segments.json`
 - `resources/` — Non-code Classic Mac app resource fork (`Realmz_807_68k_resources.rsrc`) and `Realmz_Update_Gem_8.rsrc`
 - `tools/` — Host C89 checker, headless THINK C 5.0.1 builder, Systemless boot & dual-res verification harness
-- `build/` — Compiled outputs (`Realmz_8.0.7_68k_Music.rsrc`, `Realmz Update Gem 8.rsrc`, and verification screenshots)
+- `build/` — Compiled outputs (`Realmz_8.0.7_68k_Music.rsrc`, `Realmz Update Gem 8.rsrc`, `sdl/bin/Realmz[.exe]`)
 
 ### Commands
 ```powershell

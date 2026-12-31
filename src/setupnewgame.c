@@ -161,6 +161,9 @@ void initscenario(void)
 	fread(scen_extra1_515, 20, 1, fp1);
 	fread(scen_extra2_515, 20, 1, fp1);
 	fclose(fp1);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapLongs(reclevel, 5);
+#endif
 #ifdef REALMZ_UNIFIED_BUILD
 	maxlevel = reclevel[1];
 	landlevel = reclevel[2];

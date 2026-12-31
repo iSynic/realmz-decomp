@@ -1,0 +1,406 @@
+#include "QuickDrawDecode.hpp"
+
+#define STB_TRUETYPE_IMPLEMENTATION
+#include <stb_truetype.h>
+
+#include <SDL3/SDL_filesystem.h>
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdio>
+#include <filesystem>
+#include <unordered_map>
+
+namespace fs = std::filesystem;
+
+namespace {
+
+struct TtfFace {
+    std::vector<uint8_t> bytes;
+    stbtt_fontinfo info{};
+    bool valid = false;
+};
+
+TtfFace g_black_chancery;
+TtfFace g_ui_font;
+TtfFace g_chicago_font;
+std::unordered_map<short, DecodedFont> g_bm_fonts;
+std::array<std::string, 4> g_param_text;
+bool g_fonts_inited = false;
+bool g_sfnt_tried = false;
+
+bool load_ttf_from_memory(TtfFace& face, std::vector<uint8_t> data) {
+    if (data.size() < 64) return false;
+    face.bytes = std::move(data);
+    int offset = stbtt_GetFontOffsetForIndex(face.bytes.data(), 0);
+    if (offset < 0) return false;
+    if (!stbtt_InitFont(&face.info, face.bytes.data(), offset)) return false;
+    face.valid = true;
+    return true;
+}
+
+bool load_ttf_from_file(TtfFace& face, const fs::path& p) {
+    std::error_code ec;
+    if (!fs::is_regular_file(p, ec)) return false;
+    bool ok = false;
+    auto bytes = VFS_ReadWholeFile(p.string(), &ok);
+    if (!ok) return false;
+    return load_ttf_from_memory(face, std::move(bytes));
+}
+
+void try_load_embedded_sfnt() {
+    if (g_sfnt_tried || g_black_chancery.valid) return;
+    std::vector<uint8_t> sfnt;
+    if (ResMgr_GetFirstOfType(0x73666E74u /* 'sfnt' */, sfnt)) {
+        if (load_ttf_from_memory(g_black_chancery, std::move(sfnt))) {
+            g_sfnt_tried = true;
+            std::fprintf(stderr, "[FontMgr] Loaded embedded Black Chancery sfnt from resource fork!\n");
+        }
+    }
+}
+
+/* Minimal 5x7 crisp built-in fallback bitmap glyph table (ASCII 32..126) in case no TTF exists */
+static const uint8_t kFallback5x7[96][5] = {
+    {0x00,0x00,0x00,0x00,0x00},{0x00,0x00,0x5F,0x00,0x00},{0x00,0x07,0x00,0x07,0x00},{0x14,0x7F,0x14,0x7F,0x14},
+    {0x24,0x2A,0x7F,0x2A,0x12},{0x23,0x13,0x08,0x64,0x62},{0x36,0x49,0x55,0x22,0x50},{0x00,0x05,0x03,0x00,0x00},
+    {0x00,0x1C,0x22,0x41,0x00},{0x00,0x41,0x22,0x1C,0x00},{0x14,0x08,0x3E,0x08,0x14},{0x08,0x08,0x3E,0x08,0x08},
+    {0x00,0x50,0x30,0x00,0x00},{0x08,0x08,0x08,0x08,0x08},{0x00,0x60,0x60,0x00,0x00},{0x20,0x10,0x08,0x04,0x02},
+    {0x3E,0x51,0x49,0x45,0x3E},{0x00,0x42,0x7F,0x40,0x00},{0x42,0x61,0x51,0x49,0x46},{0x21,0x41,0x45,0x4B,0x31},
+    {0x18,0x14,0x12,0x7F,0x10},{0x27,0x45,0x45,0x45,0x39},{0x3C,0x4A,0x49,0x49,0x30},{0x01,0x71,0x09,0x05,0x03},
+    {0x36,0x49,0x49,0x49,0x36},{0x06,0x49,0x49,0x29,0x1E},{0x00,0x36,0x36,0x00,0x00},{0x00,0x56,0x36,0x00,0x00},
+    {0x08,0x14,0x22,0x41,0x00},{0x14,0x14,0x14,0x14,0x14},{0x00,0x41,0x22,0x14,0x08},{0x02,0x01,0x51,0x09,0x06},
+    {0x32,0x49,0x79,0x41,0x3E},{0x7E,0x11,0x11,0x11,0x7E},{0x7F,0x49,0x49,0x49,0x36},{0x3E,0x41,0x41,0x41,0x22},
+    {0x7F,0x41,0x41,0x22,0x1C},{0x7F,0x49,0x49,0x49,0x41},{0x7F,0x09,0x09,0x09,0x01},{0x3E,0x41,0x49,0x49,0x7A},
+    {0x7F,0x08,0x08,0x08,0x7F},{0x00,0x41,0x7F,0x41,0x00},{0x20,0x40,0x41,0x3F,0x01},{0x7F,0x08,0x14,0x22,0x41},
+    {0x7F,0x40,0x40,0x40,0x40},{0x7F,0x02,0x0C,0x02,0x7F},{0x7F,0x04,0x08,0x10,0x7F},{0x3E,0x41,0x41,0x41,0x3E},
+    {0x7F,0x09,0x09,0x09,0x06},{0x3E,0x41,0x51,0x21,0x5E},{0x7F,0x09,0x19,0x29,0x46},{0x46,0x49,0x49,0x49,0x31},
+    {0x01,0x01,0x7F,0x01,0x01},{0x3F,0x40,0x40,0x40,0x3F},{0x1F,0x20,0x40,0x20,0x1F},{0x3F,0x40,0x38,0x40,0x3F},
+    {0x63,0x14,0x08,0x14,0x63},{0x07,0x08,0x70,0x08,0x07},{0x61,0x51,0x49,0x45,0x43},{0x00,0x7F,0x41,0x41,0x00},
+    {0x02,0x04,0x08,0x10,0x20},{0x00,0x41,0x41,0x7F,0x00},{0x04,0x02,0x01,0x02,0x04},{0x40,0x40,0x40,0x40,0x40},
+    {0x00,0x01,0x02,0x04,0x00},{0x20,0x54,0x54,0x54,0x78},{0x7F,0x48,0x44,0x44,0x38},{0x38,0x44,0x44,0x44,0x20},
+    {0x38,0x44,0x44,0x48,0x7F},{0x38,0x54,0x54,0x54,0x18},{0x08,0x7E,0x09,0x01,0x02},{0x0C,0x52,0x52,0x52,0x3E},
+    {0x7F,0x08,0x04,0x04,0x78},{0x00,0x44,0x7D,0x40,0x00},{0x20,0x40,0x44,0x3D,0x00},{0x7F,0x10,0x28,0x44,0x00},
+    {0x00,0x41,0x7F,0x40,0x00},{0x7C,0x04,0x18,0x04,0x78},{0x7C,0x08,0x04,0x04,0x78},{0x38,0x44,0x44,0x44,0x38},
+    {0x7C,0x14,0x14,0x14,0x08},{0x08,0x14,0x14,0x18,0x7C},{0x7C,0x08,0x04,0x04,0x08},{0x48,0x54,0x54,0x54,0x20},
+    {0x04,0x3F,0x44,0x40,0x20},{0x3C,0x40,0x40,0x20,0x7C},{0x1C,0x20,0x40,0x20,0x1C},{0x3C,0x40,0x30,0x40,0x3C},
+    {0x44,0x28,0x10,0x28,0x44},{0x0C,0x50,0x50,0x50,0x3C},{0x44,0x64,0x54,0x4C,0x44},{0x00,0x08,0x36,0x41,0x00},
+    {0x00,0x00,0x7F,0x00,0x00},{0x00,0x41,0x36,0x08,0x00},{0x10,0x08,0x08,0x10,0x08},{0x00,0x00,0x00,0x00,0x00}
+};
+
+const DecodedFont* get_bitmap_font(short font_id) {
+    auto it = g_bm_fonts.find(font_id);
+    if (it != g_bm_fonts.end()) return &it->second;
+    std::vector<uint8_t> raw;
+    if (!ResMgr_GetRawResource(0x464F4E54u /* 'FONT' */, font_id, raw)) {
+        if (!ResMgr_GetRawResource(0x4E464E54u /* 'NFNT' */, font_id, raw)) return nullptr;
+    }
+    DecodedFont df;
+    if (!DecodeBitmapFont(raw.data(), raw.size(), df)) return nullptr;
+    auto [ins, ok] = g_bm_fonts.emplace(font_id, std::move(df));
+    return &ins->second;
+}
+
+const TtfFace* select_ttf(short font_id) {
+    FontMgr_Init();
+    try_load_embedded_sfnt();
+    /* 1602 = Black Chancery; 0 = Chicago (systemFont); 3/1603/etc = Geneva/UI */
+    if (font_id == 1602 && g_black_chancery.valid) return &g_black_chancery;
+    if (font_id == 0 && g_chicago_font.valid) return &g_chicago_font;
+    if (g_ui_font.valid) return &g_ui_font;
+    if (g_chicago_font.valid) return &g_chicago_font;
+    if (g_black_chancery.valid) return &g_black_chancery;
+    return nullptr;
+}
+
+int draw_bitmap_font_line(ImageRGBA* dst, int x, int baseline_y, const DecodedFont& f,
+                          uint32_t color, const std::string& text) {
+    int pen_x = x;
+    int top_y = baseline_y - f.ascent;
+    int stride_bytes = f.row_words * 2;
+    size_t missing_idx = static_cast<size_t>(f.last_char - f.first_char) + 1;
+
+    for (unsigned char ch : text) {
+        size_t gi = (ch >= f.first_char && ch <= f.last_char)
+                        ? static_cast<size_t>(ch - f.first_char)
+                        : missing_idx;
+        if (gi + 1 >= f.loc_table.size()) continue;
+        int16_t ow = (gi < f.ow_table.size()) ? f.ow_table[gi] : -1;
+        if (ow == -1) {
+            gi = missing_idx;
+            ow = (gi < f.ow_table.size()) ? f.ow_table[gi] : 0x0006;
+        }
+        int offset = (ow >> 8) & 0xFF;
+        int width = ow & 0xFF;
+        int loc0 = f.loc_table[gi];
+        int loc1 = f.loc_table[gi + 1];
+        int img_w = loc1 - loc0;
+
+        if (dst && img_w > 0) {
+            int gx = pen_x + offset + f.kern_max;
+            for (int r = 0; r < f.f_rect_height; r++) {
+                const uint8_t* row = f.bit_image.data() + static_cast<size_t>(r) * stride_bytes;
+                for (int c = 0; c < img_w; c++) {
+                    int bit = loc0 + c;
+                    if ((row[bit >> 3] >> (7 - (bit & 7))) & 1) {
+                        dst->set(gx + c, top_y + r, color);
+                    }
+                }
+            }
+        }
+        pen_x += width;
+    }
+    return pen_x - x;
+}
+
+int draw_ttf_line(ImageRGBA* dst, int x, int baseline_y, const TtfFace& face,
+                  short size, Style face_style, uint32_t color, const std::string& text) {
+    float px_h = (size > 0) ? static_cast<float>(size) : 12.0f;
+    /* Classic Mac point sizes run slightly taller than raw em-square at small sizes */
+    float scale = stbtt_ScaleForPixelHeight(&face.info, px_h * 1.15f);
+    float pen_x = static_cast<float>(x);
+    bool is_bold = (face_style & bold) != 0;
+    uint8_t cr = RGBA_R(color), cg = RGBA_G(color), cb = RGBA_B(color);
+
+    std::string utf8 = MacRomanToUTF8(text);
+    const unsigned char* p = reinterpret_cast<const unsigned char*>(utf8.data());
+    const unsigned char* end = p + utf8.size();
+
+    int prev_cp = 0;
+    while (p < end) {
+        int cp = 0;
+        if (*p < 0x80) {
+            cp = *p++;
+        } else if ((*p & 0xE0) == 0xC0 && p + 1 < end) {
+            cp = ((*p & 0x1F) << 6) | (p[1] & 0x3F);
+            p += 2;
+        } else if ((*p & 0xF0) == 0xE0 && p + 2 < end) {
+            cp = ((*p & 0x0F) << 12) | ((p[1] & 0x3F) << 6) | (p[2] & 0x3F);
+            p += 3;
+        } else {
+            p++;
+            continue;
+        }
+
+        if (prev_cp) {
+            pen_x += stbtt_GetCodepointKernAdvance(&face.info, prev_cp, cp) * scale;
+        }
+
+        int adv = 0, lsb = 0;
+        stbtt_GetCodepointHMetrics(&face.info, cp, &adv, &lsb);
+
+        if (dst) {
+            int gw = 0, gh = 0, xoff = 0, yoff = 0;
+            unsigned char* bm = stbtt_GetCodepointBitmap(&face.info, scale, scale, cp, &gw, &gh, &xoff, &yoff);
+            if (bm) {
+                int draw_x = static_cast<int>(std::floor(pen_x)) + xoff;
+                int draw_y = baseline_y + yoff;
+                for (int gy = 0; gy < gh; gy++) {
+                    for (int gx = 0; gx < gw; gx++) {
+                        uint8_t alpha = bm[gy * gw + gx];
+                        if (alpha > 16) {
+                            dst->blend(draw_x + gx, draw_y + gy, MakeRGBA(cr, cg, cb, alpha));
+                            if (is_bold) {
+                                dst->blend(draw_x + gx + 1, draw_y + gy, MakeRGBA(cr, cg, cb, alpha));
+                            }
+                        }
+                    }
+                }
+                stbtt_FreeBitmap(bm, nullptr);
+            }
+        }
+        pen_x += adv * scale + (is_bold ? 0.5f : 0.0f);
+        prev_cp = cp;
+    }
+
+    int total_w = static_cast<int>(std::ceil(pen_x - static_cast<float>(x)));
+    if (dst && (face_style & underline) && total_w > 0) {
+        dst->hline(x, x + total_w, baseline_y + 1, color);
+    }
+    return total_w;
+}
+
+int draw_fallback_line(ImageRGBA* dst, int x, int baseline_y, uint32_t color, const std::string& text) {
+    int pen_x = x;
+    int top_y = baseline_y - 7;
+    for (unsigned char ch : text) {
+        int idx = (ch >= 32 && ch < 128) ? (ch - 32) : 0;
+        if (dst) {
+            for (int col = 0; col < 5; col++) {
+                uint8_t bits = kFallback5x7[idx][col];
+                for (int row = 0; row < 7; row++) {
+                    if ((bits >> row) & 1) dst->set(pen_x + col, top_y + row, color);
+                }
+            }
+        }
+        pen_x += 6;
+    }
+    return pen_x - x;
+}
+
+} // namespace
+
+void FontMgr_Init() {
+    if (g_fonts_inited) return;
+    g_fonts_inited = true;
+
+    /* Try loading optional TTFs next to exe or standard OS system fonts */
+    std::vector<fs::path> search_dirs;
+    if (const char* base = SDL_GetBasePath()) search_dirs.emplace_back(base);
+    if (!Platform_GetDataDir().empty()) search_dirs.emplace_back(Platform_GetDataDir());
+
+    for (const auto& d : search_dirs) {
+        if (!g_black_chancery.valid) load_ttf_from_file(g_black_chancery, d / "Black Chancery.ttf");
+        if (!g_chicago_font.valid) load_ttf_from_file(g_chicago_font, d / "ChicagoFLF.ttf");
+        if (!g_ui_font.valid) load_ttf_from_file(g_ui_font, d / "InterVariable.ttf");
+    }
+
+    /* Standard OS system font fallbacks (Windows / Linux / macOS) */
+    const char* ui_candidates[] = {
+        "C:/Windows/Fonts/segoeui.ttf",
+        "C:/Windows/Fonts/arial.ttf",
+        "C:/Windows/Fonts/tahoma.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/TTF/DejaVuSans.ttf",
+        "/System/Library/Fonts/Helvetica.ttc"
+    };
+    const char* chicago_candidates[] = {
+        "C:/Windows/Fonts/segoeuib.ttf",
+        "C:/Windows/Fonts/arialbd.ttf",
+        "C:/Windows/Fonts/tahomabd.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf"
+    };
+
+    for (const char* p : ui_candidates) {
+        if (!g_ui_font.valid && load_ttf_from_file(g_ui_font, p)) break;
+    }
+    for (const char* p : chicago_candidates) {
+        if (!g_chicago_font.valid && load_ttf_from_file(g_chicago_font, p)) break;
+    }
+}
+
+std::string FontMgr_ReplaceParamText(const std::string& text) {
+    std::string out;
+    out.reserve(text.size());
+    for (size_t i = 0; i < text.size(); i++) {
+        char ch = text[i];
+        if (ch == '\0') break;
+        if (ch == '^' && i + 1 < text.size() && text[i + 1] >= '0' && text[i + 1] <= '3') {
+            int idx = text[++i] - '0';
+            out += g_param_text[idx];
+        } else if (ch == '\r') {
+            out.push_back('\n');
+        } else {
+            out.push_back(ch);
+        }
+    }
+    return out;
+}
+
+int FontMgr_MeasureString(short font_id, short size, Style face, const std::string& text) {
+    if (text.empty()) return 0;
+    if (font_id == 1601) {
+        if (const DecodedFont* bf = get_bitmap_font(font_id)) {
+            return draw_bitmap_font_line(nullptr, 0, 0, *bf, 0, text);
+        }
+    }
+    if (const TtfFace* tf = select_ttf(font_id)) {
+        return draw_ttf_line(nullptr, 0, 0, *tf, size, face, 0, text);
+    }
+    return draw_fallback_line(nullptr, 0, 0, 0, text);
+}
+
+void FontMgr_DrawString(ImageRGBA& dst, int x, int y, short font_id, short size, Style face,
+                        uint32_t color, const std::string& text, int* out_advance) {
+    int adv = 0;
+    if (!text.empty()) {
+        if (font_id == 1601) {
+            if (const DecodedFont* bf = get_bitmap_font(font_id)) {
+                adv = draw_bitmap_font_line(&dst, x, y, *bf, color, text);
+                if (out_advance) *out_advance = adv;
+                return;
+            }
+        }
+        if (const TtfFace* tf = select_ttf(font_id)) {
+            adv = draw_ttf_line(&dst, x, y, *tf, size, face, color, text);
+        } else {
+            adv = draw_fallback_line(&dst, x, y, color, text);
+        }
+    }
+    if (out_advance) *out_advance = adv;
+}
+
+void FontMgr_DrawWrapped(ImageRGBA& dst, const Rect& box, short font_id, short size, Style face,
+                         uint32_t color, short just, const std::string& text, bool apply_param_text) {
+    std::string processed = apply_param_text ? FontMgr_ReplaceParamText(text) : text;
+    if (processed.empty()) return;
+
+    int box_w = box.right - box.left;
+    int box_h = box.bottom - box.top;
+    if (box_w <= 0 || box_h <= 0) return;
+
+    int line_h = (size > 0) ? (size + 3) : 15;
+    if (font_id == 1601) {
+        if (const DecodedFont* bf = get_bitmap_font(font_id)) {
+            line_h = std::max<int>(12, bf->ascent + bf->descent + bf->leading);
+        }
+    }
+
+    /* Split into wrapped lines */
+    std::vector<std::string> lines;
+    size_t pos = 0;
+    while (pos <= processed.size()) {
+        size_t nl = processed.find('\n', pos);
+        std::string para = (nl == std::string::npos) ? processed.substr(pos) : processed.substr(pos, nl - pos);
+        if (para.empty()) {
+            lines.emplace_back("");
+        } else {
+            std::string cur;
+            size_t wi = 0;
+            while (wi < para.size()) {
+                size_t sp = para.find(' ', wi);
+                std::string word = (sp == std::string::npos) ? para.substr(wi) : para.substr(wi, sp - wi);
+                std::string cand = cur.empty() ? word : (cur + " " + word);
+                if (!cur.empty() && FontMgr_MeasureString(font_id, size, face, cand) > box_w) {
+                    lines.push_back(cur);
+                    cur = word;
+                } else {
+                    cur = cand;
+                }
+                if (sp == std::string::npos) break;
+                wi = sp + 1;
+            }
+            if (!cur.empty()) lines.push_back(cur);
+        }
+        if (nl == std::string::npos) break;
+        pos = nl + 1;
+    }
+
+    int cur_y = box.top + line_h - 3;
+    for (const auto& ln : lines) {
+        if (cur_y - line_h > box.bottom) break;
+        int lw = FontMgr_MeasureString(font_id, size, face, ln);
+        int draw_x = box.left;
+        if (just == teJustCenter) draw_x = box.left + (box_w - lw) / 2;
+        else if (just == teJustRight) draw_x = box.right - lw;
+        FontMgr_DrawString(dst, draw_x, cur_y, font_id, size, face, color, ln);
+        cur_y += line_h;
+    }
+}
+
+extern "C" {
+
+void InitFonts(void) {
+    FontMgr_Init();
+}
+
+void ParamText(ConstStr255Param p0, ConstStr255Param p1, ConstStr255Param p2, ConstStr255Param p3) {
+    g_param_text[0] = PStrToStd(p0);
+    g_param_text[1] = PStrToStd(p1);
+    g_param_text[2] = PStrToStd(p2);
+    g_param_text[3] = PStrToStd(p3);
+}
+
+} // extern "C"

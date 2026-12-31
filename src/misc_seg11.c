@@ -58,6 +58,9 @@ void loadextracode(short id)
 	fseek(fp, (long)id * 10, 0);
 	fread(&extracode, 10, 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapShorts(&extracode, 5);
+#endif
 }
 
 /****************************** tween (0xA0021488, 46B) ********************************/

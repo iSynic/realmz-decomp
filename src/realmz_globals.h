@@ -12,6 +12,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef REALMZ_SDL_BUILD
+#pragma pack(push, 2)
+#endif
+
 typedef struct {
 	short id;              /* +0x00 */
 	char equip;            /* +0x02 */
@@ -98,7 +102,7 @@ typedef struct {
 	char de;               /* +0x208 */
 	char co;               /* +0x209 */
 	char ch;               /* +0x20A (Luck) */
-	/* THINK C auto-pads +0x20B so spellbook[7][12] starts at +0x20C and name[30] at +0x260 */
+	char pad_20b_align;    /* +0x20B (explicit pad matching THINK C even-array alignment) */
 	char spellbook[7][12]; /* +0x20C .. +0x25F */
 	char name[30];         /* +0x260 .. +0x27D */
 	short pad_515_align;   /* +0x27E .. +0x27F (verify3) */
@@ -437,6 +441,10 @@ extern HB_logdata_T *logdata_ptr;
 #define logdata (*logdata_ptr)
 #else
 extern char logdata[3002];
+#endif
+
+#ifdef REALMZ_SDL_BUILD
+#pragma pack(pop)
 #endif
 
 #endif

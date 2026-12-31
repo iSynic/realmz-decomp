@@ -94,6 +94,9 @@ update:
 		fseek(fp, 0x1470L, SEEK_SET);
 		fread(&savedscenario, sizeof(savedscenario), 1, fp);
 		fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+		BE_Swap16(&savedscenario);
+#endif
 		GetItem(gGame, savedscenario, tempstr);
 	}
 	DialogStr(43, tempstr);

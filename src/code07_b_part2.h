@@ -319,6 +319,9 @@
 					}
 					fseek(fp, (long)i * 0xD2, 0);
 					fread(&npc[numnpcs], 0xD2, 1, fp);
+#ifdef REALMZ_SDL_BUILD
+					BE_SwapMonsterRec(&npc[numnpcs]);
+#endif
 					fclose(fp);
 					npc[numnpcs].stamina = npc[numnpcs].hp_base;
 					for (cnt = 0; cnt < npc[numnpcs].hd; cnt++) {
@@ -669,6 +672,9 @@
 				for (r = 0; r < extracode[2]; r++) {
 					fseek(fp, (long)extracode[1] * 0xD2, 0);
 					fread(&tempmon, 0xD2, 1, fp);
+#ifdef REALMZ_SDL_BUILD
+					BE_SwapMonsterRec(&tempmon);
+#endif
 					sr_lo = -1;
 					tempmon.target = -1;
 					sr_hi = 1;

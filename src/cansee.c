@@ -33,8 +33,12 @@ short cansee(short fromx, short fromy, short tox, short toy)
 			newhit -= 1000;
 			if (newhit > 999) newhit -= 1000;
 			if (newhit > 999) newhit -= 1000;
-			if ((newhit > 0) && (tiledef_515[newhit].opaque != 0))
+			/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+			 * Guard tiledef_515[] index upper bound (0..200) against CIcon IDs (>200).
+			 */
+			if ((newhit > 0) && (newhit <= 200) && (tiledef_515[newhit].opaque != 0))
 				return 0;
+			/* *** END CHANGES *** */
 		}
 
 		party += stepy;
@@ -74,10 +78,15 @@ void cansee2(long fromx, long fromy)
 						if (hit > 999) hit -= 1000;
 					}
 					if (hit > 399) hit = tile_base_515[land_type_515];
-					if ((!partycondition[4]) && (tiledef_515[hit].opaque == 1) &&
-						(hit > 0) && (cury != fromy)) {
+					/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+					 * Check (hit > 0 && hit <= 200) BEFORE indexing tiledef_515[hit] so
+					 * negative CIcon IDs never read out of bounds before the heap buffer.
+					 */
+					if ((!partycondition[4]) && (hit > 0) && (hit <= 200) &&
+						(tiledef_515[hit].opaque == 1) && (cury != fromy)) {
 						tt = 10;
 					}
+					/* *** END CHANGES *** */
 					site_buf[partyx + curx][partyy + cury] = 1;
 				}
 				curx += dx;
@@ -109,10 +118,14 @@ void cansee2(long fromx, long fromy)
 						if (hit > 999) hit -= 1000;
 					}
 					if (hit > 399) hit = tile_base_515[land_type_515];
-					if ((!partycondition[4]) && (tiledef_515[hit].opaque == 1) &&
-						(hit > 0) && (curx != fromx)) {
+					/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+					 * Check (hit > 0 && hit <= 200) BEFORE indexing tiledef_515[hit].
+					 */
+					if ((!partycondition[4]) && (hit > 0) && (hit <= 200) &&
+						(tiledef_515[hit].opaque == 1) && (curx != fromx)) {
 						tt = 10;
 					}
+					/* *** END CHANGES *** */
 					site_buf[partyx + curx][partyy + cury] = 1;
 				}
 				curx += dx;

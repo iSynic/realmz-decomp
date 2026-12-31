@@ -1,0 +1,1330 @@
+#include "ToolboxState.hpp"
+
+#include <SDL3/SDL.h>
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <unordered_map>
+
+namespace {
+
+struct WindowObj;
+
+struct ControlObj {
+    ControlHandle handle = nullptr;
+    WindowObj* owner = nullptr;
+    int16_t proc_id = 0;
+    std::string title;
+    int16_t pressed_part = 0;
+};
+
+struct DialogItemObj {
+    Handle item_handle = nullptr; /* ControlHandle for ctrl items, or opaque Handle for text/icon/pict/user */
+    DecodedDitlItem::Type type = DecodedDitlItem::USER_ITEM;
+    Rect rect = {0, 0, 0, 0};
+    bool enabled = true;
+    int16_t res_id = 0;
+    std::string text;
+    std::shared_ptr<ControlObj> control;
+};
+
+struct TextEditObj {
+    TEHandle handle = nullptr;
+    GrafPtr port = nullptr;
+    Rect dest_rect = {0, 0, 0, 0};
+    Rect view_rect = {0, 0, 0, 0};
+    short just = teJustLeft;
+    int scroll_y = 0;
+    std::string text;
+};
+
+struct WindowObj {
+    DialogRecord rec{}; /* Starts with WindowRecord -> GrafPort at offset 0! */
+    PortSurface* surface = nullptr;
+    std::string title;
+    int16_t proc_id = 0;
+    bool visible = false;
+    bool is_dialog = false;
+    RGBColor bg_color = {0xFFFF, 0xFFFF, 0xFFFF};
+    std::vector<std::shared_ptr<DialogItemObj>> items;
+    std::vector<std::shared_ptr<ControlObj>> controls;
+    int focused_edit_idx = -1;
+};
+
+SDL_Window* g_sdl_win = nullptr;
+SDL_Renderer* g_sdl_ren = nullptr;
+SDL_Texture* g_sdl_tex = nullptr;
+int g_logical_w = 800;
+int g_logical_h = 600;
+ImageRGBA g_screen(800, 600, 0x000000FFu);
+bool g_dirty = true;
+uint64_t g_last_present_ms = 0;
+bool g_caret_on = true;
+uint64_t g_caret_toggle_ms = 0;
+bool g_fullscreen = false;
+
+/* Ordered bottom-to-top (back = frontmost window) */
+std::vector<std::shared_ptr<WindowObj>> g_windows;
+std::unordered_map<WindowPtr, std::shared_ptr<WindowObj>> g_win_map;
+std::unordered_map<ControlHandle, std::shared_ptr<ControlObj>> g_ctl_map;
+std::unordered_map<Handle, std::shared_ptr<DialogItemObj>> g_ditem_map;
+std::unordered_map<TEHandle, std::shared_ptr<TextEditObj>> g_te_map;
+
+std::shared_ptr<WindowObj> find_win(WindowPtr w) {
+    auto it = g_win_map.find(w);
+    return (it != g_win_map.end()) ? it->second : nullptr;
+}
+
+void recreate_texture() {
+    if (!g_sdl_ren) return;
+    if (g_sdl_tex) {
+        SDL_DestroyTexture(g_sdl_tex);
+        g_sdl_tex = nullptr;
+    }
+    g_sdl_tex = SDL_CreateTexture(g_sdl_ren, SDL_PIXELFORMAT_RGBA8888,
+                                  SDL_TEXTUREACCESS_STREAMING, g_logical_w, g_logical_h);
+    if (g_sdl_tex) {
+        SDL_SetTextureScaleMode(g_sdl_tex, SDL_SCALEMODE_NEAREST);
+    }
+    SDL_SetRenderLogicalPresentation(g_sdl_ren, g_logical_w, g_logical_h,
+                                     SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    g_screen.resize(g_logical_w, g_logical_h, 0x000000FFu);
+    g_dirty = true;
+}
+
+/* Classic Mac dBoxProc chrome drawn around dialog content rect on screen */
+void draw_dbox_chrome(ImageRGBA& dst, const Rect& r) {
+    auto frame_at = [&](int off, uint32_t tl, uint32_t br) {
+        int x0 = r.left - off, y0 = r.top - off;
+        int x1 = r.right + off - 1, y1 = r.bottom + off - 1;
+        dst.hline(x0, x1, y0, tl);
+        dst.vline(x0, y0, y1, tl);
+        dst.hline(x0, x1, y1, br);
+        dst.vline(x1, y0, y1, br);
+    };
+    frame_at(1, 0x555555FFu, 0x555555FFu);
+    frame_at(2, 0xCCCCCCFFu, 0x888888FFu);
+    frame_at(3, 0x000000FFu, 0x000000FFu);
+    /* Drop shadow */
+    dst.hline(r.left - 1, r.right + 3, r.bottom + 3, 0x000000FFu);
+    dst.vline(r.right + 3, r.top - 1, r.bottom + 3, 0x000000FFu);
+}
+
+void draw_button(ImageRGBA& dst, const Rect& r, const std::string& title, bool enabled, bool pressed, bool is_default) {
+    int w = r.right - r.left, h = r.bottom - r.top;
+    if (w <= 0 || h <= 0) return;
+    uint32_t bg = pressed ? 0x222222FFu : 0xEFEFEFFFu;
+    uint32_t fg = pressed ? 0xFFFFFFFFu : (enabled ? 0x000000FFu : 0x888888FFu);
+    dst.fill_rect(r.left, r.top, w, h, bg);
+    dst.hline(r.left, r.right - 1, r.top, 0x000000FFu);
+    dst.hline(r.left, r.right - 1, r.bottom - 1, 0x000000FFu);
+    dst.vline(r.left, r.top, r.bottom - 1, 0x000000FFu);
+    dst.vline(r.right - 1, r.top, r.bottom - 1, 0x000000FFu);
+    if (!pressed) {
+        dst.hline(r.left + 1, r.right - 2, r.top + 1, 0xFFFFFFFFu);
+        dst.vline(r.left + 1, r.top + 1, r.bottom - 2, 0xFFFFFFFFu);
+        dst.hline(r.left + 1, r.right - 2, r.bottom - 2, 0xAAAAAAFFu);
+        dst.vline(r.right - 2, r.top + 1, r.bottom - 2, 0xAAAAAAFFu);
+    }
+    if (is_default) {
+        for (int i = 2; i <= 3; i++) {
+            dst.hline(r.left - i, r.right - 1 + i, r.top - i, 0x000000FFu);
+            dst.hline(r.left - i, r.right - 1 + i, r.bottom - 1 + i, 0x000000FFu);
+            dst.vline(r.left - i, r.top - i, r.bottom - 1 + i, 0x000000FFu);
+            dst.vline(r.right - 1 + i, r.top - i, r.bottom - 1 + i, 0x000000FFu);
+        }
+    }
+    int tw = FontMgr_MeasureString(0, 12, 0, title);
+    int tx = r.left + (w - tw) / 2;
+    int ty = r.top + (h + 9) / 2;
+    FontMgr_DrawString(dst, tx, ty, 0, 12, 0, fg, title);
+}
+
+void draw_checkbox(ImageRGBA& dst, const Rect& r, const std::string& title, bool checked, bool enabled) {
+    int cy = (r.top + r.bottom) / 2;
+    int bx = r.left + 2;
+    int by = cy - 6;
+    dst.fill_rect(bx, by, 12, 12, 0xFFFFFFFFu);
+    uint32_t border = enabled ? 0x000000FFu : 0x888888FFu;
+    dst.hline(bx, bx + 11, by, border);
+    dst.hline(bx, bx + 11, by + 11, border);
+    dst.vline(bx, by, by + 11, border);
+    dst.vline(bx + 11, by, by + 11, border);
+    if (checked) {
+        for (int i = 2; i <= 9; i++) {
+            dst.set(bx + i, by + i, border);
+            dst.set(bx + 11 - i, by + i, border);
+        }
+    }
+    FontMgr_DrawString(dst, bx + 17, cy + 4, 0, 12, 0, border, title);
+}
+
+void draw_radio(ImageRGBA& dst, const Rect& r, const std::string& title, bool checked, bool enabled) {
+    int cy = (r.top + r.bottom) / 2;
+    int cx = r.left + 8;
+    uint32_t border = enabled ? 0x000000FFu : 0x888888FFu;
+    for (int dy = -6; dy <= 6; dy++) {
+        for (int dx = -6; dx <= 6; dx++) {
+            int d2 = dx * dx + dy * dy;
+            if (d2 <= 36 && d2 >= 25) dst.set(cx + dx, cy + dy, border);
+            else if (d2 < 25) dst.set(cx + dx, cy + dy, (checked && d2 <= 9) ? border : 0xFFFFFFFFu);
+        }
+    }
+    FontMgr_DrawString(dst, cx + 11, cy + 4, 0, 12, 0, border, title);
+}
+
+void draw_scrollbar(ImageRGBA& dst, const ControlObj& ctl) {
+    if (!ctl.handle || !(*ctl.handle)->contrlVis) return;
+    const ControlRecord& cr = **ctl.handle;
+    const Rect& r = cr.contrlRect;
+    int w = r.right - r.left, h = r.bottom - r.top;
+    if (w <= 0 || h <= 0) return;
+
+    bool vertical = (h >= w);
+    dst.fill_rect(r.left, r.top, w, h, 0xCCCCCCFFu);
+    dst.hline(r.left, r.right - 1, r.top, 0x000000FFu);
+    dst.hline(r.left, r.right - 1, r.bottom - 1, 0x000000FFu);
+    dst.vline(r.left, r.top, r.bottom - 1, 0x000000FFu);
+    dst.vline(r.right - 1, r.top, r.bottom - 1, 0x000000FFu);
+
+    int btn = vertical ? w : h;
+    if (vertical && h > btn * 2 + 4) {
+        /* Up button */
+        dst.fill_rect(r.left + 1, r.top + 1, w - 2, btn - 1,
+                      ctl.pressed_part == inUpButton ? 0x555555FFu : 0xEEEEEEFFu);
+        dst.hline(r.left, r.right - 1, r.top + btn, 0x000000FFu);
+        /* Up triangle */
+        int cx = (r.left + r.right) / 2, ty = r.top + 5;
+        for (int i = 0; i < 4; i++) dst.hline(cx - i, cx + i, ty + i, 0x000000FFu);
+
+        /* Down button */
+        dst.fill_rect(r.left + 1, r.bottom - btn, w - 2, btn - 1,
+                      ctl.pressed_part == inDownButton ? 0x555555FFu : 0xEEEEEEFFu);
+        dst.hline(r.left, r.right - 1, r.bottom - btn, 0x000000FFu);
+        int by = r.bottom - 6;
+        for (int i = 0; i < 4; i++) dst.hline(cx - i, cx + i, by - i, 0x000000FFu);
+
+        /* Thumb */
+        int track = h - btn * 2 - btn;
+        if (cr.contrlMax > cr.contrlMin && track > 0) {
+            float frac = static_cast<float>(std::clamp<short>(cr.contrlValue, cr.contrlMin, cr.contrlMax) - cr.contrlMin) /
+                         static_cast<float>(cr.contrlMax - cr.contrlMin);
+            int thumb_y = r.top + btn + static_cast<int>(frac * track);
+            dst.fill_rect(r.left + 1, thumb_y, w - 2, btn, 0xFFFFFFFFu);
+            dst.hline(r.left, r.right - 1, thumb_y, 0x000000FFu);
+            dst.hline(r.left, r.right - 1, thumb_y + btn - 1, 0x000000FFu);
+        }
+    } else if (!vertical && w > btn * 2 + 4) {
+        dst.fill_rect(r.left + 1, r.top + 1, btn - 1, h - 2,
+                      ctl.pressed_part == inUpButton ? 0x555555FFu : 0xEEEEEEFFu);
+        dst.vline(r.left + btn, r.top, r.bottom - 1, 0x000000FFu);
+        dst.fill_rect(r.right - btn, r.top + 1, btn - 1, h - 2,
+                      ctl.pressed_part == inDownButton ? 0x555555FFu : 0xEEEEEEFFu);
+        dst.vline(r.right - btn, r.top, r.bottom - 1, 0x000000FFu);
+        int track = w - btn * 2 - btn;
+        if (cr.contrlMax > cr.contrlMin && track > 0) {
+            float frac = static_cast<float>(std::clamp<short>(cr.contrlValue, cr.contrlMin, cr.contrlMax) - cr.contrlMin) /
+                         static_cast<float>(cr.contrlMax - cr.contrlMin);
+            int thumb_x = r.left + btn + static_cast<int>(frac * track);
+            dst.fill_rect(thumb_x, r.top + 1, btn, h - 2, 0xFFFFFFFFu);
+            dst.vline(thumb_x, r.top, r.bottom - 1, 0x000000FFu);
+            dst.vline(thumb_x + btn - 1, r.top, r.bottom - 1, 0x000000FFu);
+        }
+    }
+}
+
+void draw_control(ImageRGBA& dst, const ControlObj& ctl) {
+    if (!ctl.handle || !(*ctl.handle)->contrlVis) return;
+    const ControlRecord& cr = **ctl.handle;
+    bool enabled = (cr.contrlHilite != 255);
+    int base_proc = ctl.proc_id & 0xFFF7;
+    if (ctl.proc_id == 16) {
+        draw_scrollbar(dst, ctl);
+    } else if (base_proc == 0) {
+        /* Note: Realmz uses invisible/custom-painted overlay buttons on mainwin/shop!
+         * Only draw standard Mac button chrome when the control has a non-empty title! */
+        if (!ctl.title.empty()) {
+            draw_button(dst, cr.contrlRect, ctl.title, enabled, ctl.pressed_part != 0, false);
+        }
+    } else if (base_proc == 1) {
+        draw_checkbox(dst, cr.contrlRect, ctl.title, cr.contrlValue != 0, enabled);
+    } else if (base_proc == 2) {
+        draw_radio(dst, cr.contrlRect, ctl.title, cr.contrlValue != 0, enabled);
+    }
+}
+
+void render_dialog_items_into_port(WindowObj& win) {
+    if (!win.surface) return;
+    ImageRGBA& dst = win.surface->image;
+
+    for (size_t i = 0; i < win.items.size(); i++) {
+        const auto& it = win.items[i];
+        switch (it->type) {
+            case DecodedDitlItem::PICT: {
+                PicHandle ph = GetPicture(it->res_id);
+                if (ph) {
+                    GrafPtr saved = thePort;
+                    SetPort(&win.rec.window.port);
+                    DrawPicture(ph, &it->rect);
+                    SetPort(saved);
+                }
+                break;
+            }
+            case DecodedDitlItem::ICON: {
+                if (const ImageRGBA* ic = QD_GetCIconImage(it->res_id)) {
+                    Rect sr = {0, 0, static_cast<short>(ic->height), static_cast<short>(ic->width)};
+                    QD_BlitRGBA(dst, *ic, sr, it->rect, srcCopy, 0x000000FFu, 0xFFFFFFFFu);
+                }
+                break;
+            }
+            case DecodedDitlItem::BUTTON:
+                draw_button(dst, it->rect, it->text, it->enabled, false, i == 0 && !it->text.empty());
+                break;
+            case DecodedDitlItem::CHECKBOX:
+                draw_checkbox(dst, it->rect, it->text, it->control && (*it->control->handle)->contrlValue != 0, it->enabled);
+                break;
+            case DecodedDitlItem::RADIO:
+                draw_radio(dst, it->rect, it->text, it->control && (*it->control->handle)->contrlValue != 0, it->enabled);
+                break;
+            case DecodedDitlItem::RES_CTRL:
+                if (it->control) draw_control(dst, *it->control);
+                break;
+            case DecodedDitlItem::STAT_TEXT: {
+                /* Render static text using the dialog port's current ForeColor/txFont/txSize/txFace */
+                GrafPtr saved = thePort;
+                SetPort(&win.rec.window.port);
+                RGBColor fg_rgb{0, 0, 0};
+                GetForeColor(&fg_rgb);
+                uint32_t col = RGBColorToRGBA(fg_rgb);
+                short fid = win.rec.window.port.txFont;
+                short fsz = win.rec.window.port.txSize > 0 ? win.rec.window.port.txSize : 12;
+                Style fface = win.rec.window.port.txFace;
+                SetPort(saved);
+                FontMgr_DrawWrapped(dst, it->rect, fid, fsz, fface, col, teJustLeft, it->text, true);
+                break;
+            }
+            case DecodedDitlItem::EDIT_TEXT: {
+                int w = it->rect.right - it->rect.left;
+                int h = it->rect.bottom - it->rect.top;
+                dst.fill_rect(it->rect.left, it->rect.top, w, h, 0xFFFFFFFFu);
+                dst.hline(it->rect.left, it->rect.right - 1, it->rect.top, 0x000000FFu);
+                dst.hline(it->rect.left, it->rect.right - 1, it->rect.bottom - 1, 0x000000FFu);
+                dst.vline(it->rect.left, it->rect.top, it->rect.bottom - 1, 0x000000FFu);
+                dst.vline(it->rect.right - 1, it->rect.top, it->rect.bottom - 1, 0x000000FFu);
+                int tx = it->rect.left + 4;
+                int ty = it->rect.top + std::min(h - 3, 14);
+                int adv = 0;
+                FontMgr_DrawString(dst, tx, ty, 0, 12, 0, 0x000000FFu, it->text, &adv);
+                if (static_cast<int>(i) == win.focused_edit_idx && g_caret_on) {
+                    dst.vline(tx + adv + 1, it->rect.top + 3, it->rect.bottom - 4, 0x000000FFu);
+                }
+                break;
+            }
+            default:
+                break;
+        }
+    }
+}
+
+void render_edit_items_overlay(const WindowObj& win, ImageRGBA& screen, int ox, int oy) {
+    /* Keep blinking caret live on focused edit text boxes */
+    if (!win.is_dialog || win.focused_edit_idx < 0 ||
+        win.focused_edit_idx >= static_cast<int>(win.items.size())) return;
+    const auto& it = win.items[win.focused_edit_idx];
+    if (it->type != DecodedDitlItem::EDIT_TEXT) return;
+    Rect r = {
+        static_cast<short>(it->rect.top + oy),
+        static_cast<short>(it->rect.left + ox),
+        static_cast<short>(it->rect.bottom + oy),
+        static_cast<short>(it->rect.right + ox)
+    };
+    int w = r.right - r.left, h = r.bottom - r.top;
+    screen.fill_rect(r.left, r.top, w, h, 0xFFFFFFFFu);
+    screen.hline(r.left, r.right - 1, r.top, 0x000000FFu);
+    screen.hline(r.left, r.right - 1, r.bottom - 1, 0x000000FFu);
+    screen.vline(r.left, r.top, r.bottom - 1, 0x000000FFu);
+    screen.vline(r.right - 1, r.top, r.bottom - 1, 0x000000FFu);
+    int tx = r.left + 4;
+    int ty = r.top + std::min(h - 3, 14);
+    int adv = 0;
+    FontMgr_DrawString(screen, tx, ty, 0, 12, 0, 0x000000FFu, it->text, &adv);
+    if (g_caret_on) {
+        screen.vline(tx + adv + 1, r.top + 3, r.bottom - 4, 0x000000FFu);
+    }
+}
+
+short hit_test_scrollbar(const ControlObj& ctl, Point pt) {
+    const Rect& r = (*ctl.handle)->contrlRect;
+    if (!PtInRect(pt, &r)) return 0;
+    int w = r.right - r.left, h = r.bottom - r.top;
+    bool vertical = (h >= w);
+    int btn = vertical ? w : h;
+    if (vertical) {
+        if (pt.v < r.top + btn) return inUpButton;
+        if (pt.v >= r.bottom - btn) return inDownButton;
+        int cr_min = (*ctl.handle)->contrlMin, cr_max = (*ctl.handle)->contrlMax;
+        int cr_val = (*ctl.handle)->contrlValue;
+        int track = std::max(1, h - btn * 3);
+        int thumb_y = r.top + btn;
+        if (cr_max > cr_min) {
+            thumb_y += ((cr_val - cr_min) * track) / (cr_max - cr_min);
+        }
+        if (pt.v < thumb_y) return inPageUp;
+        if (pt.v >= thumb_y + btn) return inPageDown;
+        return inThumb;
+    } else {
+        if (pt.h < r.left + btn) return inUpButton;
+        if (pt.h >= r.right - btn) return inDownButton;
+        int cr_min = (*ctl.handle)->contrlMin, cr_max = (*ctl.handle)->contrlMax;
+        int cr_val = (*ctl.handle)->contrlValue;
+        int track = std::max(1, w - btn * 3);
+        int thumb_x = r.left + btn;
+        if (cr_max > cr_min) {
+            thumb_x += ((cr_val - cr_min) * track) / (cr_max - cr_min);
+        }
+        if (pt.h < thumb_x) return inPageUp;
+        if (pt.h >= thumb_x + btn) return inPageDown;
+        return inThumb;
+    }
+}
+
+void update_scrollbar_from_thumb(ControlObj& ctl, Point pt) {
+    ControlRecord& cr = **ctl.handle;
+    const Rect& r = cr.contrlRect;
+    int w = r.right - r.left, h = r.bottom - r.top;
+    bool vertical = (h >= w);
+    int btn = vertical ? w : h;
+    int track = std::max(1, (vertical ? h : w) - btn * 3);
+    int pos = (vertical ? (pt.v - (r.top + btn + btn / 2)) : (pt.h - (r.left + btn + btn / 2)));
+    float frac = std::clamp(static_cast<float>(pos) / static_cast<float>(track), 0.0f, 1.0f);
+    cr.contrlValue = static_cast<short>(cr.contrlMin + std::lround(frac * (cr.contrlMax - cr.contrlMin)));
+}
+
+void sync_text_input_state() {
+    if (!g_sdl_win) return;
+    bool need_text = false;
+    for (auto it = g_windows.rbegin(); it != g_windows.rend(); ++it) {
+        if ((*it)->visible) {
+            need_text = ((*it)->focused_edit_idx >= 0);
+            break;
+        }
+    }
+    WM_SetTextInputActive(need_text);
+}
+
+WindowPtr create_window_internal(const std::string& title, const Rect& bounds, int16_t proc_id,
+                                 bool visible, bool is_dialog, const RGBColor& bg,
+                                 std::vector<std::shared_ptr<DialogItemObj>> items) {
+    WM_Init();
+    auto win = std::make_shared<WindowObj>();
+    std::memset(&win->rec, 0, sizeof(win->rec));
+    win->title = title;
+    win->proc_id = proc_id;
+    win->visible = visible;
+    win->is_dialog = is_dialog;
+    win->bg_color = bg;
+    win->rec.window.visible = visible ? TRUE : FALSE;
+    win->rec.window.windowKind = is_dialog ? 2 : 8;
+
+    WindowPtr wp = reinterpret_cast<WindowPtr>(&win->rec.window.port);
+    win->surface = QD_RegisterPort(wp, bounds, true, win.get());
+    win->surface->image.fill_rect(0, 0, win->surface->image.width, win->surface->image.height, RGBColorToRGBA(bg));
+
+    for (size_t i = 0; i < items.size(); i++) {
+        auto& it = items[i];
+        if (it->control) {
+            it->control->owner = win.get();
+            (*it->control->handle)->contrlOwner = wp;
+            win->controls.push_back(it->control);
+        }
+        if (it->type == DecodedDitlItem::EDIT_TEXT && win->focused_edit_idx < 0) {
+            win->focused_edit_idx = static_cast<int>(i);
+        }
+        win->items.push_back(it);
+    }
+
+    g_windows.push_back(win);
+    g_win_map[wp] = win;
+
+    if (is_dialog) {
+        render_dialog_items_into_port(*win);
+    }
+    sync_text_input_state();
+    WM_MarkDirty();
+    if (visible) WM_Present(true);
+    return wp;
+}
+
+} // namespace
+
+void WM_Init() {
+    if (g_sdl_win) return;
+    QD_Init();
+    FontMgr_Init();
+    Menu_Init();
+
+    if (Platform_GetForcedViewport() == 640) {
+        g_logical_w = 640;
+        g_logical_h = 480;
+    } else {
+        g_logical_w = 800;
+        g_logical_h = 600;
+    }
+
+    SDL_WindowFlags flags = SDL_WINDOW_RESIZABLE;
+    if (Platform_IsHeadless()) flags |= SDL_WINDOW_HIDDEN;
+
+    g_sdl_win = SDL_CreateWindow("Realmz 8.0.7", g_logical_w, g_logical_h, flags);
+    if (!g_sdl_win) {
+        std::fprintf(stderr, "[WM] SDL_CreateWindow failed: %s\n", SDL_GetError());
+        return;
+    }
+    g_sdl_ren = SDL_CreateRenderer(g_sdl_win, nullptr);
+    if (!g_sdl_ren) {
+        std::fprintf(stderr, "[WM] SDL_CreateRenderer failed: %s\n", SDL_GetError());
+        return;
+    }
+    SDL_SetRenderVSync(g_sdl_ren, 1);
+    recreate_texture();
+}
+
+void WM_SetLogicalSize(int w, int h) {
+    if (w == g_logical_w && h == g_logical_h) return;
+    g_logical_w = w;
+    g_logical_h = h;
+    recreate_texture();
+}
+
+void WM_GetLogicalSize(int& w, int& h) {
+    w = g_logical_w;
+    h = g_logical_h;
+}
+
+void WM_ToggleFullscreen() {
+    if (!g_sdl_win) return;
+    g_fullscreen = !g_fullscreen;
+    SDL_SetWindowFullscreen(g_sdl_win, g_fullscreen);
+    WM_MarkDirty();
+    WM_Present(true);
+}
+
+SDL_Window* WM_GetSDLWindow() { return g_sdl_win; }
+SDL_Renderer* WM_GetSDLRenderer() { return g_sdl_ren; }
+
+void WM_SetTextInputActive(bool active) {
+    if (!g_sdl_win) return;
+    if (active) SDL_StartTextInput(g_sdl_win);
+    else SDL_StopTextInput(g_sdl_win);
+}
+
+void WM_MarkDirty() { g_dirty = true; }
+
+void WM_RenderAllWindows(ImageRGBA& screen) {
+    screen.fill_rect(0, 0, screen.width, screen.height, 0x000000FFu);
+
+    for (const auto& win : g_windows) {
+        if (!win->visible || !win->surface) continue;
+        const Rect& wb = win->surface->bounds;
+        if (win->is_dialog && (win->proc_id == dBoxProc || win->proc_id == altDBoxProc)) {
+            draw_dbox_chrome(screen, wb);
+        }
+        Rect sr = {0, 0, static_cast<short>(win->surface->image.height), static_cast<short>(win->surface->image.width)};
+        Rect dr = {wb.top, wb.left,
+                   static_cast<short>(wb.top + win->surface->image.height),
+                   static_cast<short>(wb.left + win->surface->image.width)};
+        QD_BlitRGBA(screen, win->surface->image, sr, dr, srcCopy, 0x000000FFu, 0xFFFFFFFFu);
+
+        if (win->is_dialog) {
+            render_edit_items_overlay(*win, screen, wb.left, wb.top);
+        }
+    }
+
+    /* Authentic Classic Mac 20px menu bar + open dropdowns on top of all windows */
+    Menu_RenderOverlay(screen);
+}
+
+void WM_Present(bool force) {
+    if (!g_sdl_ren || !g_sdl_tex) return;
+    uint64_t now = SDL_GetTicks();
+    if (!force && !g_dirty && (now - g_last_present_ms) < 16) return;
+    if (!force && (now - g_last_present_ms) < 8) return;
+
+    WM_RenderAllWindows(g_screen);
+    SDL_UpdateTexture(g_sdl_tex, nullptr, g_screen.pixels.data(), g_screen.width * 4);
+    SDL_SetRenderDrawColor(g_sdl_ren, 0, 0, 0, 255);
+    SDL_RenderClear(g_sdl_ren);
+    SDL_RenderTexture(g_sdl_ren, g_sdl_tex, nullptr, nullptr);
+    SDL_RenderPresent(g_sdl_ren);
+    g_dirty = false;
+    g_last_present_ms = now;
+}
+
+bool WM_SaveScreenshotBMP(const std::string& path) {
+    WM_RenderAllWindows(g_screen);
+    SDL_Surface* s = SDL_CreateSurfaceFrom(g_screen.width, g_screen.height,
+                                           SDL_PIXELFORMAT_RGBA8888,
+                                           g_screen.pixels.data(),
+                                           g_screen.width * 4);
+    if (!s) return false;
+    bool ok = SDL_SaveBMP(s, path.c_str());
+    SDL_DestroySurface(s);
+    return ok;
+}
+
+void WM_UpdateTextCaret() {
+    uint64_t now = SDL_GetTicks();
+    if (now - g_caret_toggle_ms >= 500) {
+        g_caret_on = !g_caret_on;
+        g_caret_toggle_ms = now;
+        WM_MarkDirty();
+    }
+}
+
+WindowPtr WM_WindowAtPoint(Point global_pt) {
+    for (auto it = g_windows.rbegin(); it != g_windows.rend(); ++it) {
+        if (!(*it)->visible || !(*it)->surface) continue;
+        if (PtInRect(global_pt, &(*it)->surface->bounds)) {
+            return reinterpret_cast<WindowPtr>(&(*it)->rec.window.port);
+        }
+    }
+    return nullptr;
+}
+
+bool WM_HandleKeyForFrontDialog(uint8_t ch, uint8_t vk, uint16_t) {
+    (void)vk;
+    for (auto it = g_windows.rbegin(); it != g_windows.rend(); ++it) {
+        auto& win = *it;
+        if (!win->visible) continue;
+        if (!win->is_dialog || win->focused_edit_idx < 0) return false;
+        auto& item = win->items[win->focused_edit_idx];
+        if (ch == 8 || ch == 127) {
+            if (!item->text.empty()) item->text.pop_back();
+            WM_MarkDirty();
+            return true;
+        }
+        if (ch == 9) { /* Tab cycles edit fields */
+            size_t n = win->items.size();
+            for (size_t step = 1; step <= n; step++) {
+                size_t next = (win->focused_edit_idx + step) % n;
+                if (win->items[next]->type == DecodedDitlItem::EDIT_TEXT) {
+                    win->focused_edit_idx = static_cast<int>(next);
+                    WM_MarkDirty();
+                    break;
+                }
+            }
+            return true;
+        }
+        if (ch >= 32 && ch < 127 && item->text.size() < 250) {
+            item->text.push_back(static_cast<char>(ch));
+            WM_MarkDirty();
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+bool WM_HandleClickInWindow(WindowPtr, Point) { return false; }
+
+extern "C" {
+
+void InitWindows(void) { WM_Init(); }
+void InitDialogs(void*) { WM_Init(); }
+void TEInit(void) {}
+
+WindowPtr GetNewCWindow(short windowID, void*, void* behind) {
+    std::vector<uint8_t> raw;
+    DecodedWind w{};
+    if (ResMgr_GetRawResource(0x57494E44u /* 'WIND' */, windowID, raw) &&
+        DecodeWIND(raw.data(), raw.size(), w)) {
+    } else {
+        w.bounds = {20, 0, 600, 800};
+        w.visible = true;
+    }
+    RGBColor bg = {0xFFFF, 0xFFFF, 0xFFFF};
+    std::vector<uint8_t> wctb;
+    if (ResMgr_GetRawResource(0x77637462u /* 'wctb' */, windowID, wctb)) {
+        DecodeColorTableBg(wctb.data(), wctb.size(), bg);
+    }
+    (void)behind;
+    return create_window_internal(w.title, w.bounds, w.proc_id, w.visible, false, bg, {});
+}
+
+WindowPtr GetNewWindow(short windowID, void* storage, void* behind) {
+    return GetNewCWindow(windowID, storage, behind);
+}
+
+void DisposeWindow(WindowPtr theWindow) {
+    auto win = find_win(theWindow);
+    if (!win) return;
+    for (auto& ctl : win->controls) {
+        g_ctl_map.erase(ctl->handle);
+        DisposeHandle(reinterpret_cast<Handle>(ctl->handle));
+    }
+    for (auto& it : win->items) {
+        if (!it->control && it->item_handle) {
+            g_ditem_map.erase(it->item_handle);
+            DisposeHandle(it->item_handle);
+        }
+    }
+    QD_UnregisterPort(theWindow);
+    g_win_map.erase(theWindow);
+    g_windows.erase(std::remove(g_windows.begin(), g_windows.end(), win), g_windows.end());
+    sync_text_input_state();
+    WM_MarkDirty();
+    WM_Present(true);
+}
+
+void ShowWindow(WindowPtr theWindow) {
+    auto win = find_win(theWindow);
+    if (!win) return;
+    win->visible = true;
+    win->rec.window.visible = TRUE;
+    sync_text_input_state();
+    WM_MarkDirty();
+    WM_Present(true);
+}
+
+void BringToFront(WindowPtr theWindow) {
+    auto win = find_win(theWindow);
+    if (!win) return;
+    auto it = std::find(g_windows.begin(), g_windows.end(), win);
+    if (it != g_windows.end()) {
+        g_windows.erase(it);
+        g_windows.push_back(win);
+    }
+    sync_text_input_state();
+    WM_MarkDirty();
+}
+
+void SelectWindow(WindowPtr theWindow) {
+    BringToFront(theWindow);
+}
+
+WindowPtr FrontWindow(void) {
+    for (auto it = g_windows.rbegin(); it != g_windows.rend(); ++it) {
+        if ((*it)->visible) {
+            return reinterpret_cast<WindowPtr>(&(*it)->rec.window.port);
+        }
+    }
+    return nullptr;
+}
+
+void MoveWindow(WindowPtr theWindow, short hGlobal, short vGlobal, Boolean front) {
+    auto win = find_win(theWindow);
+    if (!win || !win->surface) return;
+    int w = win->surface->bounds.right - win->surface->bounds.left;
+    int h = win->surface->bounds.bottom - win->surface->bounds.top;
+    win->surface->bounds = {vGlobal, hGlobal, static_cast<short>(vGlobal + h), static_cast<short>(hGlobal + w)};
+    if (front) BringToFront(theWindow);
+    WM_MarkDirty();
+}
+
+void SizeWindow(WindowPtr theWindow, short w, short h, Boolean) {
+    auto win = find_win(theWindow);
+    if (!win || !win->surface) return;
+    QD_ResizePort(theWindow, w, h, RGBColorToRGBA(win->bg_color));
+    win->surface->bounds.right = static_cast<short>(win->surface->bounds.left + w);
+    win->surface->bounds.bottom = static_cast<short>(win->surface->bounds.top + h);
+    /* Auto-adapt SDL3 logical canvas when Realmz resizes mainwin to 640x460 vs 800x575! */
+    if (w == 640 && h == 460) {
+        WM_SetLogicalSize(640, 480);
+    } else if (w == 800 && h >= 555) {
+        WM_SetLogicalSize(800, 600);
+    }
+    WM_MarkDirty();
+}
+
+void BeginUpdate(WindowPtr) {}
+void EndUpdate(WindowPtr) { WM_Present(); }
+void PaintOne(void*, RgnHandle) { WM_MarkDirty(); }
+
+short FindWindow(Point thePoint, WindowPtr* theWindow) {
+    if (Menu_PointInBar(thePoint)) {
+        if (theWindow) *theWindow = nullptr;
+        return inMenuBar;
+    }
+    WindowPtr w = WM_WindowAtPoint(thePoint);
+    if (theWindow) *theWindow = w;
+    return w ? inContent : inDesk;
+}
+
+DialogPtr GetNewDialog(short dialogID, void*, void* behind) {
+    std::vector<uint8_t> raw;
+    DecodedDlog d{};
+    if (!ResMgr_GetRawResource(0x444C4F47u /* 'DLOG' */, dialogID, raw) ||
+        !DecodeDLOG(raw.data(), raw.size(), d)) {
+        d.bounds = {80, 120, 320, 520};
+        d.visible = true;
+        d.proc_id = dBoxProc;
+    }
+    RGBColor bg = {0xFFFF, 0xFFFF, 0xFFFF};
+    std::vector<uint8_t> dctb;
+    if (ResMgr_GetRawResource(0x64637462u /* 'dctb' */, dialogID, dctb)) {
+        DecodeColorTableBg(dctb.data(), dctb.size(), bg);
+    }
+
+    std::vector<DecodedDitlItem> ditl_defs;
+    std::vector<uint8_t> ditl_raw;
+    if (d.ditl_id != 0 && ResMgr_GetRawResource(0x4449544Cu /* 'DITL' */, d.ditl_id, ditl_raw)) {
+        DecodeDITL(ditl_raw.data(), ditl_raw.size(), ditl_defs);
+    }
+
+    std::vector<std::shared_ptr<DialogItemObj>> items;
+    for (const auto& def : ditl_defs) {
+        auto obj = std::make_shared<DialogItemObj>();
+        obj->type = def.type;
+        obj->rect = def.bounds;
+        obj->enabled = def.enabled;
+        obj->res_id = def.res_id;
+        obj->text = def.text;
+
+        if (def.type == DecodedDitlItem::BUTTON || def.type == DecodedDitlItem::CHECKBOX ||
+            def.type == DecodedDitlItem::RADIO || def.type == DecodedDitlItem::RES_CTRL) {
+            auto ctl = std::make_shared<ControlObj>();
+            ctl->handle = reinterpret_cast<ControlHandle>(NewHandleClear(sizeof(ControlRecord)));
+            ControlRecord& cr = **ctl->handle;
+            cr.contrlRect = def.bounds;
+            cr.contrlVis = 255;
+            cr.contrlHilite = def.enabled ? 0 : 255;
+            if (def.type == DecodedDitlItem::RES_CTRL) {
+                std::vector<uint8_t> craw;
+                DecodedCntl cd{};
+                if (ResMgr_GetRawResource(0x434E544Cu /* 'CNTL' */, def.res_id, craw) &&
+                    DecodeCNTL(craw.data(), craw.size(), cd)) {
+                    cr.contrlValue = cd.value;
+                    cr.contrlMin = cd.min;
+                    cr.contrlMax = cd.max;
+                    cr.contrlVis = cd.visible ? 255 : 0;
+                    ctl->proc_id = cd.proc_id;
+                    ctl->title = cd.title;
+                }
+            } else {
+                ctl->proc_id = (def.type == DecodedDitlItem::BUTTON) ? 0 :
+                               (def.type == DecodedDitlItem::CHECKBOX ? 1 : 2);
+                ctl->title = def.text;
+                cr.contrlMin = 0;
+                cr.contrlMax = 1;
+            }
+            StdToPStr(cr.contrlTitle, ctl->title);
+            obj->control = ctl;
+            obj->item_handle = reinterpret_cast<Handle>(ctl->handle);
+            g_ctl_map[ctl->handle] = ctl;
+        } else {
+            obj->item_handle = NewHandleClear(4);
+        }
+        g_ditem_map[obj->item_handle] = obj;
+        items.push_back(obj);
+    }
+    (void)behind;
+    return create_window_internal(d.title, d.bounds, d.proc_id, d.visible, true, bg, std::move(items));
+}
+
+void DisposeDialog(DialogPtr theDialog) { DisposeWindow(theDialog); }
+void DisposDialog(DialogPtr theDialog) { DisposeWindow(theDialog); }
+
+void DrawDialog(DialogPtr theDialog) {
+    auto win = find_win(theDialog);
+    if (!win) return;
+    render_dialog_items_into_port(*win);
+    WM_MarkDirty();
+    WM_Present(true);
+}
+
+void GetDItem(DialogPtr theDialog, short itemNo, short* itemType, Handle* item, Rect* box) {
+    auto win = find_win(theDialog);
+    if (!win || itemNo < 1 || itemNo > static_cast<short>(win->items.size())) {
+        if (itemType) *itemType = 0;
+        if (item) *item = nullptr;
+        if (box) *box = {0, 0, 0, 0};
+        return;
+    }
+    const auto& obj = win->items[itemNo - 1];
+    if (itemType) *itemType = static_cast<short>(obj->type) | (obj->enabled ? 0 : itemDisable);
+    if (item) *item = obj->item_handle;
+    if (box) *box = obj->rect;
+}
+
+void GetIText(Handle item, Str255 text) {
+    if (!text) return;
+    auto it = g_ditem_map.find(item);
+    if (it == g_ditem_map.end()) { text[0] = 0; return; }
+    StdToPStr(text, it->second->text);
+}
+
+void SetIText(Handle item, ConstStr255Param text) {
+    auto it = g_ditem_map.find(item);
+    if (it == g_ditem_map.end()) return;
+    it->second->text = PStrToStd(text);
+    /* Redraw owner window item immediately */
+    for (auto& win : g_windows) {
+        for (const auto& wi : win->items) {
+            if (wi->item_handle == item && win->surface) {
+                if (wi->type == DecodedDitlItem::STAT_TEXT) {
+                    const Rect& r = wi->rect;
+                    win->surface->image.fill_rect(r.left, r.top, r.right - r.left, r.bottom - r.top,
+                                                  RGBColorToRGBA(win->bg_color));
+                    uint32_t col = (win->bg_color.red < 0x4000) ? 0xFFFF00FFu : 0x000000FFu;
+                    FontMgr_DrawWrapped(win->surface->image, r, 0, 12, 0, col, teJustLeft, wi->text, true);
+                }
+                WM_MarkDirty();
+                return;
+            }
+        }
+    }
+}
+
+void SelIText(DialogPtr theDialog, short itemNo, short, short) {
+    auto win = find_win(theDialog);
+    if (!win) return;
+    if (itemNo >= 1 && itemNo <= static_cast<short>(win->items.size())) {
+        win->focused_edit_idx = itemNo - 1;
+        sync_text_input_state();
+        WM_MarkDirty();
+    }
+}
+
+Boolean IsDialogEvent(const EventRecord* ev) {
+    if (!ev) return FALSE;
+    WindowPtr fw = FrontWindow();
+    auto win = find_win(fw);
+    if (!win || !win->is_dialog) return FALSE;
+    if (ev->what == mouseDown) {
+        return (WM_WindowAtPoint(ev->where) == fw) ? TRUE : FALSE;
+    }
+    if (ev->what == keyDown || ev->what == autoKey) {
+        return (win->focused_edit_idx >= 0) ? TRUE : FALSE;
+    }
+    return FALSE;
+}
+
+Boolean DialogSelect(const EventRecord* ev, DialogPtr* theDialog, short* itemHit) {
+    if (!ev) return FALSE;
+    WindowPtr fw = FrontWindow();
+    auto win = find_win(fw);
+    if (!win || !win->is_dialog) return FALSE;
+    if (theDialog) *theDialog = fw;
+
+    if (ev->what == mouseDown) {
+        Point local = {
+            static_cast<short>(ev->where.v - win->surface->bounds.top),
+            static_cast<short>(ev->where.h - win->surface->bounds.left)
+        };
+        for (size_t i = 0; i < win->items.size(); i++) {
+            const auto& it = win->items[i];
+            if (!PtInRect(local, &it->rect)) continue;
+            if (it->type == DecodedDitlItem::EDIT_TEXT) {
+                win->focused_edit_idx = static_cast<int>(i);
+                sync_text_input_state();
+                WM_MarkDirty();
+                if (itemHit) *itemHit = static_cast<short>(i + 1);
+                return TRUE;
+            }
+            if (it->enabled) {
+                if (it->control && (it->control->proc_id == 16)) {
+                    TrackControl(it->control->handle, local, nullptr);
+                }
+                if (itemHit) *itemHit = static_cast<short>(i + 1);
+                return TRUE;
+            }
+        }
+    } else if (ev->what == keyDown || ev->what == autoKey) {
+        uint8_t ch = static_cast<uint8_t>(ev->message & 0xFF);
+        uint8_t vk = static_cast<uint8_t>((ev->message >> 8) & 0xFF);
+        if (ch == 13 || ch == 3) { /* Return / Enter -> default item 1 */
+            if (itemHit) *itemHit = 1;
+            return TRUE;
+        }
+        if (WM_HandleKeyForFrontDialog(ch, vk, static_cast<uint16_t>(ev->modifiers))) {
+            return FALSE;
+        }
+    }
+    return FALSE;
+}
+
+typedef Boolean (*ModalFilterFn)(DialogPtr, EventRecord*, short*);
+
+void ModalDialog(void* modalFilter, short* itemHit) {
+    WindowPtr fw = FrontWindow();
+    auto win = find_win(fw);
+    if (itemHit) *itemHit = 1;
+    if (!win) return;
+
+    WM_Present(true);
+    EventRecord ev{};
+    while (!Event_ShouldQuit()) {
+        WM_UpdateTextCaret();
+        WM_Present();
+        if (!WaitNextEvent(everyEvent, &ev, 1, nullptr)) {
+            continue;
+        }
+        if (modalFilter) {
+            short hit = 0;
+            auto fn = reinterpret_cast<ModalFilterFn>(modalFilter);
+            if (fn(fw, &ev, &hit)) {
+                if (itemHit) *itemHit = hit;
+                return;
+            }
+        }
+        if (ev.what == keyDown || ev.what == autoKey) {
+            uint8_t ch = static_cast<uint8_t>(ev.message & 0xFF);
+            uint8_t vk = static_cast<uint8_t>((ev.message >> 8) & 0xFF);
+            if (ch == 13 || ch == 3) { /* Return / Enter */
+                if (itemHit) *itemHit = 1;
+                return;
+            }
+            if (ch == 27) { /* Escape -> cancel (2 if present, else 1) */
+                if (itemHit) *itemHit = (win->items.size() >= 2 && win->items[1]->enabled) ? 2 : 1;
+                return;
+            }
+            if (win->focused_edit_idx >= 0 && WM_HandleKeyForFrontDialog(ch, vk, static_cast<uint16_t>(ev.modifiers))) {
+                continue;
+            }
+        }
+        if (ev.what == mouseDown) {
+            if (Menu_PointInBar(ev.where)) {
+                continue;
+            }
+            Point local = {
+                static_cast<short>(ev.where.v - win->surface->bounds.top),
+                static_cast<short>(ev.where.h - win->surface->bounds.left)
+            };
+            for (size_t i = 0; i < win->items.size(); i++) {
+                const auto& it = win->items[i];
+                if (!PtInRect(local, &it->rect)) continue;
+                if (it->type == DecodedDitlItem::EDIT_TEXT) {
+                    win->focused_edit_idx = static_cast<int>(i);
+                    sync_text_input_state();
+                    WM_MarkDirty();
+                    break;
+                }
+                if (it->enabled) {
+                    if (it->control && it->control->proc_id == 16) {
+                        TrackControl(it->control->handle, local, nullptr);
+                    }
+                    if (itemHit) *itemHit = static_cast<short>(i + 1);
+                    return;
+                }
+            }
+        }
+    }
+    if (Event_ShouldQuit()) ExitToShell();
+}
+
+ControlHandle NewControl(WindowPtr theWindow, const Rect* boundsRect, ConstStr255Param title,
+                         Boolean visible, short value, short minVal, short maxVal, short procID, SInt32 refCon) {
+    auto win = find_win(theWindow);
+    auto ctl = std::make_shared<ControlObj>();
+    ctl->handle = reinterpret_cast<ControlHandle>(NewHandleClear(sizeof(ControlRecord)));
+    ctl->owner = win.get();
+    ctl->proc_id = procID;
+    ctl->title = PStrToStd(title);
+
+    ControlRecord& cr = **ctl->handle;
+    cr.contrlOwner = theWindow;
+    if (boundsRect) cr.contrlRect = *boundsRect;
+    cr.contrlVis = visible ? 255 : 0;
+    cr.contrlValue = value;
+    cr.contrlMin = minVal;
+    cr.contrlMax = maxVal;
+    cr.contrlRfCon = static_cast<int32_t>(refCon);
+    StdToPStr(cr.contrlTitle, ctl->title);
+
+    if (win) {
+        win->controls.push_back(ctl);
+        if (visible && win->surface) {
+            draw_control(win->surface->image, *ctl);
+            WM_MarkDirty();
+        }
+    }
+    g_ctl_map[ctl->handle] = ctl;
+    return ctl->handle;
+}
+
+ControlHandle GetNewControl(short controlID, WindowPtr owner) {
+    std::vector<uint8_t> raw;
+    DecodedCntl cd{};
+    if (!ResMgr_GetRawResource(0x434E544Cu /* 'CNTL' */, controlID, raw) ||
+        !DecodeCNTL(raw.data(), raw.size(), cd)) {
+        return nullptr;
+    }
+    Str255 ptitle;
+    StdToPStr(ptitle, cd.title);
+    return NewControl(owner, &cd.bounds, ptitle, cd.visible ? TRUE : FALSE,
+                      cd.value, cd.min, cd.max, cd.proc_id, cd.ref_con);
+}
+
+short FindControl(Point thePoint, WindowPtr theWindow, ControlHandle* theControl) {
+    if (theControl) *theControl = nullptr;
+    auto win = find_win(theWindow);
+    if (!win) return 0;
+
+    for (auto it = win->controls.rbegin(); it != win->controls.rend(); ++it) {
+        const auto& ctl = *it;
+        if (!ctl->handle) continue;
+        const ControlRecord& cr = **ctl->handle;
+        if (!cr.contrlVis || cr.contrlHilite == 255) continue;
+        if (!PtInRect(thePoint, &cr.contrlRect)) continue;
+        if (theControl) *theControl = ctl->handle;
+        if (ctl->proc_id == 16) return hit_test_scrollbar(*ctl, thePoint);
+        int bp = ctl->proc_id & 0xFFF7;
+        if (bp == 1 || bp == 2) return inCheckBox;
+        return inButton;
+    }
+    return 0;
+}
+
+typedef void (*ControlActionFn)(ControlHandle, short);
+
+short TrackControl(ControlHandle theControl, Point thePoint, void* actionProc) {
+    auto it = g_ctl_map.find(theControl);
+    if (it == g_ctl_map.end()) return 0;
+    auto& ctl = *it->second;
+    ControlRecord& cr = **theControl;
+    auto action_fn = reinterpret_cast<ControlActionFn>(actionProc);
+
+    if (ctl.proc_id == 16) {
+        short part = hit_test_scrollbar(ctl, thePoint);
+        if (part == 0) return 0;
+        ctl.pressed_part = part;
+        uint64_t next_repeat = 0;
+
+        while (Button()) {
+            Event_PumpSDL(8);
+            Point cur = Event_GetGlobalMouse();
+            if (ctl.owner && ctl.owner->surface) {
+                cur.h -= ctl.owner->surface->bounds.left;
+                cur.v -= ctl.owner->surface->bounds.top;
+            }
+            if (part == inThumb) {
+                update_scrollbar_from_thumb(ctl, cur);
+                if (ctl.owner && ctl.owner->surface) {
+                    draw_control(ctl.owner->surface->image, ctl);
+                    WM_MarkDirty();
+                }
+            } else {
+                uint64_t now = SDL_GetTicks();
+                if (now >= next_repeat && hit_test_scrollbar(ctl, cur) == part) {
+                    if (action_fn) {
+                        action_fn(theControl, part);
+                    } else {
+                        if (part == inUpButton && cr.contrlValue > cr.contrlMin) cr.contrlValue--;
+                        else if (part == inDownButton && cr.contrlValue < cr.contrlMax) cr.contrlValue++;
+                    }
+                    if (ctl.owner && ctl.owner->surface) {
+                        draw_control(ctl.owner->surface->image, ctl);
+                        WM_MarkDirty();
+                    }
+                    next_repeat = now + 80;
+                }
+            }
+            WM_Present();
+        }
+        ctl.pressed_part = 0;
+        if (ctl.owner && ctl.owner->surface) {
+            draw_control(ctl.owner->surface->image, ctl);
+            WM_MarkDirty();
+        }
+        WM_Present(true);
+        return part;
+    }
+
+    /* Button / Checkbox / Radio tracking */
+    while (Button()) {
+        Event_PumpSDL(8);
+        WM_Present();
+    }
+    Point endPt = Event_GetGlobalMouse();
+    if (ctl.owner && ctl.owner->surface) {
+        endPt.h -= ctl.owner->surface->bounds.left;
+        endPt.v -= ctl.owner->surface->bounds.top;
+    }
+    if (!PtInRect(endPt, &cr.contrlRect)) return 0;
+    int bp = ctl.proc_id & 0xFFF7;
+    return (bp == 1 || bp == 2) ? inCheckBox : inButton;
+}
+
+void DrawControls(WindowPtr theWindow) {
+    auto win = find_win(theWindow);
+    if (!win || !win->surface) return;
+    for (const auto& ctl : win->controls) {
+        draw_control(win->surface->image, *ctl);
+    }
+    WM_MarkDirty();
+}
+
+void ShowControl(ControlHandle h) {
+    auto it = g_ctl_map.find(h);
+    if (it == g_ctl_map.end()) return;
+    (*h)->contrlVis = 255;
+    if (it->second->owner && it->second->owner->surface) {
+        draw_control(it->second->owner->surface->image, *it->second);
+        WM_MarkDirty();
+    }
+}
+
+void HideControl(ControlHandle h) {
+    auto it = g_ctl_map.find(h);
+    if (it == g_ctl_map.end()) return;
+    (*h)->contrlVis = 0;
+    WM_MarkDirty();
+}
+
+void MoveControl(ControlHandle h, short left, short top) {
+    if (!h) return;
+    Rect& r = (*h)->contrlRect;
+    short w = r.right - r.left, ht = r.bottom - r.top;
+    r = {top, left, static_cast<short>(top + ht), static_cast<short>(left + w)};
+    WM_MarkDirty();
+}
+
+void SizeControl(ControlHandle h, short w, short ht) {
+    if (!h) return;
+    Rect& r = (*h)->contrlRect;
+    r.right = static_cast<short>(r.left + w);
+    r.bottom = static_cast<short>(r.top + ht);
+    WM_MarkDirty();
+}
+
+short GetCtlValue(ControlHandle h) { return h ? (*h)->contrlValue : 0; }
+void SetCtlValue(ControlHandle h, short v) {
+    if (!h) return;
+    (*h)->contrlValue = std::clamp(v, (*h)->contrlMin, (*h)->contrlMax);
+    auto it = g_ctl_map.find(h);
+    if (it != g_ctl_map.end() && it->second->owner && it->second->owner->surface) {
+        draw_control(it->second->owner->surface->image, *it->second);
+        WM_MarkDirty();
+    }
+}
+short GetCtlMin(ControlHandle h) { return h ? (*h)->contrlMin : 0; }
+short GetCtlMax(ControlHandle h) { return h ? (*h)->contrlMax : 0; }
+void SetCtlMax(ControlHandle h, short m) {
+    if (!h) return;
+    (*h)->contrlMax = m;
+    auto it = g_ctl_map.find(h);
+    if (it != g_ctl_map.end() && it->second->owner && it->second->owner->surface) {
+        draw_control(it->second->owner->surface->image, *it->second);
+        WM_MarkDirty();
+    }
+}
+void GetCTitle(ControlHandle h, Str255 title) {
+    if (!title) return;
+    auto it = g_ctl_map.find(h);
+    if (it != g_ctl_map.end()) StdToPStr(title, it->second->title);
+    else title[0] = 0;
+}
+
+/* TextEdit implementation (used by scrolltext, Note Keeper, Journal) */
+static void te_redraw(TextEditObj& te) {
+    GrafPtr target = te.port ? te.port : thePort;
+    auto* surf = QD_FindPortSurface(target);
+    if (!surf) return;
+    Rect r = te.view_rect;
+    GrafPtr saved = thePort;
+    SetPort(target);
+    EraseRect(&r);
+    Rect draw_r = te.dest_rect;
+    draw_r.top += static_cast<short>(te.scroll_y);
+    draw_r.bottom = std::max(draw_r.bottom, r.bottom);
+    uint32_t fg = 0x000000FFu;
+    RGBColor frgb{};
+    GetForeColor(&frgb);
+    fg = RGBColorToRGBA(frgb);
+    FontMgr_DrawWrapped(surf->image, draw_r, target ? target->txFont : 0,
+                        target ? target->txSize : 12, target ? target->txFace : 0,
+                        fg, te.just, te.text, false);
+    SetPort(saved);
+    WM_MarkDirty();
+}
+
+TEHandle TENew(const Rect* destRect, const Rect* viewRect) {
+    auto te = std::make_shared<TextEditObj>();
+    te->handle = reinterpret_cast<TEHandle>(NewHandleClear(sizeof(TERec)));
+    te->port = thePort;
+    if (destRect) { te->dest_rect = *destRect; (*te->handle)->destRect = *destRect; }
+    if (viewRect) { te->view_rect = *viewRect; (*te->handle)->viewRect = *viewRect; }
+    (*te->handle)->lineHeight = 15;
+    (*te->handle)->fontAscent = 12;
+    (*te->handle)->hText = NewHandleClear(1);
+    (*te->handle)->inPort = thePort;
+    g_te_map[te->handle] = te;
+    return te->handle;
+}
+
+TEHandle TEStylNew(const Rect* destRect, const Rect* viewRect) {
+    return TENew(destRect, viewRect);
+}
+
+void TEDispose(TEHandle hTE) {
+    if (!hTE) return;
+    if ((*hTE)->hText) DisposeHandle((*hTE)->hText);
+    g_te_map.erase(hTE);
+    DisposeHandle(reinterpret_cast<Handle>(hTE));
+}
+
+void TEDelete(TEHandle hTE) {
+    auto it = g_te_map.find(hTE);
+    if (it == g_te_map.end()) return;
+    it->second->text.clear();
+    (*hTE)->teLength = 0;
+    (*hTE)->nLines = 0;
+    te_redraw(*it->second);
+}
+
+void TESetText(const void* text, SInt32 length, TEHandle hTE) {
+    auto it = g_te_map.find(hTE);
+    if (it == g_te_map.end()) return;
+    if (text && length > 0) {
+        it->second->text.assign(static_cast<const char*>(text), static_cast<size_t>(length));
+    } else {
+        it->second->text.clear();
+    }
+    (*hTE)->teLength = static_cast<short>(it->second->text.size());
+    (*hTE)->nLines = static_cast<short>(std::count(it->second->text.begin(), it->second->text.end(), '\r') +
+                                        std::count(it->second->text.begin(), it->second->text.end(), '\n') + 1);
+    if ((*hTE)->hText) {
+        Mem_ReplaceHandleData((*hTE)->hText, it->second->text.data(), it->second->text.size());
+    }
+    te_redraw(*it->second);
+}
+
+void TEStylInsert(const void* text, SInt32 length, StScrpHandle, TEHandle hTE) {
+    auto it = g_te_map.find(hTE);
+    if (it == g_te_map.end()) return;
+    if (text && length > 0) {
+        it->second->text.append(static_cast<const char*>(text), static_cast<size_t>(length));
+    }
+    (*hTE)->teLength = static_cast<short>(it->second->text.size());
+    (*hTE)->nLines = static_cast<short>(std::count(it->second->text.begin(), it->second->text.end(), '\r') +
+                                        std::count(it->second->text.begin(), it->second->text.end(), '\n') + 1);
+    te_redraw(*it->second);
+}
+
+void TESetSelect(SInt32 s, SInt32 e, TEHandle hTE) {
+    if (!hTE) return;
+    (*hTE)->selStart = static_cast<short>(s);
+    (*hTE)->selEnd = static_cast<short>(e);
+}
+
+void TESetJust(short just, TEHandle hTE) {
+    auto it = g_te_map.find(hTE);
+    if (it == g_te_map.end()) return;
+    it->second->just = just;
+    (*hTE)->just = just;
+}
+
+void TEScroll(short, short dv, TEHandle hTE) {
+    auto it = g_te_map.find(hTE);
+    if (it == g_te_map.end()) return;
+    it->second->scroll_y += dv;
+    te_redraw(*it->second);
+}
+
+void TEUpdate(const Rect*, TEHandle hTE) {
+    auto it = g_te_map.find(hTE);
+    if (it == g_te_map.end()) return;
+    te_redraw(*it->second);
+}
+
+} // extern "C"
