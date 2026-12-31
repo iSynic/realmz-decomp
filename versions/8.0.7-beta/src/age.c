@@ -47,7 +47,7 @@ void showageupdate(short who, short agegroup, short backup)
 	ForeColor(yellowColor);
 	TextFont(defaultfont);
 
-	MoveWindow(ageupdate, GlobalLeft, GlobalTop, FALSE);
+	MoveWindow(ageupdate, GlobalLeft + extrax / 2, GlobalTop + extray / 2, FALSE);
 	ShowWindow(ageupdate);
 	EraseRect(&thePort->portRect);
 	DrawDialog(ageupdate);

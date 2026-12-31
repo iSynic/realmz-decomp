@@ -10,7 +10,7 @@ char mode;
 	DrawMenuBar();
 	if (!mode) {
 		compactitems(cl);
-		compactitems(cr);
+		if (cr != -1) compactitems(cr);
 		gshop = GetNewCWindow(129, 0L, (WindowPtr)-1L);
 		SetPort(gshop);
 		TextFace(0);

@@ -103,7 +103,6 @@ ControlHandle campbut;
 #ifndef REALMZ_UNIFIED_BUILD
 WindowPtr campwindow;
 #endif
-char canshop;
 short canundo;
 short canundo204;
 char canundo_204;
@@ -734,7 +733,6 @@ short shop_items[1000];
 char shop_flag_a9f0;
 short shop_mode;
 short shop_step;
-char shopavail;
 ControlHandle shopbut;
 RGBColor shopcolor;
 ControlHandle shopctl_f17e;

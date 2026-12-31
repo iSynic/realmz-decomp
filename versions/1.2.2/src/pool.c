@@ -16,7 +16,7 @@ void poolmoney(void)
 		c[t].money[0] = c[t].money[1] = c[t].money[2] = 0;
 		movecalc(t);
 		characterl = c[cl];
-		characterr = c[cr];
+		if (cr != -1) characterr = c[cr];
 	}
 	sound(128);
 }

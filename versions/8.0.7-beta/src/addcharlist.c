@@ -42,8 +42,10 @@ char mode;
 	strcpy(filename, ":Character Files:");
 	strcat(filename, name);
 	if (!mode) remove(filename);
-	/* Changed in 3.3: Data CD moved to :Character Files:Data CD */
-	if ((fp = fopen(":Character Files:Data CD", "r+b")) == NULL) scratch(2);
+	/* Changed in 5.1+: fallback to w+b if Data CD is missing, scratch2(10) on failure */
+	if ((fp = fopen(":Character Files:Data CD", "r+b")) == NULL) {
+		if ((fp = fopen(":Character Files:Data CD", "w+b")) == NULL) scratch2(10);
+	}
 	for (t = 0; t < 500; t++) {
 		strcpy(tempname, "");
 		fseek(fp, (long)(t * 32), SEEK_SET);

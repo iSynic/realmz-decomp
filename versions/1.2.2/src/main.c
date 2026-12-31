@@ -288,7 +288,7 @@ void shopchoice(short key)
 			if ((moneypool[0]) || (moneypool[1]) || (moneypool[2]))
 			{
 				c[cl] = characterl;
-				c[cr] = characterr;
+				if (cr != -1) c[cr] = characterr;
 				if (question(6))
 					swap_money();
 			}
@@ -304,10 +304,10 @@ void shopchoice(short key)
 			sound(141);
 			ploticon3(129, (**moneybut).contrlRect);
 			c[cl] = characterl;
-			c[cr] = characterr;
+			if (cr != -1) c[cr] = characterr;
 			swap_money();
 			characterl = c[cl];
-			characterr = c[cr];
+			if (cr != -1) characterr = c[cr];
 			Showitems(1);
 		}
 
@@ -420,8 +420,10 @@ void shopchoice(short key)
 		if ((gCurCtrl == rightarrowr) || (key == 0x7C1D))
 		{
 			ploticon3(135, (**rightarrowr).contrlRect);
-			c[cr] = characterr;
-			movecalc(cr);
+			if (cr != -1) {
+				c[cr] = characterr;
+				movecalc(cr);
+			}
 			cr++;
 			if (cr == cl)
 				cr++;
@@ -443,8 +445,10 @@ void shopchoice(short key)
 		if (gCurCtrl == leftarrowr)
 		{
 			ploticon3(135, (**leftarrowr).contrlRect);
-			c[cr] = characterr;
-			movecalc(cr);
+			if (cr != -1) {
+				c[cr] = characterr;
+				movecalc(cr);
+			}
 			cr--;
 			if (cr == cl)
 				cr--;
@@ -507,7 +511,7 @@ void shopchoice(short key)
 		if ((moneypool[0]) || (moneypool[1]) || (moneypool[2]))
 		{
 			c[cl] = characterl;
-			c[cr] = characterr;
+			if (cr != -1) c[cr] = characterr;
 			if (question(6))
 				swap_money();
 		}

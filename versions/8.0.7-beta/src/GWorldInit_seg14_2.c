@@ -87,6 +87,12 @@ void GWorldInit(void)
 
 	GetGWorld(&savedPort33, &savedDevice33);
 
+	SetRect(&itemRect, 0, 0, 320 + extrax, 320 + extray);
+	if (NewGWorld(&gw1, 1, &itemRect, 0L, 0L, 0L) != 0) scratch(2);
+	SetGWorld(gw1, 0L);
+	ForeColor(blackColor);
+	BackColor(whiteColor);
+
 	picture = GetPicture(50);
 	NewGWorld(&gBackWorld, 8, &(**picture).picFrame, 0L, 0L, 0L);
 	SetGWorld(gBackWorld, 0L);

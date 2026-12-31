@@ -80,7 +80,10 @@ void newcharacter(register short level)
 		characterl.pad3b_odd = characterl.normattacks;
 		NEW_515_seg02_1348(level + 1, characterl.caste, -1);
 
-		characterl.pad0c = c_short[0x76];
+		characterl.pad6a2 = c_short[0x76];
+		characterl.ac = 0;
+		characterl.magst = 0;
+		characterl.maglu = 0;
 		characterl.tohit = c_short[0x72];
 		characterl.load = 0;
 		characterl.money[0] = 0;
@@ -178,9 +181,9 @@ void newcharacter(register short level)
 		characterl.dodge = c_short[0x70] + characterl.de * 2;
 		characterl.age = randrange(r_short[0x75 + c_short[0x7D] * 2], r_short[0x76 + c_short[0x7D] * 2]);
 		characterl.magres += r_short[0x63];
-		characterl.missile = c_short[0x80] + r_short[0x64];
-		characterl.dodge = c_short[0x74] + r_short[0x65];
-		if (!c_short[0x6A]) characterl.dodge = 0;
+		characterl.pad0c = c_short[0x80] + r_short[0x64];
+		characterl.missile = c_short[0x74] + r_short[0x65];
+		if (!c_short[0x6A]) characterl.missile = 0;
 		characterl.movementmax = c_short[0x7E] + r_short[0x62];
 
 		for (i = 0; i < 8; i++) {

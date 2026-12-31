@@ -426,6 +426,13 @@ charerror:
 				}
 				fread(&characterl, sizeof(characterl), 1, fp);
 				fclose(fp);
+				if (characterl.version > -3) {
+					charnum--;
+					ForeColor(blackColor);
+					BackColor(whiteColor);
+					warn(73);
+					goto update;
+				}
 				if (characterl.level > 3 && !checkreg_515()) {
 					charnum--;
 					ForeColor(blackColor);

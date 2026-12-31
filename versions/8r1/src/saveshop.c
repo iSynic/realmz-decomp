@@ -16,7 +16,7 @@ void openshop(short mode)
 	templong = MaxMem(&templong);
 	if (!mode) {
 		compactitems(cl);
-		compactitems(cr);
+		if (cr != -1) compactitems(cr);
 		gshop = GetNewCWindow(129, 0L, (WindowPtr)-1L);
 		SetPort(gshop);
 		TextFace(0);
@@ -108,6 +108,6 @@ void openshop(short mode)
 		change(0, 0);
 		gCurCtrl = ctrl_217e;
 		change(0, 0);
+		quickinfo(cl, 0, c[cl].items[0].id, 0);
 	}
-	quickinfo(cl, 0, c[cl].items[0].id, 0);
 }

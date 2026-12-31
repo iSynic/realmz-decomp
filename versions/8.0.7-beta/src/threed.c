@@ -214,22 +214,23 @@ move:
 				point = gTheEvent.where;
 				GlobalToLocal(&point);
 				if (PtInRect(point, &backrect)) {
-					/* Changed in 3.3: mouse click movement in 3D/2D view */
+					/* Changed in 8.0.7: 800x600 3D click rects and 2D diagonals */
 					if (use3d == 1) {
-						SetRect(&itemRect, 80, 0, 240, 160);
+						curs_id = 128;
+						SetRect(&itemRect, 80 + extrax / 2, extray / 2, 240 + extrax / 2, 160 + extray / 2);
 						if (PtInRect(point, &itemRect)) curs_id = 165;
-						SetRect(&itemRect, 80, 160, 240, 320);
+						SetRect(&itemRect, 80 + extrax / 2, 160 + extray / 2, 240 + extrax / 2, 320 + extray / 2);
 						if (PtInRect(point, &itemRect)) curs_id = 166;
-						SetRect(&itemRect, 0, 0, 80, 320);
+						SetRect(&itemRect, extrax / 2, extray / 2, 80 + extrax / 2, 320 + extray / 2);
 						if (PtInRect(point, &itemRect)) curs_id = 167;
-						SetRect(&itemRect, 240, 0, 320, 320);
+						SetRect(&itemRect, 240 + extrax / 2, extray / 2, 320 + extrax / 2, 320 + extray / 2);
 						if (PtInRect(point, &itemRect)) curs_id = 168;
 					} else {
 						curs_id = 142;
-						if ((point.v <= point.h) && (point.h <= 320 - point.v)) curs_id = 139;
-						if ((point.h <= point.v) && (point.v <= 320 - point.h)) curs_id = 141;
-						if ((320 - point.h <= point.v) && (point.h <= point.v)) curs_id = 145;
-						if ((320 - point.v <= point.h) && (point.v <= point.h)) curs_id = 143;
+						if ((point.v <= point.h) && (point.h <= 320 + extrax / 2 - point.v)) curs_id = 139;
+						if ((point.h <= point.v) && (point.v <= 320 + extrax / 2 - point.h)) curs_id = 141;
+						if ((320 + extray / 2 - point.h <= point.v) && (point.h <= point.v)) curs_id = 145;
+						if ((320 + extray / 2 - point.v <= point.h) && (point.v <= point.h)) curs_id = 143;
 					}
 					if (old_curs != curs_id) {
 						dir_cursor = GetCCursor(curs_id);

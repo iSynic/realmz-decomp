@@ -118,7 +118,7 @@ void savegame(short mode)
 	{
 		long checksum;
 		short ci;
-		checksum = landlevel + dunglevel + partyx + partyy + lookx + looky + fieldx;
+		checksum = landlevel + floory + floorx + partyy + partyx + looky + lookx;
 		for (ci = 0; ci <= charnum; ci++) NEW_515_seg02_373A(ci);
 		strcpy(filename, hold);
 		strcat(filename, "Data I1");

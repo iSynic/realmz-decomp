@@ -503,7 +503,7 @@ charerror:
 				fread(&characterl, sizeof(characterl), 1, fp);
 				fixup_char_read_612(&characterl);
 				fclose(fp);
-				if (characterl.age > -3 && characterl.age < 0) {
+				if (characterl.version > -3) {
 					charnum--;
 					ForeColor(blackColor);
 					BackColor(whiteColor);

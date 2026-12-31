@@ -9,7 +9,8 @@ short saveback(void)
 	if (!look) return 0;
 	r = backrect;
 	r.right += 320;
-	r.left += 320;
+	r.left += 320 + extrax;
+	r.right = 800;
 	back_saved = 1;
 	SetPort(mainwin);
 	ForeColor(blackColor);
@@ -33,7 +34,8 @@ short restoreback(void)
 	}
 	r = backrect;
 	r.right += 320;
-	r.left += 320;
+	r.left += 320 + extrax;
+	r.right = 800;
 	SetPort(mainwin);
 	ForeColor(blackColor);
 	BackColor(whiteColor);

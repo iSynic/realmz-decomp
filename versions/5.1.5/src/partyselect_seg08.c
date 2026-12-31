@@ -421,6 +421,49 @@ charerror:
 				warn(64);
 				goto update;
 			}
+			/* Added in 5.1.5: enforce Data RI scenario restrictions */
+			if (has_ri) {
+				GetDItem(party, filepick, &itemType, &itemHandle, &itemRect);
+				GetIText(itemHandle, tempstr);
+				if (StringWidth(tempstr)) {
+					PtoCstr(tempstr);
+					strcpy(filename, ":Character Files:");
+					strcat(filename, (char *)tempstr);
+					if ((fp = fopen(filename, "rb")) == NULL) {
+						goto update;
+					}
+					fread(&characterl, sizeof(characterl), 1, fp);
+					fclose(fp);
+				}
+				if (scen_maxlvl_515 && temp > scen_maxlvl_515) {
+					ForeColor(blackColor);
+					BackColor(whiteColor);
+					warn(134);
+					NEW_515_seg08_36C6();
+					goto bigupdate;
+				}
+				if (scen_maxchar_515 && charnum + 1 >= scen_maxchar_515) {
+					ForeColor(blackColor);
+					BackColor(whiteColor);
+					warn(135);
+					NEW_515_seg08_36C6();
+					goto bigupdate;
+				}
+				if (characterl.race > 0 && scen_banrace_515[characterl.race - 1]) {
+					ForeColor(blackColor);
+					BackColor(whiteColor);
+					warn(136);
+					NEW_515_seg08_36C6();
+					goto bigupdate;
+				}
+				if (characterl.caste > 0 && scen_bancaste_515[characterl.caste - 1]) {
+					ForeColor(blackColor);
+					BackColor(whiteColor);
+					warn(137);
+					NEW_515_seg08_36C6();
+					goto bigupdate;
+				}
+			}
 			ploticon3(129, buttonrect);
 			GetDItem(party, filepick, &itemType, &itemHandle, &itemRect);
 			GetIText(itemHandle, tempstr);
@@ -443,6 +486,13 @@ charerror:
 				}
 				fread(&characterl, sizeof(characterl), 1, fp);
 				fclose(fp);
+				if (characterl.version > -3) {
+					charnum--;
+					ForeColor(blackColor);
+					BackColor(whiteColor);
+					warn(73);
+					goto update;
+				}
 				if (characterl.level > 3 && !checkreg_515()) {
 					charnum--;
 					ForeColor(blackColor);

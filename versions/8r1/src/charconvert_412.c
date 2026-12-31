@@ -118,12 +118,18 @@ short editspellnames(void)
 		GetDItem(win, itemHit, &itemType, &itemHandle, &buttonrect);
 
 		if (itemHit == 1 || itemHit == 32) {
+			GetDItem(win, curitem, &itemType, &itemHandle, &itemRect);
+			GetIText(itemHandle, tempstr);
+			SetIndString(tempstr, caste * 1000 + level, curitem - 9);
 			ploticon3(129, buttonrect);
 			DisposDialog(win);
 			return 0;
 		}
 
 		if (itemHit == 24 || itemHit == 25) {
+			GetDItem(win, curitem, &itemType, &itemHandle, &itemRect);
+			GetIText(itemHandle, tempstr);
+			SetIndString(tempstr, caste * 1000 + level, curitem - 9);
 			ploticon3(135, buttonrect);
 			sound(141);
 			if (itemHit == 24) caste--;

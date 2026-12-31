@@ -162,7 +162,6 @@ do_enc2_loop:
 
 			case 6:
 				currentlog = (char)i;
-				templeavail = 1;
 				loadlog(0);
 				break;
 

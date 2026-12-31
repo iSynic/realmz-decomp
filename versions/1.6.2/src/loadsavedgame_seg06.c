@@ -169,7 +169,7 @@ short loadsavedgame(void)
 	GetItem(gGame, currentscenario, tempstr);
 	PtoCstr(tempstr);
 	strcpy(fname, (char *)tempstr);
-	if (!checksave((char *)tempstr, 0)) {
+	if (!openscenario((char *)tempstr, 0)) {
 		CheckItem(gGame, 5, 1);
 		strcpy(scenarioname, ":Scenarios:City of Bywater:");
 		currentscenario = 5;

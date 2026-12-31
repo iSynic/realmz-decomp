@@ -2,6 +2,10 @@
 
 /***************************** showiteminfo (0xA0073C4A, 4518B) *****************************/
 /* Interactive 6.1.2 item info dialog (DLOG 149) with race/caste conflict and live click-inspect. */
+extern short g_booty_list[1000];
+extern short g_booty_itemindex;
+extern short g_booty_ident_flag;
+
 #ifdef REALMZ_UNIFIED_BUILD
 void showiteminfo(short id, short ident, short charge, short flag)
 #else
@@ -326,10 +330,18 @@ wait_ev:
 				DialogStr(28, (StringPtr)"\p");
 				break;
 			} else if (clickwin == bootywindow) {
+				short brow;
 				SetPort(bootywindow);
 				GlobalToLocal(&point);
 				nextline = (point.h - 10) / 50;
-				if (nextline > 5) goto wait_ev;
+				brow = ((point.v - 10) / 60) + g_booty_itemindex;
+				if (nextline < 0 || nextline >= 6) goto wait_ev;
+				if (!g_booty_list[brow * 6 + nextline]) goto wait_ev;
+				loaditem_515(abs(g_booty_list[brow * 6 + nextline]));
+				id = item.itemid;
+				charge = item.pad1a[2];
+				ident = g_booty_ident_flag;
+				flag = 0;
 				for (t = 4; t < 27; t++) DialogStr(t, (StringPtr)"\p");
 				DialogStr(28, (StringPtr)"\p");
 				break;

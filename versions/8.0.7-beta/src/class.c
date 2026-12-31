@@ -19,7 +19,7 @@ void chooseclass(short mode)
 	dlg = GetNewDialog(131, 0L, (WindowPtr)-1L);
 	SetPort(dlg);
 	gCurrent = dlg;
-	MoveWindow(dlg, GlobalLeft, GlobalTop, FALSE);
+	MoveWindow(dlg, GlobalLeft + extrax / 2, GlobalTop + extray / 2, FALSE);
 	ShowWindow(dlg);
 	DrawDialog(dlg);
 	BeginUpdate(dlg);

@@ -178,7 +178,7 @@ void showmap(short mapnumber)
 		SetPort(show);
 		BackPixPat(gBackPat);
 		TextFont(defaultfont);
-		MoveWindow(show, GlobalLeft - 1, GlobalTop + 321, 0);
+		MoveWindow(show, GlobalLeft - 1 + extrax / 2, GlobalTop + 321 + extray / 2, 0);
 		ForeColor(yellowColor);
 		gCurrent = show;
 		ShowWindow(show);

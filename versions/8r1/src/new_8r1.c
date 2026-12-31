@@ -49,7 +49,7 @@ short updateshopwings(short left_idx, short right_idx)
 	TextFace(0);
 	TextMode(srcOr);
 	TextSize(12);
-	ForeColor(blackColor);
+	ForeColor(yellowColor);
 
 	r.left = 0;
 	r.right = 80;
@@ -108,7 +108,7 @@ short quickinfo(short char_idx, short item_slot, short item_id, short win_kind)
 
 	BackPixPat(base);
 	TextSize(16);
-	ForeColor(blackColor);
+	ForeColor(yellowColor);
 	TextMode(srcOr);
 	TextFont(font);
 

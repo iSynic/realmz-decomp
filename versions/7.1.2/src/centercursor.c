@@ -431,32 +431,26 @@ void ToolBoxInit(void)
 	}
 	fclose(race_caste_fp);
 
-	/* Loaded in 6.1.2+: PICT 302 (tiles 201..400 incl. fog tile 252) from The Family Jewels into gthePixels bottom half */
+	/* Loaded in 6.1.2+: PICT 302 (640x640 sheet; tiles 201..400 incl. fog tile 252 in y=320..639) from The Family Jewels into gthePixels */
 	{
 		PicHandle pic302 = GetPicture(302);
 		if (pic302 != 0L) {
-			Rect srcR, dstR;
+			Rect fullR;
 			GWorldPtr gw302;
 			CGrafPtr oldP;
 			GDHandle oldD;
-			SetRect(&srcR, 0, 0, 640, 320);
-			SetRect(&dstR, 0, 320, 640, 640);
+			SetRect(&fullR, 0, 0, 640, 640);
 			GetGWorld(&oldP, &oldD);
-			if (NewGWorld(&gw302, 8, &srcR, 0L, 0L, 0L) == noErr && gw302 != 0L) {
+			if (NewGWorld(&gw302, 8, &fullR, 0L, 0L, 0L) == noErr && gw302 != 0L) {
 				PixMapHandle pm302 = gw302->portPixMap;
 				SetGWorld(gw302, 0L);
 				ForeColor(blackColor);
 				BackColor(whiteColor);
 				LockPixels(pm302);
-				DrawPicture(pic302, &srcR);
-				{
-					short row, srcRB = (**pm302).rowBytes & 0x3FFF;
-					short dstRB = (**gthePixels).rowBytes & 0x3FFF;
-					char *sp = (**pm302).baseAddr;
-					char *dp = (**gthePixels).baseAddr + (long)dstRB * 320L;
-					for (row = 0; row < 320; row++)
-						BlockMove(sp + (long)row * srcRB, dp + (long)row * dstRB, 640L);
-				}
+				DrawPicture(pic302, &(**pic302).picFrame);
+				ForeColor(blackColor);
+				BackColor(whiteColor);
+				CopyBits((BitMap *)*pm302, (BitMap *)*gthePixels, &fullR, &fullR, 0, 0L);
 				UnlockPixels(pm302);
 				SetGWorld(oldP, oldD);
 				DisposeGWorld(gw302);

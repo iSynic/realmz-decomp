@@ -24,7 +24,7 @@ short shoploop(short mode)
 			case 4:
 				itemRect.top = 0;
 				itemRect.bottom = 387;
-				itemRect.left = 263;
+				itemRect.left = 263 + extrax / 2;
 				itemRect.right = itemRect.left + 114;
 				pict(170, itemRect);
 				HideControl(ctrl_2146);

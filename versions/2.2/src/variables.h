@@ -1812,4 +1812,13 @@ extern short winy_a4c6;
 #endif
 extern long y;
 
+
+/* Binary-truth shop availability aliases (single flag in original 68k binaries) */
+#ifndef canshop
+#define canshop logloaded
+#endif
+#ifndef shopavail
+#define shopavail logloaded
+#endif
+
 #endif /* REALMZ_VARIABLES_H */

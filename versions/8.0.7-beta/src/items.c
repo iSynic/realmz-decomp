@@ -123,7 +123,7 @@ backup:
 	ForeColor(yellowColor);
 	RGBBackColor(&greycolor);
 	pict(6, box2);
-	quickinfo((short)charselectnew, itemselectnew + incr_w, 0, 0);
+	quickinfo((short)charselectnew, itemselectnew + incr_w, c[charselectnew].items[itemselectnew + incr_w].id, 0);
 	plotportrait(c[charselectnew].portrait, charbox, c[charselectnew].caste, charselectnew);
 	ForeColor(yellowColor);
 	if (c[charselectnew].stamina < 1) {
@@ -296,12 +296,12 @@ backup:
 					DrawPicture(marker, &box3);
 					goto getinfo;
 				}
-				if (BitAnd(gTheEvent.modifiers, cmdKey) && gTheEvent.where.h < 240) {
+				if (BitAnd(gTheEvent.modifiers, cmdKey) && gTheEvent.where.h < 240 + extrax) {
 					itemselectnew = (point.v - 11) / 40;
 					itemselectold = itemselectnew;
 					goto dopick;
 				}
-				if (gTheEvent.when <= mouseuptime && gTheEvent.where.h < 240) {
+				if (gTheEvent.when <= mouseuptime && gTheEvent.where.h < 240 + extrax) {
 					templong = DeltaPoint(dclick, point);
 					if (abs((short)(templong >> 16)) + abs((short)templong) < 5) {
 					dopick:
@@ -595,7 +595,7 @@ backup:
 				box.top = 10;
 				box.bottom = 458;
 				box.left = 10;
-				box.right = 284;
+				box.right = 284 + extrax;
 				EraseRect(&box3);
 				TextSize(15);
 				do {
@@ -603,6 +603,7 @@ backup:
 						incr_w++;
 						for (t = 0; t < 4; t++) ScrollRect(&box, 0, -10, 0L);
 						updateitems(10, 10);
+						quickinfo((short)charselectnew, itemselectnew + incr_w, c[charselectnew].items[itemselectnew + incr_w].id, 0);
 					} else {
 						sound(6000);
 						DrawPicture(marker, &box3);
@@ -626,7 +627,7 @@ backup:
 				box.top = 0;
 				box.bottom = 450;
 				box.left = 10;
-				box.right = 284;
+				box.right = 284 + extrax;
 				EraseRect(&box3);
 				TextSize(15);
 				do {
@@ -634,6 +635,7 @@ backup:
 						incr_w--;
 						for (t = 0; t < 4; t++) ScrollRect(&box, 0, 10, 0L);
 						updateitems(0, 0);
+						quickinfo((short)charselectnew, itemselectnew + incr_w, c[charselectnew].items[itemselectnew + incr_w].id, 0);
 					} else {
 						sound(6000);
 						DrawPicture(marker, &box3);
@@ -788,7 +790,7 @@ backup:
 				SetPort(charstat);
 				ForeColor(yellowColor);
 				TextSize(20);
-				DialogNum(26, c[charselectnew].movementmax + c[charselectnew].movebonus);
+				DialogNum(26, c[charselectnew].movementmax);
 				DialogNum(25, c[charselectnew].load);
 
 				SetPort(itemswindow);
@@ -834,7 +836,7 @@ backup:
 				compactitems(charselectnew);
 
 				checkrect.top = 386;
-				checkrect.left = 353;
+				checkrect.left = 353 + extrax;
 				checkrect.right = checkrect.left + 22;
 				checkrect.bottom = checkrect.top + 22;
 
@@ -902,6 +904,7 @@ backup:
 				box3.top = 11 + itemselectnew * 40;
 				box3.bottom = box3.top + 40;
 				DrawPicture(marker, &box3);
+				quickinfo((short)charselectnew, itemselectnew + incr_w, c[charselectnew].items[itemselectnew + incr_w].id, 0);
 
 				if (doit) {
 					if (c[charselectnew].items[itemselectnew + incr_w].equip) {

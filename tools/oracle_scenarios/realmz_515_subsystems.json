@@ -1,0 +1,81 @@
+{
+  "name": "Realmz 5.1.5 Subsystems Oracle",
+  "description": "Tests Generate New Character dialog, Party Select roster, City of Bywater Shop (enter, browse, pool, exit), Fast Save -> Load Saved Game round-trip, and Maps/Notes (Note Keeper / Automap).",
+  "steps": [
+    {"op": "run_ticks", "ticks": 600},
+    {"op": "checkpoint", "name": "01_shareware"},
+
+    {"op": "click", "x": 502, "y": 458, "hold_ticks": 4, "wait_ticks": 300},
+    {"op": "checkpoint", "name": "02_title"},
+
+    {"op": "key_chord", "modifier_key": 55, "mac_key": 5, "character": 103, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "03a_new_char_name"},
+    {"op": "click", "x": 494, "y": 224, "hold_ticks": 4, "wait_ticks": 90},
+    {"op": "click", "x": 499, "y": 327, "hold_ticks": 4, "wait_ticks": 120},
+
+    {"op": "key_chord", "modifier_key": 55, "mac_key": 11, "character": 98, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "04_party_select"},
+
+    {"op": "click", "x": 150, "y": 220, "hold_ticks": 4, "wait_ticks": 20},
+    {"op": "click", "x": 325, "y": 130, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 150, "y": 160, "hold_ticks": 4, "wait_ticks": 20},
+    {"op": "click", "x": 325, "y": 130, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 150, "y": 180, "hold_ticks": 4, "wait_ticks": 20},
+    {"op": "click", "x": 325, "y": 130, "hold_ticks": 4, "wait_ticks": 60},
+
+    {"op": "click", "x": 325, "y": 315, "hold_ticks": 4, "wait_ticks": 360},
+    {"op": "checkpoint", "name": "05_overland"},
+
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 120},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 40},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "06_walked"},
+
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 125, "character": 31, "hold_ticks": 3, "wait_ticks": 25},
+    {"op": "key_tap", "mac_key": 123, "character": 28, "hold_ticks": 3, "wait_ticks": 120},
+    {"op": "click", "x": 200, "y": 450, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "checkpoint", "name": "07a_at_shop"},
+
+    {"op": "key_tap", "mac_key": 5, "character": 103, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "07b_inside_shop"},
+    {"op": "click", "x": 520, "y": 110, "hold_ticks": 4, "wait_ticks": 60},
+    {"op": "click", "x": 400, "y": 155, "hold_ticks": 4, "wait_ticks": 90},
+    {"op": "click", "x": 400, "y": 428, "hold_ticks": 4, "wait_ticks": 90},
+    {"op": "checkpoint", "name": "07c_shop_interact"},
+    {"op": "click", "x": 400, "y": 452, "hold_ticks": 4, "wait_ticks": 90},
+    {"op": "click", "x": 692, "y": 492, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "07d_shop_exited"},
+
+    {"op": "key_chord", "modifier_key": 55, "mac_key": 3, "character": 102, "hold_ticks": 4, "wait_ticks": 300},
+    {"op": "checkpoint", "name": "08a_fast_save"},
+
+    {"op": "key_tap", "mac_key": 124, "character": 29, "hold_ticks": 3, "wait_ticks": 30},
+    {"op": "key_chord", "modifier_key": 55, "mac_key": 15, "character": 114, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "08b_load_dialog"},
+    {"op": "click", "x": 330, "y": 180, "hold_ticks": 4, "wait_ticks": 360},
+    {"op": "checkpoint", "name": "08c_reloaded"},
+
+    {"op": "key_chord", "modifier_key": 55, "mac_key": 45, "character": 110, "hold_ticks": 4, "wait_ticks": 180},
+    {"op": "checkpoint", "name": "09a_note_keeper"},
+    {"op": "click", "x": 412, "y": 464, "hold_ticks": 4, "wait_ticks": 120},
+    {"op": "checkpoint", "name": "09b_after_notes"}
+  ]
+}

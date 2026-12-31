@@ -3396,7 +3396,6 @@ extern HB_shop_items_T *shop_items_ptr;
 extern short shop_items[1000];
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
-extern short shop_s;
 #endif
 #ifndef REALMZ_UNIFIED_BUILD
 extern short shop_step;
@@ -5275,7 +5274,7 @@ extern RealmzState *gS_ptr;
 #define gApple (gS.gApple)
 #define gAutoRepeat gSysHeap
 #define gBackPat base
-#define gBackPat2 base
+#define gBackPat2 whitepat
 #define gBackPix (gS.gBackPix)
 #define gBackPixPat base
 #define gBackWorld (gS.gBackWorld)
@@ -5762,7 +5761,7 @@ extern RealmzState *gS_ptr;
 #define shop (gS.shop)
 #define shop_flag_a9f0 (gS.shop_flag_a9f0)
 #define shop_inflation (*(short *)&logdata[3000])
-#define shop_s (gS.shop_s)
+#define shop_s shop
 #define shop_step (gS.shop_step)
 #define shopbgpat base
 #define shopcolor (gS.shopcolor)
@@ -5983,6 +5982,18 @@ extern RealmzState *gS_ptr;
 #define ecstackptr_709 (gS.ecstackptr_709)
 #define editstring_id_709 (gS.editstring_id_709)
 #define divinexref_709 (gS.divinexref_709)
+#endif
+
+
+/* Binary-truth shop availability aliases (single flag in original 68k binaries) */
+#ifndef canshop
+#define canshop logloaded
+#endif
+#ifndef shopavail
+#define shopavail logloaded
+#endif
+#ifndef shop_s
+#define shop_s shop
 #endif
 
 #endif /* REALMZ_VARIABLES_H */

@@ -214,12 +214,12 @@ short load(void)
 	GetItem(gGame, currentscenario, tempstr);
 	PtoCstr(tempstr);
 	strcpy(filename, (char *)tempstr);
-	if (!checksave((char *)tempstr, 0)) {
+	if (!openscenario((char *)tempstr, 0)) {
 		currentscenario += 5;
 		GetItem(gGame, currentscenario, tempstr);
 		PtoCstr(tempstr);
 		strcpy(filename, (char *)tempstr);
-		if (!checksave((char *)tempstr, 0)) {
+		if (!openscenario((char *)tempstr, 0)) {
 			CheckItem(gGame, 10, 1);
 			strcpy(scenarioname, ":Scenarios:City of Bywater:");
 			currentscenario = 10;
@@ -230,7 +230,7 @@ short load(void)
 		}
 	}
 
-	if ((currentscenario < 20) && (CountResources('RLMZ') - 1 != currentscenario - 5) && (CountResources('RLMZ') != 1)) {
+	if ((currentscenario < topfantasoftsceanrio) && (CountResources('RLMZ') - 1 != currentscenario - 5) && (CountResources('RLMZ') != 1)) {
 		warn(92);
 		scratch(-502);
 	}
@@ -391,7 +391,7 @@ short load(void)
 		ForeColor(blackColor);
 		if (showing && background) flashmessage("\p", 10, 10, -1, 0);
 	} else {
-		if (showing) flashmessage("\p", 25, 350, -1, 0);
+		if (showing) flashmessage("\p", 25, 350 + gVOffset, -1, 0);
 	}
 	NEW_515_seg02_35F4();
 	if (splash) DisposeWindow(splash);

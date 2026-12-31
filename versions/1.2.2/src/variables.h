@@ -970,4 +970,13 @@ extern short whichchar;
 #define thief (*(ThiefRecord *)treasure_buf)
 #define enc   (*(EncRecord *)enc_buf)
 
+
+/* Binary-truth shop availability aliases (single flag in original 68k binaries) */
+#ifndef canshop
+#define canshop logloaded
+#endif
+#ifndef shopavail
+#define shopavail logloaded
+#endif
+
 #endif /* REALMZ_VARIABLES_H */

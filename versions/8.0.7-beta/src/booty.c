@@ -13,19 +13,19 @@ Rect r1, r2;
 	pict(163, r1);
 	RGBForeColor(&cyancolor);
 	moneytop = r1.top + 14;
-	goldleft = r1.left + 29 + extrax;
-	gemleft = r1.left + 34 + extrax;
-	jewleft = r1.left + 42 + extrax;
+	goldleft = r1.left + 29;
+	gemleft = r1.left + 34;
+	jewleft = r1.left + 42;
 
-	MoveTo(goldleft, moneytop);
+	MoveTo(goldleft + extrax, moneytop);
 	NumToString(moneypool[0], tempstr);
 	DrawString(tempstr);
 
-	MoveTo(gemleft, moneytop + 15);
+	MoveTo(gemleft + extrax, moneytop + 15);
 	NumToString(moneypool[1], tempstr);
 	DrawString(tempstr);
 
-	MoveTo(jewleft, moneytop + 30);
+	MoveTo(jewleft + extrax, moneytop + 30);
 	NumToString(moneypool[2], tempstr);
 	DrawString(tempstr);
 
@@ -38,6 +38,14 @@ Rect r1, r2;
 /****************************** booty (CODE 13 + 0x0E18, 13620B) *****************************/
 /* Post-combat / treasure distribution window: XP, money, item list, hover info, detect magic */
 /* Changed in 5.1.5: mode 10 vault recovery, 60 spellfields, auto-identify, age XP penalty. */
+/* Shared booty state exposed to showiteminfo() in items_seg09.c (matches 6.1.2+ binary globals) */
+short g_booty_list[1000];
+short g_booty_itemindex = 0;
+short g_booty_ident_flag = 0;
+#define list g_booty_list
+#define bootyitemindex g_booty_itemindex
+#define ident_flag g_booty_ident_flag
+
 void booty(mode)
 short mode;
 {
@@ -46,19 +54,17 @@ short mode;
 	RGBColor tempcolor;
 	char flag[6];
 	float tempshare, charxp;
-	short list[1000];
 	short element, itemid, listindex, numtreasure, a;
 	long shareamount;
 	char make = 1;
 	char dropped_flag = 0;
 	char stacked = 0;
-	short ident_flag = 0;
 	Rect selrect, scroll_r, ic, temprect, moneyicon;
 	Rect hoverrect, itemsarea, msgrect, msgbox;
 	ControlHandle charb, downarrow, uparrow, done, detect, swapb, shareb, poolb;
 	ControlHandle one = 0L, two = 0L, three = 0L, four = 0L, five = 0L, six = 0L;
 	ControlHandle identhan[6];
-	short leftindex, downindex, bootyitemindex;
+	short leftindex, downindex;
 	short hoverelem = 0;
 	char dividers;
 	Rect magicrect;
@@ -66,8 +72,10 @@ short mode;
 	short t, tt, baseexp, inc;
 	Boolean identflag = 0;
 
+	ident_flag = 0;
 	incombat = 0;
 	compactheap();
+	updatecanlist();
 	if (blankround > 8) mode = 2;
 	killparty = 0;
 	blankround = 0;
@@ -161,6 +169,9 @@ short mode;
 		if (treasure_jew < 0) moneypool[2] += Rand(abs(treasure_jew));
 		else moneypool[2] += treasure_jew;
 	}
+	if (moneypool[0] < 0) moneypool[0] = 0;
+	if (moneypool[1] < 0) moneypool[1] = 0;
+	if (moneypool[2] < 0) moneypool[2] = 0;
 
 	if (nummon) {
 		for (t = 0; t < nummon; t++) {
@@ -272,13 +283,31 @@ skip_combat_booty:
 	EraseRect(&bootywindow->portRect);
 
 	one = GetNewControl(178, bootywindow);
-	if (charnum > 0) two = GetNewControl(179, bootywindow);
-	if (charnum > 1) three = GetNewControl(180, bootywindow);
-	if (charnum > 2) four = GetNewControl(181, bootywindow);
-	if (charnum > 3) five = GetNewControl(182, bootywindow);
-	if (charnum > 4) six = GetNewControl(183, bootywindow);
-	for (t = 0; t <= charnum; t++)
+	MoveControl(one, (**one).contrlRect.left + extrax, (**one).contrlRect.top);
+	if (charnum > 0) {
+		two = GetNewControl(179, bootywindow);
+		MoveControl(two, (**two).contrlRect.left + extrax, (**two).contrlRect.top);
+	}
+	if (charnum > 1) {
+		three = GetNewControl(180, bootywindow);
+		MoveControl(three, (**three).contrlRect.left + extrax, (**three).contrlRect.top);
+	}
+	if (charnum > 2) {
+		four = GetNewControl(181, bootywindow);
+		MoveControl(four, (**four).contrlRect.left + extrax, (**four).contrlRect.top);
+	}
+	if (charnum > 3) {
+		five = GetNewControl(182, bootywindow);
+		MoveControl(five, (**five).contrlRect.left + extrax, (**five).contrlRect.top);
+	}
+	if (charnum > 4) {
+		six = GetNewControl(183, bootywindow);
+		MoveControl(six, (**six).contrlRect.left + extrax, (**six).contrlRect.top);
+	}
+	for (t = 0; t <= charnum; t++) {
 		identhan[t] = GetNewControl(184 + t, bootywindow);
+		MoveControl(identhan[t], (**identhan[t]).contrlRect.left + extrax, (**identhan[t]).contrlRect.top);
+	}
 
 	if ((autoid) && (list[0])) {
 		for (t = 0; t <= charnum; t++) {
@@ -297,14 +326,14 @@ skip_combat_booty:
 		}
 	}
 
-	SetRect(&itemsarea, 7, 10, 310, 425);
+	SetRect(&itemsarea, 7, 10, 300 + extrax, 425);
 
 update2:
 	SetPort(bootywindow);
 	BackPixPat(myPixPat);
 	for (t = 0; t < 7; t++) {
-		for (tt = 0; tt < 6; tt++) {
-			temp = list[bootyitemindex * 6 + t * 6 + tt];
+		for (tt = 0; tt < 9; tt++) {
+			temp = list[bootyitemindex * 9 + t * 9 + tt];
 			if (temp) {
 				loaditem(abs(temp));
 				iconhand = GetCIcon(lookupicon(item.icon, (temp < 0) ? 1 : ident_flag));
@@ -312,7 +341,7 @@ update2:
 				ic.left = tt * 50 + 16;
 				ic.right = ic.left + 32;
 				ic.bottom = ic.top + 32;
-				if (list[bootyitemindex * 6 + t * 6 + tt] < 0) {
+				if (list[bootyitemindex * 9 + t * 9 + tt] < 0) {
 					magicrect.top = t * 60 + 17;
 					magicrect.left = tt * 50 + 8;
 					magicrect.right = magicrect.left + 48;
@@ -331,8 +360,8 @@ update2:
 	RGBBackColor(&greycolor);
 	listindex = 0;
 
-	ic.left = 320;
-	ic.right = 640;
+	ic.left = 320 + extrax;
+	ic.right = 640 + extrax;
 	ic.top = 0;
 	ic.bottom = 50 * (charnum + 1);
 
@@ -343,8 +372,8 @@ update2:
 		updatechar(0, 4);
 		ic.top = 0;
 		ic.bottom = 50;
-		ic.left = 380;
-		ic.right = 640;
+		ic.left = 380 + extrax;
+		ic.right = 640 + extrax;
 		temprect = ic;
 		TextSize(15);
 
@@ -361,7 +390,7 @@ update2:
 			ic.top += 50;
 			ic.bottom += 50;
 			ForeColor(yellowColor);
-			MoveTo(420, temprect.top - 31);
+			MoveTo(420 + extrax, temprect.top - 31);
 			CtoPstr(c[t].name);
 			DrawString((StringPtr)c[t].name);
 			PtoCstr((unsigned char *)c[t].name);
@@ -373,7 +402,8 @@ update2:
 	RGBForeColor(&cyancolor);
 	for (t = 0; t <= charnum; t++) updatebooty(t);
 
-	ic.left = 320;
+	ic.left = 320 + extrax;
+	ic.right = 640 + extrax;
 	ic.top = 50 * (charnum + 1);
 	ic.bottom = ic.top + 84;
 	msgbox = ic;
@@ -407,22 +437,24 @@ update2:
 		ic.left -= 10;
 		pict(169, ic);
 		totalexp = 0;
-		MoveTo(584, ic.top + 17);
+		MoveTo(584 + extrax, ic.top + 17);
 		NumToString(shareamount, tempstr);
 		DrawString(tempstr);
 	}
 
 	scroll_r.left = 8;
-	scroll_r.right = 312;
+	scroll_r.right = 312 + extrax;
 
 	ic.top = ic.bottom;
 	ic.bottom = ic.top + 50;
-	ic.left = 320;
-	ic.right = 370;
+	ic.left = 320 + extrax;
+	ic.right = 640 + extrax;
+	EraseRect(&ic);
+	ic.right = 370 + extrax;
 	if (make) done = NewControl(bootywindow, &ic, (StringPtr)"\p", 1, 0, 0, 0, 0, 0L);
 	pict(168, ic);
 
-	if (numtreasure > 42) {
+	if (numtreasure > 63) {
 		ic.right += 50;
 		ic.left += 50;
 		ic.bottom = ic.top + 25;
@@ -467,8 +499,8 @@ update2:
 	}
 
 	selrect.top = 50 * charselectnew;
-	selrect.left = 320;
-	selrect.right = 330;
+	selrect.left = 320 + extrax;
+	selrect.right = 330 + extrax;
 	selrect.bottom = selrect.top + 50;
 	DrawPicture(marker, &selrect);
 
@@ -477,6 +509,7 @@ update2:
 		warn(115);
 		dropped_flag = 0;
 	}
+	quickinfo(-1, 0, list[0], 2);
 	PenSize(2, 2);
 
 	for (;;) {
@@ -506,8 +539,8 @@ update2:
 			RGBForeColor(&yellowcolor_33);
 			leftindex = point.h / 50;
 			downindex = (point.v / 62) + bootyitemindex;
-			if (leftindex < 6) {
-				element = leftindex + downindex * 6;
+			if (leftindex < 9) {
+				element = leftindex + downindex * 9;
 				if ((list[element]) && (hoverelem != element + 1)) {
 					if (hoverelem) {
 						PenMode(patXor);
@@ -520,6 +553,7 @@ update2:
 					hoverrect.bottom = hoverrect.top + 48;
 					PenMode(patXor);
 					FrameRect(&hoverrect);
+					quickinfo(-1, element, list[element], 2);
 				}
 			}
 		}
@@ -541,8 +575,8 @@ update2:
 					updatechar(0, 4);
 					ic.top = 0;
 					ic.bottom = 50;
-					ic.left = 380;
-					ic.right = 640;
+					ic.left = 380 + extrax;
+					ic.right = 640 + extrax;
 					temprect = ic;
 					TextSize(15);
 					for (t = 0; t <= charnum; t++) {
@@ -558,7 +592,7 @@ update2:
 						ic.top += 50;
 						ic.bottom += 50;
 						ForeColor(yellowColor);
-						MoveTo(420, temprect.top - 31);
+						MoveTo(420 + extrax, temprect.top - 31);
 						CtoPstr(c[t].name);
 						DrawString((StringPtr)c[t].name);
 						PtoCstr((unsigned char *)c[t].name);
@@ -600,8 +634,8 @@ update2:
 					loaditem(abs(list[t]));
 					if ((item.type == 25) && (item.itemid > 800)) {
 						magicrect.top = 0;
-						magicrect.left = 320;
-						magicrect.right = 640;
+						magicrect.left = 320 + extrax;
+						magicrect.right = 640 + extrax;
 						magicrect.bottom = 320;
 						SetPort(bootywindow);
 						ForeColor(blackColor);
@@ -734,8 +768,8 @@ update2:
 
 		if (gCurCtrl == swapb) {
 			magicrect.top = 0;
-			magicrect.left = 320;
-			magicrect.right = 640;
+			magicrect.left = 320 + extrax;
+			magicrect.right = 640 + extrax;
 			magicrect.bottom = 320;
 			SetPort(bootywindow);
 			ForeColor(blackColor);
@@ -786,8 +820,8 @@ iteminfoupdate:
 			while ((bootyitemindex > 0) && (StillDown())) {
 				bootyitemindex--;
 				for (t = 0; t < 4; t++) ScrollRect(&scroll_r, 0, 15, 0L);
-				for (t = 0; t < 6; t++) {
-					temp = list[bootyitemindex * 6 + t];
+				for (t = 0; t < 9; t++) {
+					temp = list[bootyitemindex * 9 + t];
 					if (temp) {
 						loaditem(abs(temp));
 						ic.top = 25;
@@ -832,8 +866,8 @@ forceident:
 			}
 			listindex = 0;
 			for (t = 0; t < 7; t++) {
-				for (tt = 0; tt < 6; tt++) {
-					temp = list[bootyitemindex * 6 + t * 6 + tt];
+				for (tt = 0; tt < 9; tt++) {
+					temp = list[bootyitemindex * 9 + t * 9 + tt];
 					if (temp) {
 						loaditem(abs(temp));
 						iconhand = GetCIcon(lookupicon(item.icon, ident_flag));
@@ -860,16 +894,16 @@ forceident:
 			identflag = 0;
 		}
 
-		if ((gCurCtrl == downarrow) && (numtreasure > 42)) {
+		if ((gCurCtrl == downarrow) && (numtreasure > 63)) {
 			scroll_r.top = 15;
 			scroll_r.bottom = 445;
 			sound(141);
 			ploticon3(133, (**downarrow).contrlRect);
-			while ((bootyitemindex * 6 < numtreasure - 42) && (StillDown())) {
+			while ((bootyitemindex * 9 < numtreasure - 63) && (StillDown())) {
 				bootyitemindex++;
 				for (t = 0; t < 4; t++) ScrollRect(&scroll_r, 0, -15, 0L);
-				for (t = 0; t < 6; t++) {
-					temp = list[bootyitemindex * 6 + t + 36];
+				for (t = 0; t < 9; t++) {
+					temp = list[bootyitemindex * 9 + t + 54];
 					if (temp) {
 						loaditem(abs(temp));
 						iconhand = GetCIcon(item.icon);
@@ -899,8 +933,8 @@ forceident:
 			if (charselectnew <= charnum) {
 				sound(83);
 				buttonrect.top = 50 * charselectnew;
-				buttonrect.left = 330;
-				buttonrect.right = 380;
+				buttonrect.left = 330 + extrax;
+				buttonrect.right = 380 + extrax;
 				buttonrect.bottom = buttonrect.top + 50;
 				ploticon3(129, buttonrect);
 				DrawPicture(grey, &selrect);
@@ -915,8 +949,8 @@ forceident:
 		if (charselectnew > -1) {
 			leftindex = point.h / 50;
 			downindex = (point.v / 62) + bootyitemindex;
-			if (leftindex < 6) {
-				element = leftindex + downindex * 6;
+			if (leftindex < 9) {
+				element = leftindex + downindex * 9;
 				if (list[element]) {
 					itemid = abs(list[element]);
 					if (itemid) {
@@ -924,8 +958,8 @@ forceident:
 						if (BitAnd((long)gTheEvent.modifiers, (long)optionKey)) {
 							reply = (list[element] < 0);
 							magicrect.top = 0;
-							magicrect.left = 320;
-							magicrect.right = 640;
+							magicrect.left = 320 + extrax;
+							magicrect.right = 640 + extrax;
 							magicrect.bottom = 320;
 							SetPort(bootywindow);
 							ForeColor(blackColor);

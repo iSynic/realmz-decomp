@@ -214,12 +214,12 @@ short load(void)
 	GetItem(gGame, currentscenario, tempstr);
 	PtoCstr(tempstr);
 	strcpy(filename, (char *)tempstr);
-	if (!checksave((char *)tempstr, 0)) {
+	if (!openscenario((char *)tempstr, 0)) {
 		currentscenario += 5;
 		GetItem(gGame, currentscenario, tempstr);
 		PtoCstr(tempstr);
 		strcpy(filename, (char *)tempstr);
-		if (!checksave((char *)tempstr, 0)) {
+		if (!openscenario((char *)tempstr, 0)) {
 			CheckItem(gGame, 10, 1);
 			strcpy(scenarioname, ":Scenarios:City of Bywater:");
 			currentscenario = 10;

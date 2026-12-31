@@ -36,13 +36,13 @@ void checkkeypad(void)
 				theControl = btn_a3f0;
 				break;
 			case 0x0567:
-				if (!inboat && (incamp || keypad_flag_a947)) theControl = btn_a3ac;
+				if (!inboat && (logloaded || templeavail)) theControl = btn_a3ac;
 				break;
 			case 0x0863:
 				theControl = btn_a3cc;
 				break;
 			case 0x0e65:
-				if (!inboat && !incamp && !keypad_flag_a947) theControl = btn_a3ac;
+				if (!inboat && !logloaded && !templeavail) theControl = btn_a3ac;
 				break;
 			case 0x0f72:
 				if (inboat == 1) theControl = btn_a3ec;

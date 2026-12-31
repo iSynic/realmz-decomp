@@ -77,7 +77,6 @@ Rect box;
 Rect box3;
 Rect buttonrect;
 char campavail;
-char canshop;
 char castcaste;
 char castlevel;
 char castnum;

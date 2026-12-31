@@ -8,6 +8,8 @@ char top, bottom;
 	short t;
 
 	SetPort(itemswindow);
+	box3.left = 10;
+	box3.right = 284 + gHOffset;
 	TextSize(15);
 	TextFont(font);
 	ForeColor(blackColor);

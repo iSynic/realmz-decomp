@@ -38,6 +38,14 @@ Rect r1, r2;
 /****************************** booty (CODE 13 + 0x0E18, 13620B) *****************************/
 /* Post-combat / treasure distribution window: XP, money, item list, hover info, detect magic */
 /* Changed in 5.1.5: mode 10 vault recovery, 60 spellfields, auto-identify, age XP penalty. */
+/* Shared booty state exposed to showiteminfo() in items_seg09.c (matches 6.1.2+ binary globals) */
+short g_booty_list[1000];
+short g_booty_itemindex = 0;
+short g_booty_ident_flag = 0;
+#define list g_booty_list
+#define bootyitemindex g_booty_itemindex
+#define ident_flag g_booty_ident_flag
+
 void booty(mode)
 short mode;
 {
@@ -46,19 +54,17 @@ short mode;
 	RGBColor tempcolor;
 	char flag[6];
 	float tempshare, charxp;
-	short list[1000];
 	short element, itemid, listindex, numtreasure, a;
 	long shareamount;
 	char make = 1;
 	char dropped_flag = 0;
 	char stacked = 0;
-	short ident_flag = 0;
 	Rect selrect, scroll_r, ic, temprect, moneyicon;
 	Rect hoverrect, itemsarea, msgrect, msgbox;
 	ControlHandle charb, downarrow, uparrow, done, detect, swapb, shareb, poolb;
 	ControlHandle one = 0L, two = 0L, three = 0L, four = 0L, five = 0L, six = 0L;
 	ControlHandle identhan[6];
-	short leftindex, downindex, bootyitemindex;
+	short leftindex, downindex;
 	short hoverelem = 0;
 	char dividers;
 	Rect magicrect;
@@ -66,8 +72,10 @@ short mode;
 	short t, tt, baseexp, inc;
 	Boolean identflag = 0;
 
+	ident_flag = 0;
 	incombat = 0;
 	compactheap();
+	updatecanlist();
 	if (blankround > 8) mode = 2;
 	killparty = 0;
 	blankround = 0;
@@ -161,6 +169,9 @@ short mode;
 		if (treasure_jew < 0) moneypool[2] += Rand(abs(treasure_jew));
 		else moneypool[2] += treasure_jew;
 	}
+	if (moneypool[0] < 0) moneypool[0] = 0;
+	if (moneypool[1] < 0) moneypool[1] = 0;
+	if (moneypool[2] < 0) moneypool[2] = 0;
 
 	if (nummon) {
 		for (t = 0; t < nummon; t++) {

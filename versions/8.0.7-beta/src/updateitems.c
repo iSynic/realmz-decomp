@@ -8,8 +8,10 @@ char top, bottom;
 	short t;
 
 	SetPort(itemswindow);
-	TextFont(font);
+	box3.left = 10;
+	box3.right = 284 + extrax;
 	TextSize(15);
+	TextFont(font);
 	ForeColor(blackColor);
 	characterl = c[charselectnew];
 	if (!curitemswindow) curitemswindow = gitems;
