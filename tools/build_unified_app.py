@@ -584,7 +584,7 @@ def build_unified_app(
     work_dir = Path(f"build/_unified_{ver}")
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    is_33 = ver in ("2.5", "3.3", "4.1.2", "5.1.5", "6.1.2")
+    is_33 = ver in ("2.5", "3.0", "3.1", "3.3", "4.1.2", "5.1.5", "6.1.2")
     slot_wrappers = build_13_slot_wrappers_33(ver_dir, thinkc_dir) if is_33 else build_10_slot_wrappers(ver_dir, thinkc_dir)
     # IMPORTANT: m68020=False is required for unified builds! THINK C 5.0.1's 68020
     # emitter has a compiler bug where &(*gS_ptr).array[i] computes the index in a3
@@ -593,7 +593,7 @@ def build_unified_app(
     # codegen avoids 68020 memory-indirect addressing completely and is 100% clean.
     cfg = build_thinkc5.CompilerConfig(
         m68020=False,
-        separate_strs=(ver in ("1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.3", "4.1.2", "5.1.5", "6.1.2")),
+        separate_strs=(ver in ("1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "5.1.5", "6.1.2")),
     )
     proj_rsrc = build_clean_appl_project_rsrc(thinkc_dir, cfg)
     n_segs = len(slot_wrappers) + 1
@@ -637,7 +637,10 @@ def build_unified_app(
         for _ in range(14):
             steps.append({"op": "drag_click", "x1": 500, "y1": 76, "x2": 500, "y2": 385, "wait_ticks": 18})
         steps.append({"op": "screenshot", "path": str(png_open)})
-        compile_rows = [272, 258, 244, 230, 216, 202, 188, 174, 160, 146, 132, 118, 104, 90, 62]
+        if ver == "3.1":
+            compile_rows = [62, 90, 104, 118, 132, 146, 160, 174, 188, 202, 216, 230, 244, 258, 272]
+        else:
+            compile_rows = [272, 258, 244, 230, 216, 202, 188, 174, 160, 146, 132, 118, 104, 90, 62]
     else:
         for y in row_ys:
             steps.extend([

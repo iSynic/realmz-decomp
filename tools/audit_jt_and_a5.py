@@ -52,7 +52,7 @@ if str(TOOLS_DIR) not in sys.path:
 import cw68k_unpack
 import thinkc_unpack
 
-ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.3", "4.1.2", "5.1.5", "6.1.2"]
+ALL_VERSIONS = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "5.1.5", "6.1.2"]
 
 # Priority UI / combat event loop files for Pillar 3
 PRIORITY_UI_FILES = {
@@ -479,7 +479,15 @@ class VersionContext:
         self.is_cw68k = (ver == "6.1.2")
         self.src_dir = ROOT / "versions" / ver / "src"
         self.docs_dir = ROOT / "versions" / ver / "docs"
-        self.extracted_dir = ROOT / ("extracted" if ver == "1.2.2" else f"extracted_{self.vshort}")
+        if ver == "1.2.2":
+            self.extracted_dir = ROOT / "extracted"
+        else:
+            cand_dirs = [
+                ROOT / f"extracted_{self.vshort}",
+                ROOT / "build" / f"extracted_{self.vshort}" / "extracted",
+                ROOT / "build" / f"extracted_{self.vshort}",
+            ]
+            self.extracted_dir = next((d for d in cand_dirs if (d / "manifest.json").exists()), cand_dirs[0])
 
         self.manifest: dict[str, Any] = {}
         self.code_segs: dict[int, bytes] = {}

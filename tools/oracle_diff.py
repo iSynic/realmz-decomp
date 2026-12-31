@@ -88,6 +88,20 @@ VERSION_DEFAULTS = {
         "app_name": "Realmz 2.5",
         "scenario": Path(r"tools\oracle_scenarios\realmz_25_boot.json"),
     },
+    "3.0": {
+        "orig_rsrc": Path(r"build\extracted_30\Realmz™ 3.0 ƒ\Realmz 3.0.rsrc"),
+        "rebuilt_rsrc": Path(r"build\Realmz_3.0_rebuilt.rsrc"),
+        "data_dir": Path(r"build\extracted_30\Realmz™ 3.0 ƒ"),
+        "app_name": "Realmz 3.0",
+        "scenario": Path(r"tools\oracle_scenarios\realmz_30_boot.json"),
+    },
+    "3.1": {
+        "orig_rsrc": Path(r"build\extracted_31\Realmz™ 3.1\Realmz 3.1.rsrc"),
+        "rebuilt_rsrc": Path(r"build\Realmz_3.1_rebuilt.rsrc"),
+        "data_dir": Path(r"build\extracted_31\Realmz™ 3.1"),
+        "app_name": "Realmz 3.1",
+        "scenario": Path(r"tools\oracle_scenarios\realmz_31_boot.json"),
+    },
     "3.3": {
         "orig_rsrc": Path(r"F:\Unarchiver\Realmz 3.3\Realmz 3.3.rsrc"),
         "rebuilt_rsrc": Path(r"build\Realmz_3.3_rebuilt.rsrc"),
@@ -130,7 +144,7 @@ REFNUM_RE = re.compile(r"refnum=\d+")
 ERROR_CODE_RE = re.compile(r"\bEL\d{2,4}\b")
 SCRATCH_RE = re.compile(r"\bscratch\b", re.IGNORECASE)
 
-VERSION_ORDER = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.3", "4.1.2", "5.1.5", "6.1.2"]
+VERSION_ORDER = ["1.2.2", "1.5.4", "1.6.2", "2.0.4", "2.2", "2.2.2", "2.4", "2.5", "3.0", "3.1", "3.3", "4.1.2", "5.1.5", "6.1.2"]
 
 
 def extract_error_dialogs(stdout_text: str, stderr_text: str, state: dict) -> list[str]:
