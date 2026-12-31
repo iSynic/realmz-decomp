@@ -102,7 +102,7 @@ rereg_notice:
 			regnum = templong;
 			BitSet(&regnum, 8L);
 			BitSet(&regnum, 6L);
-			regserial = templong;
+			regserial = regnum;
 			PtoCstr(tempstr);
 			TickCount();
 			if ((reg_fp = MyrFopen((char *)tempstr, "r+b")) != NULL) {

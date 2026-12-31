@@ -70,7 +70,7 @@ void savepref(void)
 	(**(PrefHandle33)new_data_handle).blank10 = 0;
 
 	showserial = serial;
-	BitSet(&showserial, 6);
+	BitSet(&showserial, 8);
 
 	source_str = Name_String;
 	byte_count = Name_String[0] + 1;
@@ -160,12 +160,11 @@ void getpref(void)
 	blank9 = prefs->blank9;
 	blank10 = prefs->blank10;
 
-	if (!serial || !BitTst(&serial, 8)) {
-		serial = Rand(21987);
-		serial *= Rand(666);
-		serial += Rand(32000);
+	if (!serial) {
+		serial = Rand(32000);
+		serial *= Rand(1000);
+		serial += Rand(30000);
 		BitSet(&serial, 8);
-		BitSet(&serial, 6);
 		appnum = serial;
 
 		getappname();
@@ -176,7 +175,7 @@ void getpref(void)
 	}
 
 	showserial = serial;
-	BitSet(&showserial, 6);
+	BitSet(&showserial, 8);
 
 	CloseResFile(pref_ref_num);
 	UseResFile(oldresfile);

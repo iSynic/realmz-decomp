@@ -102,7 +102,7 @@ rereg_notice:
 			regnum = templong;
 			BitSet(&regnum, 8L);
 			BitSet(&regnum, 6L);
-			regserial = templong;
+			regserial = regnum;
 			getappname();
 			TickCount();
 			if ((reg_fp = fopen((char *)tempstr, "r+b")) != NULL) {
