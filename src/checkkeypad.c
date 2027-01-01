@@ -13,20 +13,24 @@ short checklayout(long currentlevel)
 	if ((fp = fopen(filename, "rb")) == NULL) return -2;
 	fread(mapgrid_515, 256, 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapShorts(mapgrid_515, 128);
+#endif
 
 	for (levely = 0; levely < 8; levely++) {
 		for (levelx = 0; levelx < 16; levelx++) {
 			if (mapgrid_515[levely][levelx] == checkforlevel) goto gotcurrent;
 		}
 	}
+	return -2;
 gotcurrent:
 	if (deltax) {
-		if (partyx == 0) levelx--;
-		if (partyx == (screensize ? 14 : 9)) levelx++;
+		if (partyx + lookx + deltax < 0) levelx--;
+		if (partyx + lookx + deltax > 89) levelx++;
 	}
 	if (deltay) {
-		if (partyy == 0) levely--;
-		if (partyy == (screensize ? 12 : 9)) levely++;
+		if (partyy + looky + deltay < 0) levely--;
+		if (partyy + looky + deltay > 89) levely++;
 	}
 	if ((levelx < 0) || (levely < 0) || (levelx > 15) || (levely > 7)) return -2;
 	if ((!mapgrid_515[levely][levelx]) || (mapgrid_515[levely][levelx] == checkforlevel)) return -2;
@@ -77,7 +81,7 @@ char checkkeypad(short opt_mode)
 		if (!incombat_s) {
 			switch (key) {
 				case 0x0061:
-					if (!inboat) theControl = btn_a3c0;
+					if (!incamp) theControl = btn_a3c0;
 					break;
 				case 0x0173:
 					theControl = btn_a3e4;
@@ -86,16 +90,16 @@ char checkkeypad(short opt_mode)
 					theControl = btn_a3f0;
 					break;
 				case 0x0567:
-					if (!inboat && (logloaded || templeavail)) theControl = btn_a3ac;
+					if (!incamp && (logloaded || templeavail)) theControl = btn_a3ac;
 					break;
 				case 0x0863:
 					theControl = btn_a3cc;
 					break;
 				case 0x0e65:
-					if (!inboat && !logloaded && !templeavail) theControl = btn_a3ac;
+					if (!incamp && !logloaded && !templeavail) theControl = btn_a3ac;
 					break;
 				case 0x0f72:
-					if (inboat == 1) theControl = btn_a3ec;
+					if (incamp == 1) theControl = btn_a3ec;
 					break;
 				case 0x1174:
 					if (charnum) theControl = btn_a3bc;
@@ -104,10 +108,10 @@ char checkkeypad(short opt_mode)
 					theControl = btn_a3d0;
 					break;
 				case 0x256c:
-					if (!inspell_s && checkfortype(-1, 13, 1)) theControl = btn_a3e8;
+					if (!inspell_s && checkfortype(charselectnew, 13, 1)) theControl = btn_a3e8;
 					break;
 				case 0x286b:
-					if (!inspell_s && checkfortype(-1, 13, 1) && inboat && c[charselectnew].stamina > 0)
+					if (!inspell_s && checkfortype(charselectnew, 13, 1) && incamp && c[charselectnew].stamina > 0)
 						theControl = btn_a3c0;
 					break;
 				case 0x2e6d:
@@ -130,12 +134,22 @@ char checkkeypad(short opt_mode)
 				saveland(landlevel);
 				landlevel = nextland;
 				if (deltax) {
-					if (partyx == 0) { lookx = 89; partyx = screensize ? 14 : 9; }
-					else if (partyx >= (screensize ? 5 : 9)) { lookx = 0; partyx = 0; }
+					if (partyx + lookx + deltax < 0) {
+						partyx = screensize ? 75 : 80;
+						lookx = screensize ? 14 : 9;
+					} else if (partyx + lookx + deltax > 89) {
+						partyx = 0;
+						lookx = 0;
+					}
 				}
 				if (deltay) {
-					if (partyy == 0) { looky = 89; partyy = screensize ? 11 : 9; }
-					else if (partyy >= (screensize ? 5 : 9)) { looky = 0; partyy = 0; }
+					if (partyy + looky + deltay < 0) {
+						partyy = screensize ? 77 : 80;
+						looky = screensize ? 12 : 9;
+					} else if (partyy + looky + deltay > 89) {
+						partyy = 0;
+						looky = 0;
+					}
 				}
 				loadland(nextland, 1);
 				centerpict();
@@ -145,47 +159,48 @@ char checkkeypad(short opt_mode)
 		if (deltax || deltay) theControl = movelook;
 	} else if (!incombat_s && quickslot_b) {
 		/* Added in 3.3: quick-cast spell hotkey handler */
-		castcaste = quickspells[charselectnew][quickslot_b].caste;
-		castlevel = quickspells[charselectnew][quickslot_b].level;
-		castnum = quickspells[charselectnew][quickslot_b].num;
-		powerlevel = quickspells[charselectnew][quickslot_b].power;
+		castcaste = quickspells[charselectnew][quickslot_b - 1].caste;
+		castlevel = quickspells[charselectnew][quickslot_b - 1].level;
+		castnum = quickspells[charselectnew][quickslot_b - 1].num;
+		powerlevel = quickspells[charselectnew][quickslot_b - 1].power;
 		loadspell(castcaste, castlevel, castnum);
+		memoryspell = TRUE;
 		last_cast_flag_515 = 1;
 		if (incombat_s) c[charup].stat_spellscast++;
 		if (BitAnd(gTheEvent.modifiers, cmdKey)) {
 			if (c[charselectnew].spellpoints <= abs(spell_cost * powerlevel)) {
 				SetPort(mainwin);
 				BackPixPat(gBackPixPat);
-				flag_5105 = 1;
+				inbooty = 1;
 				textbox(3, 1, 0, 0, textrect);
-				flag_5105 = 0;
+				inbooty = 0;
 				TextMode(srcOr);
 				TextSize(20);
 				ForeColor(yellowColor);
-				MoveTo(30, 350);
+				MoveTo(30, 350 + gVOffset);
 				DrawString("\pNot Enough Spell Points.");
 				sound(-143);
 			} else if (!spell_allow_camp || !powerlevel) {
 				sound(143);
 			} else {
 				c[charselectnew].spellpoints -= abs(spell_cost * powerlevel);
-				last_spell[charselectnew][0] = castlevel;
-				last_spell[charselectnew][1] = castnum;
-				last_power[charselectnew] = powerlevel;
+				lastspell[charselectnew][0] = castlevel;
+				lastspell[charselectnew][1] = castnum;
+				lastpower[charselectnew] = powerlevel;
 				quickcast_flag = 1;
 				select[charselectnew] = 1;
 				theControl = btn_a3e4;
 			}
 		} else {
 			SetPort(mainwin);
-			flag_5105 = 1;
+			inbooty = 1;
 			textbox(3, 1, 0, 0, textrect);
-			flag_5105 = 0;
+			inbooty = 0;
 			TextSize(20);
 			TextMode(srcOr);
 			BackPixPat(gBackPixPat);
 			ForeColor(yellowColor);
-			MoveTo(30, 350);
+			MoveTo(30, 350 + gVOffset);
 			GetIndString(tempstr, 1000 * (castcaste + 1) + castlevel, castnum + 1);
 			if (powerlevel) {
 				DrawString(tempstr);
@@ -195,9 +210,9 @@ char checkkeypad(short opt_mode)
 			} else {
 				DrawString("\pUndefined Spell");
 				sound(-143);
-				flag_5105 = 1;
+				inbooty = 1;
 				textbox(3, 1, 0, 0, textrect);
-				flag_5105 = 0;
+				inbooty = 0;
 			}
 		}
 	}

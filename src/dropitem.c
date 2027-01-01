@@ -1,11 +1,12 @@
 /* Realmz 3.3 -- dropitem.c */
 
 /************************* dropitem **********************/
-void dropitem(who, itemid, itemnum, dropsound)
+void dropitem(who, itemid, itemnum, dropsound, force)
 char who;
 short itemid;
 char itemnum;
 Boolean dropsound;
+Boolean force;
 {
 	short t;
 	Boolean ok = TRUE;
@@ -18,7 +19,7 @@ Boolean dropsound;
 	/* Changed in 3.3: abort drop if removeitem fails (e.g. cursed item) */
 	if (c[who].items[itemnum].equip)
 	{
-		if (!removeitem(who, itemnum, FALSE, FALSE))
+		if (!removeitem(who, itemnum, FALSE, force))
 			ok = FALSE;
 	}
 

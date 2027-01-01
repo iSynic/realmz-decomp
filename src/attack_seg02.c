@@ -47,9 +47,9 @@ short attack(short chare, short mon)
 		loaditem_515(character.armor[2]);
 		if (item.sp2 > 1100) {
 			loadspell2(item.sp2);
-			if (spellinfo[14] == 9) {
+			if (spellinfo[26] == 9) {
 				if (character.condition[25]) {
-					if (character.caste > 7) return 0;
+					if (character.pad6a2 >= 8) return 0;
 					if (toweap(chare)) {
 						character = c[chare];
 						loaditem_515(character.armor[2]);
@@ -73,7 +73,7 @@ short attack(short chare, short mon)
 		/* Added in 3.3: weapon inflicts condition on hit */
 		if (item.sp1 == -10) {
 			if (item.sp2 == 1) {
-				if (!savevs(ITEM_SP3, mon)) {
+				if (!savevs(ITEM_SP4, mon)) {
 					addcond = 1;
 					cond_dur = ITEM_SP5;
 					cond_type = ITEM_SP3;
@@ -131,7 +131,7 @@ moveon:
 		if (monst.condition[22]) att -= 10;
 		att -= tyme_yday / 120;
 	} else {
-		att -= (unsigned char)c[mon].ac + 2 * abs(c[mon].condition[7]);
+		att -= c[mon].ac + 2 * abs(c[mon].condition[7]);
 		if (c[mon].condition[29]) att += 10;
 		if (c[mon].condition[27]) att += 15;
 		if (c[mon].condition[6]) att += 15;
@@ -145,11 +145,11 @@ moveon:
 
 	if (att < 5) att = 5;
 
-	if ((Rand(100) <= att) || ((monst.condition[1]) && (mon > 9)) || ((c[mon].condition[1]) && (mon < 9)))
+	if ((Rand(100) <= att) || ((mon > 9) && (monst.condition[1])) || ((mon < 9) && (c[mon].condition[1])))
 		success = 1;
 
 	/* Added in 3.3: weapon fumble / drop check */
-	if (!nofumble_33) {
+	if (allowfumble) {
 		templong = Rand(1000);
 		if ((templong > 50) && (templong < 60) && (c[chare].armor[2])) {
 			for (fumble_idx_33 = 0; (fumble_idx_33 < c[chare].numitems) && (fumble_idx_33 < 30); fumble_idx_33++) {
@@ -160,7 +160,7 @@ moveon:
 						sound(149);
 						sound(630);
 						dropped_items_33[numdropped_33++] = fumbleditem;
-						dropitem(chare, fumbleditem, fumble_idx_33, 1);
+						dropitem(chare, fumbleditem, fumble_idx_33, 1, FALSE);
 						c[chare].weaponnum = 0;
 						c[chare].armor[2] = 0;
 						warn(72);
@@ -211,7 +211,7 @@ moveon:
 
 		if (character.condition[21]) damage += 3;
 		if (!character.armor[2]) {
-			damage += Rand(character.spec[0]);
+			damage += Rand(character.pad6a2);
 		} else {
 			if (mon > 9) {
 				MON2[mon - 10].pad77 = 1;
@@ -274,7 +274,7 @@ moveon:
 			damage *= 3;
 			behind = -1;
 		}
-		if (Rand(100) <= character.spec[2]) {
+		if (Rand(100) <= character.spec[3]) {
 			damage *= 2;
 			behind = -2;
 		}
@@ -283,8 +283,8 @@ moveon:
 		if (mon > 9) {
 			/* Added in 3.3: weapon condition-on-hit */
 			if (addcond) {
-				if (MON2[mon - 10].condition[cond_type] >= 0)
-					MON2[mon - 10].condition[cond_type] += cond_dur;
+				if (MON2[mon - 10].condition[cond_type - 20] >= 0)
+					MON2[mon - 10].condition[cond_type - 20] += cond_dur;
 				showresults(mon, -40, chare);
 			}
 			if (monst.condition[1]) damage = monst.stamina;
@@ -302,8 +302,8 @@ moveon:
 		} else {
 			/* Added in 3.3: weapon condition-on-hit */
 			if (addcond) {
-				if (c[mon].condition[cond_type] >= 0)
-					c[mon].condition[cond_type] += cond_dur;
+				if (c[mon].condition[cond_type - 20] >= 0)
+					c[mon].condition[cond_type - 20] += cond_dur;
 				showresults(mon, -40, chare);
 			}
 			if (c[mon].condition[1]) damage = c[mon].stamina;

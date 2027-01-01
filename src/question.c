@@ -33,11 +33,13 @@ short yesno(short id)
 		WaitNextEvent(everyEvent, &gTheEvent, 0L, 0L);
 		if (IsDialogEvent(&gTheEvent) && DialogSelect(&gTheEvent, &unused, &itemHit)) goto done;
 		if (gTheEvent.what == keyDown) {
-			switch (gTheEvent.message) {
-				case 0x00021079:
+			switch (gTheEvent.message & charCodeMask) {
+				case 'y':
+				case 'Y':
 					itemHit = 3;
 					goto done;
-				case 0x00022D6E:
+				case 'n':
+				case 'N':
 					itemHit = 2;
 					goto done;
 			}
@@ -151,7 +153,7 @@ short question3(StringPtr p1, StringPtr p2)
 	sound(20005);
 	GetPort(&oldport);
 	SetCCursor(ask);
-	if (p1) {
+	if (p1 && p2) {
 		ParamText(p1, p2, "\p", "\p");
 		dlog = 136;
 	}
@@ -164,8 +166,8 @@ short question3(StringPtr p1, StringPtr p2)
 	ShowWindow(dlg);
 	EraseRect(&thePort->portRect);
 	DrawDialog(dlg);
-	key1 = (unsigned char)tolower(p1[1]);
-	key2 = (unsigned char)tolower(p2[1]);
+	key1 = (p1 && p1[0]) ? (unsigned char)tolower(p1[1]) : (unsigned char)'y';
+	key2 = (p2 && p2[0]) ? (unsigned char)tolower(p2[1]) : (unsigned char)'n';
 	FlushEvents(everyEvent, 0);
 	for (;;) {
 		WaitNextEvent(everyEvent, &gTheEvent, 0L, 0L);

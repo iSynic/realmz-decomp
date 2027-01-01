@@ -123,15 +123,15 @@ void savegame(short mode)
 		strcpy(filename, hold);
 		strcat(filename, "Data I1");
 		if ((op = fopen(filename, "w+b")) == NULL) scratch(147);
-		for (ci = 0; ci < 6; ci++) fixup_char_write_612(&c[ci]);
+		for (ci = 0; ci < 6; ci++) {
+			CharRecord c_tmp;
+			c_tmp = c[ci];
+			fixup_char_write_612(&c_tmp);
 #ifdef REALMZ_SDL_BUILD
-		for (ci = 0; ci < 6; ci++) BE_SwapCharRecord(&c[ci]);
+			BE_SwapCharRecord(&c_tmp);
 #endif
-		fwrite(c, sizeof(CharRecord), 6, op);
-#ifdef REALMZ_SDL_BUILD
-		for (ci = 0; ci < 6; ci++) BE_SwapCharRecord(&c[ci]);
-#endif
-		for (ci = 0; ci < 6; ci++) fixup_char_read_612(&c[ci]);
+			fwrite(&c_tmp, sizeof(CharRecord), 1, op);
+		}
 		{
 #ifdef REALMZ_SDL_BUILD
 #pragma pack(push, 2)
@@ -185,12 +185,16 @@ void savegame(short mode)
 			fwrite(&sb, sizeof(sb), 1, op);
 		}
 #ifdef REALMZ_SDL_BUILD
-		BE_SwapTyme(&tyme);
-		fwrite(&tyme, 18, 1, op);
-		BE_SwapTyme(&tyme);
+		{
+			char tyme_tmp[18];
+			memcpy(tyme_tmp, &tyme, 18);
+			BE_SwapTyme(tyme_tmp);
+			fwrite(tyme_tmp, 18, 1, op);
+		}
 #else
 		fwrite(&tyme, 18, 1, op);
 #endif
+		memset(extra_save33, 0, sizeof(extra_save33));
 		extra_save33[0] = multiview;
 		extra_save33[1] = updatedir;
 		extra_save33[2] = monsterset;
@@ -198,47 +202,78 @@ void savegame(short mode)
 		BlockMove(bankmoney, &extra_save33[4], 12L);
 		BlockMove(&temple_id, &extra_save33[16], 2L);
 		extra_save33[18] = inboat;
+		extra_save33[19] = lr_party;
 		extra_save33[20] = flag_07cc;
-#ifdef REALMZ_SDL_BUILD
-		BE_SwapExtraSave33(extra_save33);
-		fwrite(extra_save33, 1, 0x1E, op);
-		BE_SwapExtraSave33(extra_save33);
-		BE_SwapHoldover(var_51ba);
-		fwrite(var_51ba, 0x1068, 1, op);
-		BE_SwapHoldover(var_51ba);
+		extra_save33[21] = hidexy_515;
 		var_56a6[0] = heldover;
-		BE_SwapShorts(var_56a6, 2);
-		fwrite(var_56a6, 2, 2, op);
-		BE_SwapShorts(var_56a6, 2);
-		BE_Swap32(&regserial);
-		fwrite(&regserial, 4, 1, op);
-		BE_Swap32(&regserial);
-		fwrite(&flag_07c1, 1, 1, op);
-		fwrite(var_07d8, 0x28, 1, op);
-		fwrite(var_3560, 6, 1, op);
-		BE_SwapQuickSpells(quickspells);
-		fwrite(quickspells, 0x1E0, 1, op);
-		BE_SwapQuickSpells(quickspells);
-		fwrite(var_081c, 3000, 1, op);
-		BE_SwapShorts(save_block_88ec, 10);
-		fwrite(save_block_88ec, 2, 10, op);
-		BE_SwapShorts(save_block_88ec, 10);
-		BE_SwapSaveBlock4442(save_block_4442);
-		fwrite(save_block_4442, 0x438, 1, op);
-		BE_SwapSaveBlock4442(save_block_4442);
-		BE_SwapShorts(save_block_487a, 6);
-		fwrite(save_block_487a, 0x0C, 1, op);
-		BE_SwapShorts(save_block_487a, 6);
-		BE_SwapShorts(var_41da, 20);
-		fwrite(var_41da, 0x28, 1, op);
-		BE_SwapShorts(var_41da, 20);
-		BE_Swap32(&checksum);
-		fwrite(&checksum, 4, 1, op);
-		BE_Swap32(&checksum);
+#ifdef REALMZ_SDL_BUILD
+		{
+			char extra_tmp[30];
+			char mon_tmp[210];
+			short extra3_tmp[2];
+			long serial_tmp;
+			short opts_tmp[20];
+			char qs_tmp[0x1E0];
+			short blk88ec_tmp[10];
+			unsigned char blk4442_tmp[0x438];
+			long blk487a_tmp[3];
+			long chk_tmp;
+			short mi;
+
+			memcpy(extra_tmp, extra_save33, 30);
+			BE_SwapExtraSave33(extra_tmp);
+			fwrite(extra_tmp, 1, 0x1E, op);
+
+			for (mi = 0; mi < 20; mi++) {
+				memcpy(mon_tmp, &var_51ba[mi * 210], 210);
+				BE_SwapMonsterRec(mon_tmp);
+				fwrite(mon_tmp, 210, 1, op);
+			}
+
+			extra3_tmp[0] = var_56a6[0];
+			extra3_tmp[1] = var_56a6[1];
+			BE_SwapShorts(extra3_tmp, 2);
+			fwrite(extra3_tmp, 2, 2, op);
+
+			serial_tmp = regserial;
+			BE_Swap32(&serial_tmp);
+			fwrite(&serial_tmp, 4, 1, op);
+
+			fwrite(&flag_07c1, 1, 1, op);
+
+			memcpy(opts_tmp, var_07d8, 0x28);
+			BE_SwapShorts(opts_tmp, 20);
+			fwrite(opts_tmp, 0x28, 1, op);
+
+			fwrite(var_3560, 6, 1, op);
+
+			memcpy(qs_tmp, quickspells, 0x1E0);
+			BE_SwapQuickSpells(qs_tmp);
+			fwrite(qs_tmp, 0x1E0, 1, op);
+
+			fwrite(var_081c, 3000, 1, op);
+
+			memcpy(blk88ec_tmp, save_block_88ec, 20);
+			BE_Swap16(&blk88ec_tmp[0]);
+			fwrite(blk88ec_tmp, 2, 10, op);
+
+			memcpy(blk4442_tmp, save_block_4442, 0x438);
+			BE_SwapSaveBlock4442(blk4442_tmp);
+			fwrite(blk4442_tmp, 0x438, 1, op);
+
+			memcpy(blk487a_tmp, save_block_487a, 0x0C);
+			BE_SwapLongs(blk487a_tmp, 3);
+			fwrite(blk487a_tmp, 0x0C, 1, op);
+
+			fwrite(var_41da, 0x28, 1, op);
+
+			chk_tmp = checksum;
+			BE_Swap32(&chk_tmp);
+			fwrite(&chk_tmp, 4, 1, op);
+		}
 #else
 		fwrite(extra_save33, 1, 0x1E, op);
 		fwrite(var_51ba, 0x1068, 1, op);
-		var_56a6[0] = heldover;
 		fwrite(var_56a6, 2, 2, op);
 		fwrite(&regserial, 4, 1, op);
 		fwrite(&flag_07c1, 1, 1, op);
@@ -254,7 +289,10 @@ void savegame(short mode)
 #endif
 		{
 			char tail4[4];
-			tail4[0] = tail4[1] = tail4[2] = tail4[3] = 0;
+			tail4[0] = nomagic_party_515;
+			tail4[1] = no_regen_515;
+			tail4[2] = nomagic_mon_515;
+			tail4[3] = flag_51a8;
 			fwrite(tail4, 1, 4, op);
 		}
 		fclose(op);
@@ -322,18 +360,30 @@ short saveland(long num)
 	if (!indung) fseek(fp, num * 0x7110L, 0);
 	else fseek(fp, num * 0x516cL, 0);
 #ifdef REALMZ_SDL_BUILD
-	BE_SwapDoorArray(door, 100);
-	BE_SwapShorts(&field, 90 * 90);
-	BE_SwapRandLevelRec(&randlevel);
-#endif
+	{
+		char door_tmp[4000];
+		short field_tmp[90][90];
+		RandLevelRecord rl_tmp;
+
+		memcpy(door_tmp, &door, 4000);
+		BE_SwapDoorArray(door_tmp, 100);
+		fwrite(door_tmp, 4000, 1, fp);
+
+		memcpy(field_tmp, &field, 0x3F48);
+		BE_SwapShorts(field_tmp, 90 * 90);
+		fwrite(field_tmp, 0x3F48, 1, fp);
+
+		rl_tmp = randlevel;
+		BE_SwapRandLevelRec(&rl_tmp);
+		fwrite(&rl_tmp, sizeof(rl_tmp), 1, fp);
+
+		if (!indung) fwrite(seen, 0x1FA4, 1, fp);
+	}
+#else
 	fwrite(&door, 4000, 1, fp);
 	fwrite(&field, 0x3F48, 1, fp);
 	fwrite(&randlevel, sizeof(randlevel), 1, fp);
 	if (!indung) fwrite(seen, 0x1FA4, 1, fp);
-#ifdef REALMZ_SDL_BUILD
-	BE_SwapDoorArray(door, 100);
-	BE_SwapShorts(&field, 90 * 90);
-	BE_SwapRandLevelRec(&randlevel);
 #endif
 	fclose(fp);
 	return 0;
@@ -391,6 +441,7 @@ short order(void)
 	EraseRect(&maprect);
 	drawparty(0);
 	updatecontrols();
+	return 0;
 }
 
 /****************************** save_0b38 (CODE 9 + 0x0E08, 188B) ****************************/
@@ -398,18 +449,34 @@ short order(void)
 void save_0b38(short id, short mode)
 {
 	FILE *fp = NULL;
+#ifdef REALMZ_SDL_BUILD
+	char enc1_tmp[0x6A];
+	char enc2_tmp[0xA0];
+#endif
 
 	if (mode == 1) {
 		fp = fopen(":Data Files:CE", "r+b");
 		if (!fp) scratch(154);
 		fseek(fp, (long)id * 0x1aa, 0);
+#ifdef REALMZ_SDL_BUILD
+		memcpy(enc1_tmp, rec1_0b38, 0x6A);
+		BE_SwapEnc1Rec(enc1_tmp);
+		fwrite(enc1_tmp, 0x6A, 1, fp);
+#else
 		fwrite(rec1_0b38, 0x6a, 1, fp);
+#endif
 		fclose(fp);
 	} else {
 		fp = fopen(":Data Files:CE2", "r+b");
 		if (!fp) scratch(155);
 		fseek(fp, (long)id * 0x208, 0);
+#ifdef REALMZ_SDL_BUILD
+		memcpy(enc2_tmp, rec2_0b38, 0xA0);
+		BE_SwapEnc2Rec(enc2_tmp);
+		fwrite(enc2_tmp, 0xA0, 1, fp);
+#else
 		fwrite(rec2_0b38, 0xa0, 1, fp);
+#endif
 		fclose(fp);
 	}
 }

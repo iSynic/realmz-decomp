@@ -19,13 +19,13 @@ char force;
 
 	/* Changed in 3.3: average party secret-detection skill instead of max */
 	for (t = 0; t <= charnum; t++) {
-		chancesecret += c[t].spec[3];
+		chancesecret += c[t].spec[4];
 	}
 	chancesecret /= (charnum + 1);
 	if (partycondition[3]) chancesecret = 100;
 	if (partycondition[5] || force) {
 		chancesecret = 100;
-		timeclick(1, 0);
+		timeclick(4, TRUE);
 		if (secret_abort_98c9) return 0;
 	}
 

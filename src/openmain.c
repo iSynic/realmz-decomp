@@ -2,7 +2,7 @@
 
 /**************************** openmain (CODE 12 + 0x17CC, 888B) ******************************/
 /* Changed in 3.3: BackPixPat(base), autoone[0..5] controls (190..195), EraseRect on windows */
-void openmain(short mode)
+void openmain(short mode, short dostart)
 {
 	EnableItem(gBeast, 0);
 	if (!mode)
@@ -99,6 +99,11 @@ void openmain(short mode)
 		background = 0L;
 	}
 	DrawMenuBar();
+	if (dostart && globalmacro[0])
+	{
+		updatemain(0, -1);
+		newland(0L, 0L, 1, globalmacro[0], 0);
+	}
 	mainloop2(FALSE);
 }
 

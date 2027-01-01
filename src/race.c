@@ -30,13 +30,13 @@ void plotportrait(short id, Rect where, char caste, char who)
 		if (thePort == (GrafPtr)gitems) {
 			where.left = 629 + gHOffset;
 			where.top += 47;
-		} else if (thePort == (GrafPtr)charstat) {
-			where.left = 575 + gHOffset;
+		} else if (thePort == (GrafPtr)party) {
+			where.left = 575;
 			where.top += 1;
 		} else if (thePort == (GrafPtr)gshop) {
 			where.left = saved.left + 245;
 			where.top += 39;
-		} else if (thePort == (GrafPtr)templewindow) {
+		} else if (thePort == (GrafPtr)gGeneration) {
 			where.left = 631;
 			where.top += 20;
 		} else if (thePort != (GrafPtr)mainwin) {
@@ -122,7 +122,7 @@ void plotportrait(short id, Rect where, char caste, char who)
 	}
 }
 
-void pickrace(void)
+void pickrace(short mode)
 {
-	pickrace_515(0);
+	pickrace_515(mode);
 }

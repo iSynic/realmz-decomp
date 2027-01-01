@@ -66,19 +66,37 @@ char mode;
 		else
 		{
 			fread(scen_global_515, 1024L, 1, fp);
-#ifdef REALMZ_SDL_BUILD
-			BE_SwapShorts(scen_global_515, 512);
-#endif
 		}
 		if (fp) fclose(fp);
 
-		/* Added in 5.1.5: load Data Spell (3150 B) if present */
+		/* Added in 5.1.5: load Data Spell (3150 B) into caste 5 if present */
+		if (customspellresnum > 0)
+		{
+			CloseResFile(customspellresnum);
+			customspellresnum = -1;
+		}
 		strcpy(path, scenarioname);
 		strcat(path, "Data Spell");
 		if ((fp = fopen(path, "rb")) != 0L)
 		{
-			fread(scen_extra_515, 3150L, 1, fp);
+			fread(allspells[4], 3150L, 1, fp);
 			fclose(fp);
+			BlockMove(allspells[4], scen_extra_515, 3150L);
+			CtoPstr(path);
+			customspellresnum = OpenResFile((StringPtr)path);
+		}
+
+		/* Keep scenario globalmacro[30] synced for shop/temple/etc. macros */
+		for (t = 0; t < 30; t++) globalmacro[t] = 0;
+		strcpy(path, scenarioname);
+		strcat(path, "Global");
+		if ((fp = fopen(path, "rb")) != 0L)
+		{
+			fread(globalmacro, sizeof(globalmacro), 1, fp);
+			fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+			BE_SwapShorts(globalmacro, 30);
+#endif
 		}
 		return 1;
 	}

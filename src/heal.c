@@ -38,7 +38,7 @@ char show;
 	if (c[who].stamina < 1 && ok) {
 		show = FALSE;
 		killbody(who, 0);
-		if (!incombat204 && !inshop) centerpict();
+		if (!incombat && !encountflag) centerpict();
 	} else if (c[who].stamina > 0 && !ok) {
 		updatecharshort(who, TRUE);
 	} else {

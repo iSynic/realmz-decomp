@@ -199,6 +199,9 @@ void updatemonstermenu(short currentload)
 	char name1[255], name2[255];
 	FILE *fp = NULL;
 	Boolean quickload;
+#ifdef REALMZ_SDL_BUILD
+	short menupos_tmp[256];
+#endif
 
 updatenewfile:
 	filecount = count = quickload = 0;
@@ -224,12 +227,13 @@ neednewfile:
 				if (menupos[t]) {
 					count++;
 					fseek(fp, (long)(menupos[t] - 1) * sizeof(monpick), SEEK_SET);
-					fread(&monpick, sizeof(monpick), 1, fp);
+					if (fread(&monpick, sizeof(monpick), 1, fp) == 1) {
 #ifdef REALMZ_SDL_BUILD
-					BE_SwapMonsterRec(&monpick);
+						BE_SwapMonsterRec(&monpick);
 #endif
+					}
 					if (monpick.hd && !monpick.hidden) {
-						if (monpick.hd == -1) goto finish;
+						if (monpick.hd == 255) goto finish;
 						strcpy(gotword, monpick.monname);
 						CtoPstr(gotword);
 						if (numofitems < count) AppendMenu(gBeast, (StringPtr)gotword);
@@ -240,11 +244,14 @@ neednewfile:
 		} else {
 			flashmessage("\pLoading and sorting bestiary.", 50, 70, -1, 0);
 			while (fread(&monpick, sizeof(monpick), 1, fp)) {
+#ifdef REALMZ_SDL_BUILD
+				BE_SwapMonsterRec(&monpick);
+#endif
 				filecount++;
 				strcpy(gotword, "");
 				if (count > 250) goto finish;
 				if (monpick.hd && !monpick.hidden) {
-					if (monpick.hd == -1) goto finish;
+					if (monpick.hd == 255) goto finish;
 					count++;
 					menupos[count] = filecount;
 					strcpy(gotword, monpick.monname);
@@ -280,9 +287,9 @@ finish:
 			getfilename("Data MENU");
 			if ((fp = fopen(filename, "w+b")) == NULL) scratch(117);
 #ifdef REALMZ_SDL_BUILD
-			BE_SwapMenuPos(&menupos, sizeof(menupos));
-			fwrite(&menupos, sizeof(menupos), 1, fp);
-			BE_SwapMenuPos(&menupos, sizeof(menupos));
+			memcpy(menupos_tmp, &menupos, sizeof(menupos));
+			BE_SwapMenuPos(menupos_tmp, sizeof(menupos));
+			fwrite(menupos_tmp, sizeof(menupos), 1, fp);
 #else
 			fwrite(&menupos, sizeof(menupos), 1, fp);
 #endif

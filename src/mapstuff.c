@@ -107,18 +107,13 @@ void showmap(short mapnumber)
 			SetPort(look);
 			picture = GetPicture(themap.pictid);
 			if (picture) {
+				itemRect = maprect;
 				ForeColor(blackColor);
 				PaintRect(&lookrect);
-				SetRect(&itemRect, 0, 0, 320, 320);
 				if (themap.pad[3] || themap.pad[4]) {
-					itemRect.bottom = themap.pad[3];
-					itemRect.right = themap.pad[4];
+					SetRect(&itemRect, themap.pad[2], themap.pad[1], themap.pad[4], themap.pad[3]);
+					OffsetRect(&itemRect, maprect.left, maprect.top);
 				}
-				itemRect.left = (320 - itemRect.right) / 2;
-				itemRect.right += itemRect.left;
-				itemRect.top = (320 - itemRect.bottom) / 2;
-				itemRect.bottom += itemRect.top;
-				OffsetRect(&itemRect, maprect.left, maprect.top);
 				centeredmapcontent = TRUE;
 				DrawPicture(picture, &itemRect);
 			}

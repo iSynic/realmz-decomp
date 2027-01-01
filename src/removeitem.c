@@ -30,11 +30,11 @@ char force;
 			c[character].weaponsound = 38;
 			c[character].nohands -= item.nohands;
 			if (c[character].nohands < 0) c[character].nohands = 0;
-			if (c[character].armor[15]) ((char *)&c[character].pad6a2)[0] = 1;
+			if (c[character].armor[15]) c[character].toggle = 1;
 			break;
 		case 15:
 			c[character].armor[15] = 0;
-			((char *)&c[character].pad6a2)[0] = 0;
+			c[character].toggle = 0;
 			break;
 		case 3:
 			c[character].nohands--;

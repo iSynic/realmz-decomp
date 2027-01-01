@@ -112,8 +112,8 @@ shortupdate:
 	GetDItem(party, 82 + howhard, &itemType, &itemHandle, &itemRect);
 	InsetRect(&itemRect, 2, 2);
 	DrawPicture(picLightGreen, &itemRect);
-	/* Added in 3.3: draw green indicator for speedmode */
-	GetDItem(party, 55 + speedmode, &itemType, &itemHandle, &itemRect);
+	/* Added in 3.3: draw green indicator for monsterset */
+	GetDItem(party, 55 + monsterset, &itemType, &itemHandle, &itemRect);
 	InsetRect(&itemRect, 2, 2);
 	DrawPicture(picLightGreen, &itemRect);
 	GetDItem(party, newcharpick + 28, &itemType, &itemHandle, &itemRect);
@@ -221,11 +221,11 @@ over:
 				}
 			}
 			sound(144);
-			GetDItem(party, 55 + speedmode, &itemType, &itemHandle, &itemRect);
+			GetDItem(party, 55 + monsterset, &itemType, &itemHandle, &itemRect);
 			InsetRect(&itemRect, 2, 2);
 			DrawPicture(picLightYellow, &itemRect);
-			speedmode = itemHit - 55;
-			GetDItem(party, 55 + speedmode, &itemType, &itemHandle, &itemRect);
+			monsterset = itemHit - 55;
+			GetDItem(party, 55 + monsterset, &itemType, &itemHandle, &itemRect);
 			InsetRect(&itemRect, 2, 2);
 			DrawPicture(picLightGreen, &itemRect);
 			saveprefs();

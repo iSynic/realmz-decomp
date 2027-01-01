@@ -28,6 +28,25 @@
 				}
 				break;
 
+			case 67:
+				loadextracode(i);
+				temp_v = (checkforcharge(extracode[0]) >= extracode[2]) ? extracode[3] : extracode[4];
+				if (extracode[1] == 0) {
+					if (ap_stack_flag) pushonstack(curdoor, idx);
+					loaddoor2(temp_v);
+					idx = -1;
+					goto run_ops;
+				} else if (extracode[1] == 1) {
+					if (ap_stack_flag) pushonstack(curdoor, idx);
+					i = temp_v;
+					if (i != -1) goto do_enc1;
+				} else if (extracode[1] == 2) {
+					if (ap_stack_flag) pushonstack(curdoor, idx);
+					i = temp_v;
+					if (i != -1) goto do_enc2;
+				}
+				break;
+
 			case 68:
 				/* Added in 6.1.2: set party fatigue */
 				loadextracode(i);
@@ -41,6 +60,11 @@
 					fat = (extracode[2] / 100) * fat;
 					if (FrontWindow() == look) updatefat(1, 0, 1);
 				}
+				break;
+
+			case 69:
+			case 70:
+				ecap_op_misc(opcode, i);
 				break;
 
 			case 71:
@@ -77,17 +101,19 @@
 			case 73:
 				/* Added in 6.1.2: open shop with price acceptance ranges */
 				loadextracode(i);
-				currentlog = (char)abs(extracode[0]);
+				i = extracode[0];
+				currentlog = (char)abs(i);
 				templeavail = 1;
 				loadlog(0);
 				acceptlowrange1 = extracode[1];
-				acceptlowrange2 = extracode[2];
-				accepthighrange1 = extracode[3];
+				accepthighrange1 = extracode[2];
+				acceptlowrange2 = extracode[3];
 				accepthighrange2 = extracode[4];
-				if (extracode[0] < 0) {
+				if (i < 0) {
 					characterl = c[charselectnew];
 					cl = charselectnew;
 					cr = -1;
+					numitems_g = 200;
 					for (;;) {
 						music(-2, 8);
 						reply = seeshop(0);
@@ -158,31 +184,30 @@
 				loadextracode(i);
 				reply = 1;
 				if (extracode[1] == 0) {
-					for (idx = 0; idx <= charnum; idx++) {
-						if (!c[idx].condition[extracode[0]]) reply = 0;
+					for (r = 0; r <= charnum; r++) {
+						if (!c[r].condition[extracode[0]]) reply = 0;
 					}
 				} else if (extracode[1] == -1) {
-					for (idx = 0; idx < 6; idx++) {
-						if (track[idx] && !c[idx].condition[extracode[0]]) reply = 0;
+					for (r = 0; r <= charnum; r++) {
+						if (track[r] && !c[r].condition[extracode[0]]) reply = 0;
 					}
 				} else {
 					if (!c[extracode[1]].condition[extracode[0]]) reply = 0;
 				}
-				if (reply == 1) { if (ap_stack_flag) pushonstack(curdoor, idx); loaddoor2(extracode[3]); }
-				else { if (ap_stack_flag) pushonstack(curdoor, idx); loaddoor2(extracode[4]); }
+				if (ap_stack_flag) pushonstack(curdoor, idx);
+				if (reply == 1) loaddoor2(extracode[3]);
+				else loaddoor2(extracode[4]);
 				idx = -1;
 				break;
 
 			case 82:
-				/* Changed in 4.1.2: updated turn-undead loss message */
-				clerical_ok = 0;
-				flashmessage((char *)"\pYou loose your ability to turn undead and nether spawn.", 50, 34, 0, 10105);
+				turnundead_avail = save_flag_c1 = 0;
+				flashmessage((char *)"\pYou may not use your ability to turn undead or nether spawn.", 34, 50, 0, 10105);
 				break;
 
 			case 83:
-				/* Changed in 4.1.2: updated turn-undead regain message */
-				clerical_ok = 1;
-				flashmessage((char *)"\pYou regain your ability to turn undead and nether spawn.", 50, 34, 0, 20004);
+				turnundead_avail = save_flag_c1 = 1;
+				flashmessage((char *)"\pYou regain your ability to turn undead and nether spawn.", 34, 50, 0, 20004);
 				break;
 
 			case 84:
@@ -214,21 +239,58 @@
 				break;
 
 			case 86:
-				/* Added in 3.3: check party caste/race/gender and branch */
 				reply = 0;
 				loadextracode(i);
-				if (extracode[0] == 0) {
-					for (r = 0; r <= charnum; r++) {
-						if (c[r].caste == extracode[1]) reply = 1;
-					}
-				} else if (extracode[0] == 1) {
-					for (r = 0; r <= charnum; r++) {
-						if (c[r].race == extracode[1]) reply = 1;
-					}
-				} else if (extracode[0] == 2) {
-					for (r = 0; r <= charnum; r++) {
-						if (c[r].gender == extracode[1]) reply = 1;
-					}
+				switch (extracode[0]) {
+					case 0:
+						for (r = 0; r <= charnum; r++) {
+							if (c[r].caste == abs(extracode[1]) && (extracode[1] >= 0 || track[r]))
+								reply = 1;
+						}
+						break;
+					case 1:
+						for (r = 0; r <= charnum; r++) {
+							if (c[r].race == abs(extracode[1]) && (extracode[1] >= 0 || track[r]))
+								reply = 1;
+						}
+						break;
+					case 2:
+						for (r = 0; r <= charnum; r++) {
+							if (c[r].gender == abs(extracode[1]) && (extracode[1] >= 0 || track[r]))
+								reply = 1;
+						}
+						break;
+					case 3:
+						if (inboat) reply = 1;
+						break;
+					case 4:
+						if (incamp) reply = 1;
+						break;
+					case 5:
+						for (r = 0; r <= charnum; r++) {
+							load_race_caste_515(0, c[r].caste);
+							if (*(short *)(caste_rec_515 + 0xF8) == abs(extracode[1]) && (extracode[1] >= 0 || track[r]))
+								reply = 1;
+						}
+						break;
+					case 6:
+						for (r = 0; r <= charnum; r++) {
+							load_race_caste_515(c[r].race, 0);
+							if (BitTst(race_rec_515 + 0x158, abs(extracode[1]) - 1) && (extracode[1] >= 0 || track[r]))
+								reply = 1;
+						}
+						break;
+					case 7:
+						temp_v = 0;
+						for (r = 0; r <= charnum; r++) temp_v += c[r].level;
+						if (temp_v > extracode[1]) reply = 1;
+						break;
+					case 8:
+						temp_v = 0;
+						for (r = 0; r <= charnum; r++)
+							if (track[r]) temp_v += c[r].level;
+						if (temp_v > extracode[1]) reply = 1;
+						break;
 				}
 				i = 0;
 				if (reply == 1) i = extracode[3];
@@ -249,11 +311,10 @@
 				break;
 
 			case 87:
-				/* Added in 3.3: check if NPC is in party and branch */
 				loadextracode(i);
 				reply = 0;
-				for (cnt = 0; cnt < numnpcs; cnt++) {
-					if (npc[cnt].pict == extracode[0]) reply = 1;
+				for (r = 0; r < heldover; r++) {
+					if (holdover[r].pict == extracode[0]) reply = 1;
 				}
 				if (reply) {
 					if (extracode[1] == 0) {
@@ -283,121 +344,47 @@
 						if (ap_stack_flag) pushonstack(curdoor, idx);
 						goto do_enc2;
 					}
+				} else if (extracode[2] == 2) {
+					textmsg(-1, extracode[4], 0, 0);
+					goto finish_done;
 				}
 				break;
 
 			case 88:
-				/* Added in 3.3: remove NPC by pict ID */
-				for (cnt = 0; cnt < numnpcs; cnt++) {
-					if (npc[cnt].pict == i) {
-						numnpcs--;
-						for (saved_y = cnt; saved_y < 5; saved_y++) {
-							npc[cnt] = npc[cnt + 1];
-						}
-					}
-				}
-				update_npcs();
-				break;
-
 			case 89:
-				/* Added in 3.3: recruit NPC from Data MD */
-				if (numnpcs < 6) {
-					getfilename("Data MD");
-					if (md_suffix) {
-						NumToString((long)md_suffix, tempstr);
-						PtoCstr(tempstr);
-						strcat(filename, (char *)tempstr);
-					}
-					if ((fp = fopen(filename, "rb")) == NULL) {
-						if (md_suffix) {
-							md_suffix = 0;
-							warn(102);
-							scratch(-4);
-						} else {
-							scratch(-5);
-						}
-					}
-					fseek(fp, (long)i * 0xD2, 0);
-					fread(&npc[numnpcs], 0xD2, 1, fp);
-#ifdef REALMZ_SDL_BUILD
-					BE_SwapMonsterRec(&npc[numnpcs]);
-#endif
-					fclose(fp);
-					npc[numnpcs].stamina = npc[numnpcs].hp_base;
-					for (cnt = 0; cnt < npc[numnpcs].hd; cnt++) {
-						npc[numnpcs].stamina += Rand(8);
-					}
-					npc[numnpcs].staminamax = npc[numnpcs].stamina;
-					npc[numnpcs].traiter = 0;
-					npc[numnpcs].pad_a3 = 0;
-					npc[numnpcs].lr = 0;
-					npc[numnpcs].f_a8 = npc[numnpcs].f64;
-					npc[numnpcs].dmg_bonus += (char)(difficulty * 3);
-					for (cnt = 0; cnt < 6; cnt++) {
-						npc[numnpcs].save[cnt] += (char)(difficulty * 7);
-					}
-					npc[numnpcs].ac -= (char)(difficulty * 2);
-					npc[numnpcs].pad02 += (char)difficulty;
-					npc[numnpcs].staminamax = npc[numnpcs].stamina;
-					if (npc[numnpcs].weapon < 0) {
-						npc[numnpcs].items[0] = npc[numnpcs].weapon = lookup_mon_weapon(npc[numnpcs].weapon, 0);
-					}
-					numnpcs++;
-				} else {
-					warn(108);
-				}
-				update_npcs();
+				ecap_op_misc(opcode, i);
 				break;
 
 			case 90:
-				/* Added in 3.3: deduct XP from party */
 				loadextracode(i);
 				if (extracode[1] == 1) {
 					for (r = 0; r <= charnum; r++) {
-						if (track[idx]) c[r].age -= extracode[0];
+						if (track[r]) c[r].exp -= extracode[0];
 					}
 				} else if (extracode[1] == 2) {
 					for (r = 0; r <= charnum; r++) {
-						c[r].age -= extracode[0] / (charnum + 1);
+						c[r].exp -= extracode[0] / (charnum + 1);
 					}
 				} else {
 					for (r = 0; r <= charnum; r++) {
-						c[r].age -= extracode[0];
+						c[r].exp -= extracode[0];
 					}
 				}
 				break;
 
 			case 91:
-				/* Added in 3.3: strip all items from all party members */
 				for (slot_idx = 0; slot_idx <= charnum; slot_idx++) {
 					while (c[slot_idx].numitems > 0) {
 						if (c[slot_idx].items[0].equip)
 							removeitem(slot_idx, 0, FALSE, TRUE);
-						dropitem(slot_idx, c[slot_idx].items[0].id, 0, 141);
+						dropitem(slot_idx, c[slot_idx].items[0].id, 0, 141, TRUE);
 					}
 				}
-				strip_done(0);
+				drawparty(0);
 				break;
 
 			case 92:
-				loadextracode(i);
-				save_dung = indung;
-				if (!indung) saveland(landlevel);
-				else saveland(dunglevel);
-				templong = extracode[0];
-				indung = (char)extracode[2];
-				loadland(templong, 0);
-				saved_x = (char)extracode[1];
-				rand_tiles[saved_x] += extracode[3];
-				loadextracode(i + 1);
-				rand_rect[saved_x][0] = extracode[0];
-				rand_rect[saved_x][1] = extracode[1];
-				rand_rect[saved_x][2] = extracode[2];
-				rand_rect[saved_x][3] = extracode[3];
-				saveland(templong);
-				indung = save_dung;
-				if (!save_dung) loadland(landlevel, 0);
-				else loadland(dunglevel, 0);
+				ecap_op_misc(92, i);
 				break;
 
 			case 93:
@@ -448,10 +435,10 @@
 				break;
 
 			case 100:
-				/* Added in 3.3: end combat booty */
-				booty_extra = mon_alive_cnt;
-				booty(2);
-				return 0;
+				holddoorposforbattle = 8;
+				killmon = numenemy;
+				extracode[4] = 5;
+				goto battledone;
 
 			case 101:
 				/* Added in 6.1.2: bounce party back overland */
@@ -462,19 +449,23 @@
 				}
 				break;
 
+			case 102:
+				ecap_op_misc(102, i);
+				break;
+
 			case 103:
 				/* Updated in 6.1.2: check/set boat & camp status */
 				loadextracode(i);
-				if ((extracode[0] == 1 && !cheat_666_515) || (extracode[0] == 2 && cheat_666_515))
+				if ((extracode[0] == 1 && !inboat) || (extracode[0] == 2 && inboat))
 					idx = 8;
 				if ((extracode[1] == 1 && !incamp) || (extracode[1] == 2 && incamp))
 					idx = 8;
 				if (extracode[2] == 1) {
-					cheat_666_515 = 1;
+					inboat = 1;
 					centerpict();
 				}
 				if (extracode[2] == 2) {
-					cheat_666_515 = 0;
+					inboat = 0;
 					centerpict();
 				}
 				break;
@@ -490,13 +481,12 @@
 			case 106:
 				/* Changed in 4.1.2: guard early return on extracode[1] */
 				loadextracode(i);
-				if (extracode[1] && (land_look_idx == extracode[0] - 1)) return land_look_idx;
-				land_look_idx = (char)(extracode[0] - 1);
+				if (extracode[1] && (randlevel.tail_odd == extracode[0] - 1)) return 0;
+				randlevel.tail_odd = (char)(extracode[0] - 1);
 				centerpict();
 				break;
 
 			case 107:
-				/* Added in 3.3: forced combat encounter with flee/loss branch */
 				for (r = 0; r < 8; r++) {
 					save_op[r] = curdoor.op[r];
 					save_val[r] = curdoor.val[r];
@@ -508,8 +498,9 @@
 				if (!extracode[1]) mon_group = extracode[0];
 				else mon_group = randrange(extracode[0], extracode[1]);
 				flee_door = extracode[4];
-				combat(1, 0);
-				if (party_fled) return 0;
+				coward = fled_flag = party_lost = 0;
+				combat(0, 1);
+				if (revertgame) return 0;
 				lastpix = -1;
 				if (!indung) loadland(landlevel, 1);
 				else loadland(dunglevel, 1);
@@ -519,15 +510,20 @@
 					curdoor.op[r] = save_op[r];
 					curdoor.val[r] = save_val[r];
 				}
-				if (!party_lost) {
+				temp_v = (coward || fled_flag || party_lost) ? 1 : 0;
+				if (!temp_v) {
 					booty(0);
 				} else {
 					loaddoor2(flee_door);
 					idx = -1;
 				}
-				for (r = 0; r <= charnum; r++) c[idx].inbattle = 1;
+				for (r = 0; r <= charnum; r++) c[r].inbattle = 1;
 				updatemain(0, 0);
-				if (party_lost) goto run_ops;
+				if (temp_v) goto run_ops;
+				break;
+
+			case 108:
+				ecap_op_misc(108, i);
 				break;
 
 			case 119:
@@ -540,8 +536,8 @@
 					}
 					return -1;
 				}
-				monster33[active_mon].stamina = 1;
-				monster33[active_mon].traiter = 0;
+				monster33[deathq_mon].stamina = 1;
+				monster33[deathq_mon].traiter = 0;
 				break;
 
 			case 120:
@@ -572,173 +568,26 @@
 				if (incombat_w) {
 					loadextracode(i);
 					for (r = 0; r < 100; r++) {
-						if (monster33[r].type1 && !monster33[r].flag0f)
+						if (monster33[r].type1 && !monster33[r].flag0f && monster33[r].stamina > 0)
 							kill_monster_33(r);
 					}
 				}
 				break;
 
 			case 122:
-				/* Added in 3.3: combat disarm/shatter weapon */
-				loadextracode(i);
-				if (!incombat_w || spell_active_flag || caster_flag || !disarm_ok) break;
-				if (extracode[1]) sound(extracode[1]);
-				if (extracode[0]) {
-					itemRect.left = 0;
-					itemRect.right = 308 + gHOffset;
-					itemRect.bottom = 460 + gVOffset;
-					itemRect.top = 321 + gVOffset;
-					SetPort(mainwin);
-					pict(203, itemRect);
-					textmsg(-1, extracode[0], 0, 0);
-				}
-				if ((q33[mon_turn_idx] > 8) || (q33[mon_turn_idx] < 0)) {
-					if (!monster33[mon_target_idx].weapon) return 0;
-					monster33[mon_target_idx].weapon = 0;
-					sound(-10121);
-					sound(-655);
-					disarm_update(mon_target_idx);
-					update_cond2(mon_target_idx, -46, mon_target_idx);
-					break;
-				}
-				if (!c[active_target].armor[2]) return 0;
-				for (slot_idx = 0; (slot_idx < c[active_target].numitems) && (slot_idx < 30); slot_idx++) {
-					if (c[active_target].armor[2] == c[active_target].items[slot_idx].id) {
-						if (numdropped_33 >= 20) break;
-						fumbleditem = c[active_target].items[slot_idx].id;
-						if (removeitem(active_target, slot_idx, 0, 0)) {
-							sound(-10121);
-							sound(-10121);
-							dropped_items_33[numdropped_33++] = fumbleditem;
-							dropitem(active_target, fumbleditem, slot_idx, 1);
-							c[active_target].weaponnum = 0;
-							c[active_target].armor[2] = 0;
-							disarm_update(active_target);
-							break;
-						}
-					}
-				}
-				if ((slot_idx >= c[active_target].numitems) || (slot_idx >= 30)) return 0;
-				break;
-
 			case 123:
-				/* Added in 3.3: combat rally/calm monsters matching extracode[0..4] */
-				if (incombat_w) {
-					loadextracode(i);
-					for (r = 0; r < 5; r++) {
-						if (extracode[r]) {
-							for (slot_idx = 0; slot_idx < 100; slot_idx++) {
-								if (monbattleid_8r1[slot_idx] == extracode[r]) {
-									if (!summon_mode) {
-										if (monster33[active_mon].traiter == monster33[slot_idx].traiter) {
-											monster33[slot_idx].condition[0] = -1;
-											monster33[slot_idx].cond2b = 50;
-										}
-									} else {
-										if (monster33[slot_idx].traiter == combat_slot[abs(flag2) - 1].align) {
-											monster33[slot_idx].condition[0] = -1;
-											monster33[slot_idx].cond2b = 50;
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-				break;
-
 			case 124:
-				/* Added in 3.3: combat summon monsters from Data MD */
-				if (!incombat_w) break;
-				loadextracode(i);
-				dam_type = 5;
-				if (nummon_w > 99) break;
-				summon_bounds.top = 7;
-				summon_bounds.left = 7;
-				summon_bounds.bottom = 83;
-				summon_bounds.right = 83;
-				getfilename("Data MD");
-				if (md_suffix) {
-					NumToString((long)md_suffix, tempstr);
-					PtoCstr(tempstr);
-					strcat(filename, (char *)tempstr);
-				}
-				if (extracode[2] < 0) extracode[2] = Rand(abs(extracode[2]));
-				fp = fopen(filename, "rb");
-				for (r = 0; r < extracode[2]; r++) {
-					fseek(fp, (long)extracode[1] * 0xD2, 0);
-					fread(&tempmon, 0xD2, 1, fp);
-#ifdef REALMZ_SDL_BUILD
-					BE_SwapMonsterRec(&tempmon);
-#endif
-					sr_lo = -1;
-					tempmon.target = -1;
-					sr_hi = 1;
-					size = tempmon.size;
-					tempmon.attacknum = 0;
-					if (!summon_mode) {
-						if (!summon_src) init_summon_mon(monster33[active_mon].traiter);
-						else init_summon_mon(-1);
-					} else {
-						init_summon_mon(combat_slot[abs(flag2) - 1].align);
-					}
-					monster33[nummon_w] = tempmon;
-					monbattleid_8r1[nummon_w] = extracode[1];
-					for (;;) {
-						if (!summon_mode) {
-							sx = monpos[active_mon][0];
-							sy = monpos[active_mon][1];
-						} else {
-							sx = combat_slot[abs(flag2) - 1].x - (short)fieldx;
-							sy = combat_slot[abs(flag2) - 1].y - (short)fieldy;
-						}
-						for (dy = sr_lo; dy < sr_hi; dy++) {
-							for (dx = sr_lo; dx < sr_hi; dx++) {
-								point.h = sx + (short)fieldx + dx;
-								point.v = sy + (short)fieldy + dy;
-								if (PtInRect(point, &summon_bounds)) {
-									monpos[nummon_w][0] = (char)(sx + dx);
-									monpos[nummon_w][1] = (char)(sy + dy);
-									placemonster(monpos[nummon_w][0], monpos[nummon_w][1], nummon_w);
-									if ((monster33[nummon_w].f72 > 999 &&
-									     (tiledef_515[monster33[nummon_w].f72 - 1000].solid == 0 || monster33[nummon_w].size != 0) &&
-									     tiledef_515[monster33[nummon_w].f72 - 1000].solid != 2) &&
-									    (((size != 1) && (size != 3)) || (monster33[nummon_w].f70 > 999 && tiledef_515[monster33[nummon_w].f70 - 1000].solid < 2)) &&
-									    ((size != 3) || (monster33[nummon_w].f6c > 999 && tiledef_515[monster33[nummon_w].f6c - 1000].solid < 2)) &&
-									    ((size < 2) || (monster33[nummon_w].f6e > 999 && tiledef_515[monster33[nummon_w].f6e - 1000].solid < 2))) {
-										if (extracode[3]) sound(extracode[3]);
-										update_cond2(nummon_w + 10, -12, nummon_w + 10);
-										update_cond1(nummon_w + 10);
-										if (monster33[nummon_w].traiter) mon_alive_cnt++;
-										for (cnt = 109; cnt > 0; cnt--) {
-											if (q33[cnt] == -1) {
-												q33[cnt] = (char)(nummon_w + 10);
-												break;
-											}
-										}
-										goto summoned_one;
-									}
-									bodyfield(nummon_w + 10);
-								}
-							}
-						}
-						sr_lo--;
-						sr_hi++;
-					}
-summoned_one:
-					nummon_w++;
-				}
-				fclose(fp);
+				if (ecap_op_combat(opcode, i, flag2)) return 0;
 				break;
 
 			case 125:
-				/* Added in 3.3: combat kill up to extracode[1] allied monsters of pict extracode[0] */
+				/* Added in 3.3: combat kill up to extracode[1] monsters of pict extracode[0] */
 				if (incombat_w) {
 					loadextracode(i);
 					if (!extracode[1]) extracode[1] = 100;
 					cnt = 0;
 					for (r = 0; r < 100; r++) {
-						if (monster33[r].traiter && (monster33[r].pict == extracode[0]) && (cnt < extracode[1]) && (monster33[r].stamina > 0)) {
+						if ((monster33[r].traiter || extracode[4]) && (monster33[r].pict == extracode[0]) && (cnt < extracode[1]) && (monster33[r].stamina > 0)) {
 							cnt++;
 							kill_monster_33(r);
 						}
@@ -748,13 +597,13 @@ summoned_one:
 
 			case 126:
 				/* Added in 3.3: combat round/random trigger */
-				if (round_trigger > 0) return 0;
+				if (special_enc > 0) return 0;
 				loadextracode(i);
 				if (extracode[0] == 1) {
 					if (Rand(100) > extracode[1]) return 0;
 				}
 				if ((extracode[0] == 0) && (combat_round - 1 != extracode[1])) return 0;
-				if (extracode[2] != 1) round_trigger = 0;
+				if (extracode[2] != 1) special_enc = 0;
 				if (extracode[2] == 2) loaddoor2(randrange(extracode[3], extracode[4]));
 				else loaddoor2(extracode[3]);
 				goto run_ops;
@@ -777,9 +626,11 @@ summoned_one:
 				indung = 1;
 				loadland(templong, 0);
 				saved_x = (char)extracode[1];
-				rand_tiles[saved_x] = extracode[2];
-				rand_xy[saved_x][0] = extracode[3];
-				rand_xy[saved_x][1] = extracode[4];
+				((RandLevelFull *)&randlevel)->percent[saved_x] = extracode[2];
+				if (extracode[3] > -1)
+					((RandLevelFull *)&randlevel)->battlerange[saved_x][0] = extracode[3];
+				if (extracode[4] > -1)
+					((RandLevelFull *)&randlevel)->battlerange[saved_x][1] = extracode[4];
 				saveland(templong);
 				indung = save_dung;
 				if (!save_dung) loadland(landlevel, 0);

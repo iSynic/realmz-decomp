@@ -36,7 +36,7 @@ short resist(short who)
 	 * Realmz Castle Tier 3: guard spellinfo[27] < 6 to avoid OOB immune[6] on
 	 * class 6 spells (Cosmic Blast), and return 1 when PC magic resistance succeeds.
 	 */
-	if (who > 9 && spellinfo[27] < 6 &&
+	if (who > 9 && spellinfo[27] >= 0 && spellinfo[27] < 6 &&
 	    (monster[who - 10].immune[spellinfo[27]] || monster[who - 10].pad0_4[2] >= 101)) {
 		return 1;
 	}
@@ -50,7 +50,7 @@ short resist(short who)
 			reply = 0;
 			if (c[who].condition[8]) return 1;
 			if (Rand(100) <= c[who].dodge - spellinfo[3]) return 1;
-		} else if (Rand(100) <= (unsigned char)c[who].magres + powerlevel * spellinfo[9]) {
+		} else if (Rand(100) <= c[who].magres + powerlevel * spellinfo[9]) {
 			return 1;
 		}
 	/* *** END CHANGES *** */

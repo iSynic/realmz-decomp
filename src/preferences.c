@@ -3,7 +3,7 @@
 void preferences(void)
 {
 	DialogPtr preferwindow;
-	short litemHit, litemType;
+	short litemHit, litemType, oldfont;
 	Rect lbuttonrect, litemRect;
 	Handle litemHandle;
 
@@ -115,7 +115,7 @@ refresh:
 	SetCtlValue((ControlHandle)litemHandle, allowunique);
 
 	GetDItem(preferwindow, 33, &litemType, &litemHandle, &litemRect);
-	SetCtlValue((ControlHandle)litemHandle, pref_extra_515);
+	SetCtlValue((ControlHandle)litemHandle, autonote);
 
 backup:
 	SetPort(preferwindow);
@@ -152,6 +152,18 @@ backup:
 
 	GetDItem(preferwindow, 15, &litemType, &litemHandle, &litemRect);
 	usedefaultfont = GetCtlValue((ControlHandle)litemHandle);
+	oldfont = defaultfont;
+	if (usedefaultfont)
+		defaultfont = 1601;
+	else
+		defaultfont = 3;
+	TextFont(defaultfont);
+	if (oldfont != defaultfont) {
+		DrawDialog(preferwindow);
+		GetDItem(preferwindow, 34, &litemType, &litemHandle, &litemRect);
+		DialogStr(34, (StringPtr)"\p");
+		ploticon3(9000 + horseicon, litemRect);
+	}
 
 	GetDItem(preferwindow, 16, &litemType, &litemHandle, &litemRect);
 	colormenus = GetCtlValue((ControlHandle)litemHandle);
@@ -205,7 +217,7 @@ backup:
 	allowunique = GetCtlValue((ControlHandle)litemHandle);
 
 	GetDItem(preferwindow, 33, &litemType, &litemHandle, &litemRect);
-	pref_extra_515 = GetCtlValue((ControlHandle)litemHandle);
+	autonote = GetCtlValue((ControlHandle)litemHandle);
 
 	for (;;) {
 		FlushEvents(everyEvent, 0);
@@ -226,8 +238,8 @@ backup:
 		if (litemHit == 32) {
 			if (!checkreg_515()) {
 				GetIndString(tempstr, 6001, litemHit - 4);
-				DialogStr(3, tempstr);
-				allowunique = FALSE;
+				DialogStr(37, tempstr);
+				allowunique = TRUE;
 				ForeColor(blackColor);
 				BackColor(whiteColor);
 				warn(117);
@@ -244,8 +256,8 @@ backup:
 		if (litemHit == 31) {
 			if (!checkreg_515()) {
 				GetIndString(tempstr, 6001, litemHit - 4);
-				DialogStr(3, tempstr);
-				allowfumble = FALSE;
+				DialogStr(37, tempstr);
+				allowfumble = TRUE;
 				ForeColor(blackColor);
 				BackColor(whiteColor);
 				warn(117);
@@ -266,7 +278,7 @@ backup:
 				SetCtlValue((ControlHandle)litemHandle, TRUE);
 
 			GetIndString(tempstr, 6001, litemHit - 4);
-			DialogStr(3, tempstr);
+			DialogStr(37, tempstr);
 			goto backup;
 		} else if (litemHit == 8) {
 			sound(141);

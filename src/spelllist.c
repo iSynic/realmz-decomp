@@ -48,7 +48,7 @@ short spelllist(short who, short special)
 	}
 
 	/* Disarm / fumble weapon (67) */
-	if ((special == 67) && (!fumble_disabled)) {
+	if ((special == 67) && (allowfumble)) {
 		if (checksave(7, who))
 			return (0);
 		if ((who < 9) && ((c[who].armor[2]) || (c[who].armor[15]))) {
@@ -62,8 +62,8 @@ short spelllist(short who, short special)
 						sound(651);
 						sound(651);
 						dropped_items_33[numdropped_33++] = temp;
-						dropitem(who, temp, fumble_loop, 1);
-						c[who].missilenum = 0;
+						dropitem(who, temp, fumble_loop, 1, TRUE);
+						c[who].weaponnum = 0;
 						c[who].armor[2] = 0;
 						break;
 					}
@@ -100,7 +100,7 @@ short spelllist(short who, short special)
 	if ((special == 64) && (!c[who].condition[26]) && ((c[who].stamina < -9) || (c[who].condition[25]))) {
 		c[who].condition[25] = 0;
 		c[who].stamina = -9;
-		c[who].spec[1] -= 2;
+		c[who].spec[2] -= 2;
 		needupdate = TRUE;
 		updatechar(who, 3);
 	}
@@ -233,7 +233,7 @@ short spelllist(short who, short special)
 				sumnum = FALSE;
 
 			if (sumnum) {
-				sound(spellinfo[21] + 600);
+				sound(spellinfo[22] + 600);
 				for (loop1 = nummon; loop1 < 100; loop1++) {
 					if (monster33[loop1].stamina < 1) {
 						nummon++;
@@ -408,7 +408,7 @@ short spelllist(short who, short special)
 			if (FrontWindow() == look) saveback();
 			NEW_515_seg03_506C(who, c[who].agegroup, 0);
 			if (FrontWindow() == look) updatemain(FALSE, -1);
-			else if (FrontWindow() == charstat) last_cast_flag_515 = 1;
+			else if (FrontWindow() == charstat) cleanage = 1;
 		}
 	}
 
@@ -430,7 +430,7 @@ short spelllist(short who, short special)
 			if (FrontWindow() == look) saveback();
 			NEW_515_seg03_506C(who, c[who].agegroup, 1);
 			if (FrontWindow() == look) updatemain(FALSE, -1);
-			else if (FrontWindow() == charstat) last_cast_flag_515 = 1;
+			else if (FrontWindow() == charstat) cleanage = 1;
 		}
 	}
 	return (1);

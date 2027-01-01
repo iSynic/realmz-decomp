@@ -67,7 +67,7 @@ void updatecharinfo(void)
 	TextSize(20);
 	ForeColor(yellowColor);
 	DialogNum(26, c[charselectnew].movementmax);
-	DialogNum(13, (unsigned char)c[charselectnew].damage);
+	DialogNum(13, c[charselectnew].damage);
 	if (c[charselectnew].staminamax > 999) TextSize(16);
 	DialogNum(16, c[charselectnew].stamina);
 	DialogNum(17, c[charselectnew].staminamax);
@@ -81,8 +81,8 @@ void updatecharinfo(void)
 		DialogStr(15, "\p");
 	}
 	TextSize(20);
-	DialogNum(18, (unsigned char)c[charselectnew].ac);
-	DialogNum(19, (unsigned char)c[charselectnew].magres);
+	DialogNum(18, c[charselectnew].ac);
+	DialogNum(19, c[charselectnew].magres);
 	DialogNum(20, c[charselectnew].tohit);
 	TextSize(16);
 	DialogNum(25, c[charselectnew].load);

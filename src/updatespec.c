@@ -78,10 +78,10 @@ void updatespec(short caste, short mode)
 	for (t = 0; t < 12; t++) {
 		characterl.spec[t] = clamp_515(characterl.spec[t], 0, 100);
 	}
-	characterl.dodge = (char)clamp_515(characterl.dodge, 0, 100);
-	characterl.missile = (char)clamp_515(characterl.missile, 0, 100);
-	characterl.magres = (char)clamp_515((unsigned char)characterl.magres, 0, 100);
-	characterl.pad0c = (char)clamp_515(characterl.pad0c, 0, 100);
-	characterl.damage = (char)clamp_515((unsigned char)characterl.damage, 0, 100);
-	characterl.spec[0] = (char)clamp_515(characterl.spec[0], 0, 100);
+	characterl.dodge = clamp_515(characterl.dodge, 0, 100);
+	characterl.missile = clamp_515(characterl.missile, 0, 100);
+	characterl.magres = clamp_515(characterl.magres, 0, 100);
+	characterl.pad0c = clamp_515(characterl.pad0c, 0, 100);
+	characterl.damage = clamp_515(characterl.damage, 0, 200);
+	characterl.pad6a2 = clamp_515(characterl.pad6a2, 0, 200);
 }

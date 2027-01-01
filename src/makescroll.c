@@ -158,7 +158,7 @@ redraw:
 								c[charselectnew].load--;
 								c[charselectnew].items[tt].charge--;
 								if (!c[charselectnew].items[tt].charge)
-									dropitem(charselectnew, 806, tt, 0);
+									dropitem(charselectnew, 806, tt, 0, FALSE);
 								goto bustout;
 							}
 						}

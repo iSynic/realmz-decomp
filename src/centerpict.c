@@ -289,8 +289,8 @@ void centerpict(void)
 	if (charnum < 0) charnum = 0;
 	if (party_icon_9927) iconhand = GetCIcon(145);
 	else if (in_horse) {
-		if (land_type_515 == 10) iconhand = GetCIcon(13008 - killparty);
-		else iconhand = GetCIcon(13006 - killparty);
+		if (lr_party) iconhand = GetCIcon(13400 + lastpix);
+		else iconhand = GetCIcon(13300 + lastpix);
 	}
 	else if (incamp) iconhand = GetCIcon(178);
 	else if (custom_party_icon_515[land_type_515] == 0)
@@ -352,15 +352,16 @@ char dir;
 	target = who;
 	/********** center combat viewport on party member or monster **********/
 	/* Changed in 3.3: check stamina > 0 before centering */
-	if (target < 9 && c[target].stamina > 0) {
-		centerfield(pos[target][0] - (spellx - 5) * inspell_s, pos[target][1] - (spelly - 5) * inspell_s);
+	if (target < 9) {
+		if (c[target].stamina > 0)
+			centerfield(pos[target][0] - (spellx - 5) * inspell_s, pos[target][1] - (spelly - 5) * inspell_s);
 	} else if (monster[target - 10].stamina > 0) {
 		centerfield(monpos[target - 10][0] - (spellx - 5) * inspell_s, monpos[target - 10][1] - (spelly - 5) * inspell_s);
 	}
 	if (dir) sound(147);
 	drawbody(target, 1, 0);
-	flashflag = 1;
+	infocombat = TRUE;
 	combatupdate2(target);
-	flashflag = 0;
+	infocombat = FALSE;
 	return 0;
 }

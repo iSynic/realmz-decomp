@@ -204,6 +204,7 @@ else if(arrowused) itemused=C[charup].armor[10];
 else itemused=C[charup].armor[15];
 skipload=TRUE; G=itemsbut;
 powerlevel=abs(item.sp1);
+inspell33=TRUE;
 if(powerlevel==8) powerlevel=Rand(7);
 if(!arrowused)
 {
@@ -228,12 +229,12 @@ if(((temp<6)&&(C[temp].traiter!=C[charup].traiter)&&(C[temp].inbattle))||
 {
 if(twixt(temp,6,9)) goto getnew;
 C[charup].target=temp; target[0][0]=temp;
-if(shottry++>5) { notargets: target[0][1]=targetx=targety=shottry=0; goto forcemove; }
+if(shottry++>5) { notargets: target[0][1]=targetx=targety=shottry=inspell33=0; goto forcemove; }
 if(temp<9) { target[0][1]=1; targetx=pos[temp][0]; targety=pos[temp][1]; }
 else { target[0][1]=2; targetx=MN[temp-10][0]; targety=MN[temp-10][1]; }
-if(range[temp]>spellrange) goto tryover;
+if(range[temp]>spellrange) goto getnew;
 if(C[charup].items[itemnum].charge>0) { C[charup].items[itemnum].charge--; C[charup].load-=item.pad60[0]; }
-if((!C[charup].items[itemnum].charge)&&(item.pad60[1])) dropitem(charup,itemused,itemnum,1);
+if((!C[charup].items[itemnum].charge)&&(item.pad60[1])) dropitem(charup,itemused,itemnum,1,FALSE);
 inspell33=TRUE; combatupdate2(charup); showspellinfo(); inspell33=FALSE;
 finddxdy(charup,target[0][0]); targetnum=1;
 if(SP[27]==9) C[charup].pad3b_odd-=2;
@@ -248,7 +249,7 @@ else { getnew: C[charup].target=randrange(0,109); goto tryover; }
 else
 {
 if(C[charup].items[itemnum].charge>0) { C[charup].items[itemnum].charge--; C[charup].load-=item.pad60[0]; }
-if((!C[charup].items[itemnum].charge)&&(item.pad60[1])) dropitem(charup,itemused,itemnum,1);
+if((!C[charup].items[itemnum].charge)&&(item.pad60[1])) dropitem(charup,itemused,itemnum,1,FALSE);
 }
 }
 else { sound(6000); return; }
@@ -268,6 +269,15 @@ if((itemused)&&(inspell33))
 combatupdate(lastshown);
 skipload=inspell33=TRUE; combatupdate2(lastshown); goto wand;
 }
+}
+if(itemused<-99)
+{
+SetRect(&itemRect,0,321+gVOffset,308+gHOffset,460+gVOffset);
+SetPort(mainwin);
+pict(203,itemRect);
+in();
+newland(0L,0L,1,abs(itemused)-100,0);
+return;
 }
 if(G==castspellsbut)
 {
@@ -296,7 +306,7 @@ if(scenario_md_num) { NumToString(scenario_md_num,tempstr); PtoCstr(tempstr); st
 if((pickfile=fopen(filename,"rb"))!=NULL) break;
 scenario_md_num=0; warn(102);
 }
-do
+for(;;)
 {
 if(trypick++>100) { sumsize=200; sumsizelow=1; }
 if(trypick>400) { flashmessage("\p",50,30,0,26260); inspell33=0; fclose(pickfile); return; }
@@ -305,22 +315,33 @@ if(itemused)
 loaditem_515(itemused);
 if(item.sp5)
 {
-summonid=item.sp5;
-fseek(pickfile,(long)summonid*sizeof(MP),SEEK_SET);
-fread(&MP,sizeof(MP),1,pickfile);
+templong=item.sp5;
+fseek(pickfile,templong*(long)sizeof(MP),SEEK_SET);
+if(fread(&MP,sizeof(MP),1,pickfile)==1) {
 #ifdef REALMZ_SDL_BUILD
 BE_SwapMonsterRec(&MP);
 #endif
+}
 break;
 }
-summonid=randrange(0,200);
+templong=randrange(0,200);
 }
-else summonid=randrange(0,200);
-fseek(pickfile,(long)summonid*sizeof(MP),SEEK_SET);
-} while((!fread(&MP,sizeof(MP),1,pickfile))||(!MP.m.attacks[5][3])||
-((unsigned char)MP.m.pad0_0<sumsizelow)||((unsigned char)MP.m.pad0_0>sumsize)||((unsigned char)MP.m.pad0_0==0)||(MP.m.attacks[5][3]!=1));
+else templong=randrange(0,200);
+if(SP[27]) templong=(unsigned char)SP[27];
+fseek(pickfile,templong*(long)sizeof(MP),SEEK_SET);
+if(fread(&MP,sizeof(MP),1,pickfile)!=1) continue;
+#ifdef REALMZ_SDL_BUILD
+BE_SwapMonsterRec(&MP);
+#endif
+if(SP[27]) break;
+if((MP.m.attacks[5][3]==1)&&
+((short)(unsigned char)MP.m.pad0_0>=(short)sumsizelow)&&
+((short)(unsigned char)MP.m.pad0_0<=(short)(unsigned char)sumsize)&&
+((unsigned char)MP.m.pad0_0!=0))
+break;
+}
 fclose(pickfile);
-summon_monid_8r1=summonid;
+summon_monid_8r1=(short)templong;
 SP[24]=MP.m.size+1;
 }
 if(SP[23]<1) numoftar=powerlevel;
@@ -405,7 +426,7 @@ else suspended=TRUE;
 }
 break;
 case mouseDown:
-if(gTheEvent.modifiers==256)
+if(BitAnd(gTheEvent.modifiers,cmdKey))
 {
 B.top=366+gVOffset; B.bottom=B.top+18; B.left=364+gHOffset; B.right=B.left+102;
 downbutton(TRUE);
@@ -624,8 +645,8 @@ else
 {
 TR.top=32*spelly; TR.left=32*spellx; TR.bottom=TR.top+32; TR.right=TR.left+32;
 fastplot(temptarget,TR,0,0);
-if((MP.m.size==1)||(MP.m.size==3)) { TR.top-=32; TR.bottom-=32; fastplot(field[fieldx+spellx][fieldy+spelly-1],TR,0,0); }
-if(MP.m.size>1) { TR.left-=32; TR.right-=32; TR.top+=32; TR.bottom+=32; fastplot(field[fieldx+spellx-1][fieldy+spelly],TR,0,0); }
+if((MP.m.size==1)||(MP.m.size==3)) { TR.top-=32; TR.bottom-=32; fastplot(field[fieldx+spellx][fieldy+spelly-1],TR,0,0); TR.top+=32; TR.bottom+=32; }
+if(MP.m.size>1) { TR.left-=32; TR.right-=32; fastplot(field[fieldx+spellx-1][fieldy+spelly],TR,0,0); }
 if(MP.m.size==3) { TR.top-=32; TR.bottom-=32; fastplot(field[fieldx+spellx-1][fieldy+spelly-1],TR,0,0); }
 }
 for(tt=t;tt<6;tt++) { target[tt][0]=target[tt+1][0]; target[tt][1]=target[tt+1][1]; }
@@ -740,8 +761,13 @@ C[charup].target=temp;
 else goto getnewt;
 }
 temptarget=C[charup].target;
-if(temptarget<9) { targetx=pos[temptarget][0]; targety=pos[temptarget][1]; }
-else { targetx=MN[temptarget-10][0]; targety=MN[temptarget-10][1]; }
+if(temptarget<9) {
+if((!C[temptarget].inbattle)||(C[temptarget].stamina<1)||(C[charup].traiter==C[temptarget].traiter)) goto getnewt;
+targetx=pos[temptarget][0]; targety=pos[temptarget][1];
+} else {
+if((M[temptarget-10].m.stamina<1)||(M[temptarget-10].m.traiter==C[charup].traiter)) goto getnewt;
+targetx=MN[temptarget-10][0]; targety=MN[temptarget-10][1];
+}
 deltax=deltay=0;
 if(targetx<pos[charup][0]) deltax=-1;
 if(targetx>pos[charup][0]) deltax=1;
@@ -831,14 +857,14 @@ SetPort(mainwin); pict(207,spellrect); return;
 }
 if(hit==Q[lightthresh]) return;
 /* Added in 4.1.2: Swap Positions vs Attack Friend dialog */
-if((((hit<10)||((hit>10)&&(M[hit-10].m.size==0)))&&(C[charup].pad3d>4)))
+if((((hit<10)||((hit>9)&&(M[hit-10].m.size==0)))&&(C[charup].pad3d>4)))
 {
 if((!poss)&&(!C[charup].condition[25]))
 {
 if(question3("\pSwap Positions","\pAttack Friend")!=2)
 {
 if(itemHit==1) return;
-if((hit>10)&&(!M[hit-10].m.traiter)) { M[hit-10].m.traiter++; numenemy++; }
+if((hit>9)&&(!M[hit-10].m.traiter)) { M[hit-10].m.traiter++; numenemy++; }
 goto attackfriendhere;
 }
 }
@@ -866,7 +892,7 @@ else
 if((poss)||(C[charup].condition[25])) goto loopposs;
 if(question3("\pAttack Your Friend","\pDo Not Attack")==2)
 {
-if((hit>10)&&(!M[hit-10].m.traiter)) { M[hit-10].m.traiter++; numenemy++; }
+if((hit>9)&&(!M[hit-10].m.traiter)) { M[hit-10].m.traiter++; numenemy++; }
 goto attackfriendhere;
 }
 return;

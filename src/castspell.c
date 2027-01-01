@@ -206,6 +206,11 @@ do_cast:
 			DrawDialog(spellwindow);
 			goto redraw_all;
 		}
+		if ((spellinfo[29] < 0) && (!encountflag) && (scribing_s != 2)) {
+			warn(91);
+			DrawDialog(spellwindow);
+			goto redraw_all;
+		}
 		if ((incombat_s) && (!spellinfo[28]) && (!encountflag)) {
 			warn(23);
 			DrawDialog(spellwindow);
@@ -491,17 +496,17 @@ handle_key:
 		if (BitAnd(gTheEvent.modifiers, cmdKey)) {
 			sound(144);
 			castcaste = tempcaste - 1;
-			quickspells[charselectnew][quickslot_b].caste = castcaste;
-			quickspells[charselectnew][quickslot_b].level = castlevel;
-			quickspells[charselectnew][quickslot_b].num = castnum;
-			quickspells[charselectnew][quickslot_b].power = powerlevel;
+			quickspells[charselectnew][quickslot_b - 1].caste = castcaste;
+			quickspells[charselectnew][quickslot_b - 1].level = castlevel;
+			quickspells[charselectnew][quickslot_b - 1].num = castnum;
+			quickspells[charselectnew][quickslot_b - 1].power = powerlevel;
 		} else {
 			fromquick = 1;
 			sound(145);
-			castcaste = (char)quickspells[charselectnew][quickslot_b].caste;
-			castlevel = (char)quickspells[charselectnew][quickslot_b].level;
-			castnum = (char)quickspells[charselectnew][quickslot_b].num;
-			powerlevel = (char)quickspells[charselectnew][quickslot_b].power;
+			castcaste = (char)quickspells[charselectnew][quickslot_b - 1].caste;
+			castlevel = (char)quickspells[charselectnew][quickslot_b - 1].level;
+			castnum = (char)quickspells[charselectnew][quickslot_b - 1].num;
+			powerlevel = (char)quickspells[charselectnew][quickslot_b - 1].power;
 			DrawDialog(spellwindow);
 			goto redraw_all;
 		}
@@ -535,14 +540,6 @@ handle_key:
 		}
 	}
 	goto eventloop;
-	/* Added in 8r1: guard check (warn 91) before out */
-	if (0) {
-		if (!encountflag && scribing_s != 2) {
-			warn(91);
-			DrawDialog(spellwindow);
-			goto redraw_all;
-		}
-	}
 
 out:
 	DisposDialog(spellwindow);

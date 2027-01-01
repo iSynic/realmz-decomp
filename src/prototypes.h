@@ -190,6 +190,10 @@ extern void moveparty(); /* moveparty.c */
 extern void music(); /* music.c */
 extern void newcharacter(); /* newcharacter.c */
 extern short newland(); /* newland.c */
+extern void ecap_op7_replace(); /* ecap_ext.c */
+extern void ecap_op36_store_equip(); /* ecap_ext.c */
+extern void ecap_op_misc(); /* ecap_ext.c */
+extern short ecap_op_combat(); /* ecap_ext.c */
 extern short nexttarget(); /* centerpict.c */
 extern void number(); /* number.c */
 extern void openmain(); /* openmain.c */
@@ -399,7 +403,7 @@ extern short yesno(); /* question.c */
 #define out() restoreback()
 #define out_func restoreback
 #define pan_before centercursor
-#define pickchar partyselect
+#define pickchar getchoice
 #define playmusic music
 #define pool poolmoney
 #define portrait(x) pickportrait(x)
@@ -421,7 +425,7 @@ extern short yesno(); /* question.c */
 #define save_prefs_b openpref
 #define savecharacter savechar
 #define saveprefs savepref
-#define saveshop openshop
+#define saveshop savelog
 #define savevs checksave
 #define seeshop shoploop
 #define seg17_219 SetViewVariables
@@ -445,7 +449,7 @@ extern short yesno(); /* question.c */
 #define stopmusic music
 #define stopsound quiet
 #define swap_func swap
-#define swap_money dividemoney
+#define swap_money swap
 #define swapmoney swap
 #define takedamage reduce
 #define textmsg(a, b, c, d) textbox((a), (b), (c), (d), textrect)
@@ -464,7 +468,7 @@ extern short yesno(); /* question.c */
 #define check_52_4 checkstat
 #define check_52_5 checksave
 #define lookup_mon_weapon toweap
-#define strip_done updatechar
+#define strip_done drawparty
 #define disarm_update combatupdate2
 
 /* Realmz 5.1.5 new cross-segment prototypes & canonical aliases */

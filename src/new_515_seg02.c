@@ -408,7 +408,7 @@ short NEW_515_seg02_35F4(void)
 					NEW_515_seg06_6478(c[s].items[i].id);
 					if (item.icon == 0) {
 						badItems = TRUE;
-						dropitem(s, c[s].items[i].id, i, 0);
+						dropitem(s, c[s].items[i].id, i, 0, TRUE);
 					}
 				}
 			}

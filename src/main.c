@@ -48,7 +48,7 @@ short shopchoice(short key)
 			{
 				c[cl] = characterl;
 				if (cr != -1) c[cr] = characterr;
-				shop_flag_a9f0 = 1;
+				needupdate = TRUE;
 				if (question(-6))
 					swap_money();
 			}
@@ -265,7 +265,7 @@ short shopchoice(short key)
 		}
 	}
 
-	if ((gCurCtrl == departshop) || (key == 0x240D) || (key == 0x0264))
+	if ((gCurCtrl == departshop) || ((key & charCodeMask) == 0x0D) || ((key & charCodeMask) == 3))
 	{
 		sound(141);
 		ploticon3(132, (**departshop).contrlRect);
@@ -275,7 +275,7 @@ short shopchoice(short key)
 		{
 			c[cl] = characterl;
 			if (cr != -1) c[cr] = characterr;
-			shop_flag_a9f0 = 1;
+			needupdate = TRUE;
 			if (question(-6))
 				swap_money();
 		}
@@ -459,7 +459,7 @@ short checkforerrors(void)
 	short s, u;
 
 	if (characterl.name[0] < 'A') {
-		characterl.age = -4L;
+		characterl.version = -4;
 		for (u = 0; u < 7; u++) {
 			for (s = 0; s < 12; s++) {
 				characterl.spellbook[u][s] = characterl.spellbook[u][s + 1];

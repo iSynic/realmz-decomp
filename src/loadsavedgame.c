@@ -32,9 +32,12 @@ char *destname;
 		if ((fp = fopen(":Data Files:CS", "r+b")) == NULL) scratch(100);
 		fseek(fp, currentlog * (long)sizeof(logdata), SEEK_SET);
 #ifdef REALMZ_SDL_BUILD
-		BE_SwapShopRec(&logdata);
-		fwrite(&logdata, sizeof(logdata), 1, fp);
-		BE_SwapShopRec(&logdata);
+		{
+			char log_tmp[3002];
+			memcpy(log_tmp, &logdata, sizeof(logdata));
+			BE_SwapShopRec(log_tmp);
+			fwrite(log_tmp, sizeof(logdata), 1, fp);
+		}
 #else
 		fwrite(&logdata, sizeof(logdata), 1, fp);
 #endif
@@ -197,7 +200,9 @@ short load(void)
 	BlockMove(&extra_save33[4], bankmoney, 12L);
 	BlockMove(&extra_save33[16], &temple_id, 2L);
 	inboat = extra_save33[18];
+	lr_party = extra_save33[19];
 	flag_07cc = extra_save33[20];
+	hidexy_515 = extra_save33[21];
 	fread(save_extra2, 0x1068, 1, fp);
 	fread(save_extra3, 2, 2, fp);
 #ifdef REALMZ_SDL_BUILD
@@ -219,13 +224,22 @@ short load(void)
 	fread(save_block_487a, 12, 1, fp);
 	fread(save_block_7f04, 0x28, 1, fp);
 	fread(&checksum, 4, 1, fp);
+	{
+		char tail4[4];
+		if (fread(tail4, 1, 4, fp) == 4) {
+			nomagic_party_515 = tail4[0];
+			no_regen_515 = tail4[1];
+			nomagic_mon_515 = tail4[2];
+			flag_51a8 = tail4[3];
+		}
+	}
 	fclose(fp);
 #ifdef REALMZ_SDL_BUILD
+	BE_SwapShorts(save_opts, 20);
 	BE_SwapQuickSpells(quickspells);
-	BE_SwapShorts(save_block_88ec, 10);
+	BE_Swap16(&save_block_88ec[0]);
 	BE_SwapSaveBlock4442(save_block_4442);
-	BE_SwapShorts(save_block_487a, 6);
-	BE_SwapShorts(save_block_7f04, 20);
+	BE_SwapLongs(save_block_487a, 3);
 	BE_Swap32(&checksum);
 #endif
 
@@ -246,7 +260,7 @@ short load(void)
 		}
 	}
 
-	for (t = 0; t < 17; t++) {
+	for (t = 0; t < 20; t++) {
 		if (save_opts[t] == 0) SetItemMark(musicmenu, t + 8, 0);
 		else if (save_opts[t] == 1) SetItemMark(musicmenu, t + 8, 0x13);
 		else if (save_opts[t] == 2) SetItemMark(musicmenu, t + 8, -41);

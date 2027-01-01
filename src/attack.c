@@ -12,10 +12,11 @@ char attacknum;
 	char cond_dur, cond_type;
 	Boolean kill;
 	char t;
-	short att, specialdam;
+	short att, specialdam, tempage, didage;
+	float tempfloat;
 	Boolean success;
 
-	character = c[chare];
+	if (chare < 6) character = c[chare];
 	monst = MON2[mon - 10];
 
 	SetPort(look);
@@ -38,9 +39,9 @@ char attacknum;
 trynewweapon:
 	if (monst.weapon) {
 		loaditem_515(monst.weapon);
-		if (item.sp2) {
+		if (item.sp2 > 1100) {
 			loadspell2(item.sp2);
-			if (spellinfo[14] == 9) {
+			if (spellinfo[26] == 9) {
 				MON2[monsterup_33].weapon = monst.weapon = MON2[monsterup_33].items[0];
 				goto trynewweapon;
 			}
@@ -51,7 +52,7 @@ trynewweapon:
 		/* Added in 3.3: monster weapon condition-on-hit */
 		if (item.sp1 == -10) {
 			if (item.sp2 == 1) {
-				if (!savevs(ITEM_SP3, chare)) {
+				if (!savevs(ITEM_SP4, chare)) {
 					addcond = 1;
 					cond_dur = ITEM_SP5;
 					cond_type = ITEM_SP3;
@@ -104,7 +105,7 @@ trynewweapon:
 		if (character.condition[37]) att += abs(character.condition[37]);
 		if (character.condition[38]) att -= abs(character.condition[38]);
 		att -= Rand(character.ch + character.maglu);
-		att -= (unsigned char)character.ac + 2 * abs(character.condition[7]);
+		att -= character.ac + 2 * abs(character.condition[7]);
 		if ((monst.type[4]) && (character.condition[22])) att -= 10;
 	} else {
 		if ((monpos[chare - 10][0] > monpos[mon - 10][0]) && (monst.lr == 0)) {
@@ -133,14 +134,14 @@ trynewweapon:
 	if (Rand(100) <= att) success = 1;
 
 	/* Added in 3.3: monster weapon fumble check */
-	if (!nofumble_33) {
+	if (allowfumble) {
 		templong = Rand(1000);
 		if ((templong > 20) && (templong < 35) && (MON2[mon - 10].weapon)) {
 			MON2[mon - 10].weapon = 0;
 			sound(149);
 			sound(630);
-			combatupdate2(charup);
-			showresults(chare, -46, mon);
+			combatupdate2(mon);
+			showresults(mon, -46, mon);
 			success = 0;
 		}
 	}
@@ -152,7 +153,7 @@ trynewweapon:
 	    (MON2[chare - 10].weaponimmune != -2) &&
 	    ((ITEM_ID - 1024) != MON2[chare - 10].weaponimmune)) {
 		damage = 0;
-		showresults(chare, -45, mon);
+		showresults(mon, -45, chare);
 		return 0;
 	}
 	/* Changed in 4.1.2: monster disarms itself when weapon fails -1/-2 immunity check */
@@ -160,12 +161,12 @@ trynewweapon:
 	    (ITEM_MAT != -1) && monst.weapon) {
 		damage = 0;
 		success = 0;
-		showresults(chare, -50, mon);
+		showresults(mon, -50, chare);
 		if (monst.weapon) {
 			monst.weapon = 0;
 			MON2[mon - 10].weapon = 0;
-			combatupdate2(charup);
-			showresults(chare, -52, mon);
+			combatupdate2(mon);
+			showresults(mon, -52, mon);
 			return 0;
 		}
 	}
@@ -173,12 +174,12 @@ trynewweapon:
 	    (ITEM_MAT != -2) && monst.weapon) {
 		damage = 0;
 		success = 0;
-		showresults(chare, -51, mon);
+		showresults(mon, -51, chare);
 		if (monst.weapon) {
 			monst.weapon = 0;
 			MON2[mon - 10].weapon = 0;
-			combatupdate2(charup);
-			showresults(chare, -52, mon);
+			combatupdate2(mon);
+			showresults(mon, -52, mon);
 			return 0;
 		}
 	}
@@ -388,9 +389,25 @@ doit:
 					}
 					break;
 				case 17:
-					if (!savevs(5, chare)) {
+					if (!savevs(7, chare)) {
+						load_race_caste_515(c[chare].race, 0);
 						showresults(chare, -48, mon);
-						c[chare].age += (Rand(5) * 30);
+						tempage = monst.attacks[attackloop][1] * monst.f00;
+						tempfloat = (float)(*(short *)(&race_rec_515[0xC0])) * 0.01f;
+						tempfloat *= tempage;
+						tempage = (short)tempfloat;
+						c[chare].age += tempage;
+						characterl = c[chare];
+						didage = age(c[chare].age, c[chare].race, c[chare].agegroup);
+						c[chare] = characterl;
+						if (didage != 0) {
+							in();
+							showageupdate(chare, c[chare].agegroup, 0);
+							updatemain(1, -1);
+							centerfield(screensize ? 7 : 5, screensize ? 6 : 5);
+							combatupdate2(q[lightthresh]);
+							updatecontrols();
+						}
 					}
 					break;
 				case 18:
@@ -472,11 +489,12 @@ doit:
 					break;
 				case 10:
 					if (!savevs(0, chare)) {
-						if (!monst.traiter) killmon--;
-						if ((monst.traiter) && (!MON2[chare - 10].traiter)) killmon++;
+						if ((!monst.traiter) && (MON2[chare - 10].traiter)) numenemy--;
+						if ((monst.traiter) && (!MON2[chare - 10].traiter)) numenemy++;
 						MON2[chare - 10].traiter = monst.traiter;
 						MON2[mon - 10].target = -1;
 						showresults(chare, -26, mon);
+						if (killmon >= numenemy) killbody(chare, 0);
 					}
 					break;
 				case 11:
@@ -537,7 +555,7 @@ doit:
 					if (!savevs(5, chare)) {
 						MON2[chare - 10].condition[26] = 1;
 						MON2[chare - 10].stamina = 0;
-						showresults(chare, -48, mon);
+						showresults(chare, -49, mon);
 						goto finish;
 					}
 					break;
@@ -554,8 +572,8 @@ doit:
 		if (chare < 9) {
 			/* Added in 3.3: weapon condition-on-hit */
 			if (addcond) {
-				if (c[chare].condition[cond_type] >= 0)
-					c[chare].condition[cond_type] += cond_dur;
+				if (c[chare].condition[cond_type - 20] >= 0)
+					c[chare].condition[cond_type - 20] += cond_dur;
 				showresults(chare, -40, mon);
 			}
 			/* Added in 5.1.5: track career damage taken and times hit */
@@ -568,8 +586,8 @@ doit:
 		} else {
 			/* Added in 3.3: weapon condition-on-hit */
 			if (addcond) {
-				if (MON2[chare - 10].condition[cond_type] >= 0)
-					MON2[chare - 10].condition[cond_type] += cond_dur;
+				if (MON2[chare - 10].condition[cond_type - 20] >= 0)
+					MON2[chare - 10].condition[cond_type - 20] += cond_dur;
 				showresults(chare, -40, mon);
 			}
 			MON2[chare - 10].pad77 = 1;
@@ -585,7 +603,7 @@ missed:
 	}
 
 finish:
-	if (((c[chare].stamina <= 0) && (chare < 9)) || ((MON2[chare - 10].stamina <= 0) && (chare > 9))) {
+	if (((chare < 9) && (c[chare].stamina <= 0)) || ((chare > 9) && (MON2[chare - 10].stamina <= 0))) {
 		kill = 1;
 		killbody(chare, 0);
 	}

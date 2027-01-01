@@ -203,6 +203,7 @@ update_char:
 			ploticon3(135, buttonrect);
 			sound(141);
 		tryover:
+			GetDItem(win, itemHit, &itemType, &itemHandle, &buttonrect);
 			charselectnew++;
 			if (itemHit == 3) charselectnew -= 2;
 			if (charselectnew > charnum) charselectnew = 0;

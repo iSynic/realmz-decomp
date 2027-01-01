@@ -156,7 +156,22 @@ void ShowStats(short show_score)
 		case 10: DialogNum(82, 5); DialogNum(83, 1); break;
 		case 11: DialogNum(82, 11); DialogNum(83, 2); break;
 		case 12: DialogNum(82, 6); DialogNum(83, 1); break;
-		default: DialogNum(82, 1); DialogNum(83, 1); break;
+		case 13: DialogNum(82, 13); DialogNum(83, 2); break;
+		case 14: DialogNum(82, 7); DialogNum(83, 1); break;
+		case 15: DialogNum(82, 15); DialogNum(83, 2); break;
+		case 16: DialogNum(82, 8); DialogNum(83, 1); break;
+		case 17: DialogNum(82, 17); DialogNum(83, 2); break;
+		case 18: DialogNum(82, 9); DialogNum(83, 1); break;
+		case 19: DialogNum(82, 19); DialogNum(83, 2); break;
+		default:
+			if (characterl.normattacks + characterl.attackbonus > 12) {
+				DialogStr(82, "\p>");
+				DialogNum(83, 10);
+			} else {
+				DialogNum(82, 1);
+				DialogNum(83, 1);
+			}
+			break;
 	}
 
 	TextSize(15);

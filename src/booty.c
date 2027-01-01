@@ -111,13 +111,17 @@ short mode;
 	EnableItem(gFile, 3);
 	EnableItem(gFile, 4);
 	for (t = 0; t < 60; t++) {
+		que[t].duration = 0;
+		que[t].phase = 0;
+	}
+	for (t = 0; t < 20; t++) {
 		spellfield33[t].active = 0;
 		spellfield33[t].phase = 0;
 	}
 	for (t = 0; t < 1000; t++) list[t] = 0;
 
 	EnableItem(gSpellMenu, 0);
-	EnableItem(gMenu2216, 0);
+	EnableItem(gParty, 0);
 	inbooty = 1;
 	SetCCursor(sword);
 
@@ -179,8 +183,7 @@ short mode;
 
 	if (nummon) {
 		for (t = 0; t < nummon; t++) {
-			MON[t].traiter = 1;
-			if ((MON[t].traiter) || (MON[t].stamina < 1)) {
+			if ((MON[t].traiter) && (MON[t].stamina < 1)) {
 				moneypool[0] += randrange(0, *(short *)&MON[t].pad2b[0]);
 				moneypool[1] += randrange(0, *(short *)&MON[t].pad2b[2]);
 				moneypool[2] += randrange(0, *(short *)&MON[t].pad2b[4]);
@@ -228,9 +231,9 @@ short mode;
 
 	if (nummon) {
 		for (t = 0; t < nummon; t++) {
-			if ((MON[t].pad1) && (!MON[t].pad2a_0[6]) && (Rand(100) < 10) && (MON[t].attacks[5][3] != -1) && (listindex < 998))
+			if ((MON[t].pad1) && (!MON[t].pad2a_0[5]) && (Rand(100) < 10) && (MON[t].attacks[5][3] != -1) && (listindex < 998))
 				list[listindex++] = 806;
-			if ((!MON[t].pad2a_0[6]) && (!MON[t].type1) && (Rand(100) < 10) && (MON[t].attacks[5][3] != -1) && (listindex < 998))
+			if ((!MON[t].pad2a_0[5]) && (!MON[t].type1) && (Rand(100) < 10) && (MON[t].attacks[5][3] != -1) && (listindex < 998))
 				list[listindex++] = 877;
 		}
 	}
@@ -252,8 +255,8 @@ short mode;
 	if (dividers) {
 		tempshare = totalexp;
 		tempshare *= percent;
-		if (fumble_disabled) tempshare *= 0.95f;
-		if (pref_extra_515) tempshare *= 0.90f;
+		if (!allowfumble) tempshare *= 0.95f;
+		if (!allowunique) tempshare *= 0.90f;
 		shareamount = (long)tempshare / dividers;
 		if (shareamount < 0) shareamount = -shareamount;
 	}
@@ -312,14 +315,14 @@ skip_combat_booty:
 
 	if ((autoid) && (list[0])) {
 		for (t = 0; t <= charnum; t++) {
-			if (cancast(t, 1) && c[t].canheal && (c[t].spellpoints > 24)) {
+			if (cancast(t, 1) && c[t].canidentify && (c[t].spellpoints > 24)) {
 				ident_flag = 1;
 				c[t].spellpoints -= 25;
 				select[t] = 1;
 				for (tt = 0; tt < 1000; tt++) {
 					if (list[tt]) {
 						loaditem(abs(list[tt]));
-						if (*(long *)&item.race[0]) list[tt] = -abs(list[tt]);
+						if (item.race[0]) list[tt] = -abs(list[tt]);
 					}
 				}
 				break;
@@ -489,7 +492,7 @@ update2:
 	updatebootymoney(moneyicon, (**swapb).contrlRect);
 
 	for (t = 0; t <= charnum; t++) {
-		if ((c[t].spellpoints > 4) && cancast(t, 1) && c[t].canidentify) {
+		if ((c[t].spellpoints > 4) && cancast(t, 1) && c[t].candetect) {
 			ic.left += 70;
 			ic.right += 50;
 			if (make) detect = NewControl(bootywindow, &ic, (StringPtr)"\p", 1, 0, 0, 0, 0, 0L);
@@ -660,26 +663,19 @@ update2:
 
 			for (t = 0; t <= charnum; t++) {
 				flag[t] = 0;
-				if ((c[t].exp > 0) && (c[t].inbattle)) {
-					if (!levelup(t, 0)) {
-						for (tt = 0; tt < 15; tt++) c[t].spec[tt] = 0;
-						for (tt = 0; tt < 40; tt++) c[t].condition[tt] = 0;
-						for (tt = 0; tt < c[t].numitems; tt++) c[t].items[tt].equip = 0;
-						c[t].spellpoints = 0;
-						c[t].spellpointsmax = 0;
-						c[t].staminamax = -10;
-						c[t].stamina = -10;
-						killparty++;
-						if (killparty > charnum) partyloss(0);
-					} else {
-						NEW_515_seg02_1348(c[t].level, c[t].caste, t);
-						if ((c[t].caste == 6) || (c[t].caste == 8)) flag[t] = 1;
+				if ((c[t].exp > 0) && (c[t].stamina > 0)) {
+					NEW_515_seg02_1348(c[t].level, c[t].caste, t);
+					if (levelup(t, 0) && c[t].spellpointsmax) {
+						if (c[t].spellcaste) {
+							if (*(short *)(caste_rec_515 + 0x56 + (c[t].spellcaste - 1) * 6) <= c[t].level)
+								flag[t] = 1;
+						}
 					}
 				}
 			}
 
 			for (t = 0; t <= charnum; t++) {
-				if (flag[t]) {
+				if (flag[t] && c[t].spellcaste) {
 					characterl = c[t];
 					Spellselect();
 					c[t] = characterl;
@@ -701,7 +697,7 @@ update2:
 				if ((!c[t].condition[5]) && (!c[t].condition[39]) && (!c[t].condition[25]) && (c[t].stamina > 0)) {
 					buttonrect = (**identhan[t]).contrlRect;
 					PenMode(0);
-					if (c[t].canheal && (c[t].spellpoints > 24) && cancast(t, 0) && (!ident_flag)) {
+					if (c[t].canidentify && (c[t].spellpoints > 24) && cancast(t, 0) && (!ident_flag)) {
 						ident_flag = 1;
 						c[t].spellpoints -= 25;
 						sound(647);
@@ -854,7 +850,7 @@ forceident:
 			for (t = 0; t < 1000; t++) {
 				if (list[t]) {
 					loaditem(abs(list[t]));
-					if (*(long *)&item.race[0]) list[t] = -abs(list[t]);
+					if (item.race[0]) list[t] = -abs(list[t]);
 				}
 			}
 			if ((!identflag) && (detectavial)) {
@@ -963,7 +959,7 @@ forceident:
 							BackColor(whiteColor);
 							CopyBits(&bootywindow->portBits, *gbuff2, &magicrect, &backrect, 0, 0L);
 							sound(30005);
-							showiteminfo(itemid, 0, item.pad1a[2], 0);
+							showiteminfo(itemid, (ident_flag || (list[element] < 0)) ? 1 : 0, item.pad1a[2], 0);
 							goto iteminfoupdate;
 						}
 						if (twixt(itemid, 800, 802)) {
@@ -977,7 +973,7 @@ forceident:
 						}
 						if ((c[charselectnew].numitems < 30) &&
 							((unsigned short)(c[charselectnew].load + item.pad1a[0]) < c[charselectnew].loadmax)) {
-							if ((item.pad1a[1] < 0) && (checkforitem(abs(list[element]), 0, -1))) {
+							if ((item.pad1a[1] < 0) && (allowunique) && (checkforitem(abs(list[element]), 0, -1))) {
 								warn(116);
 								make = 0;
 							} else {

@@ -43,7 +43,7 @@ short checkforitem(short id, short use, short who)
 				c[i].items[j].charge--;
 				if (item_weight) c[i].load -= item_weight;
 				if (c[i].items[j].charge == 0 && item_drop) {
-					dropitem(i, id, j, 1);
+					dropitem(i, id, j, 1, FALSE);
 				}
 				return i + 1;
 			}

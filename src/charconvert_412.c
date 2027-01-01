@@ -299,7 +299,7 @@ void convertchars(void)
 				loaditem(c[i].items[j].id);
 				if (item.icon == 0) {
 					had_invalid = TRUE;
-					dropitem(i, c[i].items[j].id, j, FALSE);
+					dropitem(i, c[i].items[j].id, j, FALSE, TRUE);
 				}
 			}
 		}

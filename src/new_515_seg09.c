@@ -87,7 +87,7 @@ short canuseitem(short itemid, short race, short caste)
 		if (BitTst(item_bytes + 0x2E, i) && (caste_group - 1) == i)
 			canuse_race_err_515 = 1;
 	}
-	if (*(long *)(item_bytes + 0x36) != 0) {
+	if (*(short *)(item_bytes + 0x36) != 0) {
 		if (!BitTst(item_bytes + 0x36, caste_group - 1))
 			canuse_race_err_515 = 1;
 	}
@@ -120,14 +120,17 @@ short showiteminfo_515(short id, short ident, short charge, short flag)
 		loaditem_515(id);
 
 		GetDItem(info, 4, &itemType, &itemHandle, &icon);
-		if (!item.pad1a[3] || flag) {
+		if (item.pad1a[3] && !flag) {
+			temp = getselection(item.pad1a[3]);
+			textbox(temp + (2 * ident), item.pad1a[3] - temp + 1, 0, 1, icon);
+		} else {
 			getselection(item.itemid);
 			textbox(tempselection + (2 * ident), item.itemid - tempselection + 1, 0, 1, icon);
-		} else {
-			textbox(getselection(item.itemid) + (2 * ident), item.pad1a[3] + 1, 0, 1, icon);
 		}
 		if (item.pad1a[3] && !flag) {
-			loaditem_515(item.pad1a[3] + getselection(item.itemid));
+			temp = item.icon;
+			loaditem_515(item.pad1a[3]);
+			item.icon = temp;
 		}
 
 		TextFont(defaultfont);
@@ -149,7 +152,7 @@ short showiteminfo_515(short id, short ident, short charge, short flag)
 			}
 			if (item.sp1 == -10) {
 				strcpy(buf, "This item inflicts the condition:   ");
-				GetIndString(tempstr, 133, item.sp2 - 19);
+				GetIndString(tempstr, 133, item.sp3 - 19);
 				PtoCstr(tempstr);
 				strcat(buf, (char *)tempstr);
 				CtoPstr(buf);
@@ -367,10 +370,10 @@ wait_ev:
 				if (DialogSelect(&gTheEvent, &dummyDialog, &itemHit)) {
 					if (itemHit == 2) {
 						load_race_caste_515(0, c[charselectnew].caste);
-						showpartyinfo(charselectnew, charselectnew, 1, 3, charselectnew);
+						showcondition(charselectnew, charselectnew, 3, 1, charselectnew);
 						continue;
 					} else if (itemHit == 1) {
-						showpartyinfo(charselectnew, charselectnew, 1, 4, charselectnew);
+						showcondition(charselectnew, charselectnew, 4, 1, charselectnew);
 						continue;
 					} else if (itemHit != 0) {
 						DisposDialog(info);
@@ -394,7 +397,7 @@ wait_ev:
 					FlushEvents(everyEvent, 0);
 					return 0;
 				}
-				itemidx = (char)curControlValue + (char)((point.v - 11) / 40);
+				itemidx = (char)incr + (char)((point.v - 11) / 40);
 				if (itemidx >= c[charselectnew].numitems) goto wait_ev;
 				id = c[charselectnew].items[itemidx].id;
 				ident = c[charselectnew].items[itemidx].ident;

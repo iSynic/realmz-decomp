@@ -100,10 +100,11 @@ typedef struct {
 } DoorRecord;
 
 typedef struct {
-	short pad0;
-	char pad2;
+	long pad0;
+	char landid;
+	char landx;
+	char landy;
 	char percent;
-	short pad4[2];
 	short codes1[8];
 	short codes2[8];
 } DoorRecord33;
@@ -237,9 +238,9 @@ typedef struct {
 } MonRec2;
 
 typedef struct {
-	char pad0[0x15];
-	char undead_flag;       /* +0x15 */
-	char attacks[6][4];     /* +0x16 .. +0x2D */
+	char pad0[0x0B];
+	char undead_flag;       /* +0x0B (type[1] = Undead) */
+	char pad1[0x2E - 0x0C];
 	char save[6];           /* +0x2E .. +0x33 */
 	char immune[6];         /* +0x34 .. +0x39 */
 	char pad2[0xD2 - 0x3A]; /* total 0xD2 = 210 */
@@ -499,6 +500,7 @@ typedef struct {
 typedef struct {
 	Rect randrect[20];
 	short percent[20];
+	short battlerange[20][2];
 	short randdoor[20][3];
 	short randdoorpercent[20][3];
 } RandLevel33;
@@ -559,14 +561,15 @@ typedef struct {
 } SpellField33;
 
 typedef struct {
-	char sound2;           /* +0x00 */
-	char pad01;            /* +0x01 */
-	char targettype;       /* +0x02 */
-	char pad03;            /* +0x03 */
-	char special;          /* +0x04 */
-	char pad05;            /* +0x05 */
-	char caste;            /* +0x06 */
-	char pad07[23];
+	char pad00[22];        /* +0x00 .. +0x15 */
+	char sound2;           /* +0x16 (spellinfo[22]) */
+	char targettype;       /* +0x17 (spellinfo[23]) */
+	char size;             /* +0x18 (spellinfo[24]) */
+	unsigned char special; /* +0x19 (spellinfo[25]) */
+	char damagetype;       /* +0x1A (spellinfo[26]) */
+	unsigned char caste;   /* +0x1B (spellinfo[27] = spellclass) */
+	char incombat;         /* +0x1C (spellinfo[28]) */
+	char incamp;           /* +0x1D (spellinfo[29]) */
 } SpellInfo33;
 
 typedef struct {
@@ -642,7 +645,6 @@ typedef struct {
 
 typedef struct {
 MonsterRecordOld m;
-char pad_33[40];
 } MonRec33;
 
 typedef Str255 HB_Name_String_T;
@@ -669,7 +671,7 @@ extern HB_allmagic33_T *allmagic33_ptr;
 #define allmagic33 (*allmagic33_ptr)
 extern char allowfumble;
 extern char allowunique;
-typedef SpellRec HB_allspells_T[4][7][15];
+typedef SpellRec HB_allspells_T[5][7][15];
 extern HB_allspells_T *allspells_ptr;
 #define allspells (*allspells_ptr)
 typedef ItemRecord HB_allsupply_T[200];
@@ -870,7 +872,7 @@ extern Rect spell;
 typedef char HB_spellarea33_T[882];
 extern HB_spellarea33_T *spellarea33_ptr;
 #define spellarea33 (*spellarea33_ptr)
-typedef char HB_spelldata33_T[12600];
+typedef char HB_spelldata33_T[15750];
 extern HB_spelldata33_T *spelldata33_ptr;
 #define spelldata33 (*spelldata33_ptr)
 typedef SpellField204 HB_spellfield204_T[60];
@@ -920,8 +922,8 @@ typedef LastSpellSlot HB_lastspell33_T[6];
 extern HB_lastspell33_T *lastspell33_ptr;
 #define lastspell33 (*lastspell33_ptr)
 
-#define CHAR_EXP(idx)    (*(long *)((char *)&c[idx] + 0x44))
-#define CHAR_TOGGLE(idx) (*(char *)&c[idx].pad6a2)
+#define CHAR_EXP(idx)    (c[idx].exp)
+#define CHAR_TOGGLE(idx) (c[idx].toggle)
 
 #define LINE_SPACING_TEXT 15
 #define PREF_RES_ID 128
@@ -1606,7 +1608,7 @@ typedef struct {
 	short numenemy_w;
 	short numfoes;
 	char numhandles_a49b;
-	char numitems_g;
+	short numitems_g;
 	short nummon204;
 	short nummon33;
 	char nummon_33;
@@ -2546,7 +2548,7 @@ extern RealmzState *gS_ptr;
 #define mon_turn_idx lightthresh
 #define moneybut (gS.moneybut)
 #define monpick204 (gS.monpick204)
-#define monpick33 (gS.monpick33)
+#define monpick33 (*(MonRec33 *)&monpick)
 #define monpos33 (gS.monpos33)
 #define monpos_flag (spellinfo[23]) /* spellinfo.targettype */
 #define monsterbut (gS.monsterbut)
@@ -2699,7 +2701,7 @@ extern RealmzState *gS_ptr;
 #define rightarrowr (gS.rightarrowr)
 #define rightcharacter (gS.rightcharacter)
 #define round_trigger (gS.round_trigger)
-#define save_bonus_flag (gS.save_bonus_flag)
+#define save_bonus_flag (partycondition[8])
 #define save_extra3 (gS.save_extra3)
 #define save_flag_c1 flag_07c1 /* unify saved canpriestturn flag */
 #define savedDevice33 (gS.savedDevice33)

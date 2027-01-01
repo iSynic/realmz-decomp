@@ -38,8 +38,8 @@ short moveicon(void)
 		identified = characterl.items[gshopitem + GetCtlValue(charitemsvert) - 1].ident;
 		/* Added in 6.1.2: shop item-ID range restriction */
 		if (((acceptlowrange1 != 0) || (acceptlowrange2 != 0)) && (cr == -1)) {
-			if ((!twixt(tempid, acceptlowrange1, accepthighrange1) && acceptlowrange1 != 0) ||
-			    (!twixt(tempid, acceptlowrange2, accepthighrange2) && acceptlowrange2 != 0)) {
+			if ((!acceptlowrange1 || !twixt(tempid, acceptlowrange1, accepthighrange1)) &&
+			    (!acceptlowrange2 || !twixt(tempid, acceptlowrange2, accepthighrange2))) {
 				ShowCursor();
 				warn(140);
 				return 0;
@@ -55,8 +55,8 @@ short moveicon(void)
 			identified = 1;
 			/* Added in 6.1.2: shop item-ID range restriction */
 			if ((acceptlowrange1 != 0) || (acceptlowrange2 != 0)) {
-				if ((!twixt(tempid, acceptlowrange1, accepthighrange1) && acceptlowrange1 != 0) ||
-				    (!twixt(tempid, acceptlowrange2, accepthighrange2) && acceptlowrange2 != 0)) {
+				if ((!acceptlowrange1 || !twixt(tempid, acceptlowrange1, accepthighrange1)) &&
+				    (!acceptlowrange2 || !twixt(tempid, acceptlowrange2, accepthighrange2))) {
 					ShowCursor();
 					warn(140);
 					return 0;
@@ -90,7 +90,7 @@ short moveicon(void)
 	} else if (logloaded) {
 		if (item.pad1a[2] > 0) charge1 = item.pad1a[2];
 		else charge1 = 0;
-		/* Changed in 4.1.2: removed item.pad1a[1] /= 2 before charge scaling */
+		item.pad1a[1] /= 2;
 		charge2 = item.pad1a[2] / charge2;
 		item.pad1a[1] = item.pad1a[1] * charge2;
 		if (cr == -1) {
@@ -128,8 +128,8 @@ short moveicon(void)
 	TextSize(13);
 	GetIndString(tempstr, getselection(item.itemid) + identified, item.itemid - tempselection + 1);
 	if (item.pad1a[3]) {
-		/* Changed in 4.1.2: item.pad1a[3] + 1 */
-		GetIndString(tempstr, getselection(item.itemid) + identified, item.pad1a[3] + 1);
+		temp = getselection(item.pad1a[3]);
+		GetIndString(tempstr, temp + identified, item.pad1a[3] - temp + 1);
 		if ((cr == -1) && (point.h > 320 + gHOffset / 2))
 			GetIndString(tempstr, getselection(item.itemid) + identified, item.itemid - tempselection + 1);
 	}

@@ -11,9 +11,11 @@ short HandleMenuChoice(void)
 	long noteid;
 	short notenum, orignoteid, accNumber, tempdx, tempdy;
 	short temppartyx, temppartyy, templevel, tempdunglevel, tempdung, tempx, tempy;
-	short old_journal;
-	short global_data[30];
+	short old_journal, req_journal;
 	Rect mainrect;
+#ifdef REALMZ_SDL_BUILD
+	NoteRecord204 note_tmp;
+#endif
 
 	theMenu = HiWord(menuChoice);
 	theItem = LoWord(menuChoice);
@@ -372,7 +374,7 @@ short HandleMenuChoice(void)
 			DrawMenuBar();
 			if (partycondition[0]) loaddark((partycondition[0] / 30) + 1);
 			else loaddark(0);
-			if (!revertgame) mainscreeninit(0);
+			if (!revertgame) mainscreeninit(0, 0);
 			break;
 		}
 		break;
@@ -523,9 +525,9 @@ short HandleMenuChoice(void)
 						GetIText(itemHandle, note204.string);
 						fseek(fp, notenum * sizeof(NoteRecord204), SEEK_SET);
 #ifdef REALMZ_SDL_BUILD
-						BE_SwapNoteRec(&note204);
-						if (!fwrite(&note204, sizeof(NoteRecord204), 1, fp)) scratch(65);
-						BE_SwapNoteRec(&note204);
+						note_tmp = note204;
+						BE_SwapNoteRec(&note_tmp);
+						if (!fwrite(&note_tmp, sizeof(NoteRecord204), 1, fp)) scratch(65);
 #else
 						if (!fwrite(&note204, sizeof(NoteRecord204), 1, fp)) scratch(65);
 #endif
@@ -595,9 +597,9 @@ short HandleMenuChoice(void)
 				}
 				if (!StringWidth(note204.string)) note204.id = 0;
 #ifdef REALMZ_SDL_BUILD
-				BE_SwapNoteRec(&note204);
-				if (!fwrite(&note204, sizeof(NoteRecord204), 1, fp)) scratch(65);
-				BE_SwapNoteRec(&note204);
+				note_tmp = note204;
+				BE_SwapNoteRec(&note_tmp);
+				if (!fwrite(&note_tmp, sizeof(NoteRecord204), 1, fp)) scratch(65);
 #else
 				if (!fwrite(&note204, sizeof(NoteRecord204), 1, fp)) scratch(65);
 #endif
@@ -610,7 +612,8 @@ short HandleMenuChoice(void)
 			}
 
 		blownotes:
-			fclose(fp);
+			if (fp) fclose(fp);
+		blownotes2:
 			DisposDialog(info2);
 			SetCCursor(sword);
 			SetPort(screen);
@@ -639,9 +642,9 @@ short HandleMenuChoice(void)
 			DrawDialog(info2);
 			GetIndString(tempstr, 3, 1);
 			makepath("Data SD2");
-			if ((fp = fopen(filename, "r")) == NULL) {
+			if ((fp = fopen(filename, "rb")) == NULL) {
 				flashmessage((StringPtr)"\pCould not open the Journal File.  Sorry.", 50, 50, 0, 5000);
-				goto blownotes;
+				goto blownotes2;
 			}
 			fseek(fp, abs(journal_idx) * 256L, SEEK_SET);
 			fread(tempstr, 256, 1, fp);
@@ -649,24 +652,26 @@ short HandleMenuChoice(void)
 			DialogNum(6, journal_idx + 1);
 		journal_loop:
 			itemHit = 0;
+			old_journal = journal_idx;
 			while (itemHit != 1 && itemHit != 3) {
 				FlushEvents(everyEvent, 0);
 				ModalDialog(0L, &itemHit);
 				GetDItem(info2, itemHit, &itemType, &itemHandle, &itemRect);
 				if (itemHit == 6) {
-					if (!journal_seen[GetDialogNum(6) - 1]) goto journal_loop;
-					journal_idx = GetDialogNum(6) - 1;
+					req_journal = GetDialogNum(6) - 1;
+					if (req_journal < 0 || req_journal >= 3000 || !journal_seen[req_journal]) goto journal_loop;
+					journal_idx = req_journal;
 				} else if (itemHit == 4 || itemHit == 5) {
 					ploticon3(135, itemRect);
 					old_journal = journal_idx;
 					do {
 						if (itemHit == 4) journal_idx--;
 						else journal_idx++;
-					} while (!journal_seen[journal_idx] && journal_idx >= 0 && journal_idx < 6000);
+					} while (journal_idx > 0 && journal_idx < 3000 && !journal_seen[journal_idx]);
 				}
-				if (journal_idx < 1) journal_idx = 1;
-				if (journal_idx > 5999) journal_idx = 5999;
-				if (journal_idx == 1 || journal_idx == 5999) {
+				if (journal_idx < 0) journal_idx = 0;
+				if (journal_idx > 2999) journal_idx = 2999;
+				if (journal_idx == 0 || journal_idx == 2999 || !journal_seen[journal_idx]) {
 					journal_idx = old_journal;
 					sound(147);
 				} else if (itemHit == 4 || itemHit == 5) {
@@ -697,12 +702,12 @@ short HandleMenuChoice(void)
 			PtoCstr(tempstr);
 			strcpy(filename, (char *)tempstr);
 			if (selectscenario(filename, reply204)) {
-				flag_5197 = 0;
+				monsterset = 0;
 				partyselect(0);
 				SetPort(background);
 				BackColor(blackColor);
 				DrawDialog(background);
-				if (charnum < 0) return;
+				if (charnum < 0) return (0);
 				EnableItem(gBeast, 0);
 				EnableItem(gScenario, 0);
 				EnableItem(gParty, 0);
@@ -717,14 +722,18 @@ short HandleMenuChoice(void)
 				DisableItem(gFile, 1);
 				DisableItem(gGame, 1);
 				EnableItem(gGame, 3);
-				tyme204.sec = 0;
-				tyme204.min = 0;
-				tyme204.hour = 0;
-				tyme204.mday = 1;
-				tyme204.mon = 0;
-				tyme204.year = 100;
-				tyme204.yday = 1;
-				tyme204.isdst = -1;
+				{
+					short *tp = (short *)tyme;
+					tp[0] = 0;   /* tm_sec */
+					tp[1] = 0;   /* tm_min */
+					tp[2] = 0;   /* tm_hour */
+					tp[3] = 1;   /* tm_mday */
+					tp[4] = 0;   /* tm_mon */
+					tp[5] = 100; /* tm_year */
+					tp[6] = 0;   /* tm_wday */
+					tp[7] = 1;   /* tm_yday */
+					tp[8] = -1;  /* tm_isdst */
+				}
 				setupnewgame();
 				for (t = 0; t <= charnum; t++) {
 					if (c[t].stamina < 1) killparty++;
@@ -734,20 +743,16 @@ short HandleMenuChoice(void)
 					}
 				}
 				/* Added in 6.1.2: load scenario Global script header */
-				global_data[0] = 0;
+				for (t = 0; t < 30; t++) globalmacro[t] = 0;
 				getfilename("Global");
 				if ((fp = fopen(filename, "rb")) != NULL) {
-					fread(global_data, 0x3C, 1, fp);
+					fread(globalmacro, sizeof(globalmacro), 1, fp);
 					fclose(fp);
 #ifdef REALMZ_SDL_BUILD
-					BE_SwapShorts(global_data, 30);
+					BE_SwapShorts(globalmacro, 30);
 #endif
 				}
-				mainscreeninit(0);
-				if (global_data[0]) {
-					updatemain(0, -1);
-					newland(0, 0, 0, 0, 1, global_data[0], 0);
-				}
+				mainscreeninit(0, globalmacro[0]);
 				return (1);
 			}
 			break;
@@ -755,22 +760,22 @@ short HandleMenuChoice(void)
 		case 3: /* End Current Game */
 			if (!incombat204) {
 				if (question(1)) savegame(0);
-			} else if (question(10)) {
-				return;
+			} else if (!question(10)) {
+				return (0);
 			}
 			for (t = 0; t <= charnum; t++) savecharacter(t, 0);
 			/* Added in 6.1.2: run scenario Global end-game script if present */
-			global_data[2] = 0;
+			for (t = 0; t < 30; t++) globalmacro[t] = 0;
 			getfilename("Global");
 			if ((fp = fopen(filename, "rb")) != NULL) {
-				fread(global_data, 0x3C, 1, fp);
+				fread(globalmacro, sizeof(globalmacro), 1, fp);
 				fclose(fp);
 #ifdef REALMZ_SDL_BUILD
-				BE_SwapShorts(global_data, 30);
+				BE_SwapShorts(globalmacro, 30);
 #endif
-				if (global_data[2]) {
-					updatemain(0, -1);
-					newland(0, 0, 0, 0, 1, global_data[2], 0);
+				if (globalmacro[2]) {
+					updatemain(TRUE, -1);
+					newland(0L, 0L, 1, globalmacro[2], 0);
 				}
 			}
 			partyloss(0);

@@ -21,8 +21,8 @@ void initscenario(void)
 	ForeColor(yellowColor);
 	DialogStr(2, "\pBuilding.....Please wait.");
 	EnableItem(gSpellMenu, 0);
-	EnableItem(gMenu2216, 0);
-	DisableItem(gMenu2216, 5);
+	EnableItem(gParty, 0);
+	DisableItem(gParty, 5);
 	/* Added in 3.3: clear 90x90 seen fog-of-war map and check free disk space */
 	for (t = 0; t < 90; t++) {
 		for (tt = 0; tt < 90; tt++) seen[t][tt] = 0;
@@ -38,7 +38,8 @@ void initscenario(void)
 		map_e812[t] = 0;
 	}
 	map_e808[0] = 1;
-	var_3b48 = 1;
+	journal_idx = 1;
+	for (t = 0; t < 3000; t++) journal_seen[t] = 0;
 	seg09_2396(0);
 	/* Changed in 4.1.2: calls setspellsmenu() instead of loadpixmap() */
 	setspellsmenu();
@@ -198,6 +199,10 @@ void initscenario(void)
 	var_51a8 = 0;
 	lookx = 0;
 	nomagic_party_515 = 0;
+	no_regen_515 = 0;
+	nomagic_mon_515 = 0;
+	hidexy_515 = 0;
+	lr_party = 0;
 	loadland(landlevel, 1);
 	BackColor(blackColor);
 	ForeColor(yellowColor);

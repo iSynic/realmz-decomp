@@ -6,6 +6,7 @@ void killbody(short mon, short defer_idx)
 {
 	short save_a[8];
 	short save_b[8];
+	short save_ec[5];
 	Rect iconrect;
 	short tempstamina;
 	short t, escape;
@@ -48,7 +49,7 @@ void killbody(short mon, short defer_idx)
 				updatelight(mon, 0);
 				if (c[mon].traiter) killmon++;
 				else if (!c[mon].traiter && c[mon].condition[25] < 1) killparty++;
-				c[mon].condition[25] = 0;
+				c[mon].condition[25] = c[mon].pad3b_odd = 0;
 				for (t = 0; t < 40; t++) if (c[mon].condition[t] > 0) c[mon].condition[t] = 0;
 			}
 
@@ -95,27 +96,33 @@ void killbody(short mon, short defer_idx)
 			/* Added in 3.3: execute monster death event */
 			indeathevent = 1;
 			for (t = 0; t < 8; t++) {
-				save_a[t] = saved_a[t];
-				save_b[t] = saved_b[t];
+				save_a[t] = infodoor.code[t];
+				save_b[t] = infodoor.id[t];
+			}
+			for (t = 0; t < 5; t++) {
+				save_ec[t] = extracode[t];
 			}
 			if (!defer_idx) {
 				loaddoor2(monster33[mon - 10].deathevent);
 				bodyground(mon, 0);
 				bodyfield(mon);
 				deathq_mon = mon - 10;
-				newland(0, 0, 0, 0, -1, monster33[mon - 10].deathevent, mon);
+				newland(0L, 0L, -1, monster33[mon - 10].deathevent, mon);
 				deathq_mon = 0;
+				monster33[mon - 10].traiter = 0;
 			} else {
 				loaddoor2(deathq[defer_idx - 1].eventid);
 				if (deathq[defer_idx - 1].monnum)
 					deathq_mon = deathq[defer_idx - 1].monnum;
-				newland(0, 0, 0, 0, -1, deathq[defer_idx - 1].eventid, -defer_idx);
+				newland(0L, 0L, -1, deathq[defer_idx - 1].eventid, -defer_idx);
 			}
-			monster33[mon - 10].traiter = 0;
 			if (q[q_idx] != -1) combatupdate2(q[q_idx]);
 			for (t = 0; t < 8; t++) {
-				saved_a[t] = save_a[t];
-				saved_b[t] = save_b[t];
+				infodoor.code[t] = save_a[t];
+				infodoor.id[t] = save_b[t];
+			}
+			for (t = 0; t < 5; t++) {
+				extracode[t] = save_ec[t];
 			}
 			deathq_flag = 0;
 			indeathevent = 0;
@@ -143,7 +150,7 @@ void killbody(short mon, short defer_idx)
 			}
 			if (escape > charnum) {
 				killmon = numenemy;
-				party_fled = 1;
+				fled_flag = 1;
 				getup(0);
 			}
 		}

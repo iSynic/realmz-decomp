@@ -129,10 +129,10 @@ void newcharacter(register short level)
 
 		characterl.agegroup = 0;
 		NEW_515_seg03_535A(characterl.race, 1, 1);
-		if (c_short[0x7D] > 1) NEW_515_seg03_535A(characterl.race, 1, 2);
-		if (c_short[0x7D] > 2) NEW_515_seg03_535A(characterl.race, 1, 3);
-		if (c_short[0x7D] > 3) NEW_515_seg03_535A(characterl.race, 1, 4);
-		if (c_short[0x7D] > 4) NEW_515_seg03_535A(characterl.race, 1, 5);
+		if (c_short[0x7D] > 1) NEW_515_seg03_535A(characterl.race, 2, 1);
+		if (c_short[0x7D] > 2) NEW_515_seg03_535A(characterl.race, 3, 1);
+		if (c_short[0x7D] > 3) NEW_515_seg03_535A(characterl.race, 4, 1);
+		if (c_short[0x7D] > 4) NEW_515_seg03_535A(characterl.race, 5, 1);
 
 		for (i = 0; i < 7; i++) {
 			idx = (i == 6) ? 5 : i;

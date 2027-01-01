@@ -318,7 +318,7 @@ void showresults(short tar, short special, short from)
 			delay(60);
 			break;
 		case -46:
-			if (!fumble_disabled) DrawString("\pFumbled Weapon");
+			if (allowfumble) DrawString("\pFumbled Weapon");
 			else DrawString("\pFumble Disabled");
 			delay(60);
 			break;

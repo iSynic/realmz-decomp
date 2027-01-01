@@ -436,7 +436,7 @@ endmonturn:
 					goto loopend;
 
 				case mouseDown:
-					if (gTheEvent.modifiers == 0x0100) {
+					if (BitAnd(gTheEvent.modifiers, cmdKey)) {
 						if (PtInRect(point, &lookrect)) {
 							combatinfo(charup);
 							break;
@@ -463,7 +463,7 @@ endmonturn:
 									buttonrect.bottom = buttonrect.top + 34;
 									buttonrect.left = 522 + gHOffset;
 									buttonrect.right = buttonrect.left + 34;
-									if (PtInRect(gTheEvent.where, &buttonrect)) theControl = castspellsbut;
+									if (PtInRect(gTheEvent.where, &buttonrect)) theControl = turn;
 
 									buttonrect.top = 326 + gVOffset;
 									buttonrect.bottom = buttonrect.top + 18;
@@ -472,7 +472,7 @@ endmonturn:
 									if (PtInRect(gTheEvent.where, &buttonrect)) key = 0x0567;
 
 									buttonrect.left = 470 + gHOffset;
-									buttonrect.right = buttonrect.left + 50 + gVOffset;
+									buttonrect.right = buttonrect.left + 50;
 									if (PtInRect(gTheEvent.where, &buttonrect)) key = 0x0366;
 
 									buttonrect.left = 417 + gHOffset;
@@ -587,7 +587,7 @@ gotkey:
 							buttonrect.bottom = buttonrect.top + 18;
 							buttonrect.right = buttonrect.left + 44;
 							downbutton(1);
-							theControl = btn_turn;
+							theControl = combatitem;
 							break;
 						case 0x0d77:
 							buttonrect.top = 326 + gVOffset;
@@ -654,8 +654,9 @@ gotkey:
 								delaywho = q[lightthresh];
 								for (ttt = lightthresh; ttt < 110; ttt++) {
 									q[ttt] = q[ttt + 1];
-									if (q[ttt] < 9) c[q[ttt]].position--;
+									if ((q[ttt] < 9) && (q[ttt] > -1)) c[q[ttt]].position--;
 								}
+								q[109] = delaywho;
 								c[delaywho].position = 109;
 								lightthresh--;
 								getup(1);
@@ -727,7 +728,7 @@ gotkey:
 							} else if (!c[charup].condition[1] && !c[charup].traiter &&
 							           !c[charup].condition[29] && !c[charup].condition[2] &&
 							           !c[charup].condition[6]) {
-								if (pickclass("\pEmbrace Cowardice", "\pStay and Fight") == 2) {
+								if (question3("\pEmbrace Cowardice", "\pStay and Fight") == 2) {
 									bodyground(charup, 0);
 									bodyfield(charup);
 									pos[charup][0] = pos[charup][1] = c[charup].position = q[lightthresh] = -1;
@@ -789,10 +790,10 @@ gotkey:
 					/* Added in 3.3: quick-spell hotkey dispatch (1-0) */
 					if (quickspell) {
 						if (charup < 6) {
-							castcaste = quickspells[charup][quickspell].caste;
-							castlevel = quickspells[charup][quickspell].level;
-							castnum = quickspells[charup][quickspell].num;
-							powerlevel = quickspells[charup][quickspell].power;
+							castcaste = quickspells[charup][quickspell - 1].caste;
+							castlevel = quickspells[charup][quickspell - 1].level;
+							castnum = quickspells[charup][quickspell - 1].num;
+							powerlevel = quickspells[charup][quickspell - 1].power;
 							loadspell(castcaste, castlevel, castnum);
 							c[charup].stat_spellscast++;
 							last_cast_flag_515 = 1;
@@ -841,7 +842,7 @@ gotkey:
 					}
 
 					if (theControl && q[lightthresh] < 9) {
-						if (charselectnew > charnum) checkparty(0);
+						if (killparty > charnum) partyloss(0);
 						combatchoice();
 						if (c[charup].pad3b_odd < 2) getup(0);
 					}

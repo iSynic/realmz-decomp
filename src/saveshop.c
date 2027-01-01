@@ -54,7 +54,7 @@ short openshop(short mode)
 			MoveControl(ctrl_215a, (**ctrl_215a).contrlRect.left + gHOffset / 2, (**ctrl_215a).contrlRect.top);
 		}
 	}
-	flag_2240 = 1;
+	blank = TRUE;
 	SetPort(gshop);
 	TextSize(14);
 	TextFont(font2);
@@ -98,7 +98,7 @@ short openshop(short mode)
 	}
 	if (characterl.numitems - 9 > 0) SetCtlMax(ctrl_2146, characterl.numitems - 9);
 	else SetCtlMax(ctrl_2146, 0);
-	if (!mode) var_20ee = 0;
+	if (!mode) shopselection = 0;
 	if (mode == 2) {
 		gCurCtrl = ctrl_217e;
 		change(0, 2);

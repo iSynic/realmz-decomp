@@ -24,8 +24,8 @@ char play;
 		if (play) warn(29);
 		goto out;
 	}
-	/* Changed in 3.3: unique-item check moved after race/caste and gated by !allowdup */
-	if ((item.pad1a[1] < 0) && (!allowdup)) {
+	/* Changed in 3.3: unique-item check moved after race/caste and gated by allowunique */
+	if ((item.pad1a[1] < 0) && (allowunique)) {
 		for (t = 0; t <= charnum; t++) {
 			if (t != character) {
 				if (checkforitem(item.itemid, false, t)) {
@@ -70,15 +70,21 @@ char play;
 				if (c[character].items[itemnum].ident) c[character].weaponnum = 1;
 				else c[character].weaponnum = 0;
 				reply = true;
-				*((char *)&c[character].pad6a2) = false;
+				c[character].toggle = false;
 			}
 			break;
 		case 15:
 			if (!c[character].armor[15]) {
+				if (BitTst((unsigned char *)&item + 0x24, 12L)) {
+					if (!c[character].armor[10]) {
+						if (play) warn(24);
+						goto out;
+					}
+				}
 				c[character].armor[15] = item.itemid;
 				if (c[character].items[itemnum].ident) c[character].missilenum = 1;
 				else c[character].missilenum = 0;
-				*((char *)&c[character].pad6a2) = true;
+				c[character].toggle = true;
 				reply = true;
 			}
 			break;

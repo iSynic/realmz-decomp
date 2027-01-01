@@ -377,7 +377,7 @@ backup:
 							if (first) {
 								c[charselectnew].load += (item.pad1a[0] +
 									(c[charselectnew].items[count].charge * item.pad60[0]));
-								dropitem(charselectnew, c[charselectnew].items[count].id, count, 0);
+								dropitem(charselectnew, c[charselectnew].items[count].id, count, 0, FALSE);
 								count--;
 							} else {
 								first = count + 1;
@@ -430,7 +430,7 @@ backup:
 						c[charselectnew].items[itemselectnew + incr_w].charge--;
 					itemused = -(item.sp5 + 100);
 					c[charselectnew].load -= item.pad60[0];
-					if (c[charselectnew].items[itemselectnew + incr_w].charge <= 0 && item.pad60[1]) {
+					if (!c[charselectnew].items[itemselectnew + incr_w].charge && item.pad60[1]) {
 						backvalue = 3;
 						play = 1;
 						goto dropitemsfast;
@@ -439,13 +439,6 @@ backup:
 				}
 
 				if (item.sp2 > 1100 && (usecharge || item.pad1a[2] < 0)) {
-					if (!item.race[c[charselectnew].race] && !encountflag) {
-						SetPort(itemswindow);
-						warn(30);
-						SetPort(itemswindow);
-						itemused = 0;
-						goto backup;
-					}
 					if (!canuse(-1, c[charselectnew].race, c[charselectnew].caste) && !encountflag) {
 						SetPort(itemswindow);
 						warn(29);
@@ -780,7 +773,7 @@ backup:
 				play = TRUE;
 			dropitemsfast:
 				dropitem(charselectnew, c[charselectnew].items[itemselectnew + incr_w].id,
-				         itemselectnew + incr_w, play);
+				         itemselectnew + incr_w, play, FALSE);
 				SetPort(charstat);
 				ForeColor(yellowColor);
 				TextSize(20);

@@ -14,7 +14,6 @@ void iconselect(short mode)
 	GetPort(&oldport);
 	if (mode != 2) ParamText("\pSelect Character Combat Icon", "\p", "\p", "\p");
 	win = GetNewDialog(170, 0L, (WindowPtr)-1L);
-	if (mode == 2) DialogStr(70, "\p");
 	SetPort(win);
 	BackPixPat(greyPat);
 	TextFont(font);
@@ -85,7 +84,7 @@ void iconselect(short mode)
 			}
 		} else if (mode == 2) {
 			GetDItem(win, 45, &itemType, &itemHandle, &itemRect);
-			ploticon3(partyicon + 9000, itemRect);
+			ploticon3(horseicon + 9000, itemRect);
 		} else {
 			GetDItem(win, 33, &itemType, &itemHandle, &itemRect);
 			pict(154, itemRect);
@@ -142,10 +141,10 @@ draw_page:
 			if (itemHit > 2 && itemHit < 33) {
 				if (mode == 2 && itemHit > 8) {
 					sound(130);
-					partyicon = page + itemHit - 9;
+					horseicon = page + itemHit - 9;
 					GetDItem(win, 45, &itemType, &itemHandle, &itemRect);
 					EraseRect(&itemRect);
-					ploticon3(partyicon + 9000, itemRect);
+					ploticon3(horseicon + 9000, itemRect);
 				} else if (mode != 2) {
 					sound(130);
 					if (itemHit < 9) characterl.iconid = racebase + itemHit + 8997;
@@ -203,8 +202,10 @@ void viewrestrictions(void)
 	DrawControls(restrict_dlg);
 
 	DialogStr(4, (StringPtr)scen_ri_desc_515);
-	DialogNum(65, scen_maxchar_515);
-	DialogNum(66, scen_maxlvl_515);
+	if (scen_maxchar_515) DialogNum(65, scen_maxchar_515);
+	else DialogStr(65, "\p");
+	if (scen_maxlvl_515) DialogNum(66, scen_maxlvl_515);
+	else DialogStr(66, "\p");
 
 	for (t = 0; t < 30; t++) {
 		GetDItem(gCurrent, t + 5, &itemType, &itemHandle, &itemRect);

@@ -86,9 +86,9 @@ void pickrace_515(short mode)
 		characterl.race = 1;
 	}
 
-	for (t = 1; t < 30; t++) {
+	for (t = 1; t <= 30; t++) {
 		load_race_caste_515(t, 0);
-		race_icon[t] = *(short *)(race_rec_515 + 0x14E);
+		race_icon[t - 1] = *(short *)(race_rec_515 + 0x14E);
 	}
 
 redraw:
@@ -229,11 +229,11 @@ redraw:
 			/* Popup race selector menu (MENU 131) */
 			menu = GetMenu(131);
 			InsertMenu(menu, -1);
-			for (t = 1; t < 31; t++) {
+			for (t = 1; t <= 30; t++) {
 				GetIndString(tempstr, 129, t);
 				if (StringWidth(tempstr) != 0) {
 					AppendMenu(menu, tempstr);
-					SetItemIcon(menu, t, race_icon[t] * 6 + 251);
+					SetItemIcon(menu, t, race_icon[t - 1] * 6 + 251);
 					if (allow_tbl[t - 1][characterl.caste - 1] == 0) {
 						DisableItem(menu, t);
 					}
@@ -245,8 +245,9 @@ redraw:
 			DeleteMenu(131);
 			ReleaseResource((Handle)menu);
 			if (itemHit != 0) {
-				characterl.portrait = itemHit * 6 + 251;
 				characterl.race = itemHit;
+				load_race_caste_515(characterl.race, 0);
+				characterl.portrait = (*(short *)(race_rec_515 + 0x14E)) * 6 + 251;
 				goto redraw;
 			}
 		}

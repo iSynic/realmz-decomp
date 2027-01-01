@@ -116,6 +116,10 @@ tryagain:
 			else saveland(landlevel);
 			landlevel = 0;
 			indung = partyx = partyy = 0;
+			save_flag_88ec = 0;
+			nomagic_party_515 = 0;
+			nomagic_mon_515 = 0;
+			no_regen_515 = 0;
 			GetItem(gScenMenu, currentscenario, tempstr);
 			PtoCstr(tempstr);
 			makepath((char *)tempstr);
@@ -133,30 +137,30 @@ tryagain:
 			lookx = 0;
 			looky = 0;
 			loadland(landlevel, 1);
-			needupdate_flag = 1;
+			turnundead_avail = save_flag_c1 = 1;
 			centerpict();
 			in_func();
 			goto out;
 		} else if (!strcmp(gotword, "boat")) {
-			drawstr("\p0 = Leave Boat", 40, 20, 6000, -1);
+			drawstr("\p0 = Leave Boat", 20, 40, -1, 6000);
 			getword();
 			StringToNum((unsigned char *)gotword, &freemem);
-			cheat_666_515 = (freemem == 666);
+			inboat = (freemem == 666);
 			centerpict();
 			in_func();
 			goto out;
 		} else {
 			if (!strcmp(gotword, "turn")) {
-				drawstr("\pTurning Enabled.", 40, 20, 6000, -1);
-				needupdate_flag = 1;
+				drawstr("\pTurning Enabled.", 20, 40, -1, 6000);
+				turnundead_avail = save_flag_c1 = 1;
 			}
 			if (!strcmp(gotword, "give item")) {
-				drawstr("\pItem ID Number:", 40, 20, 6000, -1);
+				drawstr("\pItem ID Number:", 20, 40, -1, 6000);
 				getword();
-				for (loc_t = 0; loc_t < 20; loc_t++) booty_items[loc_t] = 0;
+				for (loc_t = 0; loc_t < 20; loc_t++) treasure_data[loc_t] = 0;
 				StringToNum((unsigned char *)gotword, &freemem);
-				booty_items[0] = (short)freemem;
-				drawstr("\p", 40, 20, 0, -1);
+				treasure_data[0] = (short)freemem;
+				drawstr("\p", 20, 40, -1, 0);
 				booty(1);
 				updatemain(FALSE, -1);
 				SetMenuBar(gMenuBar);
@@ -166,6 +170,9 @@ tryagain:
 				goto out;
 			} else if (!strcmp(gotword, "camp")) {
 				save_flag_88ec = 0;
+				nomagic_party_515 = 0;
+				nomagic_mon_515 = 0;
+				no_regen_515 = 0;
 				updatemain(FALSE, -1);
 				SetMenuBar(gMenuBar);
 				InsertMenu(gMenu1, -1);
@@ -175,7 +182,7 @@ tryagain:
 			} else if (!strcmp(gotword, "change land")) {
 			if (indung) return 0;
 			saveland(landlevel);
-			drawstr("\pLand level: X: Y: ID/Bit:", 40, 20, 6000, -1);
+			drawstr("\pLand level: X: Y: ID/Bit:", 20, 40, -1, 6000);
 			getword();
 			StringToNum((unsigned char *)gotword, &freemem);
 			getword();
@@ -184,7 +191,7 @@ tryagain:
 			StringToNum((unsigned char *)gotword, &val2);
 			getword();
 			StringToNum((unsigned char *)gotword, &val3);
-			drawstr("\p", 40, 20, 0, -1);
+			drawstr("\p", 20, 40, -1, 0);
 			loadland(freemem, 1);
 			temp = (short)val1;
 			loc_y = (short)val2;
@@ -201,12 +208,12 @@ tryagain:
 			if (indung) saveland(dunglevel);
 			else saveland(landlevel);
 			oldindung = indung;
-			drawstr("\pLand Level:   Door Number:", 40, 20, 6000, -1);
+			drawstr("\pLand Level:   Door Number:", 20, 40, -1, 6000);
 			getword();
 			StringToNum((unsigned char *)gotword, &freemem);
 			getword();
 			StringToNum((unsigned char *)gotword, &val1);
-			drawstr("\p", 40, 20, 0, -1);
+			drawstr("\p", 20, 40, -1, 0);
 			if (freemem < 1) indung = 1;
 			else indung = 0;
 			loadland(abs((short)freemem) - 1, 1);
@@ -234,14 +241,14 @@ tryagain:
 		} else if (!strcmp(gotword, "activate door")) {
 			if (indung) saveland(dunglevel);
 			else saveland(landlevel);
-			drawstr("\pLand Level:   Door Number:    New Percent:", 40, 20, 6000, -1);
+			drawstr("\pLand Level:   Door Number:    New Percent:", 20, 40, -1, 6000);
 			getword();
 			StringToNum((unsigned char *)gotword, &freemem);
 			getword();
 			StringToNum((unsigned char *)gotword, &val1);
 			getword();
 			StringToNum((unsigned char *)gotword, &val2);
-			drawstr("\p", 40, 20, 0, -1);
+			drawstr("\p", 20, 40, -1, 0);
 			if (freemem > 0) loadland(freemem - 1, 1);
 			else loadland(freemem - 1, 1);
 			doors[val1].percent = (char)val2;
@@ -252,10 +259,10 @@ tryagain:
 			in_func();
 			goto out;
 		} else if (!strcmp(gotword, "trigger time")) {
-			drawstr("\pTime Encounter:", 40, 20, 6000, -1);
+			drawstr("\pTime Encounter:", 20, 40, -1, 6000);
 			getword();
 			StringToNum((unsigned char *)gotword, &freemem);
-			drawstr("\p", 40, 20, 0, -1);
+			drawstr("\p", 20, 40, -1, 0);
 			fp = fopen(":Data Files:CTD3", "r+b");
 			fseek(fp, freemem * 0x28L, SEEK_SET);
 			fread(&timeenc, 0x28, 1, fp);
@@ -280,42 +287,46 @@ tryagain:
 			in_func();
 			goto out;
 		} else if (!strcmp(gotword, "trigger simple")) {
-			drawstr("\pSimple Encounter:", 40, 20, 6000, -1);
+			drawstr("\pSimple Encounter:", 20, 40, -1, 6000);
 			getword();
 			StringToNum((unsigned char *)gotword, &freemem);
-			drawstr("\p", 40, 20, 0, -1);
+			drawstr("\p", 20, 40, -1, 0);
 			temp = (short)freemem;
 			runencounter(0L, 0L, 2, temp, 0);
 			centerpict();
 			in_func();
 			goto out;
 		} else if (!strcmp(gotword, "trigger complex")) {
-			drawstr("\pComplex Encounter:", 40, 20, 6000, -1);
+			drawstr("\pComplex Encounter:", 20, 40, -1, 6000);
 			getword();
 			StringToNum((unsigned char *)gotword, &freemem);
-			drawstr("\p", 40, 20, 0, -1);
+			drawstr("\p", 20, 40, -1, 0);
 			temp = (short)freemem;
 			runencounter(0L, 0L, 3, temp, 0);
 			centerpict();
 			in_func();
 			goto out;
 		} else if (!strcmp(gotword, "set quest")) {
-			drawstr("\pQuest ID:   1 = Set, 0 = Clear", 40, 20, 6000, -1);
+			drawstr("\pQuest ID:   1 = Set, 0 = Clear", 20, 40, -1, 6000);
 			getword();
 			StringToNum((unsigned char *)gotword, &val1);
 			getword();
 			StringToNum((unsigned char *)gotword, &val2);
-			drawstr("\p", 40, 20, 0, -1);
+			drawstr("\p", 20, 40, -1, 0);
 			if (val1 == 127) val2 = 0;
-			questflags[val1] = (char)val2;
+			quest[val1] = (char)val2;
 			centerpict();
 			in_func();
 			goto out;
+		} else if (!strcmp(gotword, "cast spell")) {
+			nomagic_party_515 = 0;
+			nomagic_mon_515 = 0;
+			no_regen_515 = 0;
 		} else if (!strcmp(gotword, "give creature")) {
-			drawstr("\pCreature ID:", 40, 20, 6000, -1);
+			drawstr("\pCreature ID:", 20, 40, -1, 6000);
 			getword();
 			StringToNum((unsigned char *)gotword, &val1);
-			drawstr("\p", 40, 20, 0, -1);
+			drawstr("\p", 20, 40, -1, 0);
 			temp = (short)val1;
 			makepath("Data MD");
 			fp = fopen(filename, "rb");
@@ -325,12 +336,14 @@ tryagain:
 #ifdef REALMZ_SDL_BUILD
 			BE_SwapMonsterRec(&temp_mon);
 #endif
-			numnpc++;
-			temp_mon.stamina = temp_mon.staminamax = temp_mon.hd * 6 + temp_mon.bonus;
-			temp_mon.maxspellpoints = temp_mon.spellpoints;
-			temp_mon.traiter = 0;
-			npc[numnpc - 1] = temp_mon;
-			updatenpcs();
+			if (heldover < 20) {
+				heldover++;
+				temp_mon.stamina = temp_mon.staminamax = temp_mon.hd * 6 + temp_mon.bonus;
+				temp_mon.maxspellpoints = temp_mon.spellpoints;
+				temp_mon.traiter = 0;
+				holdover[heldover - 1] = temp_mon;
+			}
+			updatenpcmenu();
 			centerpict();
 			in_func();
 			goto out;
@@ -347,6 +360,7 @@ tryagain:
 		if (!enc2.spellid[0]) goto nochoice;
 		scribing33 = 1;
 		spell = castspell();
+		centerpict();
 	tryspell:
 		updatemain(TRUE, -1);
 	tryspell2:

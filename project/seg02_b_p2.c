@@ -5,3 +5,4 @@
 #include "checkpirate.c"
 #include "checkpiratename.c"
 #include "registergame.c"
+#include "ecap_ext.c"

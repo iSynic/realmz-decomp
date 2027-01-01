@@ -360,7 +360,7 @@ void ToolBoxInit(void)
 	bm288.baseAddr = NewPtrClear(288 * bm288.rowBytes);
 	oldCopyBits = (Ptr)GetTrapAddress(0xA85D);
 
-	strcpy((char *)&gFInfo.fdCreator, "RLMZ");
+	BlockMove("RLMZ", &gFInfo.fdCreator, 4L);
 
 	greencolor.green = 65535;
 	lightgrey.green = lightgrey.red = lightgrey.blue = 0xAAAA;
@@ -436,7 +436,7 @@ void ToolBoxInit(void)
 
 	if ((fp = fopen(":Data Files:Data S", "rb")) == 0L)
 		scratch2(4);
-	fread(spelldata33, 12600, 1, fp);
+	fread(spelldata33, 15750, 1, fp);
 	fclose(fp);
 
 	open_data_races_515();

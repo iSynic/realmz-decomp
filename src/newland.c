@@ -4,12 +4,12 @@
 short newland(long px, long py, short mode, short flag, short flag2)
 {
 	char step_cnt = 0;
-	short cur_enc_id, saved_idx, enc1_id, enc2_id, opcode;
-	char saved_y, moved_flag = 0;
-	char sub_flag, apply_cond, keep_pos = 0, saved_mode;
+	short cur_enc_id, saved_idx, saved_outer_idx = 0, enc1_id, enc2_id, opcode;
+	char saved_y, moved_flag = 0, noseconddoor = 0;
+	char sub_flag = 0, apply_cond, keep_pos = 0, saved_mode;
 	DoorRec saved_door, saved_door_orig;
 	char ce_buf[0x6A];
-	short idx, i, r;
+	short idx, i, r, temp_v, temp2_v, oldview;
 	FILE *fp = NULL;
 	char save_dung, cnt, saved_x;
 	short save_op[8], save_val[8];
@@ -17,6 +17,7 @@ short newland(long px, long py, short mode, short flag, short flag2)
 	short slot_idx, fumbleditem;
 	short sx, sy, sr_lo, sr_hi, dx, dy;
 	Rect summon_bounds;
+	static short holddoorposforbattle;
 	static char ap_stack_flag = 0;
 
 	(void)step_cnt;
@@ -31,7 +32,8 @@ short newland(long px, long py, short mode, short flag, short flag2)
 
 	if (mode != -1) {
 		keep_pos = 0;
-		enc_mode = 0;
+		noseconddoor = 0;
+		encountflag = 0;
 		enc_left = 0;
 
 		if (mode == 1) {
@@ -101,20 +103,20 @@ run_one_op:
 
 	if (mode == -1) return 0;
 
-	if (!mode && !enc_mode) {
+	if (!mode && !encountflag) {
 		curdoor.pct = -1;
 		doorlist[curdoor_idx].pct = -1;
 	}
 
 finish_enc:
-	if (enc_mode == 2) {
+	if (encountflag == 2) {
 		if (--enc_left > 0) goto do_enc2_loop;
 	}
-	if (enc_mode == 1) {
+	if (encountflag == 1) {
 		if (--enc_left > 0) goto do_enc1_loop;
 	}
 
-	enc_mode = 0;
+	encountflag = 0;
 	if (incombat_w) goto finish_done;
 
 	if ((curdoor.level != landlevel) && !moved_flag) {
@@ -122,6 +124,7 @@ finish_enc:
 			saveland(landlevel);
 			landlevel = curdoor.level;
 			loadland(landlevel, 1);
+			goto updatepostion;
 		} else {
 			saveland(dunglevel);
 			dunglevel = curdoor.level;
@@ -130,17 +133,17 @@ finish_enc:
 	}
 
 	if (((partyx + lookx != curdoor.x) || (partyy + looky != curdoor.y)) && !moved_flag) {
-		px = partyx = curdoor.x;
-		py = partyy = curdoor.y;
+updatepostion:
+		px = lookx = curdoor.x;
+		py = looky = curdoor.y;
 		if (keep_pos) {
 			curdoor.x = saved_x;
 			curdoor.y = saved_y;
 			doorlist[curdoor_idx] = curdoor;
 		}
-		deltax = deltay = 0;
-		lookx = looky = 0;
+		partyx = partyy = deltax = deltay = 0;
 		centerpict();
-		if (abs(field[partyx + lookx][partyy + looky]) > 999) {
+		if ((abs(field[partyx + lookx][partyy + looky]) > 999) && !noseconddoor) {
 			moved_flag = 1;
 			goto find_door;
 		}

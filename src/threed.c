@@ -88,7 +88,7 @@ short gox, goy;
 char dir;
 {
 	long checktime;
-	short wall, curs_id, old_curs = 20;
+	short wall, curs_id = 0, old_curs = 20;
 	Boolean forward = FALSE, skiptime = TRUE;
 	Boolean bringbacktag, goodkey;
 	char rep = FALSE;
@@ -131,6 +131,13 @@ move:
 	startover:
 		key = goodkey = skiptime = forward = 0;
 
+		if (StillDown()) {
+			delay(10);
+			GetMouse(&point);
+			if (StillDown())
+				goto doitagainsam;
+		}
+
 		if (BitAnd(gTheEvent.modifiers, alphaLock))
 			warn(21);
 
@@ -145,15 +152,43 @@ move:
 		point = gTheEvent.where;
 		GlobalToLocal(&point);
 
+	doitagainsam:
 		if (!suspended) {
 			if (!PtInRect(point, &backrect)) {
 				SetCCursor(sword);
-				lastdir = 20;
+				lastdir = old_curs = 20;
+				curs_id = 0;
+			} else if (use3d == 1) {
+				curs_id = 128;
+				itemRect = threed_up_8r1;
+				if (PtInRect(point, &itemRect)) curs_id = 165;
+				itemRect = threed_down_8r1;
+				if (PtInRect(point, &itemRect)) curs_id = 166;
+				itemRect = threed_left_8r1;
+				if (PtInRect(point, &itemRect)) curs_id = 167;
+				itemRect = threed_right_8r1;
+				if (PtInRect(point, &itemRect)) curs_id = 168;
+				if (curs_id != old_curs) {
+					old_curs = curs_id;
+					dir_cursor = GetCCursor(curs_id);
+					if (dir_cursor) {
+						SetCCursor(dir_cursor);
+						DisposCCursor(dir_cursor);
+					}
+				}
 			} else {
-				dir_cursor = GetCCursor(130);
-				if (dir_cursor) {
-					SetCCursor(dir_cursor);
-					DisposCCursor(dir_cursor);
+				curs_id = 142;
+				if ((point.v <= point.h) && (point.h <= 320 + gHOffset / 2 - point.v)) curs_id = 139;
+				if ((point.h <= point.v) && (point.v <= 320 + gHOffset / 2 - point.h)) curs_id = 141;
+				if ((320 + gVOffset / 2 - point.h <= point.v) && (point.h <= point.v)) curs_id = 145;
+				if ((320 + gVOffset / 2 - point.v <= point.h) && (point.v <= point.h)) curs_id = 143;
+				if (curs_id != old_curs) {
+					old_curs = curs_id;
+					dir_cursor = GetCCursor(curs_id);
+					if (dir_cursor) {
+						SetCCursor(dir_cursor);
+						DisposCCursor(dir_cursor);
+					}
 				}
 			}
 		}
@@ -185,6 +220,61 @@ move:
 			break;
 
 		case mouseDown:
+			if ((curs_id > 20) && (curs_id != 128) && (curs_id != 142)) {
+				stepdx = stepdy = 0;
+				gCurCtrl = 0L;
+				switch (curs_id) {
+				case 165:
+					reRender = forward = TRUE;
+					switch (head) {
+					case 1: stepdy = -1; break;
+					case 2: stepdx = 1; break;
+					case 3: stepdy = 1; break;
+					case 4: stepdx = -1; break;
+					}
+					break;
+				case 166:
+					reRender = TRUE;
+					switch (head) {
+					case 1: stepdy = 1; break;
+					case 2: stepdx = -1; break;
+					case 3: stepdy = -1; break;
+					case 4: stepdx = 1; break;
+					}
+					break;
+				case 167:
+					head--;
+					reRender = TRUE;
+					break;
+				case 168:
+					head++;
+					reRender = TRUE;
+					break;
+				case 139:
+					head = 1;
+					stepdy = -1;
+					reRender = forward = TRUE;
+					break;
+				case 145:
+					head = 3;
+					stepdy = 1;
+					reRender = forward = TRUE;
+					break;
+				case 141:
+					head = 4;
+					stepdx = -1;
+					reRender = forward = TRUE;
+					break;
+				case 143:
+					head = 2;
+					stepdx = 1;
+					reRender = forward = TRUE;
+					break;
+				}
+				if (head > 4) head = 1;
+				if (head < 1) head = 4;
+				goto makemove;
+			}
 			thePart = FindWindow(gTheEvent.where, &whichWindow);
 			switch (thePart) {
 			case inMenuBar:
@@ -209,66 +299,7 @@ move:
 				point = gTheEvent.where;
 				GlobalToLocal(&point);
 				if (PtInRect(point, &backrect)) {
-					/* Changed in 8r1: 3D click rects from threed_*_8r1 and 800x600 2D diagonals */
-					if (use3d == 1) {
-						curs_id = 128;
-						itemRect = threed_up_8r1;
-						if (PtInRect(point, &itemRect)) curs_id = 165;
-						itemRect = threed_down_8r1;
-						if (PtInRect(point, &itemRect)) curs_id = 166;
-						itemRect = threed_left_8r1;
-						if (PtInRect(point, &itemRect)) curs_id = 167;
-						itemRect = threed_right_8r1;
-						if (PtInRect(point, &itemRect)) curs_id = 168;
-					} else {
-						curs_id = 142;
-						if ((point.v <= point.h) && (point.h <= 320 + gHOffset / 2 - point.v)) curs_id = 139;
-						if ((point.h <= point.v) && (point.v <= 320 + gHOffset / 2 - point.h)) curs_id = 141;
-						if ((320 + gVOffset / 2 - point.h <= point.v) && (point.h <= point.v)) curs_id = 145;
-						if ((320 + gVOffset / 2 - point.v <= point.h) && (point.v <= point.h)) curs_id = 143;
-					}
-					if (old_curs != curs_id) {
-						dir_cursor = GetCCursor(curs_id);
-						SetCCursor(dir_cursor);
-						DisposCCursor(dir_cursor);
-						old_curs = curs_id;
-					}
-					stepdx = stepdy = 0;
-					gCurCtrl = 0L;
-					if (curs_id == 165) {
-						reRender = forward = TRUE;
-						switch (head) {
-						case 1: stepdy = -1; break;
-						case 2: stepdx = 1; break;
-						case 3: stepdy = 1; break;
-						case 4: stepdx = -1; break;
-						}
-					} else if (curs_id == 166) {
-						reRender = TRUE;
-						switch (head) {
-						case 1: stepdy = 1; break;
-						case 2: stepdx = -1; break;
-						case 3: stepdy = -1; break;
-						case 4: stepdx = 1; break;
-						}
-					} else if (curs_id == 167) {
-						head--;
-						reRender = TRUE;
-					} else if (curs_id == 168) {
-						head++;
-						reRender = TRUE;
-					} else if (curs_id == 139) {
-						stepdy = -1;
-					} else if (curs_id == 145) {
-						stepdy = 1;
-					} else if (curs_id == 141) {
-						stepdx = -1;
-					} else if (curs_id == 143) {
-						stepdx = 1;
-					}
-					if (head > 4) head = 1;
-					if (head < 1) head = 4;
-					goto makemove;
+					break;
 				} else {
 					thePart = FindControl(point, mainwin, &gCurCtrl);
 					rep = FALSE;

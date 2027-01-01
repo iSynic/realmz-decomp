@@ -8,6 +8,7 @@ void textbox(short cls, short index, short click, short different, Rect newrect)
 	GrafPtr oldport;
 	TEHandle messagetext;
 	Rect userect;
+	short noteidx;
 
 	if (index == 0) return;
 
@@ -33,7 +34,7 @@ void textbox(short cls, short index, short click, short different, Rect newrect)
 	if (cls == -1) {
 		GetIndString(tempstr, 3, 1);
 		getfilename("Data SD2");
-		if ((fp = fopen(filename, "r")) == NULL) scratch(200);
+		if ((fp = fopen(filename, "rb")) == NULL) scratch(200);
 		fseek(fp, abs(index) * sizeof(tempstr), SEEK_SET);
 		fread(tempstr, sizeof(tempstr), 1, fp);
 		fclose(fp);
@@ -62,23 +63,26 @@ void textbox(short cls, short index, short click, short different, Rect newrect)
 	if ((!inspell) && (!inbooty)) sound(5000);
 
 	if (click) {
-		if (!alt_cursor_flag)
+		if (autonote)
 			SetCCursor(mouse);
 		else
-			SetCCursor(altcursor);
+			SetCCursor(notecursor);
 		delay(10);
-		gTheEvent.what = gTheEvent.modifiers = 0;
+		gTheEvent.what = gTheEvent.modifiers = gTheEvent.message = 0;
 		FlushEvents(everyEvent, 0);
 		for (;;) {
 			WaitNextEvent(everyEvent, &gTheEvent, 0L, 0L);
 			if ((gTheEvent.what == mouseDown) || (gTheEvent.what == keyDown))
 				break;
 		}
-		if (BitAnd(gTheEvent.modifiers, cmdKey) && (gTheEvent.message == 0x21174L)) {
-			if ((fp = fopen(":Data Files:Journal", "a+b")) != NULL) {
-				fwrite(tempstr, sizeof(tempstr), 1, fp);
-				fclose(fp);
-				flashmessage("\pNote Taken.", 30, 355, 20, 145);
+		if ((cls == -1) && (((gTheEvent.message & charCodeMask) == 'n') ||
+		    ((gTheEvent.message & charCodeMask) == 'N') || (autonote))) {
+			noteidx = abs(index);
+			if (noteidx > 0 && noteidx < 3000) {
+				journal_seen[noteidx] = TRUE;
+				journal_idx = noteidx;
+				if (!autonote)
+					flashmessage("\pNote Taken.", 30, 355 + gVOffset, 20, 145);
 			}
 		}
 		EraseRect(&userect);
@@ -116,6 +120,7 @@ char checkforrandom;
 	char s[20];
 	Boolean tag = FALSE;
 #ifdef REALMZ_SDL_BUILD
+	TimeEnc204 dt_tmp;
 typedef struct MacTm18 {
 	short tm_sec, tm_min, tm_hour, tm_mday, tm_mon, tm_year, tm_wday, tm_yday, tm_isdst;
 } MacTm18;
@@ -159,14 +164,14 @@ typedef struct MacTm18 {
 					updatecharshort(t, FALSE);
 				}
 			}
-			/* Added in 3.3: regenerate NPC spell points */
-			for (t = 0; t < numnpcs; t++) {
-				if (npc33[t].sp < npc33[t].maxsp_33) {
-					chunk = npc33[t].hd / 2;
-					if (!chunk) chunk = 1;
-					npc33[t].sp += chunk;
-					if (npc33[t].sp > npc33[t].maxsp_33)
-						npc33[t].sp = npc33[t].maxsp_33;
+			/* Added in 3.3: regenerate heldover ally spell points */
+			for (t = 0; t < heldover; t++) {
+				if (holdover[t].spellpoints < holdover[t].maxspellpoints) {
+					chunk = holdover[t].hd / 2;
+					if (chunk < 1) chunk = 1;
+					holdover[t].spellpoints += chunk;
+					if (holdover[t].spellpoints > holdover[t].maxspellpoints)
+						holdover[t].spellpoints = holdover[t].maxspellpoints;
 				}
 			}
 
@@ -237,9 +242,9 @@ typedef struct MacTm18 {
 					} while (dotime204.day);
 					fseek(fp, timeindex * sizeof(dotime204), SEEK_SET);
 #ifdef REALMZ_SDL_BUILD
-					BE_SwapDoTimeRec(&dotime204);
-					fwrite(&dotime204, sizeof(dotime204), 1, fp);
-					BE_SwapDoTimeRec(&dotime204);
+					dt_tmp = dotime204;
+					BE_SwapDoTimeRec(&dt_tmp);
+					fwrite(&dt_tmp, sizeof(dt_tmp), 1, fp);
 #else
 					fwrite(&dotime204, sizeof(dotime204), 1, fp);
 #endif
@@ -258,12 +263,12 @@ ctd3_done:
 							}
 						}
 					}
-					/* Added in 3.3: heal NPCs every 12 hours */
-					for (t = 0; t < numnpcs; t++) {
-						if (npc33[t].stamina < npc33[t].staminamax) {
-							npc33[t].stamina += npc33[t].hd / 4 + 1;
-							if (npc33[t].stamina > npc33[t].staminamax)
-								npc33[t].stamina = npc33[t].staminamax;
+					/* Added in 3.3: heal heldover allies every 12 hours */
+					for (t = 0; t < heldover; t++) {
+						if (holdover[t].stamina < holdover[t].staminamax) {
+							holdover[t].stamina += holdover[t].hd / 4 + 1;
+							if (holdover[t].stamina > holdover[t].staminamax)
+								holdover[t].stamina = holdover[t].staminamax;
 						}
 					}
 				}

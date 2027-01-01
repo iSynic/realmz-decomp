@@ -46,7 +46,7 @@ char who;
 			loaditem_515(c[who].items[t].id);
 			if (item.type == 25 || item.type == 23 || item.type < 0) {
 				item.type = abs(item.type);
-				dropitem(who, c[who].items[t].id, t, 0);
+				dropitem(who, c[who].items[t].id, t, 0, TRUE);
 			}
 		}
 		tempchar = c[who];
@@ -54,7 +54,7 @@ char who;
 	}
 
 	deletechar(tempchar.name, 1);
-	addcharlist(tempchar.name, tempchar.race);
+	addcharlist(tempchar.name, tempchar.level);
 
 	if (checkreg_515() || tempchar.level < 4) {
 		strcpy(filename, ":Character Files:");
