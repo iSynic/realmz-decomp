@@ -81,6 +81,61 @@ void music(short mode, short song)
 		return;
 	}
 
+	/* mode == -3: live driver re-init for 22/44 kHz or Mono/Stereo toggle */
+	if (mode == -3) {
+		short was_playing = musicplaying;
+		short saved_song = currentplay;
+		long saved_pos = 0L;
+		long saved_full = 0L;
+
+		if (musicplaying) {
+			MADGetMusicStatus(MADDriver, &saved_full, &saved_pos);
+			MADStopMusic(MADDriver);
+			MADStopDriver(MADDriver);
+			musicplaying = FALSE;
+		}
+		MADDisposeDriver(MADDriver);
+		MADDriver = 0L;
+
+		MADGetBestDriver(&gMADInit);
+		if (!pref_hq_audio && gMADInit.outPutRate > 0x56220000UL)
+			gMADInit.outPutRate = 0x56220000UL;
+		if (pref_mono_audio)
+			gMADInit.outPutMode = P5_OUT_MONO;
+		gMADInit.repeatMusic = TRUE;
+		gMADInit.MicroDelaySize = 0;
+		gMADInit.Reverb = FALSE;
+		gMADInit.surround = FALSE;
+
+		err = MADCreateDriver(&gMADInit, &MADDriver);
+		if (err != noErr || MADDriver == 0L) {
+			nomusic = TRUE;
+			nodispose = TRUE;
+			SetItem(musicmenu, 5, "\pMusic Driver Failed");
+			return;
+		}
+		MADDriver->VolGlobal = (musicvol >= 0 && musicvol <= 7) ? (musicvol * 9) : 63;
+		DoCorrectBugMADRepeat();
+
+		if (musicloaded && musicfile != 0L) {
+			MADAttachDriverToMusic(MADDriver, musicfile);
+			if (was_playing && !Stopmusic) {
+				if (MADStartDriver(MADDriver) == noErr) {
+					if (saved_full > 0L && saved_pos > 0L && saved_pos < saved_full) {
+						scaled = (saved_full > 1000L) ? (saved_pos / (saved_full / 1000L)) : saved_pos;
+						maxv   = (saved_full > 1000L) ? 1000L : saved_full;
+						if (scaled > 0L && scaled < maxv)
+							MADSetMusicStatus(MADDriver, 0L, maxv, scaled);
+					}
+					MADPlayMusic(MADDriver);
+					musicplaying = TRUE;
+					currentplay = saved_song;
+				}
+			}
+		}
+		return;
+	}
+
 	/* mode == -2 (or >0): switch to / play track `song` (1..17) */
 	if (song < 1 || song > 17) return;
 	idx = song - 1;

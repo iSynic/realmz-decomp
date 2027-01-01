@@ -211,9 +211,13 @@ void MenuInit(void)
 	CheckItem(prefer, gScreenSizeMenuItem, pref_screensize);
 	if (width < 800 || depth < 580)
 		DisableItem(prefer, gScreenSizeMenuItem);
+#ifndef REALMZ_SDL_BUILD
 	AppendMenu(prefer, "\p44 kHz High-Quality Music");
 	gAudioRateMenuItem = CountMItems(prefer);
 	CheckItem(prefer, gAudioRateMenuItem, pref_hq_audio);
+#else
+	gAudioRateMenuItem = 0;
+#endif
 	AppendMenu(prefer, "\pMono Music");
 	gMonoAudioMenuItem = CountMItems(prefer);
 	CheckItem(prefer, gMonoAudioMenuItem, pref_mono_audio);

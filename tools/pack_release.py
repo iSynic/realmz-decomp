@@ -54,9 +54,10 @@ NOTES
   defaults slower 68k Macs (or monitors smaller than 800x580) to
   640x480 + 22.05 kHz music, and fast 68040s / emulators to
   800x600 + 44.1 kHz music.
-- You can switch either setting anytime under the Preferences menu:
+- You can switch settings anytime under the Preferences menu:
     * "800x600 Screen Size" (relaunch to apply)
-    * "44 kHz High-Quality Music" (relaunch to apply)
+    * "44 kHz High-Quality Music" (applies live immediately)
+    * "Mono Music" (applies live immediately)
 - Save files (Data I1) are 100% binary-compatible between Classic Mac
   68k and the native Windows/Linux SDL3 builds of Realmz 8.0.7.
 - License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0
