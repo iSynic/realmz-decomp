@@ -966,10 +966,10 @@ short Random(void);
 void setfree(SInt32 ser);
 
 /* String / Number utilities */
-unsigned char *CtoPstr(char *s);
-char *PtoCstr(unsigned char *s);
-unsigned char *CtoPstr_glue(char *s);
-char *PtoCstr_glue(unsigned char *s);
+unsigned char *CtoPstr(void *vp);
+char *PtoCstr(void *vp);
+unsigned char *CtoPstr_glue(void *vp);
+char *PtoCstr_glue(void *vp);
 void realmz_NumToString(SInt32 theNum, Str255 theString);
 void realmz_StringToNum(ConstStr255Param theString, SInt32 *theNum);
 void NumToString(SInt32 theNum, Str255 theString);
@@ -1230,6 +1230,7 @@ void realmz_game_main(void);
 #define main realmz_game_main
 #define fopen mac_fopen
 #define remove mac_remove
+#define select realmz_global_select
 #endif
 
 #endif /* REALMZ_SDL_MACHEADERS_H */

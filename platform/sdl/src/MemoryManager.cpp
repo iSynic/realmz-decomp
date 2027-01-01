@@ -318,8 +318,9 @@ short Random(void) {
 
 void setfree(SInt32) {}
 
-unsigned char* CtoPstr(char* s) {
-    if (!s) return nullptr;
+unsigned char* CtoPstr(void* vp) {
+    if (!vp) return nullptr;
+    char* s = static_cast<char*>(vp);
     size_t len = std::strlen(s);
     if (len > 255) len = 255;
     std::memmove(s + 1, s, len);
@@ -327,16 +328,17 @@ unsigned char* CtoPstr(char* s) {
     return reinterpret_cast<unsigned char*>(s);
 }
 
-char* PtoCstr(unsigned char* s) {
-    if (!s) return nullptr;
+char* PtoCstr(void* vp) {
+    if (!vp) return nullptr;
+    unsigned char* s = static_cast<unsigned char*>(vp);
     size_t len = s[0];
     std::memmove(s, s + 1, len);
     s[len] = '\0';
     return reinterpret_cast<char*>(s);
 }
 
-unsigned char* CtoPstr_glue(char* s) { return CtoPstr(s); }
-char* PtoCstr_glue(unsigned char* s) { return PtoCstr(s); }
+unsigned char* CtoPstr_glue(void* vp) { return CtoPstr(vp); }
+char* PtoCstr_glue(void* vp) { return PtoCstr(vp); }
 
 void NumToString(SInt32 theNum, Str255 theString) {
     char tmp[64];

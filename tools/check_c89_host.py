@@ -28,7 +28,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 STUBS_DIR = REPO_ROOT / "tools" / "mac_stubs"
 STAGING_ROOT = REPO_ROOT / "build" / "_c89_check"
-PREPROC_VERSION = "v2"
+PREPROC_VERSION = "v5"
 
 
 # ---------------------------------------------------------------------------
@@ -292,6 +292,54 @@ def stage_version(ver: str) -> tuple[Path, Path, list[Path]]:
             (out_dir / stale).unlink(missing_ok=True)
 
     _sync_dir(src_in, src_out, (".c", ".h"))
+    # Convert ANSI function definitions matching empty-parens prototypes.h declarations
+    # into single-line K&R definitions so GCC/Clang -std=gnu89 accept narrow (short/char) params.
+    proto_staged = src_out / "prototypes.h"
+    if proto_staged.is_file():
+        empty_names = set(
+            re.findall(
+                r"^extern\s+.+?\b([A-Za-z_][A-Za-z0-9_]*)\s*\(\s*\)\s*;",
+                proto_staged.read_text(encoding="utf-8", errors="replace"),
+                re.M,
+            )
+        )
+        ansi_fn_re = re.compile(
+            r"^((?:unsigned\s+|signed\s+|const\s+|struct\s+)?[A-Za-z_][A-Za-z0-9_]*[\s\*]+([A-Za-z_][A-Za-z0-9_]*))\s*"
+            r"\(([^;{}#()]*?)\)(\s*(?:(?:/\*.*?\*/\s*)|(?:#(?:if|ifdef|ifndef|else|elif|endif)[^\n]*\n\s*))*\{)",
+            re.M | re.S,
+        )
+        ifdef_fn_re = re.compile(
+            r"^((?:unsigned\s+|signed\s+|const\s+|struct\s+)?[A-Za-z_][A-Za-z0-9_]*[\s\*]+([A-Za-z_][A-Za-z0-9_]*))\s*"
+            r"\(([^;{}#()]*?)\)(\s*\r?\n(?:#else|#endif))",
+            re.M,
+        )
+
+        def _conv_kr(m: re.Match) -> str:
+            head, nm, params, tail = m.group(1), m.group(2), m.group(3), m.group(4)
+            if nm not in empty_names:
+                return m.group(0)
+            p = " ".join(params.split())
+            if not p or p == "void" or "..." in p or "(" in p:
+                return m.group(0)
+            names, decls = [], []
+            for part in (x.strip() for x in p.split(",")):
+                if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", part):
+                    return m.group(0)
+                pm = re.search(r"([A-Za-z_][A-Za-z0-9_]*)(\s*\[[^\]]*\])?\s*$", part)
+                if not pm or pm.group(1) in ("void", "short", "int", "long", "char", "float", "double", "signed", "unsigned", "const", "struct"):
+                    return m.group(0)
+                names.append(pm.group(1))
+                decls.append(part + ";")
+            nl = "\n" * params.count("\n")
+            return f"{head}({', '.join(names)}) {' '.join(decls)}{nl}{tail}"
+
+        for p in sorted(list(src_out.glob("*.c")) + list(src_out.glob("*.h"))):
+            if p.name in ("prototypes.h", "variables.h", "realmz_globals.h"):
+                continue
+            txt = p.read_text(encoding="utf-8", errors="replace")
+            ntxt = ifdef_fn_re.sub(_conv_kr, ansi_fn_re.sub(_conv_kr, txt))
+            if ntxt != txt:
+                p.write_text(ntxt, encoding="utf-8")
     _sync_dir(proj_in, proj_out, (".c", ".h"))
     pp5_root = ver_dir / "libs" / "playerpro5"
     if pp5_root.is_dir():
@@ -510,7 +558,12 @@ def compile_gnu_clang(comp: dict, ver: str, src_dir: Path, obj_dir: Path, tus: l
         "-c",
         "-O0",
         "-w",
+        "-Wno-error=incompatible-pointer-types",
+        "-Wno-error=int-conversion",
+        "-Wno-error=implicit-function-declaration",
+        "-Wno-error=implicit-int",
         "-Dpascal=",
+        "-Dselect=realmz_global_select",
         "-include", mac_hdr,
         f"-I{STUBS_DIR}",
         f"-I{src_dir}",

@@ -13,10 +13,11 @@ Transformations (line-number preserving):
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
-STAGER_VERSION = "v2"
+STAGER_VERSION = "v5"
 
 
 def _unescaped_c_string_byte_len(content: str) -> int:
@@ -213,6 +214,84 @@ def sync_dir(in_dir: Path, out_dir: Path, exts: tuple[str, ...], force: bool) ->
     return updated
 
 
+_ANSI_FN_DEF_RE = re.compile(
+    r"^((?:unsigned\s+|signed\s+|const\s+|struct\s+)?[A-Za-z_][A-Za-z0-9_]*[\s\*]+([A-Za-z_][A-Za-z0-9_]*))\s*"
+    r"\(([^;{}#()]*?)\)(\s*(?:(?:/\*.*?\*/\s*)|(?:#(?:if|ifdef|ifndef|else|elif|endif)[^\n]*\n\s*))*\{)",
+    re.M | re.S,
+)
+_IFDEF_FN_SIG_RE = re.compile(
+    r"^((?:unsigned\s+|signed\s+|const\s+|struct\s+)?[A-Za-z_][A-Za-z0-9_]*[\s\*]+([A-Za-z_][A-Za-z0-9_]*))\s*"
+    r"\(([^;{}#()]*?)\)(\s*\r?\n(?:#else|#endif))",
+    re.M,
+)
+_EMPTY_GLUE_RE = re.compile(
+    r"^(extern\s+.+?\b[A-Za-z_][A-Za-z0-9_]*_glue)\s*\(\s*\)\s*;",
+    re.M,
+)
+
+
+def _ansi_params_to_kr(params: str) -> tuple[str, str] | None:
+    """Convert ANSI param list like 'short a, char *b' to K&R ('a, b', 'short a; char *b;')."""
+    p = " ".join(params.split())
+    if not p or p == "void" or "..." in p or "(" in p:
+        return None
+    parts = [x.strip() for x in p.split(",")]
+    names: list[str] = []
+    decls: list[str] = []
+    for part in parts:
+        # Already K&R identifier-only (no type)?
+        if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", part):
+            return None
+        # Match identifier name (optionally followed by array brackets)
+        m = re.search(r"([A-Za-z_][A-Za-z0-9_]*)(\s*\[[^\]]*\])?\s*$", part)
+        if not m:
+            return None
+        name = m.group(1)
+        if name in ("void", "short", "int", "long", "char", "float", "double", "signed", "unsigned", "const", "struct"):
+            return None
+        names.append(name)
+        decls.append(part + ";")
+    return ", ".join(names), " ".join(decls)
+
+
+def convert_ansi_defs_to_kr(src_out: Path, strip_glue_protos: bool) -> None:
+    """
+    Convert ANSI function definitions matching empty-parens declarations in prototypes.h
+    into single-line K&R definitions so GCC/Clang -std=gnu89 accept narrow (short/char)
+    parameters alongside `extern R foo();` without breaking variadic/optional-arg callers.
+    """
+    proto_path = src_out / "prototypes.h"
+    if not proto_path.is_file():
+        return
+    orig_proto = proto_path.read_text(encoding="latin-1")
+    empty_names = set(re.findall(r"^extern\s+.+?\b([A-Za-z_][A-Za-z0-9_]*)\s*\(\s*\)\s*;", orig_proto, re.M))
+
+    if strip_glue_protos:
+        new_proto = _EMPTY_GLUE_RE.sub(lambda m: f"/* {m.group(0)} (declared in MacHeaders.h) */", orig_proto)
+        if new_proto != orig_proto:
+            proto_path.write_text(new_proto, encoding="latin-1")
+
+    def _conv_match(m: re.Match) -> str:
+        head, name, params, tail = m.group(1), m.group(2), m.group(3), m.group(4)
+        if name not in empty_names:
+            return m.group(0)
+        kr = _ansi_params_to_kr(params)
+        if not kr:
+            return m.group(0)
+        # Preserve exact newline count from params
+        nl = "\n" * params.count("\n")
+        return f"{head}({kr[0]}) {kr[1]}{nl}{tail}"
+
+    for p in sorted(list(src_out.glob("*.c")) + list(src_out.glob("*.h"))):
+        if p.name in ("prototypes.h", "variables.h", "realmz_globals.h"):
+            continue
+        txt = p.read_text(encoding="latin-1")
+        new_txt = _ANSI_FN_DEF_RE.sub(_conv_match, txt)
+        new_txt = _IFDEF_FN_SIG_RE.sub(_conv_match, new_txt)
+        if new_txt != txt:
+            p.write_text(new_txt, encoding="latin-1")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo-root", required=True)
@@ -237,6 +316,8 @@ def main() -> int:
     pp5_inc_out = out_dir / "libs" / "playerpro5" / "include"
 
     updated_src = sync_dir(repo_root / "src", src_out, (".c", ".h"), force)
+    if updated_src or force:
+        convert_ansi_defs_to_kr(src_out, strip_glue_protos=True)
     sync_dir(repo_root / "project", proj_out, (".c", ".h"), force)
     sync_dir(repo_root / "libs" / "playerpro5" / "include", pp5_inc_out, (".h",), force)
 

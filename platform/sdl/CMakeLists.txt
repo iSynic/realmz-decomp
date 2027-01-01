@@ -125,6 +125,10 @@ else()
         -std=gnu89
         -fsigned-char
         -w
+        -Wno-error=incompatible-pointer-types
+        -Wno-error=int-conversion
+        -Wno-error=implicit-function-declaration
+        -Wno-error=implicit-int
         -include "${CMAKE_CURRENT_SOURCE_DIR}/include/MacHeaders.h"
     )
 endif()
