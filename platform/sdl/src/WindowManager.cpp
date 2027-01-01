@@ -236,8 +236,12 @@ void recreate_texture() {
     g_dirty = true;
 }
 
-/* Classic Mac dBoxProc chrome drawn around dialog content rect on screen */
+/* Classic Mac dBoxProc chrome drawn outside dialog content rect on screen */
 void draw_dbox_chrome(ImageRGBA& dst, const Rect& r) {
+    constexpr int frame_offset = 6;
+    constexpr int edge_offset = frame_offset - 1;
+    constexpr int shadow_trim = 2;
+
     auto frame_at = [&](int off, uint32_t tl, uint32_t br) {
         int x0 = r.left - off, y0 = r.top - off;
         int x1 = r.right + off - 1, y1 = r.bottom + off - 1;
@@ -246,12 +250,22 @@ void draw_dbox_chrome(ImageRGBA& dst, const Rect& r) {
         dst.hline(x0, x1, y1, br);
         dst.vline(x1, y0, y1, br);
     };
-    frame_at(1, 0x555555FFu, 0x555555FFu);
-    frame_at(2, 0xCCCCCCFFu, 0x888888FFu);
-    frame_at(3, 0x000000FFu, 0x000000FFu);
-    /* Drop shadow */
-    dst.hline(r.left - 1, r.right + 3, r.bottom + 3, 0x000000FFu);
-    dst.vline(r.right + 3, r.top - 1, r.bottom + 3, 0x000000FFu);
+
+    /* Outer 1px black frame */
+    frame_at(frame_offset, 0x000000FFu, 0x000000FFu);
+    /* Outer bevel (light top/left, dark bottom/right) */
+    dst.hline(r.left - edge_offset, r.right + edge_offset - 1, r.top - edge_offset, 0xBBBBBBFFu);
+    dst.vline(r.left - edge_offset, r.top - edge_offset, r.bottom + edge_offset - 1, 0xBBBBBBFFu);
+    dst.hline(r.left - frame_offset + shadow_trim, r.right + edge_offset - 1, r.bottom + edge_offset - 1, 0x555555FFu);
+    dst.vline(r.right + edge_offset - 1, r.top - frame_offset + shadow_trim, r.bottom + edge_offset - 1, 0x555555FFu);
+    /* Inner highlight / shadow + 3px System 7/8 modal band */
+    frame_at(4, 0xFFFFFFFFu, 0x999999FFu);
+    frame_at(3, 0x777777FFu, 0x777777FFu);
+    frame_at(2, 0x777777FFu, 0x777777FFu);
+    frame_at(1, 0x777777FFu, 0x777777FFu);
+    /* 1px drop shadow on bottom and right */
+    dst.hline(r.left - frame_offset + shadow_trim, r.right + frame_offset, r.bottom + frame_offset, 0x000000FFu);
+    dst.vline(r.right + frame_offset, r.top - frame_offset + shadow_trim, r.bottom + frame_offset, 0x000000FFu);
 }
 
 void draw_button(ImageRGBA& dst, const Rect& r, const std::string& title, bool enabled, bool pressed, bool is_default) {
@@ -851,8 +865,14 @@ void WM_RenderAllWindows(ImageRGBA& screen, bool include_menu_bar) {
     for (auto& win : g_windows) {
         if (!win->visible || !win->surface) continue;
         const Rect& wb = win->surface->bounds;
-        if (win->is_dialog && (win->proc_id == dBoxProc || win->proc_id == altDBoxProc)) {
+        if (win->is_dialog && win->proc_id == dBoxProc) {
             draw_dbox_chrome(screen, wb);
+        } else {
+            /* Standard 1px Classic Mac window/plainDBox outline */
+            screen.hline(wb.left - 1, wb.right, wb.top - 1, 0x000000FFu);
+            screen.hline(wb.left - 1, wb.right, wb.bottom, 0x000000FFu);
+            screen.vline(wb.left - 1, wb.top, wb.bottom, 0x000000FFu);
+            screen.vline(wb.right, wb.top, wb.bottom, 0x000000FFu);
         }
         Rect sr = {0, 0, static_cast<short>(win->surface->image.height), static_cast<short>(win->surface->image.width)};
         Rect dr = {wb.top, wb.left,
