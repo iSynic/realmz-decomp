@@ -563,7 +563,7 @@ bool DecodeCursor(const uint8_t* data, size_t size, DecodedCursor& out) {
     r.u16b(); /* crsrType (0x8001) */
     uint32_t pm_off = r.u32b();
     uint32_t data_off = r.u32b();
-    r.skip(14); /* crsrXData..crsrXHandle */
+    r.skip(10); /* crsrXData(4) + crsrXValid(2) + crsrXHandle(4) */
     uint8_t bw_bits[32];
     uint8_t mask_bits[32];
     r.read_bytes(bw_bits, 32);
