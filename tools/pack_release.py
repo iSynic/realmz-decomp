@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """
-pack_release.py -- Package Realmz 8.0.7 (68k + Music) release archives:
+pack_release.py -- Package complete standalone Realmz 8.0.7 (68k + Music)
+release archives (CC BY-NC-SA 4.0):
   1) Realmz-8.0.7-68k-Music.sit           (Classic StuffIt 1.5.1 archive with full
-                                           Mac resource forks & Finder Type/Creator)
+                                           Mac dual forks & Finder Type/Creator)
   2) Realmz-8.0.7-68k-Music-MacBinary.zip (ZIP of MacBinary II .bin files + Read Me)
 
-Only packages cleanly reconstructed files (Realmz 8.0.7 app, Realmz Update Gem 8,
-and Read Me) -- never includes copyrighted Fantasoft game data.
+Packages the complete standalone Realmz 8.0.7 game folder (application, Data Files
+with Realmz Update Gem 8, Realmz Music, PlayerPRO 5 Plugs, Character Files, all 13
+official Scenarios, Save folder, Read Me, and CC BY-NC-SA 4.0 LICENSE).
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_APP_RSRC = ROOT / "build" / "Realmz_8.0.7_68k_Music.rsrc"
 DEFAULT_GEM_RSRC = ROOT / "resources" / "Realmz_Update_Gem_8.rsrc"
+DEFAULT_BASE_DIR = ROOT / "base" / "Realmz"
 DEFAULT_OUT_DIR = ROOT / "build"
 
 MAC_EPOCH_OFFSET = 2082844800  # seconds between 1904-01-01 and 1970-01-01
@@ -29,26 +32,20 @@ README_TEXT = """\
 Realmz 8.0.7 (68k + Music)
 ==========================
 
-A standalone Classic Macintosh 68k reconstruction of Realmz 8.0.7 (8r1)
-with restored PlayerPRO 5 / MADLibrary 5 music playback, a dual
-640x480 / 800x600 viewport toggle, a 22.05 / 44.1 kHz audio quality
-toggle with automatic first-launch CPU profiling, and all three tiers
-of Realmz Castle bugfixes.
+A complete, standalone Classic Macintosh 68k reconstruction of
+Realmz 8.0.7 with restored PlayerPRO 5 / MADLibrary 5 music playback,
+a dual 640x480 / 800x600 viewport toggle, a 22.05 / 44.1 kHz audio
+quality toggle with automatic first-launch CPU profiling, and all
+three tiers of Realmz Castle bugfixes.
 
 INSTALLATION (Classic Mac OS 7.5-9.2 / Basilisk II / SheepShaver / Systemless)
 ------------------------------------------------------------------------------
-Start with an existing Realmz 8r1 folder containing The Family Jewels,
-Data Files/, Scenarios/, Plugs/, and Realmz Music/:
+This archive is a complete, ready-to-play Realmz 8.0.7 distribution
+including Data Files, Realmz Music, PlayerPRO 5 Plugs, starter
+Character Files, and all 13 official scenarios:
 
-1. Copy "Realmz 8.0.7" into your root Realmz folder (next to The Family
-   Jewels, Data Files, Scenarios, Plugs, and Realmz Music).
-2. Copy "Data Files/Realmz Update Gem 8" into your "Data Files" folder.
-   (This restores the Music menu and default music-enabled preferences
-   without modifying The Family Jewels.)
-3. Make sure your "Plugs" folder (the 8 PlayerPRO 5 format plug-ins from
-   Realmz 7.1.2 / 8r1) and "Realmz Music" folder are present in the root
-   Realmz folder.
-4. Double-click "Realmz 8.0.7"!
+1. Expand the archive onto your Macintosh volume.
+2. Open the "Realmz 8.0.7" folder and double-click "Realmz 8.0.7"!
 
 NOTES
 -----
@@ -59,8 +56,10 @@ NOTES
 - You can switch either setting anytime under the Preferences menu:
     * "800x600 Screen Size" (relaunch to apply)
     * "44 kHz High-Quality Music" (relaunch to apply)
-- Save files (Data I1) are 100% binary-compatible with retail Classic
-  Mac Realmz 8r1.
+- Save files (Data I1) are 100% binary-compatible between Classic Mac
+  68k and the native Windows/Linux SDL3 builds of Realmz 8.0.7.
+- License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+  International (CC BY-NC-SA 4.0). Realmz copyright (c) 1994 Tim Phillips.
 - Source code and build tools:
   https://github.com/iSynic/realmz-decomp/tree/realmz-8.0.7-68k
 """
@@ -144,29 +143,6 @@ def sit_header(
     return hdr_110 + struct.pack(">H", hcrc) + rsrc_data + data_fork
 
 
-def build_sit_archive(app_rsrc: bytes, gem_rsrc: bytes, readme_mac: bytes, ts: int) -> bytes:
-    """Build a StuffIt 1.5.1 ('SIT!') archive with a top-level folder containing the release."""
-    body = bytearray()
-    # Top-level folder: "Realmz 8.0.7 (68k + Music)"
-    top_name = "Realmz 8.0.7 (68k + Music)"
-    body += sit_header(32, 32, top_name, b"\x00\x00\x00\x00", b"\x00\x00\x00\x00", 0, ts, ts, b"", b"")
-    # Application binary: APPL / RLMZ, kHasBundle (0x2000)
-    body += sit_header(0, 0, "Realmz 8.0.7", b"APPL", b"RLMZ", 0x2000, ts, ts, app_rsrc, b"")
-    # Nested "Data Files" folder with "Realmz Update Gem 8"
-    body += sit_header(32, 32, "Data Files", b"\x00\x00\x00\x00", b"\x00\x00\x00\x00", 0, ts, ts, b"", b"")
-    body += sit_header(0, 0, "Realmz Update Gem 8", b"rsrc", b"RLMZ", 0x0000, ts, ts, gem_rsrc, b"")
-    body += sit_header(33, 33, "Data Files", b"\x00\x00\x00\x00", b"\x00\x00\x00\x00", 0, ts, ts, b"", b"")
-    # Classic Mac Read Me (TEXT / ttxt, CR line endings)
-    body += sit_header(0, 0, "Read Me", b"TEXT", b"ttxt", 0x0000, ts, ts, b"", readme_mac)
-    # Close top-level folder
-    body += sit_header(33, 33, top_name, b"\x00\x00\x00\x00", b"\x00\x00\x00\x00", 0, ts, ts, b"", b"")
-
-    total_len = 22 + len(body)
-    arc_hdr = struct.pack(">4sHI4sB7s", b"SIT!", 1, total_len, b"rLau", 1, b"\x00" * 7)
-    assert len(arc_hdr) == 22
-    return arc_hdr + bytes(body)
-
-
 def build_macbinary2(
     name: str,
     ftype: bytes,
@@ -203,10 +179,145 @@ def build_macbinary2(
     return bytes(hdr) + pad128(data_fork) + pad128(rsrc_fork)
 
 
+def infer_mac_meta(rel_parts: tuple[str, ...], has_data: bool, has_rsrc: bool) -> tuple[bytes, bytes, int]:
+    """Return authentic Classic Mac (fdType, fdCreator, fdFlags) for a bundled game file."""
+    top = rel_parts[0] if len(rel_parts) > 1 else ""
+    name = rel_parts[-1]
+    if top == "Plugs":
+        return b"IMPL", b"SNPL", 0
+    if top == "Realmz Music":
+        if "Where to find" in name:
+            return b"TEXT", b"ttxt", 0
+        return b"STrk", b"SNPL", 0
+    if top == "Character Files":
+        return b"Warr", b"RLMZ", 0
+    if top == "Scenarios":
+        if name == "Scenario":
+            return b"scen", b"RLMZ", 0
+        return b"data", b"RLMZ", 0
+    if top == "Data Files":
+        if not has_data and has_rsrc:
+            return b"rsrc", b"RSED", 0
+        return b"data", b"RLMZ", 0
+    if name == "Realmz Manual":
+        return b"rsrc", b"RLMZ", 0
+    return b"data", b"RLMZ", 0
+
+
+def collect_dual_fork_entries(dir_path: Path) -> tuple[list[tuple[str, bytes, bytes]], list[Path]]:
+    """Pair `<name>` + `<name>.rsrc` files in dir_path into Classic Mac dual-fork entries."""
+    files: dict[str, dict[str, bytes]] = {}
+    subdirs: list[Path] = []
+    for p in sorted(dir_path.iterdir(), key=lambda x: x.name.lower()):
+        if p.name.startswith(".") or p.name == "Icon_.rsrc":
+            continue
+        if p.is_dir():
+            subdirs.append(p)
+            continue
+        if p.name.endswith(".rsrc"):
+            base = p.name[:-5]
+            files.setdefault(base, {})["rsrc"] = p.read_bytes()
+        else:
+            files.setdefault(p.name, {})["data"] = p.read_bytes()
+    out = [(nm, info.get("data", b""), info.get("rsrc", b"")) for nm, info in sorted(files.items())]
+    return out, subdirs
+
+
+def build_archives(app_rsrc: bytes, gem_rsrc: bytes, base_dir: Path, readme_utf8: bytes,
+                   readme_mac: bytes, license_utf8: bytes, license_mac: bytes, ts: int,
+                   sit_path: Path, zip_path: Path) -> None:
+    top_name = "Realmz 8.0.7"
+    sit_body = bytearray()
+
+    dt = datetime.datetime.now()
+    zdt = (dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second)
+
+    def add_sit_folder_open(name: str) -> None:
+        sit_body.extend(sit_header(32, 32, name, b"\x00\x00\x00\x00", b"\x00\x00\x00\x00", 0, ts, ts, b"", b""))
+
+    def add_sit_folder_close(name: str) -> None:
+        sit_body.extend(sit_header(33, 33, name, b"\x00\x00\x00\x00", b"\x00\x00\x00\x00", 0, ts, ts, b"", b""))
+
+    def add_sit_file(name: str, ft: bytes, fc: bytes, flags: int, df: bytes, rf: bytes) -> None:
+        sit_body.extend(sit_header(0, 0, name, ft, fc, flags, ts, ts, rf, df))
+
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        def add_zip_blob(arcname: str, payload: bytes) -> None:
+            zi = zipfile.ZipInfo(arcname, date_time=zdt)
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zf.writestr(zi, payload)
+
+        def emit_file(rel_dir: tuple[str, ...], name: str, ft: bytes, fc: bytes, flags: int,
+                      df: bytes, rf: bytes, plain_text_utf8: bytes | None = None) -> None:
+            add_sit_file(name, ft, fc, flags, df, rf)
+            prefix = "/".join((top_name,) + rel_dir)
+            if plain_text_utf8 is not None:
+                add_zip_blob(f"{prefix}/{name}.txt", plain_text_utf8)
+            else:
+                mb = build_macbinary2(name, ft, fc, flags, ts, ts, df, rf)
+                add_zip_blob(f"{prefix}/{name}.bin", mb)
+
+        def walk_dir(src_dir: Path, rel_dir: tuple[str, ...], extra_files: list[tuple[str, bytes, bytes, bytes, bytes]] | None = None) -> None:
+            entries, subdirs = collect_dual_fork_entries(src_dir)
+            for nm, df, rf in entries:
+                ft, fc, fl = infer_mac_meta(rel_dir + (nm,), bool(df), bool(rf))
+                emit_file(rel_dir, nm, ft, fc, fl, df, rf)
+            if extra_files:
+                for nm, ft, fc, df, rf in extra_files:
+                    emit_file(rel_dir, nm, ft, fc, 0, df, rf)
+            for sd in subdirs:
+                add_sit_folder_open(sd.name)
+                walk_dir(sd, rel_dir + (sd.name,))
+                add_sit_folder_close(sd.name)
+
+        # Top-level folder
+        add_sit_folder_open(top_name)
+        # Application binary: APPL / RLMZ, kHasBundle (0x2000)
+        emit_file((), "Realmz 8.0.7", b"APPL", b"RLMZ", 0x2000, b"", app_rsrc)
+        # Read Me & LICENSE
+        emit_file((), "Read Me", b"TEXT", b"ttxt", 0, readme_mac, b"", plain_text_utf8=readme_utf8)
+        emit_file((), "LICENSE", b"TEXT", b"ttxt", 0, license_mac, b"", plain_text_utf8=license_utf8)
+
+        # Realmz Manual (if present)
+        man_d = (base_dir / "Realmz Manual").read_bytes() if (base_dir / "Realmz Manual").is_file() else b""
+        man_r = (base_dir / "Realmz Manual.rsrc").read_bytes() if (base_dir / "Realmz Manual.rsrc").is_file() else b""
+        if man_d or man_r:
+            emit_file((), "Realmz Manual", b"rsrc", b"RLMZ", 0, man_d, man_r)
+
+        # Data Files (+ Realmz Update Gem 8)
+        add_sit_folder_open("Data Files")
+        walk_dir(
+            base_dir / "Data Files",
+            ("Data Files",),
+            extra_files=[("Realmz Update Gem 8", b"rsrc", b"RLMZ", b"", gem_rsrc)],
+        )
+        add_sit_folder_close("Data Files")
+
+        # Realmz Music, Plugs, Character Files, Scenarios
+        for sub in ("Realmz Music", "Plugs", "Character Files", "Scenarios"):
+            sub_path = base_dir / sub
+            if sub_path.is_dir():
+                add_sit_folder_open(sub)
+                walk_dir(sub_path, (sub,))
+                add_sit_folder_close(sub)
+
+        # Empty Save folder
+        add_sit_folder_open("Save")
+        add_sit_folder_close("Save")
+
+        add_sit_folder_close(top_name)
+
+    total_len = 22 + len(sit_body)
+    arc_hdr = struct.pack(">4sHI4sB7s", b"SIT!", 1, total_len, b"rLau", 1, b"\x00" * 7)
+    assert len(arc_hdr) == 22
+    sit_path.write_bytes(arc_hdr + bytes(sit_body))
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Pack Realmz 8.0.7 68k release archives (.sit and MacBinary .zip).")
+    ap = argparse.ArgumentParser(description="Pack complete standalone Realmz 8.0.7 68k release archives.")
     ap.add_argument("--app", type=Path, default=DEFAULT_APP_RSRC)
     ap.add_argument("--gem", type=Path, default=DEFAULT_GEM_RSRC)
+    ap.add_argument("--base-dir", type=Path, default=DEFAULT_BASE_DIR)
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     args = ap.parse_args()
 
@@ -214,31 +325,19 @@ def main() -> int:
     gem_rsrc = args.gem.read_bytes()
     readme_utf8 = README_TEXT.encode("utf-8")
     readme_mac = README_TEXT.replace("\r\n", "\n").replace("\n", "\r").encode("mac_roman")
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8", errors="replace")
+    license_utf8 = license_text.encode("utf-8")
+    license_mac = license_text.replace("\r\n", "\n").replace("\n", "\r").encode("mac_roman", errors="replace")
     ts = mac_timestamp()
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     sit_path = args.out_dir / "Realmz-8.0.7-68k-Music.sit"
     zip_path = args.out_dir / "Realmz-8.0.7-68k-Music-MacBinary.zip"
 
-    sit_bytes = build_sit_archive(app_rsrc, gem_rsrc, readme_mac, ts)
-    sit_path.write_bytes(sit_bytes)
+    build_archives(app_rsrc, gem_rsrc, args.base_dir, readme_utf8, readme_mac,
+                   license_utf8, license_mac, ts, sit_path, zip_path)
 
-    app_bin = build_macbinary2("Realmz 8.0.7", b"APPL", b"RLMZ", 0x2000, ts, ts, b"", app_rsrc)
-    gem_bin = build_macbinary2("Realmz Update Gem 8", b"rsrc", b"RLMZ", 0x0000, ts, ts, b"", gem_rsrc)
-
-    dt = datetime.datetime.now()
-    zdt = (dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second)
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-        for arcname, payload in [
-            ("Realmz 8.0.7 (68k + Music)/Realmz 8.0.7.bin", app_bin),
-            ("Realmz 8.0.7 (68k + Music)/Data Files/Realmz Update Gem 8.bin", gem_bin),
-            ("Realmz 8.0.7 (68k + Music)/Read Me.txt", readme_utf8),
-        ]:
-            zi = zipfile.ZipInfo(arcname, date_time=zdt)
-            zi.compress_type = zipfile.ZIP_DEFLATED
-            zf.writestr(zi, payload)
-
-    print(f"Wrote {sit_path} ({len(sit_bytes):,} B)")
+    print(f"Wrote {sit_path} ({sit_path.stat().st_size:,} B)")
     print(f"Wrote {zip_path} ({zip_path.stat().st_size:,} B)")
     return 0
 

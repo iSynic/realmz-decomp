@@ -198,3 +198,33 @@ endif()
 if(UNIX AND NOT APPLE)
     target_link_libraries(Realmz PRIVATE m)
 endif()
+
+# ---------------------------------------------------------------------------
+# Bundle open-source Realmz 8.0.7 game assets (CC BY-NC-SA 4.0) alongside binary
+# so the output directory is a complete, standalone, double-click-ready install.
+# ---------------------------------------------------------------------------
+set(REALMZ_ASSETS_DIR "${REALMZ_REPO_ROOT}/base/Realmz")
+add_custom_command(TARGET Realmz POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${REALMZ_REPO_ROOT}/resources/Realmz_807_68k_resources.rsrc"
+        "$<TARGET_FILE_DIR:Realmz>/Realmz_807_68k_resources.rsrc"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${REALMZ_REPO_ROOT}/resources/Realmz_Update_Gem_8.rsrc"
+        "$<TARGET_FILE_DIR:Realmz>/Realmz_Update_Gem_8.rsrc"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${REALMZ_REPO_ROOT}/LICENSE"
+        "$<TARGET_FILE_DIR:Realmz>/LICENSE"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${REALMZ_ASSETS_DIR}/Data Files"
+        "$<TARGET_FILE_DIR:Realmz>/Data Files"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${REALMZ_ASSETS_DIR}/Realmz Music"
+        "$<TARGET_FILE_DIR:Realmz>/Realmz Music"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${REALMZ_ASSETS_DIR}/Scenarios"
+        "$<TARGET_FILE_DIR:Realmz>/Scenarios"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${REALMZ_ASSETS_DIR}/Character Files"
+        "$<TARGET_FILE_DIR:Realmz>/Character Files"
+    COMMENT "Bundling Realmz 8.0.7 assets alongside executable"
+)

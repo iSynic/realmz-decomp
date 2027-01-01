@@ -1,8 +1,8 @@
 # Realmz 8.0.7 (68k Classic Mac & Native Windows/Linux SDL3)
 
-A unified single-codebase reconstruction of **Realmz 8.0.7 (`8r1`)** that builds **both**:
-1. A standalone **Classic Macintosh 68k** application (THINK C 5.0.1, 18 CODE segments `< 32 KB`, `m68020=False`) with full **PlayerPRO 5 / MADLibrary 5** music playback, and
-2. A **native Windows / Linux (and macOS-compatible) SDL3** executable (`platform/sdl/`) built directly from the exact same shared pure-C89 `src/` tree — with **100% byte-compatible** retail Classic Mac `Data I1` saves (`14,731` bytes), `PRFN #128` preferences, authentic in-window Classic Mac menu bar, dual-viewport `800×600 ↔ 640×480`, and full SFX + `libxmp` tracker music (including an in-memory `MADG`→`MOD` converter for shipped `Outdoor Music`).
+A unified single-codebase reconstruction of **Realmz 8.0.7** (distributed with its open-source CC BY-NC-SA 4.0 game assets) that builds **both**:
+1. A complete, standalone **Classic Macintosh 68k** application (THINK C 5.0.1, 20 CODE segments `< 32 KB`, `m68020=False`) with full **PlayerPRO 5 / MADLibrary 5** music playback, and
+2. Complete, standalone **native Windows / Linux (and macOS-compatible) SDL3** builds (`platform/sdl/`) compiled directly from the exact same shared pure-C89 `src/` tree — with **100% byte-compatible** Classic Mac `Data I1` saves (`14,731` bytes), `PRFN #128` preferences, native HiDPI Classic Mac menu bar + `Port` scaling menu, dual-viewport `800×600 ↔ 640×480`, and full SFX + `libxmp` tracker music (including an in-memory `MADG`→`XM` converter for shipped `Outdoor Music`).
 
 Both builds include the **640×480 ↔ 800×600 dual-viewport toggle** and all three tiers of **Realmz Castle** UI, crash/corruption, and combat/gameplay bugfixes.
 
@@ -66,30 +66,31 @@ cmake --build build/sdl
 ```
 
 ### Running
-Point `--data-dir` at any unmodified Classic Mac **Realmz 8r1** folder (containing `Data Files/`, `Scenarios/`, `Realmz Music/`, and `Save/`). Your retail data folder is treated strictly **read-only**; all saves, preferences (`PRFN #128`), and temporary scratch files are automatically written to a separate writable user directory (`--user-dir`, defaulting to `SDL_GetPrefPath("Fantasoft", "Realmz")`).
+The build automatically copies all **Realmz 8.0.7** assets (`Data Files/`, `Realmz Music/`, all 13 official `Scenarios/`, and `Character Files/`) alongside `Realmz` / `Realmz.exe` in `build/sdl/bin/`, so it runs completely standalone out of the box!
+
+All saves, preferences (`PRFN #128`), and `Port` display settings are automatically written to a separate writable user directory (`--user-dir`, defaulting to `SDL_GetPrefPath("Fantasoft", "Realmz")`), leaving the bundled game folder untouched.
 
 ```powershell
-# Default 800x600 widescreen viewport
-./build/sdl/bin/Realmz --data-dir "F:\Unarchiver\Realmz 8r1"
+# Default 800x600 widescreen viewport (just double-click Realmz.exe on Windows!)
+./build/sdl/bin/Realmz
 
 # Classic 640x480 viewport
-./build/sdl/bin/Realmz --data-dir "F:\Unarchiver\Realmz 8r1" --640
+./build/sdl/bin/Realmz --640
 ```
 
 - **Controls**: `Ctrl+<key>` maps to Classic Mac `Cmd+<key>` (e.g., `Ctrl+L` Load, `Ctrl+S` Save, `Ctrl+F` Fast Save, `Ctrl+N` Note Keeper, `Ctrl+B` Begin Adventure). Press `F11` or `Alt+Enter` to toggle fullscreen.
-- **CLI Options**: `--data-dir <path>`, `--user-dir <path>`, `--app-res <path>`, `--640`, `--800`, `--headless`.
+- **CLI Options**: `--data-dir <path>` (optional override), `--user-dir <path>`, `--app-res <path>`, `--640`, `--800`, `--headless`.
 - **Save Compatibility**: Saves written by `Realmz` on Windows/Linux are big-endian `14,731`-byte Classic Mac `Data I1` files and load directly in Classic Mac OS / Basilisk II / Systemless (and vice versa).
 
 ---
 
 ## Installation (Classic Mac OS / Basilisk II / SheepShaver / Mini vMac / Systemless)
 
-Start with an existing **Realmz 8r1** folder containing `The Family Jewels`, `Data Files/`, `Scenarios/`, `Plugs/`, and `Realmz Music/`:
+The 68k release archives (`Realmz-8.0.7-68k-Music.sit` and `Realmz-8.0.7-68k-Music-MacBinary.zip`) are **complete, ready-to-play Realmz 8.0.7 distributions** containing `Realmz 8.0.7`, `Data Files/` (including `The Family Jewels` and `Realmz Update Gem 8`), `Realmz Music/`, `Plugs/` (the 8 PlayerPRO 5 format plug-ins), `Character Files/`, and all 13 official `Scenarios/`:
 
-1. Install **`build/Realmz_8.0.7_68k_Music.rsrc`** as the resource fork of your Realmz application (Finder type `APPL`, creator `Rlmz`) in the root Realmz folder.
-2. Install **`build/Realmz Update Gem 8.rsrc`** (same as `resources/Realmz_Update_Gem_8.rsrc`) as the resource fork of **`:Data Files:Realmz Update Gem 8`** (Finder type `RSRC`, creator `Rlmz`).
-3. Ensure **`Plugs/`** (the 8 PlayerPRO 5 format plug-ins from `Realmz 7.1.2` / `8r1`) and **`Realmz Music/`** are present in the root Realmz folder.
-4. Launch Realmz! Music starts enabled by default (`800×600` on monitors `≥ 800×580`, automatic `640×480` fallback on smaller screens). To switch resolutions manually, toggle **Preferences → `800x600 Screen Size`** and relaunch.
+1. Expand the archive onto your Macintosh volume.
+2. Open the **`Realmz 8.0.7`** folder and double-click **`Realmz 8.0.7`**!
+3. Music starts enabled by default (`800×600` on monitors `≥ 800×580` / fast 68040s, automatic `640×480` fallback on slower Macs or smaller screens). To switch resolutions manually, toggle **Preferences → `800x600 Screen Size`** and relaunch.
 
 ---
 
@@ -120,4 +121,4 @@ python tools/verify_807_68k.py --mode all
 
 ## License
 
-See [LICENSE](LICENSE). Realmz game data, artwork, scenarios, and music remain © Fantasoft / Tim Phillips.
+Realmz, copyright © 1994 by Tim Phillips. Realmz and its associated software, in both source code and binary formats, its game assets, and its documentation are distributed under the terms of the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)** license. See [LICENSE](LICENSE).
