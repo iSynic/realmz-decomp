@@ -21,7 +21,15 @@ void plus(char charactername[30], short level)
 		if (!strlen(name)) {
 			fseek(op, (long)loc_t * 32L, SEEK_SET);
 			fwrite(charactername, 30, 1, op);
+#ifdef REALMZ_SDL_BUILD
+			{
+				short lvl_be = level;
+				BE_Swap16(&lvl_be);
+				fwrite(&lvl_be, 2, 1, op);
+			}
+#else
 			fwrite(&level, 2, 1, op);
+#endif
 			fclose(op);
 			return;
 		}

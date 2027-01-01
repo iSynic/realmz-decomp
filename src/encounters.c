@@ -4,7 +4,7 @@ short encounter2(void)
 {
 	FILE *fp = NULL;
 	DialogPtr win;
-	long val1, val2, val3;
+	rmz_s32 val1, val2, val3;
 	short spell, loc_t, knockchance;
 	short loc_y, loc_id;
 	char loc_reply, encsuccess, tag, goodword = TRUE;

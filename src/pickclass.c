@@ -6,7 +6,7 @@
  * shortcuts (ESC -> 0, s2[1] -> 1, s1[1] -> 2). Returns itemHit (0, 1, or 2). */
 short pickclass(StringPtr s1, StringPtr s2)
 {
-	long grow;
+	rmz_s32 grow;
 	short dlog = 200;
 	GrafPtr oldport;
 	char keyhit = 0;

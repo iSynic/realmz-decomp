@@ -14,12 +14,16 @@ short checklayout_grid(long cur_land)
 	if (!fp) return -2;
 	fread(mapgrid_515, 256, 1, fp);
 	fclose(fp);
+#ifdef REALMZ_SDL_BUILD
+	BE_SwapShorts(mapgrid_515, 128);
+#endif
 
 	for (row = 0; row < 8; row++) {
 		for (col = 0; col < 16; col++) {
 			if (cur_id == mapgrid_515[row][col]) goto found;
 		}
 	}
+	return -2;
 found:
 	if (deltax != 0) {
 		if (lookx == 0) col--;

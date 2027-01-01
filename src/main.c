@@ -478,7 +478,7 @@ short checkforerrors(void)
 /* Compacts Mac heap (in unified build delegates to MaxMem without touching GWorld handles). */
 long compactheap(void)
 {
-	long grow;
+	rmz_s32 grow;
 
 	return MaxMem(&grow);
 }
@@ -501,7 +501,7 @@ short regscen_pc_custom(void)
 	return 1;
 	/* *** END CHANGES *** */
 #if 0
-	long regtotal, testval;
+	rmz_s32 regtotal, testval;
 	short i;
 	char regname[30];
 	char scendata1[24], scendata2[24];
@@ -617,7 +617,7 @@ void aboutrealmz(void)
 	GrafPtr oldport;
 	DialogPtr aboutdlg;
 	DialogPtr dummydlg;
-	long noteid = 0;
+	rmz_s32 noteid = 0;
 	short randomcon[9] = { 738, 752, 724, 741, 755, 790, 718, 713, 731 };
 	char fname[256];
 	FILE *fp;

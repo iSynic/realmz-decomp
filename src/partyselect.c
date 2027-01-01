@@ -8,7 +8,7 @@ void iconselect(short mode)
 	DialogPtr win;
 	short page = 0, racebase = 0, oldicon = 0;
 	Boolean endpage = FALSE;
-	long grow;
+	rmz_s32 grow;
 
 	freemem = MaxMem(&grow);
 	GetPort(&oldport);

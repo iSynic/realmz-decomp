@@ -8,7 +8,7 @@ short getscroll(void)
 	GrafPtr oldport;
 	short loc_hit;
 	short loc_t;
-	long grow;
+	rmz_s32 grow;
 	Boolean first;
 
 	first = TRUE;

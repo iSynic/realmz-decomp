@@ -5,7 +5,7 @@
 void shareware(void)
 {
 	GrafPtr oldport;
-	long num = 0;
+	rmz_s32 num = 0;
 	short icons[10] = { 738, 752, 724, 741, 755, 790, 718, 713, 731, 0 };
 
 	for (;;) {

@@ -5,7 +5,7 @@
 short swap(void)
 {
 	Rect rect2, rect1;
-	long grow;
+	rmz_s32 grow;
 	short moneytype, looktype = 154;
 	char direction, wieght, times;
 

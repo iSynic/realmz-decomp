@@ -161,7 +161,7 @@ short set_caste_exp(short lvl, short casteId, short who)
 
 	load_race_caste(0, casteId);
 	if (lvl > 30) lvl = 30;
-	xp = -(*(long *)(&caste_rec_515[0x104] + lvl * 4));
+	xp = -(*(rmz_s32 *)(&caste_rec_515[0x104] + lvl * 4));
 	if (who == -1) {
 		characterl.exp = xp;
 	} else {

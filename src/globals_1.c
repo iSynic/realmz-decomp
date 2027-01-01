@@ -25,17 +25,17 @@ short partycondition[20];
 float percent;
 char deltax;
 char scenarioname[256];
-long x;
-long dunglevel;
-long partyx;
-long partyy;
-long reclevel[5];
-long landlevel;
-long lookx;
-long looky;
-long fieldx;
-long fieldy;
-long moneypool[3];
+rmz_s32 x;
+rmz_s32 dunglevel;
+rmz_s32 partyx;
+rmz_s32 partyy;
+rmz_s32 reclevel[5];
+rmz_s32 landlevel;
+rmz_s32 lookx;
+rmz_s32 looky;
+rmz_s32 fieldx;
+rmz_s32 fieldy;
+rmz_s32 moneypool[3];
 char tyme[18];
 HB_Name_String_T *Name_String_ptr;
 /* PP4 PeriodTable removed */
@@ -228,6 +228,21 @@ short lookupicontable[25][3] = {
 	{    0,     0,     0},
 	{    0,     0,     0}
 };
+
+/* Compile-time binary layout verification (68k, Win64 LLP64, and Linux64 LP64) */
+typedef char rmz_chk_CharRecord[(sizeof(CharRecord) == 872) ? 1 : -1];
+typedef char rmz_chk_ItemRecord[(sizeof(ItemRecord) == 100) ? 1 : -1];
+typedef char rmz_chk_MonsterRecord[(sizeof(MonsterRecord) == 210) ? 1 : -1];
+typedef char rmz_chk_DoorRec[(sizeof(DoorRec) == 40) ? 1 : -1];
+typedef char rmz_chk_DoorRecord[(sizeof(DoorRecord) == 40) ? 1 : -1];
+typedef char rmz_chk_DoorRecord33[(sizeof(DoorRecord33) == 40) ? 1 : -1];
+typedef char rmz_chk_NoteRecord204[(sizeof(NoteRecord204) == 268) ? 1 : -1];
+typedef char rmz_chk_TodoQue33[(sizeof(TodoQue33) == 16) ? 1 : -1];
+typedef char rmz_chk_DeathQueueEntry[(sizeof(DeathQueueEntry) == 16) ? 1 : -1];
+typedef char rmz_chk_RandLevelFull[(sizeof(RandLevelFull) == 644) ? 1 : -1];
+typedef char rmz_chk_Enc1Rec[(sizeof(Enc1Rec) == 106) ? 1 : -1];
+typedef char rmz_chk_Enc2Rec[(sizeof(Enc2Rec) == 160) ? 1 : -1];
+typedef char rmz_chk_ThiefRecord[(sizeof(ThiefRecord) == 118) ? 1 : -1];
 
 void main(void)
 {

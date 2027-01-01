@@ -7,7 +7,7 @@ void pickportrait(short mode)
 	short page = 0, racebase, lastclick = 3;
 	Boolean endpage = FALSE;
 	GrafPtr oldport;
-	long grow;
+	rmz_s32 grow;
 
 	templong = MaxMem(&grow);
 	GetPort(&oldport);
@@ -304,6 +304,9 @@ short checkformismatch(void)
 	if ((gfp = fopen(pathbuf, "rb")) != NULL) {
 		fread(&appnum, 4, 1, gfp);
 		fclose(gfp);
+#ifdef REALMZ_SDL_BUILD
+		BE_Swap32(&appnum);
+#endif
 	}
 	if (showserial == appnum) {
 		matched = TRUE;
@@ -319,7 +322,13 @@ short checkformismatch(void)
 	getappname();
 	strcpy(pathbuf, (char *)tempstr);
 	if ((gfp = fopen(pathbuf, "r+b")) != NULL) {
+#ifdef REALMZ_SDL_BUILD
+		rmz_s32 appnum_be = appnum;
+		BE_Swap32(&appnum_be);
+		fwrite(&appnum_be, 4, 1, gfp);
+#else
 		fwrite(&appnum, 4, 1, gfp);
+#endif
 		fclose(gfp);
 	}
 	if (!matched) savepref();

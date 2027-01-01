@@ -116,7 +116,7 @@ void savegame(short mode)
 
 	/* Core game state & 6-character party array -> Data I1 (5.1.5 format) */
 	{
-		long checksum;
+		rmz_s32 checksum;
 		short ci;
 		checksum = landlevel + floory + floorx + partyy + partyx + looky + lookx;
 		for (ci = 0; ci <= charnum; ci++) set_char_verify(ci);
@@ -150,9 +150,9 @@ void savegame(short mode)
 				char s_intemple, s_inshop, s_swapavail, s_templeavail, s_tradeavail, s_canshop, s_shopequip, s_lastcaste;
 				char s_lastspell[6][2];
 				char s_combatround, s_lastpix;
-				long s_x, s_y, s_wallx, s_wally, s_dunglevel, s_partyx, s_partyy;
-				long s_reclevel, s_maxlevel, s_landlevel, s_lookx, s_looky;
-				long s_fieldx, s_fieldy, s_floorx, s_floory, s_moneypool[3];
+				rmz_s32 s_x, s_y, s_wallx, s_wally, s_dunglevel, s_partyx, s_partyy;
+				rmz_s32 s_reclevel, s_maxlevel, s_landlevel, s_lookx, s_looky;
+				rmz_s32 s_fieldx, s_fieldy, s_floorx, s_floory, s_moneypool[3];
 			} sb;
 #ifdef REALMZ_SDL_BUILD
 #pragma pack(pop)
@@ -211,13 +211,13 @@ void savegame(short mode)
 			char extra_tmp[30];
 			char mon_tmp[210];
 			short extra3_tmp[2];
-			long serial_tmp;
+			rmz_s32 serial_tmp;
 			short opts_tmp[20];
 			char qs_tmp[0x1E0];
 			short blk88ec_tmp[10];
 			unsigned char blk4442_tmp[0x438];
-			long blk487a_tmp[3];
-			long chk_tmp;
+			rmz_s32 blk487a_tmp[3];
+			rmz_s32 chk_tmp;
 			short mi;
 
 			memcpy(extra_tmp, extra_save33, 30);

@@ -13,7 +13,7 @@ static short profile_is_fast_mac(void)
 	gProfileScore = 99999L;
 	return 1;
 #else
-	long cpu;
+	rmz_s32 cpu;
 	unsigned long t0, t1;
 	register long iters;
 	register short j;

@@ -120,12 +120,12 @@ typedef struct {
 	short traiter;         /* +0x02 */
 	short monnum;          /* +0x04 (added in 8r1, 14B -> 16B) */
 	short eventid;         /* +0x06 */
-	long x;                /* +0x08 */
-	long y;                /* +0x0C */
+	rmz_s32 x;             /* +0x08 */
+	rmz_s32 y;             /* +0x0C */
 } DeathQueueEntry;
 
 typedef struct {
-	long loc;            /* +0x00 */
+	rmz_s32 loc;           /* +0x00 */
 	char level;          /* +0x04 */
 	char x;              /* +0x05 */
 	char y;              /* +0x06 */
@@ -135,7 +135,7 @@ typedef struct {
 } DoorRec;
 
 typedef struct {
-	long doorid;
+	rmz_s32 doorid;
 	char landid;
 	char landx, landy;
 	char percent;
@@ -144,7 +144,7 @@ typedef struct {
 } DoorRecord;
 
 typedef struct {
-	long pad0;
+	rmz_s32 pad0;
 	char landid;
 	char landx;
 	char landy;
@@ -470,7 +470,7 @@ typedef struct {
 
 typedef struct {
 	Str255 string;         /* +0x00 .. +0xFF */
-	long id;               /* +0x100 .. +0x103 */
+	rmz_s32 id;            /* +0x100 .. +0x103 */
 	Boolean isdung;        /* +0x104 */
 	unsigned char wasdark; /* +0x105 */
 	short x;               /* +0x106 */
@@ -670,8 +670,8 @@ typedef struct {
 	short traiter;
 	short monnum;          /* +0x04 (added in 8r1, 14B -> 16B) */
 	short doorid;
-	long x;
-	long y;
+	rmz_s32 x;
+	rmz_s32 y;
 } TodoQue33;
 
 typedef struct {

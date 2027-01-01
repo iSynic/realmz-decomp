@@ -14,6 +14,11 @@
 
 #ifdef REALMZ_SDL_BUILD
 #pragma pack(push, 2)
+typedef SInt32 rmz_s32;
+typedef UInt32 rmz_u32;
+#else
+typedef long rmz_s32;
+typedef unsigned long rmz_u32;
 #endif
 
 typedef struct {
@@ -84,8 +89,8 @@ typedef struct {
 	short verify2;         /* +0x122 */
 	ItemSlot items[30];    /* +0x124 .. +0x1D7 */
 	ScrollSlot scrollcase[5]; /* +0x1D8 .. +0x1EB */
-	long age;              /* +0x1EC .. +0x1EF */
-	long exp;              /* +0x1F0 .. +0x1F3 */
+	rmz_s32 age;           /* +0x1EC .. +0x1EF */
+	rmz_s32 exp;           /* +0x1F0 .. +0x1F3 */
 	unsigned short load;   /* +0x1F4 */
 	unsigned short loadmax;/* +0x1F6 */
 	unsigned short money[3]; /* +0x1F8 .. +0x1FD */
@@ -106,19 +111,19 @@ typedef struct {
 	char spellbook[7][12]; /* +0x20C .. +0x25F */
 	char name[30];         /* +0x260 .. +0x27D */
 	short verify3;   /* +0x27E .. +0x27F (verify3) */
-	long stat_damtaken;    /* +0x280 (5.1.5 career stats[0..12]) */
-	long stat_damdealt;    /* +0x284 */
-	long stat_hits;        /* +0x288 */
-	long stat_timeshit;    /* +0x28C */
-	long stat_misses;      /* +0x290 */
-	long stat_dodges;      /* +0x294 */
-	long stat_kills;       /* +0x298 */
-	long stat_deaths;      /* +0x29C */
-	long stat_unconscious; /* +0x2A0 */
-	long stat_spellscast;  /* +0x2A4 */
-	long stat_s10;         /* +0x2A8 */
-	long stat_s11;         /* +0x2AC */
-	long stat_s12;         /* +0x2B0 */
+	rmz_s32 stat_damtaken;    /* +0x280 (5.1.5 career stats[0..12]) */
+	rmz_s32 stat_damdealt;    /* +0x284 */
+	rmz_s32 stat_hits;        /* +0x288 */
+	rmz_s32 stat_timeshit;    /* +0x28C */
+	rmz_s32 stat_misses;      /* +0x290 */
+	rmz_s32 stat_dodges;      /* +0x294 */
+	rmz_s32 stat_kills;       /* +0x298 */
+	rmz_s32 stat_deaths;      /* +0x29C */
+	rmz_s32 stat_unconscious; /* +0x2A0 */
+	rmz_s32 stat_spellscast;  /* +0x2A4 */
+	rmz_s32 stat_s10;         /* +0x2A8 */
+	rmz_s32 stat_s11;         /* +0x2AC */
+	rmz_s32 stat_s12;         /* +0x2B0 */
 	short quickspell_515[10][4]; /* +0x2B4 .. +0x303 */
 	short max_spells_round;  /* +0x304 */
 	short spells_cast_round; /* +0x306 */
@@ -201,7 +206,7 @@ extern char templeavail;
 extern char shopequip;
 extern short fat;
 extern short partycondition[20];
-extern long moneypool[3];
+extern rmz_s32 moneypool[3];
 extern char select[10];
 extern char haveitem[32];
 extern char indung;
@@ -212,7 +217,7 @@ extern short customnames_ref;
 extern float percent;
 extern char deltax;
 extern char scenarioname[256];
-extern long x;
+extern rmz_s32 x;
 extern char tyme[18];
 extern char treasure_buf[0x76];
 extern char enc_buf[0x6A];
@@ -222,16 +227,16 @@ typedef char HB_note_buf_T[0x104];
 extern HB_note_buf_T *note_buf_ptr;
 #define note_buf (*note_buf_ptr)
 extern MenuHandle gGame;
-extern long dunglevel;
-extern long lookx;
-extern long looky;
-extern long landlevel;
-extern long partyx;
-extern long partyy;
-extern long fieldx;
-extern long fieldy;
+extern rmz_s32 dunglevel;
+extern rmz_s32 lookx;
+extern rmz_s32 looky;
+extern rmz_s32 landlevel;
+extern rmz_s32 partyx;
+extern rmz_s32 partyy;
+extern rmz_s32 fieldx;
+extern rmz_s32 fieldy;
 extern char filename[256];
-extern long templong;
+extern rmz_s32 templong;
 extern char needupdate;
 extern CTabHandle gClut;
 extern CTabHandle gOrigClut;

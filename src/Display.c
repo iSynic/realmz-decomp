@@ -5,7 +5,7 @@ void Display(short mode)
 {
 	short t, charge;
 	short start, stop;
-	long grow;
+	rmz_s32 grow;
 
 	freemem = MaxMem(&grow);
 	/* Added in 3.3: update/play shop music track 8 */

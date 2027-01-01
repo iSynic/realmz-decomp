@@ -12,7 +12,7 @@ void combat(short suprise, short mode)
 	char pass = 0;
 	char spellloop, targetindex, targetsleft, pick, spellpick;
 	Boolean didcast;
-	long grow;
+	rmz_s32 grow;
 
 	/********** disable menus and load battle encounter record **********/
 	DisableItem(gSpellMenu, 0);

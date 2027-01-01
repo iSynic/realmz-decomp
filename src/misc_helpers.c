@@ -11,7 +11,7 @@ char who;
 
 	load_race_caste_515(0, casteid);
 	if (level > 30) level = 30;
-	val = -(*(long *)(caste_rec_515 + 0x108 + (level - 1) * 4));
+	val = -(*(rmz_s32 *)(caste_rec_515 + 0x108 + (level - 1) * 4));
 	if (who == -1)
 		characterl.exp = val;
 	else

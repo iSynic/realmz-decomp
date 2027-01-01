@@ -5,7 +5,7 @@
 short partyloss(short mode)
 {
 	WindowPtr tempwindow;
-	long grow;
+	rmz_s32 grow;
 	FILE *fp;
 	char reviveparty = 0;
 

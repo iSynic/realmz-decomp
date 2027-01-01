@@ -45,8 +45,8 @@ void partyselect(short mode)
 	PtoCstr(tempstr);
 	getfilename((char *)tempstr);
 	if ((fp = fopen(filename, "rb")) == NULL) scratch(130);
-	fread(&reclevel, sizeof(long), 1, fp);
-	fread(&maxlevel, sizeof(long), 1, fp);
+	fread(&reclevel, sizeof(rmz_s32), 1, fp);
+	fread(&maxlevel, sizeof(rmz_s32), 1, fp);
 	fclose(fp);
 #ifdef REALMZ_SDL_BUILD
 	BE_Swap32(&reclevel);

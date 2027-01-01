@@ -11,7 +11,7 @@ short registergame(short mode)
 	return 1;
 	/* *** END CHANGES *** */
 #if 0
-	long hash, bonus;
+	rmz_s32 hash, bonus;
 	char local_name[40];
 
 	bonus = 0;
