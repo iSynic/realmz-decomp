@@ -334,14 +334,29 @@ void FontMgr_DrawString(ImageRGBA& dst, int x, int y, short font_id, short size,
 
 void FontMgr_DrawWrapped(ImageRGBA& dst, const Rect& box, short font_id, short size, Style face,
                          uint32_t color, short just, const std::string& text, bool apply_param_text) {
-    std::string processed = apply_param_text ? FontMgr_ReplaceParamText(text) : text;
+    std::string processed;
+    if (apply_param_text) {
+        processed = FontMgr_ReplaceParamText(text);
+    } else {
+        processed.reserve(text.size());
+        for (char ch : text) {
+            if (ch == '\0') break;
+            processed.push_back(ch == '\r' ? '\n' : ch);
+        }
+    }
+    /* Trim trailing whitespace-only padding (e.g. STR# 3 255-space buffer in textbox()) */
+    while (!processed.empty() && processed.back() == ' ') {
+        processed.pop_back();
+    }
     if (processed.empty()) return;
 
     int box_w = box.right - box.left;
     int box_h = box.bottom - box.top;
     if (box_w <= 0 || box_h <= 0) return;
 
-    int line_h = (size > 0) ? (size + 3) : 15;
+    /* Match Classic Mac QuickDraw line spacing (12pt -> 15px, 17pt -> 17px so DITL 145 aligns cleanly) */
+    int eff_size = (size > 0) ? size : 12;
+    int line_h = (eff_size <= 12) ? (eff_size + 3) : eff_size;
     if (font_id == 1601) {
         if (const DecodedFont* bf = get_bitmap_font(font_id)) {
             line_h = std::max<int>(12, bf->ascent + bf->descent + bf->leading);
@@ -378,9 +393,10 @@ void FontMgr_DrawWrapped(ImageRGBA& dst, const Rect& box, short font_id, short s
         pos = nl + 1;
     }
 
-    int cur_y = box.top + line_h - 3;
+    int ascent_off = std::max(10, line_h - 3);
+    int cur_y = box.top + ascent_off;
     for (const auto& ln : lines) {
-        if (cur_y - line_h > box.bottom) break;
+        if (cur_y > box.bottom + 2) break;
         int lw = FontMgr_MeasureString(font_id, size, face, ln);
         int draw_x = box.left;
         if (just == teJustCenter) draw_x = box.left + (box_w - lw) / 2;

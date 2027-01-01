@@ -855,10 +855,18 @@ bool DecodeSound(const uint8_t* data, size_t size, DecodedSound& out) {
             break;
         }
     }
-    /* Classic SoundEdit Format 2 quirk: param2 == 20 when header starts at byte 14 */
-    if (found && fmt == 2 && sh_off == 20 && size > 36 && data[14 + 20] == 0x00 &&
-        (sh_off + 22 > size || (data[sh_off + 20] != 0x00 && data[sh_off + 20] != 0xFF && data[sh_off + 20] != 0xFE))) {
-        sh_off = 14;
+    /* Classic SoundEdit Format 2 quirk: param2 == 20 when SoundHeader actually starts at byte 14 */
+    if (found && fmt == 2 && sh_off == 20 && size >= 36) {
+        uint32_t len14 = (static_cast<uint32_t>(data[18]) << 24) | (static_cast<uint32_t>(data[19]) << 16) |
+                         (static_cast<uint32_t>(data[20]) << 8)  | static_cast<uint32_t>(data[21]);
+        uint8_t enc14 = data[14 + 20];
+        bool valid_at_14 = (enc14 == 0x00 || enc14 == 0xFF || enc14 == 0xFE) &&
+                           ((14 + 22 + static_cast<size_t>(len14) <= size + 8 &&
+                             14 + 22 + static_cast<size_t>(len14) + 16 >= size) ||
+                            sh_off + 22 > size);
+        if (valid_at_14) {
+            sh_off = 14;
+        }
     }
     if (!found || sh_off + 22 > size) return false;
 
@@ -872,7 +880,8 @@ bool DecodeSound(const uint8_t* data, size_t size, DecodedSound& out) {
     r.u8();   /* baseFrequency */
 
     out.sample_rate = (rate_fixed >> 16);
-    if (out.sample_rate < 4000 || out.sample_rate > 96000) out.sample_rate = 22254;
+    /* Realmz uses low-rate SFX down to ~1112 Hz (snd 624, 139, 82..91); preserve exact rate! */
+    if (out.sample_rate < 500 || out.sample_rate > 96000) out.sample_rate = 22254;
     out.pcm_s16.clear();
 
     if (encode == 0x00 /* stdSH */) {

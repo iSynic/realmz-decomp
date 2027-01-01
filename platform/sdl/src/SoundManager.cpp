@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cstdio>
 #include <memory>
+#include <mutex>
 #include <unordered_map>
 #include <vector>
 
@@ -11,7 +12,14 @@ namespace {
 
 SDL_AudioDeviceID g_sfx_dev = 0;
 short g_sound_vol = 5; /* 0..7 */
-std::unordered_map<SndChannelPtr, SDL_AudioStream*> g_chan_streams;
+std::mutex g_sfx_mtx;
+
+struct ActiveVoice {
+    SndChannelPtr chan = nullptr;
+    SDL_AudioStream* stream = nullptr;
+};
+
+std::vector<ActiveVoice> g_active_voices;
 std::unordered_map<Handle, std::shared_ptr<DecodedSound>> g_snd_cache;
 std::vector<std::unique_ptr<SndChannel>> g_owned_channels;
 
@@ -28,13 +36,32 @@ float gain_for_vol(short vol) {
     return static_cast<float>(v) / 7.0f;
 }
 
+void reap_finished_voices_locked() {
+    auto it = g_active_voices.begin();
+    while (it != g_active_voices.end()) {
+        if (!it->stream || SDL_GetAudioStreamAvailable(it->stream) == 0) {
+            if (it->stream) SDL_DestroyAudioStream(it->stream);
+            it = g_active_voices.erase(it);
+        } else {
+            ++it;
+        }
+    }
+}
+
 } // namespace
 
+void Sound_OnHandleDisposed(Handle h) {
+    if (!h) return;
+    std::lock_guard<std::mutex> lk(g_sfx_mtx);
+    g_snd_cache.erase(h);
+}
+
 void Sound_Shutdown() {
-    for (auto& [ch, stream] : g_chan_streams) {
-        if (stream) SDL_DestroyAudioStream(stream);
+    std::lock_guard<std::mutex> lk(g_sfx_mtx);
+    for (auto& v : g_active_voices) {
+        if (v.stream) SDL_DestroyAudioStream(v.stream);
     }
-    g_chan_streams.clear();
+    g_active_voices.clear();
     g_owned_channels.clear();
     g_snd_cache.clear();
     if (g_sfx_dev != 0) {
@@ -53,26 +80,30 @@ OSErr SndNewChannel(SndChannelPtr* chan, short, SInt32, void*) {
     std::memset(ch.get(), 0, sizeof(SndChannel));
     ch->qLength = 128;
 
-    SDL_AudioSpec dst_spec{SDL_AUDIO_S16, 2, 44100};
-    SDL_AudioStream* stream = SDL_CreateAudioStream(&dst_spec, &dst_spec);
-    if (stream && g_sfx_dev != 0) {
-        SDL_BindAudioStream(g_sfx_dev, stream);
-        SDL_SetAudioStreamGain(stream, gain_for_vol(g_sound_vol));
-    }
-
     SndChannelPtr raw = ch.get();
-    g_chan_streams[raw] = stream;
-    g_owned_channels.push_back(std::move(ch));
+    {
+        std::lock_guard<std::mutex> lk(g_sfx_mtx);
+        g_owned_channels.push_back(std::move(ch));
+    }
     *chan = raw;
     return noErr;
 }
 
 OSErr SndDoImmediate(SndChannelPtr chan, const SndCommand* cmd) {
     if (!chan || !cmd) return badChannel;
-    auto it = g_chan_streams.find(chan);
-    if (it != g_chan_streams.end() && it->second) {
-        if (cmd->cmd == quietCmd || cmd->cmd == flushCmd) {
-            SDL_ClearAudioStream(it->second);
+    if (cmd->cmd == quietCmd || cmd->cmd == flushCmd) {
+        std::lock_guard<std::mutex> lk(g_sfx_mtx);
+        auto it = g_active_voices.begin();
+        while (it != g_active_voices.end()) {
+            if (it->chan == chan) {
+                if (it->stream) {
+                    SDL_ClearAudioStream(it->stream);
+                    SDL_DestroyAudioStream(it->stream);
+                }
+                it = g_active_voices.erase(it);
+            } else {
+                ++it;
+            }
         }
     }
     return noErr;
@@ -81,54 +112,59 @@ OSErr SndDoImmediate(SndChannelPtr chan, const SndCommand* cmd) {
 OSErr SndPlay(SndChannelPtr chan, Handle sndHdl, Boolean async) {
     if (!sndHdl || !*sndHdl) return resProblem;
     ensure_audio_device();
-
-    SDL_AudioStream* stream = nullptr;
-    if (chan) {
-        auto it = g_chan_streams.find(chan);
-        if (it != g_chan_streams.end()) stream = it->second;
-    }
-    if (!stream) {
-        /* One-shot synchronous channel when chan == NULL */
-        SDL_AudioSpec dst_spec{SDL_AUDIO_S16, 2, 44100};
-        stream = SDL_CreateAudioStream(&dst_spec, &dst_spec);
-        if (!stream || g_sfx_dev == 0) {
-            if (stream) SDL_DestroyAudioStream(stream);
-            return noErr;
-        }
-        SDL_BindAudioStream(g_sfx_dev, stream);
-        SDL_SetAudioStreamGain(stream, gain_for_vol(g_sound_vol));
-    }
+    if (g_sfx_dev == 0) return noErr;
 
     std::shared_ptr<DecodedSound> snd;
-    auto cit = g_snd_cache.find(sndHdl);
-    if (cit != g_snd_cache.end()) {
-        snd = cit->second;
-    } else {
+    {
+        std::lock_guard<std::mutex> lk(g_sfx_mtx);
+        reap_finished_voices_locked();
+        auto cit = g_snd_cache.find(sndHdl);
+        if (cit != g_snd_cache.end()) {
+            snd = cit->second;
+        }
+    }
+    if (!snd) {
         auto dec = std::make_shared<DecodedSound>();
         size_t sz = Mem_GetHandleSize(sndHdl);
         if (DecodeSound(reinterpret_cast<const uint8_t*>(*sndHdl), sz, *dec)) {
+            std::lock_guard<std::mutex> lk(g_sfx_mtx);
             g_snd_cache[sndHdl] = dec;
             snd = dec;
         }
     }
+    if (!snd || snd->pcm_s16.empty()) return noErr;
 
-    if (snd && !snd->pcm_s16.empty()) {
-        SDL_AudioSpec src_spec{SDL_AUDIO_S16, static_cast<int>(snd->channels), static_cast<int>(snd->sample_rate)};
-        SDL_SetAudioStreamFormat(stream, &src_spec, nullptr);
-        SDL_PutAudioStreamData(stream, snd->pcm_s16.data(),
-                               static_cast<int>(snd->pcm_s16.size() * sizeof(int16_t)));
-        if (!async) {
-            SDL_FlushAudioStream(stream);
-            uint64_t deadline = SDL_GetTicks() + 3000;
-            while (SDL_GetAudioStreamAvailable(stream) > 0 && SDL_GetTicks() < deadline && !Event_ShouldQuit()) {
-                Event_PumpSDL(8);
-                WM_Present();
-            }
-        }
+    /* Create a dedicated stream with exact native sample rate & channels; dst_spec=nullptr
+     * lets SDL_BindAudioStream adapt cleanly to the device's native format/rate! */
+    SDL_AudioSpec src_spec{SDL_AUDIO_S16, static_cast<int>(snd->channels), static_cast<int>(snd->sample_rate)};
+    SDL_AudioStream* stream = SDL_CreateAudioStream(&src_spec, nullptr);
+    if (!stream) return noErr;
+
+    SDL_SetAudioStreamGain(stream, gain_for_vol(g_sound_vol));
+    if (!SDL_BindAudioStream(g_sfx_dev, stream)) {
+        SDL_DestroyAudioStream(stream);
+        return noErr;
     }
 
-    if (!chan) {
+    SDL_PutAudioStreamData(stream, snd->pcm_s16.data(),
+                           static_cast<int>(snd->pcm_s16.size() * sizeof(int16_t)));
+    SDL_FlushAudioStream(stream);
+
+    if (!async) {
+        uint64_t deadline = SDL_GetTicks() + 4000;
+        while (SDL_GetAudioStreamAvailable(stream) > 0 && SDL_GetTicks() < deadline && !Event_ShouldQuit()) {
+            Event_PumpSDL(8);
+            WM_Present();
+        }
         SDL_DestroyAudioStream(stream);
+    } else {
+        std::lock_guard<std::mutex> lk(g_sfx_mtx);
+        /* Cap simultaneous voices to prevent runaway resource use */
+        while (g_active_voices.size() >= 16) {
+            if (g_active_voices.front().stream) SDL_DestroyAudioStream(g_active_voices.front().stream);
+            g_active_voices.erase(g_active_voices.begin());
+        }
+        g_active_voices.push_back({chan, stream});
     }
     return noErr;
 }
@@ -140,8 +176,9 @@ void realmz_GetSoundVol(short* level) {
 void realmz_SetSoundVol(short level) {
     g_sound_vol = static_cast<short>(std::clamp<int>(level, 0, 7));
     float g = gain_for_vol(g_sound_vol);
-    for (auto& [ch, stream] : g_chan_streams) {
-        if (stream) SDL_SetAudioStreamGain(stream, g);
+    std::lock_guard<std::mutex> lk(g_sfx_mtx);
+    for (auto& v : g_active_voices) {
+        if (v.stream) SDL_SetAudioStreamGain(v.stream, g);
     }
 }
 

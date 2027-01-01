@@ -428,7 +428,6 @@ void BackColor(SInt32 color) {
     if (!thePort) return;
     thePort->bkColor = static_cast<int32_t>(color);
     extra_for(thePort).bg_rgb = color_const_to_rgb(color);
-    extra_for(thePort).bk_ppat = nullptr; /* Classic Mac BackColor clears bkPixPat */
 }
 
 void RGBForeColor(const RGBColor* color) {
@@ -439,7 +438,6 @@ void RGBForeColor(const RGBColor* color) {
 void RGBBackColor(const RGBColor* color) {
     if (!thePort || !color) return;
     extra_for(thePort).bg_rgb = *color;
-    extra_for(thePort).bk_ppat = nullptr;
 }
 
 void GetForeColor(RGBColor* color) {

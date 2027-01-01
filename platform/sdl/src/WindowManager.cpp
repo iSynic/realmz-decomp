@@ -863,10 +863,17 @@ void SetIText(Handle item, ConstStr255Param text) {
             if (wi->item_handle == item && win->surface) {
                 if (wi->type == DecodedDitlItem::STAT_TEXT) {
                     const Rect& r = wi->rect;
-                    win->surface->image.fill_rect(r.left, r.top, r.right - r.left, r.bottom - r.top,
-                                                  RGBColorToRGBA(win->bg_color));
-                    uint32_t col = (win->bg_color.red < 0x4000) ? 0xFFFF00FFu : 0x000000FFu;
-                    FontMgr_DrawWrapped(win->surface->image, r, 0, 12, 0, col, teJustLeft, wi->text, true);
+                    GrafPtr saved = thePort;
+                    SetPort(&win->rec.window.port);
+                    EraseRect(&r);
+                    RGBColor fg_rgb{0, 0, 0};
+                    GetForeColor(&fg_rgb);
+                    short fid = win->rec.window.port.txFont;
+                    short fsz = win->rec.window.port.txSize > 0 ? win->rec.window.port.txSize : 12;
+                    Style fface = win->rec.window.port.txFace;
+                    SetPort(saved);
+                    FontMgr_DrawWrapped(win->surface->image, r, fid, fsz, fface,
+                                        RGBColorToRGBA(fg_rgb), teJustLeft, wi->text, true);
                 }
                 WM_MarkDirty();
                 return;
@@ -1266,9 +1273,19 @@ void TEDispose(TEHandle hTE) {
 void TEDelete(TEHandle hTE) {
     auto it = g_te_map.find(hTE);
     if (it == g_te_map.end()) return;
-    it->second->text.clear();
-    (*hTE)->teLength = 0;
-    (*hTE)->nLines = 0;
+    auto& txt = it->second->text;
+    size_t s = static_cast<size_t>(std::clamp<int>((*hTE)->selStart, 0, static_cast<int>(txt.size())));
+    size_t e = static_cast<size_t>(std::clamp<int>((*hTE)->selEnd, static_cast<int>(s), static_cast<int>(txt.size())));
+    if (e > s) {
+        txt.erase(s, e - s);
+    }
+    (*hTE)->selEnd = static_cast<short>(s);
+    (*hTE)->teLength = static_cast<short>(txt.size());
+    (*hTE)->nLines = static_cast<short>(std::count(txt.begin(), txt.end(), '\r') +
+                                        std::count(txt.begin(), txt.end(), '\n') + 1);
+    if ((*hTE)->hText) {
+        Mem_ReplaceHandleData((*hTE)->hText, txt.data(), txt.size());
+    }
     te_redraw(*it->second);
 }
 

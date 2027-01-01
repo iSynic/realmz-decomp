@@ -145,6 +145,7 @@ Ptr NewPtrClear(Size byteCount) {
 void DisposeHandle(Handle h) {
     if (!h) return;
     QD_OnHandleDisposed(h);
+    Sound_OnHandleDisposed(h);
     std::unique_ptr<HandleMeta> meta;
     {
         std::lock_guard<std::mutex> lk(g_mem_mtx);

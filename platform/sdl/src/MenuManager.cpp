@@ -17,7 +17,7 @@ struct MenuBarObj {
     std::vector<std::shared_ptr<MenuObj>> submenus;
 };
 
-std::unordered_map<int16_t, std::shared_ptr<MenuObj>> g_menus_by_id;
+std::unordered_map<int16_t, std::shared_ptr<MenuObj>> g_menus_by_res_id;
 std::unordered_map<MenuHandle, std::shared_ptr<MenuObj>> g_menus_by_handle;
 std::unordered_map<Handle, std::shared_ptr<MenuBarObj>> g_mbars;
 std::shared_ptr<MenuBarObj> g_cur_mbar;
@@ -41,8 +41,8 @@ constexpr int kIconItemH = 24;
 constexpr char kSubmenuCmd = 0x1B;
 
 std::shared_ptr<MenuObj> load_or_get_menu(short res_id) {
-    auto it = g_menus_by_id.find(res_id);
-    if (it != g_menus_by_id.end()) return it->second;
+    auto it = g_menus_by_res_id.find(res_id);
+    if (it != g_menus_by_res_id.end()) return it->second;
 
     std::vector<uint8_t> raw;
     if (!ResMgr_GetRawResource(0x4D454E55u /* 'MENU' */, res_id, raw)) return nullptr;
@@ -53,8 +53,7 @@ std::shared_ptr<MenuObj> load_or_get_menu(short res_id) {
     (*obj->handle)->menuID = obj->data.menu_id;
     StdToPStr((*obj->handle)->menuData, obj->data.title);
 
-    g_menus_by_id[obj->data.menu_id] = obj;
-    if (res_id != obj->data.menu_id) g_menus_by_id[res_id] = obj;
+    g_menus_by_res_id[res_id] = obj;
     g_menus_by_handle[obj->handle] = obj;
     return obj;
 }
@@ -65,8 +64,8 @@ std::shared_ptr<MenuObj> find_submenu(int16_t sub_id) {
             if (sm->data.menu_id == sub_id) return sm;
         }
     }
-    auto it = g_menus_by_id.find(sub_id);
-    return (it != g_menus_by_id.end()) ? it->second : nullptr;
+    auto it = g_menus_by_res_id.find(sub_id);
+    return (it != g_menus_by_res_id.end()) ? it->second : nullptr;
 }
 
 struct MenuTitleBox {

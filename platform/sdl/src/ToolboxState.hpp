@@ -61,4 +61,5 @@ bool Event_ShouldQuit();
 
 /* Sound & Music internal hooks */
 void Sound_Shutdown();
+void Sound_OnHandleDisposed(Handle h);
 void Music_Shutdown();

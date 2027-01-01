@@ -15,18 +15,23 @@
 
 namespace {
 
-/* Standard ProTracker 36-note period table (C-1..B-3, Amiga finetune 0) */
-static const uint16_t kPTPeriods[36] = {
-    856,808,762,720,678,640,604,570,538,508,480,453,
-    428,404,381,360,339,320,302,285,269,254,240,226,
-    214,202,190,180,170,160,151,143,135,127,120,113
-};
+static void write_u16le(ByteWriter& w, uint16_t v) {
+    w.u8(static_cast<uint8_t>(v & 0xFF));
+    w.u8(static_cast<uint8_t>((v >> 8) & 0xFF));
+}
+static void write_u32le(ByteWriter& w, uint32_t v) {
+    w.u8(static_cast<uint8_t>(v & 0xFF));
+    w.u8(static_cast<uint8_t>((v >> 8) & 0xFF));
+    w.u8(static_cast<uint8_t>((v >> 16) & 0xFF));
+    w.u8(static_cast<uint8_t>((v >> 24) & 0xFF));
+}
 
 /*
- * Convert a 4-channel PlayerPRO MADG (MADfg) file (e.g. Realmz's "Outdoor Music")
- * into a standard ProTracker M.K. MOD in memory so libxmp plays it natively!
+ * Convert a PlayerPRO MADG (MADfg) file (e.g. Realmz's "Outdoor Music") into
+ * a FastTracker 2 Extended Module (XM 1.04) in memory so libxmp plays all 96
+ * PlayerPRO notes (0..95, C-0..B-7) at exact original pitch with zero clamping!
  */
-bool convert_madg_to_mod(const std::vector<uint8_t>& in, std::vector<uint8_t>& out) {
+bool convert_madg_to_xm(const std::vector<uint8_t>& in, std::vector<uint8_t>& out) {
     if (in.size() < 3496) return false;
     if (std::memcmp(in.data(), "MADG", 4) != 0) return false;
 
@@ -40,23 +45,25 @@ bool convert_madg_to_mod(const std::vector<uint8_t>& in, std::vector<uint8_t>& o
         uint32_t size;
         uint8_t fine;
         uint8_t vol;
-        uint16_t loop_beg;
-        uint16_t loop_len;
+        uint32_t loop_beg;
+        uint32_t loop_len;
         uint8_t amp;
-        int8_t rel_note;
     };
     MadgSample samples[64]{};
+    int last_inst = 0;
     for (int i = 0; i < 64; i++) {
         r.read_bytes(samples[i].name, 32);
         samples[i].size = r.u32b();
         samples[i].fine = r.u8();
         samples[i].vol = r.u8();
-        samples[i].loop_beg = r.u16b();
-        samples[i].loop_len = r.u16b();
-        samples[i].amp = r.u8();
-        samples[i].rel_note = r.s8();
-        r.skip(8);
+        r.skip(4); /* unused/legacy fields at +38..+41 */
+        samples[i].amp = r.u8(); /* +42 */
+        r.u8();    /* +43 */
+        samples[i].loop_beg = r.u32b(); /* +44..+47 */
+        samples[i].loop_len = r.u32b(); /* +48..+51 */
+        if (samples[i].size > 0) last_inst = i + 1;
     }
+    if (last_inst == 0) return false;
 
     uint8_t num_pat = r.u8();
     uint8_t num_orders = r.u8();
@@ -65,84 +72,136 @@ bool convert_madg_to_mod(const std::vector<uint8_t>& in, std::vector<uint8_t>& o
     uint8_t num_chn = r.u8();
     r.u8(); /* pad */
 
-    if (num_pat == 0 || num_pat > 128 || num_chn < 1 || num_chn > 8) return false;
+    if (num_pat == 0 || num_pat > 128 || num_chn < 1 || num_chn > 32) return false;
     if (num_orders == 0 || num_orders > 128) num_orders = 1;
 
-    /* Build ProTracker MOD (31 samples, M.K. for 4ch or 8CHN for 5..8ch) */
-    int out_ch = (num_chn <= 4) ? 4 : 8;
-    ByteWriter w;
-    w.write(title, 20);
-
-    for (int i = 0; i < 31; i++) {
-        w.write(samples[i].name, 22);
-        uint16_t len_words = static_cast<uint16_t>(std::min<uint32_t>(0xFFFFu, samples[i].size / 2));
-        uint16_t lb = samples[i].loop_beg;
-        uint16_t ll = samples[i].loop_len;
-        if (ll < 1) ll = 1;
-        if (static_cast<uint32_t>(lb) + ll > len_words && len_words > 0) {
-            lb = 0;
-            ll = 1;
-        }
-        w.u16b(len_words);
-        w.u8(samples[i].fine & 0x0Fu);
-        w.u8(std::min<uint8_t>(64, samples[i].vol));
-        w.u16b(lb);
-        w.u16b(ll);
-    }
-
-    w.u8(num_orders);
-    w.u8(127); /* restart byte */
-    w.write(orders, 128);
-    if (out_ch == 4) w.write("M.K.", 4);
-    else w.write("8CHN", 4);
-
-    /* Patterns: MADG stores 36-byte header + 64 * num_chn * 4 bytes */
+    /* Read all patterns first (so we know exact byte offset of sample PCM data) */
+    struct MadgPat {
+        uint16_t rows;
+        std::vector<uint8_t> cells; /* rows * num_chn * 4 */
+    };
+    std::vector<MadgPat> pats(num_pat);
     for (int p = 0; p < num_pat; p++) {
         if (r.remaining() < 36) return false;
         uint32_t rows = r.u32b();
         r.skip(32); /* compMode + name + unused */
         if (rows == 0 || rows > 256) rows = 64;
-
-        std::vector<uint8_t> mod_pat(64 * out_ch * 4, 0);
-        for (uint32_t row = 0; row < rows; row++) {
-            for (int ch = 0; ch < num_chn; ch++) {
-                uint8_t ins = r.u8();
-                uint8_t note = r.u8();
-                uint8_t cmd = r.u8();
-                uint8_t arg = r.u8();
-                if (row >= 64 || ch >= out_ch) continue;
-
-                uint16_t period = 0;
-                if (note != 0 && note != 0xFF && note != 0xFE) {
-                    /* PlayerPRO note index: C-1 = 12..B-3 = 47 (note 0x2E = 46 -> idx 34) */
-                    int idx = static_cast<int>(note) - 12;
-                    if (idx < 0) idx = 0;
-                    if (idx > 35) idx = 35;
-                    period = kPTPeriods[idx];
-                }
-                if (ins > 31) ins = 0;
-                uint8_t* cell = mod_pat.data() + (row * out_ch + ch) * 4;
-                cell[0] = (ins & 0xF0u) | static_cast<uint8_t>((period >> 8) & 0x0Fu);
-                cell[1] = static_cast<uint8_t>(period & 0xFFu);
-                cell[2] = static_cast<uint8_t>(((ins & 0x0Fu) << 4) | (cmd & 0x0Fu));
-                cell[3] = arg;
-            }
-        }
-        w.write(mod_pat.data(), mod_pat.size());
+        pats[p].rows = static_cast<uint16_t>(rows);
+        size_t pbytes = static_cast<size_t>(rows) * num_chn * 4;
+        pats[p].cells.resize(pbytes, 0);
+        r.read_bytes(pats[p].cells.data(), pbytes);
     }
 
-    /* Sample PCM data: MADG stores samples 0..63 sequentially; copy first 31 (even length) */
+    /* Read raw signed 8-bit PCM for all 64 samples */
+    std::vector<std::vector<uint8_t>> smp_pcm(64);
     for (int i = 0; i < 64; i++) {
         uint32_t sz = samples[i].size;
         if (sz == 0) continue;
         size_t avail = std::min<size_t>(sz, r.remaining());
-        const uint8_t* pcm = r.ptr();
+        smp_pcm[i].assign(r.ptr(), r.ptr() + avail);
         r.skip(avail);
-        if (i < 31) {
-            size_t even_sz = static_cast<size_t>(std::min<uint32_t>(0xFFFFu, sz / 2)) * 2;
-            size_t copy_n = std::min(avail, even_sz);
-            if (copy_n > 0) w.write(pcm, copy_n);
-            if (copy_n < even_sz) w.zeros(even_sz - copy_n);
+    }
+
+    /* Emit XM 1.04 header (60 + 276 = 336 bytes) */
+    ByteWriter w;
+    w.write("Extended Module: ", 17);
+    w.write(title, 20);
+    w.u8(0x1A);
+    w.write("Realmz MADG->XM     ", 20);
+    write_u16le(w, 0x0104);
+    write_u32le(w, 276);
+    write_u16le(w, num_orders);
+    write_u16le(w, 0); /* restart pos */
+    write_u16le(w, num_chn);
+    write_u16le(w, num_pat);
+    write_u16le(w, static_cast<uint16_t>(last_inst));
+    write_u16le(w, 0); /* Amiga frequency table (matches PlayerPRO GetPeriod) */
+    write_u16le(w, 6); /* default speed */
+    write_u16le(w, 125); /* default BPM */
+    w.write(orders, 128);
+    w.zeros(128);
+
+    /* Emit patterns (uncompressed 5-byte XM cells) */
+    for (int p = 0; p < num_pat; p++) {
+        uint16_t rows = pats[p].rows;
+        uint16_t packed_sz = static_cast<uint16_t>(rows * num_chn * 5);
+        write_u32le(w, 9); /* pattern header length */
+        w.u8(0);           /* packing type */
+        write_u16le(w, rows);
+        write_u16le(w, packed_sz);
+
+        const uint8_t* src = pats[p].cells.data();
+        for (uint16_t row = 0; row < rows; row++) {
+            for (int ch = 0; ch < num_chn; ch++) {
+                uint8_t ins = src[0];
+                uint8_t note = src[1];
+                uint8_t cmd = src[2];
+                uint8_t arg = src[3];
+                src += 4;
+
+                uint8_t xm_note = 0;
+                if (note == 0xFE) {
+                    xm_note = 97; /* key-off */
+                } else if (note != 0 && note != 0xFF) {
+                    /* Exact MADfg Plug formula (CODE 1000 @ 0x53A: addi.w #22, d0):
+                     * MADH note = MADG note + 22 (48 = C-4 = 8363 Hz), XM note = MADH + 1 = MADG + 23! */
+                    int n = static_cast<int>(note) + 23;
+                    xm_note = static_cast<uint8_t>(std::clamp(n, 1, 96));
+                }
+                if (ins > last_inst) ins = 0;
+                w.u8(xm_note);
+                w.u8(ins);
+                w.u8(0); /* volume column unused */
+                w.u8(cmd & 0x0Fu);
+                w.u8(arg);
+            }
+        }
+    }
+
+    /* Emit instruments 1..last_inst */
+    for (int i = 0; i < last_inst; i++) {
+        if (samples[i].size == 0 || smp_pcm[i].empty()) {
+            write_u32le(w, 29);
+            w.write(samples[i].name, 22);
+            w.u8(0);
+            write_u16le(w, 0);
+            continue;
+        }
+        write_u32le(w, 263); /* instrument header with 1 sample */
+        w.write(samples[i].name, 22);
+        w.u8(0);
+        write_u16le(w, 1);   /* num_samples */
+        write_u32le(w, 40);  /* sample header size */
+        w.zeros(96 + 48 + 48 + 14 + 2 + 22); /* keymap, envelopes, vibrato, volfade, reserved */
+
+        uint32_t sz = static_cast<uint32_t>(smp_pcm[i].size());
+        uint32_t lb = samples[i].loop_beg;
+        uint32_t ll = samples[i].loop_len;
+        bool has_loop = (ll > 2 && lb + ll <= sz);
+        if (!has_loop) { lb = 0; ll = 0; }
+
+        /* Convert 4-bit ProTracker finetune (0..7, 8..15 -> -8..-1) to XM -128..127 */
+        int ft = samples[i].fine & 0x0F;
+        if (ft >= 8) ft -= 16;
+        int8_t xm_fine = static_cast<int8_t>(ft * 16);
+
+        write_u32le(w, sz);
+        write_u32le(w, lb);
+        write_u32le(w, ll);
+        w.u8(std::min<uint8_t>(64, samples[i].vol));
+        w.u8(static_cast<uint8_t>(xm_fine));
+        w.u8(has_loop ? 1 : 0); /* 8-bit, optional forward loop */
+        w.u8(128);              /* center pan */
+        w.u8(0);                /* relNote = 0 (matches MADfg Plug clr.b 16(a0)) */
+        w.u8(0);
+        w.write(samples[i].name, 22);
+
+        /* Delta-encode signed 8-bit PCM for XM */
+        int8_t prev = 0;
+        for (uint8_t raw_b : smp_pcm[i]) {
+            int8_t cur = static_cast<int8_t>(raw_b);
+            w.u8(static_cast<uint8_t>(cur - prev));
+            prev = cur;
         }
     }
 
@@ -220,8 +279,8 @@ bool load_module_bytes(const char* mac_path, std::vector<uint8_t>& out) {
     if (!ok || raw.size() < 64) return false;
 
     if (raw.size() >= 4 && std::memcmp(raw.data(), "MADG", 4) == 0) {
-        bool conv = convert_madg_to_mod(raw, out);
-        std::fprintf(stderr, "[Music] Converted MADG '%s' (%zu B -> %zu B MOD): %s\n",
+        bool conv = convert_madg_to_xm(raw, out);
+        std::fprintf(stderr, "[Music] Converted MADG '%s' (%zu B -> %zu B XM): %s\n",
                      mac_path, raw.size(), out.size(), conv ? "OK" : "FAIL");
         return conv;
     }
@@ -267,7 +326,7 @@ OSErr MADCreateDriver(MADDriverSettings* settings, MADDriverRec** returnDriver) 
     SDL_AudioSpec spec{SDL_AUDIO_S16, 2, drv->sample_rate};
     drv->dev = SDL_OpenAudioDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, nullptr);
     if (drv->dev != 0) {
-        drv->stream = SDL_CreateAudioStream(&spec, &spec);
+        drv->stream = SDL_CreateAudioStream(&spec, nullptr);
         if (drv->stream) {
             SDL_SetAudioStreamGetCallback(drv->stream, music_audio_cb, drv);
             SDL_BindAudioStream(drv->dev, drv->stream);
