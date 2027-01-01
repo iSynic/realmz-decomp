@@ -173,6 +173,19 @@ void QD_Init() {
     }
 }
 
+void QD_SetMainDeviceSize(int w, int h) {
+    QD_Init();
+    g_main_device.gdRect = {0, 0, static_cast<short>(h), static_cast<short>(w)};
+    g_main_gd_pixmap.bounds = g_main_device.gdRect;
+    g_main_gd_pixmap.rowBytes = static_cast<short>(w * 4);
+    screenBits.bounds = g_main_device.gdRect;
+    qd.screenBits = screenBits;
+    g_default_port.portRect = g_main_device.gdRect;
+    if (GrayRgn) {
+        (*GrayRgn)->rgnBBox = {20, 0, static_cast<short>(h), static_cast<short>(w)};
+    }
+}
+
 PortSurface* QD_RegisterPort(GrafPtr port, const Rect& bounds, bool is_window, void* owner_window) {
     auto surf = std::make_shared<PortSurface>();
     surf->bounds = bounds;

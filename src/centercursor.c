@@ -132,8 +132,15 @@ void ToolBoxInit(void)
 	 * Dual 640x480 / 800x600 viewport: auto-fallback to 640x480 on monitors
 	 * smaller than 800x580 even if preferences requested 800x600.
 	 */
+#ifdef REALMZ_SDL_BUILD
+	Platform_ApplyViewportMode(screensize);
+	width = (**dev).gdRect.right - (**dev).gdRect.left;
+	depth = (**dev).gdRect.bottom - (**dev).gdRect.top;
+	screensize = (width >= 800 && depth >= 580) ? 1 : 0;
+#else
 	if (width < 800 || ((**(**dev).gdPMap).bounds.bottom - (**(**dev).gdPMap).bounds.top) < 580)
 		screensize = 0;
+#endif
 	gHOffset = screensize * 160;
 	gVOffset = screensize * 96;
 	GlobalTop = (depth - (screensize ? 600 : 480)) / 2 + 20;

@@ -1186,6 +1186,7 @@ Boolean Button(void);
 Boolean StillDown(void);
 void GetMouse(Point *mouseLoc);
 void Platform_WarpMouse(short hGlobal, short vGlobal);
+void Platform_ApplyViewportMode(short is_large);
 UInt32 TickCount(void);
 UInt32 GetDblTime(void);
 void SysBeep(short duration);

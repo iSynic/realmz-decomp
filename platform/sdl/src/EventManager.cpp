@@ -417,6 +417,7 @@ void Platform_WarpMouse(short hGlobal, short vGlobal) {
 void SysBeep(short) {}
 
 void ExitToShell(void) {
+    WM_SavePortPrefs();
     ResMgr_FlushAllWritable();
     Music_Shutdown();
     Sound_Shutdown();

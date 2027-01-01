@@ -16,6 +16,7 @@ struct PortSurface {
 
 /* QuickDraw internal registry */
 void QD_Init();
+void QD_SetMainDeviceSize(int w, int h);
 PortSurface* QD_RegisterPort(GrafPtr port, const Rect& bounds, bool is_window, void* owner_window = nullptr);
 void QD_UnregisterPort(GrafPtr port);
 PortSurface* QD_FindPortSurface(const void* port_or_bitmap_or_pixmap);
@@ -27,6 +28,13 @@ void QD_BlitRGBA(ImageRGBA& dst, const ImageRGBA& src, const Rect& src_r, const 
 void QD_TilePixPat(ImageRGBA& dst, const ImageRGBA& pat, const Rect& r);
 void QD_OnHandleDisposed(Handle h);
 
+/* Port display settings (shared between WindowManager & MenuManager's Port menu) */
+enum class PortFilterMode {
+    PIXEL_ART = 0,
+    LINEAR = 1,
+    NEAREST = 2
+};
+
 /* Window Manager internal hooks */
 void WM_Init();
 void WM_MarkDirty();
@@ -34,9 +42,19 @@ void WM_Present(bool force = false);
 void WM_SetLogicalSize(int w, int h);
 void WM_GetLogicalSize(int& w, int& h);
 void WM_ToggleFullscreen();
+bool WM_IsFullscreen();
+PortFilterMode WM_GetFilterMode();
+void WM_SetFilterMode(PortFilterMode mode);
+void WM_ApplyScalePreset(float multiplier);
+int WM_GetMatchingScalePresetIndex();
+bool WM_IsAspectLocked();
+void WM_SetAspectLocked(bool locked);
+int WM_GetGammaIndex();
+void WM_SetGammaIndex(int idx);
+void WM_SavePortPrefs();
 SDL_Window* WM_GetSDLWindow();
 SDL_Renderer* WM_GetSDLRenderer();
-void WM_RenderAllWindows(ImageRGBA& screen);
+void WM_RenderAllWindows(ImageRGBA& screen, bool include_menu_bar = true);
 const ImageRGBA& WM_GetCompositedScreen();
 void WM_BlitFromGlobalImage(const ImageRGBA& src, const Rect& src_r, const Rect& global_dst_r,
                             int mode, uint32_t fg_col, uint32_t bg_col);
@@ -50,7 +68,7 @@ bool WM_SaveScreenshotBMP(const std::string& path);
 
 /* Menu Manager internal hooks */
 void Menu_Init();
-void Menu_RenderOverlay(ImageRGBA& screen);
+void Menu_RenderOverlay(ImageRGBA& screen, float dpi_scale = 1.0f);
 bool Menu_PointInBar(Point global_pt);
 SInt32 Menu_TrackBar(Point start_pt);
 SInt32 Menu_FindKeyEquivalent(char ch);

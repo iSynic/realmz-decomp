@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cmath>
 #include <cstdio>
 #include <unordered_map>
 
@@ -40,6 +41,108 @@ constexpr int kItemH = 18;
 constexpr int kIconItemH = 24;
 constexpr char kSubmenuCmd = 0x1B;
 
+/* Built-in cross-platform Port menu IDs (never collide with Realmz's 128..239) */
+constexpr int16_t kPortMenuId = 245;
+constexpr int16_t kPortFilterSubId = 240;
+constexpr int16_t kPortScaleSubId = 241;
+constexpr int16_t kPortGammaSubId = 242;
+
+std::shared_ptr<MenuObj> make_port_menu() {
+    auto obj = std::make_shared<MenuObj>();
+    obj->data.menu_id = kPortMenuId;
+    obj->data.title = "Port";
+    obj->data.enabled = true;
+
+    auto add = [&](const char* name, char key_eq, uint8_t mark, bool checked, bool enabled = true) {
+        DecodedMenuItem it;
+        it.name = name;
+        it.key_equiv = key_eq;
+        it.mark_char = static_cast<char>(mark);
+        it.checked = checked;
+        it.enabled = enabled;
+        obj->data.items.push_back(std::move(it));
+    };
+    add("Filter", kSubmenuCmd, static_cast<uint8_t>(kPortFilterSubId), false);
+    add("Scale", kSubmenuCmd, static_cast<uint8_t>(kPortScaleSubId), false);
+    add("Lock Aspect Ratio", 0, WM_IsAspectLocked() ? 18 : 0, WM_IsAspectLocked());
+    add("-", 0, 0, false, false);
+    add("Color Correction", kSubmenuCmd, static_cast<uint8_t>(kPortGammaSubId), false);
+    return obj;
+}
+
+std::shared_ptr<MenuObj> make_port_submenu(int16_t sub_id) {
+    auto obj = std::make_shared<MenuObj>();
+    obj->data.menu_id = sub_id;
+    obj->data.enabled = true;
+    auto add = [&](const char* name, bool checked, bool enabled = true) {
+        DecodedMenuItem it;
+        it.name = name;
+        it.checked = checked;
+        it.mark_char = checked ? 18 : 0;
+        it.enabled = enabled;
+        obj->data.items.push_back(std::move(it));
+    };
+    if (sub_id == kPortFilterSubId) {
+        auto fm = WM_GetFilterMode();
+        add("Pixel Art", fm == PortFilterMode::PIXEL_ART);
+        add("Linear", fm == PortFilterMode::LINEAR);
+        add("Nearest", fm == PortFilterMode::NEAREST);
+        return obj;
+    }
+    if (sub_id == kPortScaleSubId) {
+        int idx = WM_GetMatchingScalePresetIndex();
+        bool fs = WM_IsFullscreen();
+        add("1x (Default)", !fs && idx == 0);
+        add("1.5x", !fs && idx == 1);
+        add("2x", !fs && idx == 2);
+        add("2.5x", !fs && idx == 3);
+        add("3x", !fs && idx == 4);
+        add("-", false, false);
+        add("Fullscreen (F11)", fs);
+        return obj;
+    }
+    if (sub_id == kPortGammaSubId) {
+        int gi = WM_GetGammaIndex();
+        add("Off", gi == 0);
+        add("2.0", gi == 1);
+        add("2.2", gi == 2);
+        add("2.59 (SheepShaver)", gi == 3);
+        return obj;
+    }
+    return nullptr;
+}
+
+bool handle_port_menu_choice(int16_t menu_id, int item_1based) {
+    if (menu_id == kPortMenuId) {
+        if (item_1based == 3) {
+            WM_SetAspectLocked(!WM_IsAspectLocked());
+        }
+        return true;
+    }
+    if (menu_id == kPortFilterSubId) {
+        if (item_1based == 1) WM_SetFilterMode(PortFilterMode::PIXEL_ART);
+        else if (item_1based == 2) WM_SetFilterMode(PortFilterMode::LINEAR);
+        else if (item_1based == 3) WM_SetFilterMode(PortFilterMode::NEAREST);
+        return true;
+    }
+    if (menu_id == kPortScaleSubId) {
+        static const float kScales[5] = {1.0f, 1.5f, 2.0f, 2.5f, 3.0f};
+        if (item_1based >= 1 && item_1based <= 5) {
+            WM_ApplyScalePreset(kScales[item_1based - 1]);
+        } else if (item_1based == 7) {
+            WM_ToggleFullscreen();
+        }
+        return true;
+    }
+    if (menu_id == kPortGammaSubId) {
+        if (item_1based >= 1 && item_1based <= 4) {
+            WM_SetGammaIndex(item_1based - 1);
+        }
+        return true;
+    }
+    return false;
+}
+
 std::shared_ptr<MenuObj> load_or_get_menu(short res_id) {
     auto it = g_menus_by_res_id.find(res_id);
     if (it != g_menus_by_res_id.end()) return it->second;
@@ -59,6 +162,9 @@ std::shared_ptr<MenuObj> load_or_get_menu(short res_id) {
 }
 
 std::shared_ptr<MenuObj> find_submenu(int16_t sub_id) {
+    if (sub_id == kPortFilterSubId || sub_id == kPortScaleSubId || sub_id == kPortGammaSubId) {
+        return make_port_submenu(sub_id);
+    }
     if (g_cur_mbar) {
         for (const auto& sm : g_cur_mbar->submenus) {
             if (sm->data.menu_id == sub_id) return sm;
@@ -88,6 +194,10 @@ std::vector<MenuTitleBox> compute_bar_layout() {
         boxes.push_back({x, x + w, m});
         x += w;
     }
+    /* Append cross-platform Port menu on the right side of the menu bar */
+    auto pm = make_port_menu();
+    int pw = std::max(36, FontMgr_MeasureString(0, 12, bold, pm->data.title) + 14);
+    boxes.push_back({x, x + pw, pm});
     return boxes;
 }
 
@@ -127,81 +237,105 @@ int hit_test_menu_items(const DecodedMenu& m, const Rect& r, Point pt, int* out_
     return -1;
 }
 
-void draw_menu_popup(ImageRGBA& dst, const DecodedMenu& m, const Rect& r, int hover_idx) {
-    int w = r.right - r.left, h = r.bottom - r.top;
+void draw_menu_popup(ImageRGBA& dst, const DecodedMenu& m, const Rect& r, int hover_idx, float s) {
+    auto S = [s](float v) -> int { return static_cast<int>(std::lround(v * s)); };
+    int rl = S(static_cast<float>(r.left));
+    int rt = S(static_cast<float>(r.top));
+    int rr = S(static_cast<float>(r.right));
+    int rb = S(static_cast<float>(r.bottom));
+    int w = rr - rl, h = rb - rt;
     if (w <= 0 || h <= 0) return;
 
-    /* Shadow */
-    dst.fill_rect(r.left + 2, r.top + 2, w, h, 0x000000FFu);
-    /* White background + black border */
-    dst.fill_rect(r.left, r.top, w, h, 0xFFFFFFFFu);
-    dst.hline(r.left, r.right - 1, r.top, 0x000000FFu);
-    dst.hline(r.left, r.right - 1, r.bottom - 1, 0x000000FFu);
-    dst.vline(r.left, r.top, r.bottom - 1, 0x000000FFu);
-    dst.vline(r.right - 1, r.top, r.bottom - 1, 0x000000FFu);
+    int bw = std::max(1, S(1.0f));
+    int sh = std::max(2, S(2.0f));
 
-    int y = r.top + 2;
+    /* Drop shadow */
+    dst.fill_rect(rl + sh, rt + sh, w, h, 0x00000088u);
+    /* White background + crisp border */
+    dst.fill_rect(rl, rt, w, h, 0xFFFFFFFFu);
+    dst.fill_rect(rl, rt, w, bw, 0x000000FFu);
+    dst.fill_rect(rl, rb - bw, w, bw, 0x000000FFu);
+    dst.fill_rect(rl, rt, bw, h, 0x000000FFu);
+    dst.fill_rect(rr - bw, rt, bw, h, 0x000000FFu);
+
+    int ly = r.top + 2;
     for (size_t i = 0; i < m.items.size(); i++) {
         const auto& it = m.items[i];
         int rh = item_row_height(it);
+        int py0 = S(static_cast<float>(ly));
+        int py1 = S(static_cast<float>(ly + rh));
+        int prh = std::max(1, py1 - py0);
         bool is_sep = (!it.name.empty() && it.name[0] == '-');
         bool is_sub = (it.key_equiv == kSubmenuCmd && it.mark_char != 0);
         bool active = it.enabled && !is_sep;
         bool hi = (static_cast<int>(i) == hover_idx && active);
 
         if (is_sep) {
-            dst.hline(r.left + 2, r.right - 3, y + rh / 2, 0xAAAAAAFFu);
-            y += rh;
+            dst.fill_rect(rl + bw + 2, py0 + prh / 2, w - (bw + 2) * 2, bw, 0xAAAAAAFFu);
+            ly += rh;
             continue;
         }
         if (hi) {
-            dst.fill_rect(r.left + 1, y, w - 2, rh, 0x000080FFu);
+            dst.fill_rect(rl + bw, py0, w - bw * 2, prh, 0x000080FFu);
         }
 
         uint32_t fg = hi ? 0xFFFFFFFFu : (active ? 0x000000FFu : 0x888888FFu);
 
         /* Checkmark or diamond mark (0x13) */
         if (it.checked || (!is_sub && it.mark_char != 0)) {
-            int cx = r.left + 8, cy = y + rh / 2;
+            int cx = S(static_cast<float>(r.left + 8));
+            int cy = py0 + prh / 2;
+            int rad = std::max(3, S(3.0f));
             if (it.mark_char == 19) {
-                /* Diamond mark (used for Realmz Music resume-position tracks!) */
-                for (int dy = -3; dy <= 3; dy++) {
-                    int sp = 3 - std::abs(dy);
+                for (int dy = -rad; dy <= rad; dy++) {
+                    int sp = rad - std::abs(dy);
                     dst.hline(cx - sp, cx + sp, cy + dy, fg);
                 }
             } else {
-                /* Checkmark */
-                dst.set(cx - 3, cy, fg); dst.set(cx - 2, cy + 1, fg); dst.set(cx - 1, cy + 2, fg);
-                dst.set(cx, cy + 1, fg); dst.set(cx + 1, cy, fg); dst.set(cx + 2, cy - 1, fg); dst.set(cx + 3, cy - 2, fg);
+                /* Crisp scaled checkmark */
+                int t = std::max(1, S(1.2f));
+                for (int k = 0; k <= rad; k++) {
+                    dst.fill_rect(cx - rad + k, cy + (k * 2) / 3, t, t, fg);
+                }
+                for (int k = 0; k <= rad + 1; k++) {
+                    dst.fill_rect(cx + k, cy + (rad * 2) / 3 - k, t, t, fg);
+                }
             }
         }
 
-        int tx = r.left + 16;
+        int ltx = r.left + 16;
         if (it.icon_id > 0) {
             if (const ImageRGBA* ic = QD_GetCIconImage(it.icon_id)) {
                 int iw = std::min(20, ic->width), ih = std::min(20, ic->height);
                 Rect sr = {0, 0, static_cast<short>(ic->height), static_cast<short>(ic->width)};
-                Rect dr = {static_cast<short>(y + (rh - ih) / 2), static_cast<short>(tx),
-                           static_cast<short>(y + (rh - ih) / 2 + ih), static_cast<short>(tx + iw)};
+                Rect dr = {
+                    static_cast<short>(S(static_cast<float>(ly + (rh - ih) / 2))),
+                    static_cast<short>(S(static_cast<float>(ltx))),
+                    static_cast<short>(S(static_cast<float>(ly + (rh - ih) / 2 + ih))),
+                    static_cast<short>(S(static_cast<float>(ltx + iw)))
+                };
                 QD_BlitRGBA(dst, *ic, sr, dr, srcCopy, 0x000000FFu, 0xFFFFFFFFu);
             }
-            tx += 24;
+            ltx += 24;
         }
 
-        FontMgr_DrawString(dst, tx, y + rh - 5, 0, 12, 0, fg, it.name);
+        FontMgr_DrawStringHiDPI(dst, static_cast<float>(ltx) * s, static_cast<float>(ly + rh - 5) * s,
+                                1, 12.0f * s, 0, fg, it.name);
 
         if (is_sub) {
-            /* Right-pointing submenu arrow */
-            int ax = r.right - 10, ay = y + rh / 2;
-            for (int d = 0; d < 4; d++) dst.vline(ax + d, ay - (3 - d), ay + (3 - d), fg);
+            int ax = S(static_cast<float>(r.right - 10));
+            int ay = py0 + prh / 2;
+            int ar = std::max(3, S(3.5f));
+            for (int d = 0; d <= ar; d++) dst.vline(ax + d, ay - (ar - d), ay + (ar - d), fg);
         } else if (it.key_equiv) {
             char sc[16];
             std::snprintf(sc, sizeof(sc), "^%c", std::toupper(static_cast<unsigned char>(it.key_equiv)));
-            int sw = FontMgr_MeasureString(0, 11, 0, sc);
-            FontMgr_DrawString(dst, r.right - sw - 8, y + rh - 5, 0, 11, 0, fg, sc);
+            int sw = FontMgr_MeasureStringHiDPI(1, 11.0f * s, 0, sc);
+            FontMgr_DrawStringHiDPI(dst, static_cast<float>(rr - sw - S(8.0f)),
+                                    static_cast<float>(ly + rh - 5) * s, 1, 11.0f * s, 0, fg, sc);
         }
 
-        y += rh;
+        ly += rh;
     }
 }
 
@@ -215,48 +349,56 @@ bool Menu_PointInBar(Point global_pt) {
     return (global_pt.v >= 0 && global_pt.v < kMenuBarH);
 }
 
-void Menu_RenderOverlay(ImageRGBA& screen) {
-    /* Bar background */
-    screen.fill_rect(0, 0, screen.width, kMenuBarH - 1, 0xFFFFFFFFu);
-    screen.hline(0, screen.width - 1, kMenuBarH - 1, 0x000000FFu);
+void Menu_RenderOverlay(ImageRGBA& screen, float dpi_scale) {
+    float s = (dpi_scale > 0.5f) ? dpi_scale : 1.0f;
+    auto S = [s](float v) -> int { return static_cast<int>(std::lround(v * s)); };
+    int bar_h = S(static_cast<float>(kMenuBarH));
+    int bw = std::max(1, S(1.0f));
+    int sw_log = 800, sh_log = 600;
+    WM_GetLogicalSize(sw_log, sh_log);
+
+    /* Crisp native-DPI menu bar background */
+    screen.fill_rect(0, 0, screen.width, std::max(1, bar_h - bw), 0xFFFFFFFFu);
+    screen.fill_rect(0, std::max(0, bar_h - bw), screen.width, bw, 0x000000FFu);
 
     auto boxes = compute_bar_layout();
     for (size_t i = 0; i < boxes.size(); i++) {
         const auto& b = boxes[i];
         bool active_hi = (g_tracking && static_cast<int>(i) == g_open_menu_idx) ||
                          (g_hilited_menu_id != 0 && b.menu->data.menu_id == g_hilited_menu_id);
+        int bx0 = S(static_cast<float>(b.x0));
+        int bx1 = S(static_cast<float>(b.x1));
         if (active_hi) {
-            screen.fill_rect(b.x0, 0, b.x1 - b.x0, kMenuBarH - 1, 0x000080FFu);
+            screen.fill_rect(bx0, 0, std::max(1, bx1 - bx0), std::max(1, bar_h - bw), 0x000080FFu);
         }
         uint32_t fg = active_hi ? 0xFFFFFFFFu : (b.menu->data.enabled ? 0x000000FFu : 0x888888FFu);
         std::string label = b.menu->data.title;
         if (label.empty() || (label.size() == 1 && (static_cast<unsigned char>(label[0]) < 0x20 ||
                                                     static_cast<unsigned char>(label[0]) == 0xF0))) label = "Info";
-        FontMgr_DrawString(screen, b.x0 + 7, 14, 0, 12, bold, fg, label);
+        FontMgr_DrawStringHiDPI(screen, static_cast<float>(b.x0 + 7) * s, 14.0f * s,
+                                0, 12.0f * s, bold, fg, label);
     }
 
     /* Draw active dropdown + optional hierarchical submenu */
     if (g_tracking && g_open_menu_idx >= 0 && g_open_menu_idx < static_cast<int>(boxes.size())) {
         const auto& b = boxes[g_open_menu_idx];
-        Rect mr = compute_menu_rect(b.menu->data, b.x0, kMenuBarH, screen.width, screen.height);
-        draw_menu_popup(screen, b.menu->data, mr, g_hover_item_idx);
+        Rect mr = compute_menu_rect(b.menu->data, b.x0, kMenuBarH, sw_log, sh_log);
+        draw_menu_popup(screen, b.menu->data, mr, g_hover_item_idx, s);
 
         if (g_open_sub_id != 0) {
             if (auto sub = find_submenu(static_cast<int16_t>(g_open_sub_id))) {
-                int sub_top = mr.top;
                 int y = mr.top + 2;
                 for (int j = 0; j < g_hover_item_idx && j < static_cast<int>(b.menu->data.items.size()); j++) {
                     y += item_row_height(b.menu->data.items[j]);
                 }
-                sub_top = y;
-                Rect sr = compute_menu_rect(sub->data, mr.right - 2, sub_top, screen.width, screen.height);
-                draw_menu_popup(screen, sub->data, sr, g_hover_sub_idx);
+                Rect sr = compute_menu_rect(sub->data, mr.right - 2, y, sw_log, sh_log);
+                draw_menu_popup(screen, sub->data, sr, g_hover_sub_idx, s);
             }
         }
     }
 
     if (g_popup_menu) {
-        draw_menu_popup(screen, g_popup_menu->data, g_popup_rect, g_popup_hover);
+        draw_menu_popup(screen, g_popup_menu->data, g_popup_rect, g_popup_hover, s);
     }
 }
 
@@ -389,6 +531,14 @@ SInt32 Menu_TrackBar(Point start_pt) {
     g_hover_sub_idx = -1;
     WM_MarkDirty();
     WM_Present(true);
+
+    if (chosen != 0) {
+        int16_t mid = static_cast<int16_t>((chosen >> 16) & 0xFFFF);
+        int item = static_cast<int>(chosen & 0xFFFF);
+        if (handle_port_menu_choice(mid, item)) {
+            return 0; /* Handled internally by SDL port layer */
+        }
+    }
     return chosen;
 }
 

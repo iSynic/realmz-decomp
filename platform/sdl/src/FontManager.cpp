@@ -22,7 +22,9 @@ struct TtfFace {
 };
 
 TtfFace g_black_chancery;
+TtfFace g_black_chancery_bold;
 TtfFace g_ui_font;
+TtfFace g_ui_bold_font;
 TtfFace g_chicago_font;
 std::unordered_map<short, DecodedFont> g_bm_fonts;
 std::array<std::string, 4> g_param_text;
@@ -100,14 +102,33 @@ const DecodedFont* get_bitmap_font(short font_id) {
     return &ins->second;
 }
 
-const TtfFace* select_ttf(short font_id) {
+const TtfFace* select_ttf(short font_id, Style face_style, bool* out_used_real_bold) {
     FontMgr_Init();
     try_load_embedded_sfnt();
-    /* 1602 = Black Chancery; 0 = Chicago (systemFont); 3/1603/etc = Geneva/UI */
-    if (font_id == 1602 && g_black_chancery.valid) return &g_black_chancery;
-    if (font_id == 0 && g_chicago_font.valid) return &g_chicago_font;
+    bool want_bold = (face_style & bold) != 0;
+    if (out_used_real_bold) *out_used_real_bold = false;
+
+    /* 1602 = Black Chancery; 0 = Chicago (systemFont); 1/3/1603 = Geneva/UI */
+    if (font_id == 1602) {
+        if (want_bold && g_black_chancery_bold.valid) {
+            if (out_used_real_bold) *out_used_real_bold = true;
+            return &g_black_chancery_bold;
+        }
+        if (g_black_chancery.valid) return &g_black_chancery;
+    }
+    if (font_id == 0 && g_chicago_font.valid) {
+        if (out_used_real_bold) *out_used_real_bold = true;
+        return &g_chicago_font;
+    }
+    if (want_bold && g_ui_bold_font.valid) {
+        if (out_used_real_bold) *out_used_real_bold = true;
+        return &g_ui_bold_font;
+    }
     if (g_ui_font.valid) return &g_ui_font;
-    if (g_chicago_font.valid) return &g_chicago_font;
+    if (g_chicago_font.valid) {
+        if (out_used_real_bold) *out_used_real_bold = true;
+        return &g_chicago_font;
+    }
     if (g_black_chancery.valid) return &g_black_chancery;
     return nullptr;
 }
@@ -152,14 +173,23 @@ int draw_bitmap_font_line(ImageRGBA* dst, int x, int baseline_y, const DecodedFo
     return pen_x - x;
 }
 
-int draw_ttf_line(ImageRGBA* dst, int x, int baseline_y, const TtfFace& face,
-                  short size, Style face_style, uint32_t color, const std::string& text) {
-    float px_h = (size > 0) ? static_cast<float>(size) : 12.0f;
+enum class RasterMode {
+    CRISP_1BIT,     /* Classic Mac non-antialiased crisp pixels for small <=14pt in-game text */
+    SHARP_AA,       /* High-contrast AA for >=15pt in-game display text (names, HP, Black Chancery) */
+    SMOOTH_HIDPI    /* Full smooth AA for native HiDPI menu bar / dropdown overlays */
+};
+
+int draw_ttf_line(ImageRGBA* dst, float x, float baseline_y, const TtfFace& face,
+                  float px_h, Style face_style, bool used_real_bold, RasterMode rmode,
+                  uint32_t color, const std::string& text) {
+    if (px_h <= 0.0f) px_h = 12.0f;
     /* Classic Mac point sizes run slightly taller than raw em-square at small sizes */
     float scale = stbtt_ScaleForPixelHeight(&face.info, px_h * 1.15f);
-    float pen_x = static_cast<float>(x);
-    bool is_bold = (face_style & bold) != 0;
+    float pen_x = x;
+    bool faux_bold = ((face_style & bold) != 0) && !used_real_bold;
     uint8_t cr = RGBA_R(color), cg = RGBA_G(color), cb = RGBA_B(color);
+    uint32_t solid_col = MakeRGBA(cr, cg, cb, 255);
+    int base_y_i = static_cast<int>(std::lround(baseline_y));
 
     std::string utf8 = MacRomanToUTF8(text);
     const unsigned char* p = reinterpret_cast<const unsigned char*>(utf8.data());
@@ -192,15 +222,42 @@ int draw_ttf_line(ImageRGBA* dst, int x, int baseline_y, const TtfFace& face,
             int gw = 0, gh = 0, xoff = 0, yoff = 0;
             unsigned char* bm = stbtt_GetCodepointBitmap(&face.info, scale, scale, cp, &gw, &gh, &xoff, &yoff);
             if (bm) {
-                int draw_x = static_cast<int>(std::floor(pen_x)) + xoff;
-                int draw_y = baseline_y + yoff;
-                for (int gy = 0; gy < gh; gy++) {
-                    for (int gx = 0; gx < gw; gx++) {
-                        uint8_t alpha = bm[gy * gw + gx];
-                        if (alpha > 16) {
-                            dst->blend(draw_x + gx, draw_y + gy, MakeRGBA(cr, cg, cb, alpha));
-                            if (is_bold) {
-                                dst->blend(draw_x + gx + 1, draw_y + gy, MakeRGBA(cr, cg, cb, alpha));
+                int draw_x = static_cast<int>(std::floor(pen_x + 0.5f)) + xoff;
+                int draw_y = base_y_i + yoff;
+                if (rmode == RasterMode::CRISP_1BIT) {
+                    /* Razor-sharp Classic Mac 1-bit pixel threshold (no gray smudge on 10pt portraits!) */
+                    uint8_t thresh = (px_h <= 10.5f) ? 84 : 104;
+                    for (int gy = 0; gy < gh; gy++) {
+                        for (int gx = 0; gx < gw; gx++) {
+                            if (bm[gy * gw + gx] >= thresh) {
+                                dst->set(draw_x + gx, draw_y + gy, solid_col);
+                                if (faux_bold) dst->set(draw_x + gx + 1, draw_y + gy, solid_col);
+                            }
+                        }
+                    }
+                } else if (rmode == RasterMode::SHARP_AA) {
+                    /* Tightened contrast curve: crisp strokes without muddy gray halos */
+                    for (int gy = 0; gy < gh; gy++) {
+                        for (int gx = 0; gx < gw; gx++) {
+                            uint8_t raw = bm[gy * gw + gx];
+                            if (raw < 44) continue;
+                            uint8_t a = (raw >= 176) ? 255 : static_cast<uint8_t>((static_cast<int>(raw - 44) * 255) / 132);
+                            dst->blend(draw_x + gx, draw_y + gy, MakeRGBA(cr, cg, cb, a));
+                            if (faux_bold && a >= 128) {
+                                dst->blend(draw_x + gx + 1, draw_y + gy, MakeRGBA(cr, cg, cb, a));
+                            }
+                        }
+                    }
+                } else {
+                    /* Smooth native HiDPI rendering (24..48px glyphs on HiDPI overlay) */
+                    for (int gy = 0; gy < gh; gy++) {
+                        for (int gx = 0; gx < gw; gx++) {
+                            uint8_t alpha = bm[gy * gw + gx];
+                            if (alpha > 8) {
+                                dst->blend(draw_x + gx, draw_y + gy, MakeRGBA(cr, cg, cb, alpha));
+                                if (faux_bold) {
+                                    dst->blend(draw_x + gx + 1, draw_y + gy, MakeRGBA(cr, cg, cb, alpha));
+                                }
                             }
                         }
                     }
@@ -208,13 +265,13 @@ int draw_ttf_line(ImageRGBA* dst, int x, int baseline_y, const TtfFace& face,
                 stbtt_FreeBitmap(bm, nullptr);
             }
         }
-        pen_x += adv * scale + (is_bold ? 0.5f : 0.0f);
+        pen_x += adv * scale + (faux_bold ? 0.5f : 0.0f);
         prev_cp = cp;
     }
 
-    int total_w = static_cast<int>(std::ceil(pen_x - static_cast<float>(x)));
+    int total_w = static_cast<int>(std::ceil(pen_x - x));
     if (dst && (face_style & underline) && total_w > 0) {
-        dst->hline(x, x + total_w, baseline_y + 1, color);
+        dst->hline(static_cast<int>(std::floor(x)), static_cast<int>(std::floor(x)) + total_w, base_y_i + 1, solid_col);
     }
     return total_w;
 }
@@ -250,6 +307,7 @@ void FontMgr_Init() {
 
     for (const auto& d : search_dirs) {
         if (!g_black_chancery.valid) load_ttf_from_file(g_black_chancery, d / "Black Chancery.ttf");
+        if (!g_black_chancery_bold.valid) load_ttf_from_file(g_black_chancery_bold, d / "Black Chancery Bold.ttf");
         if (!g_chicago_font.valid) load_ttf_from_file(g_chicago_font, d / "ChicagoFLF.ttf");
         if (!g_ui_font.valid) load_ttf_from_file(g_ui_font, d / "InterVariable.ttf");
     }
@@ -264,19 +322,23 @@ void FontMgr_Init() {
         "/usr/share/fonts/TTF/DejaVuSans.ttf",
         "/System/Library/Fonts/Helvetica.ttc"
     };
-    const char* chicago_candidates[] = {
+    const char* bold_candidates[] = {
         "C:/Windows/Fonts/segoeuib.ttf",
         "C:/Windows/Fonts/arialbd.ttf",
         "C:/Windows/Fonts/tahomabd.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-        "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf"
+        "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+        "/System/Library/Fonts/Helvetica.ttc"
     };
 
     for (const char* p : ui_candidates) {
         if (!g_ui_font.valid && load_ttf_from_file(g_ui_font, p)) break;
     }
-    for (const char* p : chicago_candidates) {
+    for (const char* p : bold_candidates) {
+        if (!g_ui_bold_font.valid && load_ttf_from_file(g_ui_bold_font, p)) break;
+    }
+    for (const char* p : bold_candidates) {
         if (!g_chicago_font.valid && load_ttf_from_file(g_chicago_font, p)) break;
     }
 }
@@ -306,8 +368,19 @@ int FontMgr_MeasureString(short font_id, short size, Style face, const std::stri
             return draw_bitmap_font_line(nullptr, 0, 0, *bf, 0, text);
         }
     }
-    if (const TtfFace* tf = select_ttf(font_id)) {
-        return draw_ttf_line(nullptr, 0, 0, *tf, size, face, 0, text);
+    bool real_bold = false;
+    if (const TtfFace* tf = select_ttf(font_id, face, &real_bold)) {
+        float px_h = (size > 0) ? static_cast<float>(size) : 12.0f;
+        return draw_ttf_line(nullptr, 0.0f, 0.0f, *tf, px_h, face, real_bold, RasterMode::CRISP_1BIT, 0, text);
+    }
+    return draw_fallback_line(nullptr, 0, 0, 0, text);
+}
+
+int FontMgr_MeasureStringHiDPI(short font_id, float size_px, Style face, const std::string& text) {
+    if (text.empty()) return 0;
+    bool real_bold = false;
+    if (const TtfFace* tf = select_ttf(font_id, face, &real_bold)) {
+        return draw_ttf_line(nullptr, 0.0f, 0.0f, *tf, size_px, face, real_bold, RasterMode::SMOOTH_HIDPI, 0, text);
     }
     return draw_fallback_line(nullptr, 0, 0, 0, text);
 }
@@ -323,10 +396,29 @@ void FontMgr_DrawString(ImageRGBA& dst, int x, int y, short font_id, short size,
                 return;
             }
         }
-        if (const TtfFace* tf = select_ttf(font_id)) {
-            adv = draw_ttf_line(&dst, x, y, *tf, size, face, color, text);
+        bool real_bold = false;
+        if (const TtfFace* tf = select_ttf(font_id, face, &real_bold)) {
+            float px_h = (size > 0) ? static_cast<float>(size) : 12.0f;
+            RasterMode rmode = (px_h <= 14.0f) ? RasterMode::CRISP_1BIT : RasterMode::SHARP_AA;
+            adv = draw_ttf_line(&dst, static_cast<float>(x), static_cast<float>(y), *tf,
+                                px_h, face, real_bold, rmode, color, text);
         } else {
             adv = draw_fallback_line(&dst, x, y, color, text);
+        }
+    }
+    if (out_advance) *out_advance = adv;
+}
+
+void FontMgr_DrawStringHiDPI(ImageRGBA& dst, float x, float y, short font_id, float size_px, Style face,
+                             uint32_t color, const std::string& text, int* out_advance) {
+    int adv = 0;
+    if (!text.empty()) {
+        bool real_bold = false;
+        if (const TtfFace* tf = select_ttf(font_id, face, &real_bold)) {
+            RasterMode rmode = (size_px >= 16.0f) ? RasterMode::SMOOTH_HIDPI : RasterMode::CRISP_1BIT;
+            adv = draw_ttf_line(&dst, x, y, *tf, size_px, face, real_bold, rmode, color, text);
+        } else {
+            adv = draw_fallback_line(&dst, static_cast<int>(x), static_cast<int>(y), color, text);
         }
     }
     if (out_advance) *out_advance = adv;

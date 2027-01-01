@@ -127,7 +127,10 @@ bool DecodeSound(const uint8_t* data, size_t size, DecodedSound& out);
 void FontMgr_Init();
 void FontMgr_DrawString(ImageRGBA& dst, int x, int y, short font_id, short size, Style face,
                         uint32_t color, const std::string& text, int* out_advance = nullptr);
+void FontMgr_DrawStringHiDPI(ImageRGBA& dst, float x, float y, short font_id, float size_px, Style face,
+                             uint32_t color, const std::string& text, int* out_advance = nullptr);
 void FontMgr_DrawWrapped(ImageRGBA& dst, const Rect& box, short font_id, short size, Style face,
                          uint32_t color, short just, const std::string& text, bool apply_param_text = true);
 int FontMgr_MeasureString(short font_id, short size, Style face, const std::string& text);
+int FontMgr_MeasureStringHiDPI(short font_id, float size_px, Style face, const std::string& text);
 std::string FontMgr_ReplaceParamText(const std::string& text);
