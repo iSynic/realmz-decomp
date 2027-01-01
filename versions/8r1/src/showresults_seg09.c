@@ -105,9 +105,21 @@ void showresult(register short target, short iconid, short val)
 	string(val);
 }
 
-/****************************** seg09_2396 (removed in 6.1.2) ********************************/
-/* Data BM was removed in 6.1.2 (buf_ed1c is unused); keep as no-op stub for callers. */
+/****************************** seg09_2396 (loaddark, PICT 350..356) *************************/
+/* Loads dark torchlight mask PICT 350..356 into 1-bit offscreen GWorld gw1. */
 void seg09_2396(short id)
 {
-	(void)id;
+	Rect tempRect;
+	PicHandle picturehandle;
+
+	if (id < 0) id = 0;
+	if (id > 6) id = 6;
+	picturehandle = GetPicture(350 + id);
+	SetRect(&tempRect, 0, 0, 320 + gHOffset, 320 + gVOffset);
+	GetGWorld(&savedPort33, &savedDevice33);
+	if (gw1) {
+		SetGWorld(gw1, 0L);
+		if (picturehandle) DrawPicture(picturehandle, &tempRect);
+	}
+	SetGWorld(savedPort33, savedDevice33);
 }

@@ -207,8 +207,8 @@ void centerpict(void)
 	if (!randlevel.tail_odd) {
 		CopyBits(*gbuff1, &look->portBits, &lookrect, &lookrect, 0, 0L);
 	} else {
-		CopyBits(*gdarkPixels, *gbuff2, &dark_src_rect, &lookrect, 0, 0L);
-		CopyMask(*gbuff1, &maskbits, *gbuff2, &copyrect, &bitrect, &copyrect);
+		CopyBits(*gdarkPixels, *gbuff2, &tiny[15], &lookrect, 0, 0L);
+		CopyMask(*gbuff1, &((GrafPtr)gw1)->portBits, *gbuff2, &copyrect, &bitrect, &copyrect);
 		CopyBits(*gbuff2, &look->portBits, &lookrect, &lookrect, 0, 0L);
 	}
 	SetPort(mainwin);

@@ -89,6 +89,7 @@ void GWorldInit(void)
 
 	SetRect(&itemRect, 0, 0, 320 + extrax, 320 + extray);
 	if (NewGWorld(&gw1, 1, &itemRect, 0L, 0L, 0L) != 0) scratch(2);
+	LockPixels(GetGWorldPixMap(gw1));
 	SetGWorld(gw1, 0L);
 	ForeColor(blackColor);
 	BackColor(whiteColor);

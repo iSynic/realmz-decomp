@@ -114,4 +114,7 @@ void seg09_2396(short id)
 	fseek(fp, idx * 0x2880L, 0);
 	fread(buf_ed1c, 0x2880, 1, fp);
 	fclose(fp);
+	maskbits.baseAddr = buf_ed1c;
+	maskbits.rowBytes = 36;
+	SetRect(&maskbits.bounds, 0, 0, 288, 288);
 }
