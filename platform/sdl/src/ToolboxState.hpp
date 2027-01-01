@@ -37,8 +37,12 @@ void WM_ToggleFullscreen();
 SDL_Window* WM_GetSDLWindow();
 SDL_Renderer* WM_GetSDLRenderer();
 void WM_RenderAllWindows(ImageRGBA& screen);
+const ImageRGBA& WM_GetCompositedScreen();
+void WM_BlitFromGlobalImage(const ImageRGBA& src, const Rect& src_r, const Rect& global_dst_r,
+                            int mode, uint32_t fg_col, uint32_t bg_col);
 void WM_UpdateTextCaret();
 bool WM_HandleKeyForFrontDialog(uint8_t ch, uint8_t vk, uint16_t modifiers);
+bool WM_HandleTextInputForFrontDialog(const char* utf8);
 bool WM_HandleClickInWindow(WindowPtr win, Point global_pt);
 WindowPtr WM_WindowAtPoint(Point global_pt);
 void WM_SetTextInputActive(bool active);
@@ -55,9 +59,13 @@ bool Menu_IsTracking();
 /* Event Manager internal hooks */
 void Event_PumpSDL(uint32_t wait_ms = 0);
 void Event_PushSyntheticMenu(short menu_id, short item_id);
+void Event_ResetMouseState();
 Point Event_GetGlobalMouse();
 bool Event_IsButtonDown();
 bool Event_ShouldQuit();
+
+/* Resource Manager flush on quit */
+void ResMgr_FlushAllWritable();
 
 /* Sound & Music internal hooks */
 void Sound_Shutdown();

@@ -1,5 +1,6 @@
-#include "PlatformInternal.hpp"
+#include "ToolboxState.hpp"
 
+#include <SDL3/SDL_dialog.h>
 #include <SDL3/SDL_filesystem.h>
 #include <algorithm>
 #include <cctype>
@@ -167,7 +168,7 @@ static std::string find_rsrc_variant(const fs::path& root, const std::vector<std
     std::vector<std::string> dir_parts(parts.begin(), parts.end() - 1);
     std::string leaf = parts.back();
 
-    /* Candidate leaf names: leaf.rsrc, leaf.rsf, ._leaf, bare leaf (if non-empty fork) */
+    /* Candidate leaf names: leaf.rsrc, leaf.rsf, ._leaf, macOS native fork, bare leaf */
     std::vector<std::string> leaves = {
         leaf + ".rsrc",
         leaf + ".rsf",
@@ -179,6 +180,14 @@ static std::string find_rsrc_variant(const fs::path& root, const std::vector<std
         cand.push_back(l);
         fs::path p = resolve_ci(root, cand, true);
         std::error_code ec;
+#ifdef __APPLE__
+        if (!p.empty() && l == leaf) {
+            fs::path nf = p / "..namedfork" / "rsrc";
+            if (fs::exists(nf, ec) && fs::file_size(nf, ec) >= 16) {
+                return nf.string();
+            }
+        }
+#endif
         if (!p.empty() && fs::is_regular_file(p, ec) && fs::file_size(p, ec) >= 16) {
             return p.string();
         }
@@ -356,11 +365,20 @@ OSErr realmz_GetVInfo(short a, StringPtr b, short* v, SInt32* f) {
     return GetVInfo_glue(a, b, v, f);
 }
 
-OSErr realmz_GetFInfo(ConstStr255Param, short, FInfo* fndrInfo) {
+OSErr realmz_GetFInfo(ConstStr255Param fileName, short, FInfo* fndrInfo) {
     if (fndrInfo) {
         std::memset(fndrInfo, 0, sizeof(*fndrInfo));
-        fndrInfo->fdType = 0x31313131u;
+        /* Default to 'Warr' so imported Realmz character files pass partyselect's fdType check */
+        fndrInfo->fdType = 0x57617272u; /* 'Warr' */
         fndrInfo->fdCreator = 0x524C4D5Au; /* 'RLMZ' */
+        if (fileName && fileName[0] > 0) {
+            std::string nm = PStrToStd(fileName);
+            std::string host = VFS_ResolveReadPath(":Character Files:" + nm);
+            std::error_code ec;
+            if (!host.empty() && fs::is_regular_file(host, ec) && fs::file_size(host, ec) == 872) {
+                fndrInfo->fdType = 0x57617272u; /* 'Warr' */
+            }
+        }
     }
     return noErr;
 }
@@ -375,11 +393,59 @@ void GetAppParms(Str255 apName, short* apRefNum, Handle* apParam) {
     if (apParam) *apParam = nullptr;
 }
 
-void SFGetFile(Point, ConstStr255Param, void*, short, SFTypeList, void*, SFReply* reply) {
-    if (reply) {
-        std::memset(reply, 0, sizeof(*reply));
-        reply->good = FALSE;
+struct SFDialogState {
+    bool done = false;
+    std::string chosen_path;
+};
+
+static void SDLCALL sf_get_file_cb(void* userdata, const char* const* filelist, int) {
+    auto* st = static_cast<SFDialogState*>(userdata);
+    if (filelist && filelist[0] && filelist[0][0]) {
+        st->chosen_path = filelist[0];
     }
+    st->done = true;
+}
+
+void SFGetFile(Point, ConstStr255Param, void*, short, SFTypeList, void*, SFReply* reply) {
+    if (!reply) return;
+    std::memset(reply, 0, sizeof(*reply));
+    reply->good = FALSE;
+    if (Platform_IsHeadless()) return;
+
+    VFS_Init();
+    fs::path default_dir = g_user_root / "Character Files";
+    std::error_code ec;
+    if (!fs::is_directory(default_dir, ec)) {
+        default_dir = g_data_root / "Character Files";
+    }
+    std::string default_loc = default_dir.string();
+
+    SFDialogState st;
+    SDL_ShowOpenFileDialog(sf_get_file_cb, &st, WM_GetSDLWindow(), nullptr, 0,
+                           default_loc.empty() ? nullptr : default_loc.c_str(), false);
+
+    while (!st.done && !Event_ShouldQuit()) {
+        Event_PumpSDL(16);
+        WM_Present();
+    }
+    Event_ResetMouseState();
+
+    if (st.chosen_path.empty()) return;
+    fs::path src(st.chosen_path);
+    if (!fs::is_regular_file(src, ec)) return;
+
+    std::string leaf = src.filename().string();
+    /* Ensure the selected character file is accessible under :Character Files:<leaf> */
+    fs::path dst = g_user_root / "Character Files" / leaf;
+    fs::create_directories(dst.parent_path(), ec);
+    if (!fs::equivalent(src, dst, ec)) {
+        fs::copy_file(src, dst, fs::copy_options::overwrite_existing, ec);
+    }
+
+    reply->good = TRUE;
+    reply->vRefNum = 0;
+    reply->fType = 0x57617272u; /* 'Warr' */
+    StdToPStr(reply->fName, leaf);
 }
 
 OSErr PBControl_glue(ParmBlkPtr, Boolean) { return noErr; }

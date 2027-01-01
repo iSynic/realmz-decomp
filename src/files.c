@@ -77,12 +77,24 @@ char who;
 /* Sets a file's Mac Finder type and 'RLMZ' creator code. Changed in 5.1.5: restores C-string via PtoCstr. */
 void setfiletype(char *name, char *type)
 {
-	CtoPstr(name);
-	GetFInfo((unsigned char *)name, 0, &gFInfo);
-	strcpy((char *)&gFInfo.fdType, type);
-	strcpy((char *)&gFInfo.fdCreator, "RLMZ");
-	SetFInfo((unsigned char *)name, 0, &gFInfo);
-	PtoCstr((StringPtr)name);
+	/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+	 * Realmz Castle fix: copy `name` into a writable local buffer instead of
+	 * mutating caller string literals in-place via CtoPstr, and copy exactly 4
+	 * bytes into fdType/fdCreator (original strcpy overflowed fdCreator by 1 byte).
+	 */
+	Str255 pbuf;
+	size_t nlen;
+
+	if (!name || !type) return;
+	nlen = strlen(name);
+	if (nlen > 255) nlen = 255;
+	pbuf[0] = (unsigned char)nlen;
+	if (nlen > 0) BlockMove(name, &pbuf[1], (long)nlen);
+	GetFInfo(pbuf, 0, &gFInfo);
+	BlockMove(type, &gFInfo.fdType, 4L);
+	BlockMove("RLMZ", &gFInfo.fdCreator, 4L);
+	SetFInfo(pbuf, 0, &gFInfo);
+	/* *** END CHANGES *** */
 }
 
 /****************************** setfilekind (0xA0022132, 176B) *************************/

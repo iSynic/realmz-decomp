@@ -1,6 +1,7 @@
 #include "ToolboxState.hpp"
 
 #include <SDL3/SDL.h>
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <deque>
@@ -115,7 +116,11 @@ static const std::unordered_map<SDL_Keycode, uint8_t> kMacVK = {
     {SDLK_KP_4, 0x56}, {SDLK_KP_5, 0x57}, {SDLK_KP_6, 0x58}, {SDLK_KP_7, 0x59},
     {SDLK_KP_8, 0x5B}, {SDLK_KP_9, 0x5C},
     {SDLK_LEFT, 0x7B}, {SDLK_RIGHT, 0x7C}, {SDLK_DOWN, 0x7D}, {SDLK_UP, 0x7E},
-    {SDLK_DELETE, 0x75}
+    {SDLK_DELETE, 0x75}, {SDLK_HOME, 0x73}, {SDLK_END, 0x77},
+    {SDLK_PAGEUP, 0x74}, {SDLK_PAGEDOWN, 0x79},
+    {SDLK_F1, 0x7A}, {SDLK_F2, 0x78}, {SDLK_F3, 0x63}, {SDLK_F4, 0x76},
+    {SDLK_F5, 0x60}, {SDLK_F6, 0x61}, {SDLK_F7, 0x62}, {SDLK_F8, 0x64},
+    {SDLK_F9, 0x65}, {SDLK_F10, 0x6D}, {SDLK_F11, 0x67}, {SDLK_F12, 0x6F}
 };
 
 uint32_t mac_key_message(SDL_Keycode key, SDL_Keymod mod) {
@@ -135,33 +140,47 @@ uint32_t mac_key_message(SDL_Keycode key, SDL_Keymod mod) {
         ch = shift ? static_cast<uint8_t>(shifted[key - SDLK_0]) : static_cast<uint8_t>('0' + (key - SDLK_0));
     } else {
         switch (key) {
-            case SDLK_RETURN:    ch = 0x0D; break;
-            case SDLK_KP_ENTER:  ch = 0x03; break;
-            case SDLK_BACKSPACE: ch = 0x08; break;
-            case SDLK_TAB:       ch = 0x09; break;
-            case SDLK_ESCAPE:    ch = 0x1B; break;
-            case SDLK_SPACE:     ch = ' '; break;
-            case SDLK_LEFT:      ch = 0x1C; break;
-            case SDLK_RIGHT:     ch = 0x1D; break;
-            case SDLK_UP:        ch = 0x1E; break;
-            case SDLK_DOWN:      ch = 0x1F; break;
-            case SDLK_MINUS:     ch = shift ? '_' : '-'; break;
-            case SDLK_EQUALS:    ch = shift ? '+' : '='; break;
-            case SDLK_COMMA:     ch = shift ? '<' : ','; break;
-            case SDLK_PERIOD:    ch = shift ? '>' : '.'; break;
-            case SDLK_SLASH:     ch = shift ? '?' : '/'; break;
-            case SDLK_SEMICOLON: ch = shift ? ':' : ';'; break;
-            case SDLK_APOSTROPHE:ch = shift ? '"' : '\''; break;
-            case SDLK_KP_0:      ch = '0'; break;
-            case SDLK_KP_1:      ch = '1'; break;
-            case SDLK_KP_2:      ch = '2'; break;
-            case SDLK_KP_3:      ch = '3'; break;
-            case SDLK_KP_4:      ch = '4'; break;
-            case SDLK_KP_5:      ch = '5'; break;
-            case SDLK_KP_6:      ch = '6'; break;
-            case SDLK_KP_7:      ch = '7'; break;
-            case SDLK_KP_8:      ch = '8'; break;
-            case SDLK_KP_9:      ch = '9'; break;
+            case SDLK_RETURN:      ch = 0x0D; break;
+            case SDLK_KP_ENTER:    ch = 0x03; break;
+            case SDLK_BACKSPACE:   ch = 0x08; break;
+            case SDLK_DELETE:      ch = 0x7F; break;
+            case SDLK_TAB:         ch = 0x09; break;
+            case SDLK_ESCAPE:      ch = 0x1B; break;
+            case SDLK_SPACE:       ch = ' '; break;
+            case SDLK_LEFT:        ch = 0x1C; break;
+            case SDLK_RIGHT:       ch = 0x1D; break;
+            case SDLK_UP:          ch = 0x1E; break;
+            case SDLK_DOWN:        ch = 0x1F; break;
+            case SDLK_HOME:        ch = 0x01; break;
+            case SDLK_END:         ch = 0x04; break;
+            case SDLK_PAGEUP:      ch = 0x0B; break;
+            case SDLK_PAGEDOWN:    ch = 0x0C; break;
+            case SDLK_MINUS:       ch = shift ? '_' : '-'; break;
+            case SDLK_EQUALS:      ch = shift ? '+' : '='; break;
+            case SDLK_LEFTBRACKET: ch = shift ? '{' : '['; break;
+            case SDLK_RIGHTBRACKET:ch = shift ? '}' : ']'; break;
+            case SDLK_BACKSLASH:   ch = shift ? '|' : '\\'; break;
+            case SDLK_GRAVE:       ch = shift ? '~' : '`'; break;
+            case SDLK_COMMA:       ch = shift ? '<' : ','; break;
+            case SDLK_PERIOD:      ch = shift ? '>' : '.'; break;
+            case SDLK_SLASH:       ch = shift ? '?' : '/'; break;
+            case SDLK_SEMICOLON:   ch = shift ? ':' : ';'; break;
+            case SDLK_APOSTROPHE:  ch = shift ? '"' : '\''; break;
+            case SDLK_KP_0:        ch = '0'; break;
+            case SDLK_KP_1:        ch = '1'; break;
+            case SDLK_KP_2:        ch = '2'; break;
+            case SDLK_KP_3:        ch = '3'; break;
+            case SDLK_KP_4:        ch = '4'; break;
+            case SDLK_KP_5:        ch = '5'; break;
+            case SDLK_KP_6:        ch = '6'; break;
+            case SDLK_KP_7:        ch = '7'; break;
+            case SDLK_KP_8:        ch = '8'; break;
+            case SDLK_KP_9:        ch = '9'; break;
+            case SDLK_KP_PERIOD:   ch = '.'; break;
+            case SDLK_KP_PLUS:     ch = '+'; break;
+            case SDLK_KP_MINUS:    ch = '-'; break;
+            case SDLK_KP_MULTIPLY: ch = '*'; break;
+            case SDLK_KP_DIVIDE:   ch = '/'; break;
             default:
                 if (key >= 32 && key < 127) ch = static_cast<uint8_t>(key);
                 break;
@@ -203,6 +222,15 @@ void handle_sdl_event(SDL_Event& e) {
             WM_MarkDirty();
             break;
 
+        case SDL_EVENT_WINDOW_FOCUS_LOST:
+            /* Release stuck modifier keys and mouse button if user Alt-Tabs out */
+            g_modifiers = btnState;
+            break;
+
+        case SDL_EVENT_WINDOW_FOCUS_GAINED:
+            g_modifiers |= activeFlag;
+            break;
+
         case SDL_EVENT_MOUSE_MOTION:
             g_mouse_global.h = static_cast<short>(e.motion.x);
             g_mouse_global.v = static_cast<short>(e.motion.y);
@@ -229,6 +257,12 @@ void handle_sdl_event(SDL_Event& e) {
             }
             break;
 
+        case SDL_EVENT_TEXT_INPUT:
+            if (!Menu_IsTracking() && e.text.text && e.text.text[0]) {
+                WM_HandleTextInputForFrontDialog(e.text.text);
+            }
+            break;
+
         case SDL_EVENT_KEY_DOWN: {
             /* F11 or Alt+Enter toggles fullscreen */
             if (e.key.key == SDLK_F11 ||
@@ -239,13 +273,19 @@ void handle_sdl_event(SDL_Event& e) {
             update_modifiers(e.key.mod);
             uint32_t msg = mac_key_message(e.key.key, e.key.mod);
             if (msg != 0 && !Menu_IsTracking()) {
-                /* Deduplicate rapid key repeats */
-                if (e.key.repeat && !g_queue.empty() && g_queue.back().what == keyDown &&
-                    g_queue.back().message == static_cast<long>(msg)) {
-                    break;
+                /* Emit keyDown for repeats too (Realmz checks == keyDown almost everywhere)
+                 * and scan the whole queue backwards to drop duplicate pending keyDowns. */
+                bool dup = false;
+                for (auto it = g_queue.rbegin(); it != g_queue.rend(); ++it) {
+                    if (it->what == keyDown && it->message == static_cast<long>(msg)) {
+                        dup = true;
+                        break;
+                    }
                 }
+                if (dup) break;
+
                 EventRecord ev{};
-                ev.what = e.key.repeat ? autoKey : keyDown;
+                ev.what = keyDown;
                 ev.message = static_cast<long>(msg);
                 ev.when = static_cast<long>(TickCount());
                 ev.where = g_mouse_global;
@@ -279,6 +319,13 @@ void Event_PumpSDL(uint32_t wait_ms) {
 
 void Event_PushSyntheticMenu(short menu_id, short item_id) {
     (void)menu_id; (void)item_id;
+}
+
+void Event_ResetMouseState() {
+    g_modifiers |= btnState;
+    g_queue.erase(std::remove_if(g_queue.begin(), g_queue.end(),
+        [](const EventRecord& ev) { return ev.what == mouseUp || ev.what == mouseDown; }),
+        g_queue.end());
 }
 
 Point Event_GetGlobalMouse() { return g_mouse_global; }
@@ -340,7 +387,13 @@ Boolean Button(void) {
 }
 
 Boolean StillDown(void) {
-    return Button();
+    if (!Button()) return FALSE;
+    for (const auto& ev : g_queue) {
+        if (ev.what == mouseUp || ev.what == mouseDown) {
+            return FALSE;
+        }
+    }
+    return TRUE;
 }
 
 void GetMouse(Point* mouseLoc) {
@@ -364,6 +417,7 @@ void Platform_WarpMouse(short hGlobal, short vGlobal) {
 void SysBeep(short) {}
 
 void ExitToShell(void) {
+    ResMgr_FlushAllWritable();
     Music_Shutdown();
     Sound_Shutdown();
     SDL_Quit();

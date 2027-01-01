@@ -241,6 +241,7 @@ extern pascal void scrollitems(ControlHandle dummycontrol, short theCode); /* ma
 extern void scrolltext(); /* scrolltext.c */
 extern short seg09_15ae(); /* share-movecost-dialog_seg09.c */
 extern void seg09_2396(); /* showresults_seg09.c */
+extern BitMap *get_dark_mask_bm(); /* showresults_seg09.c */
 extern void selectmusic(); /* selectmusic.c */
 extern short selectportrait(); /* partyselect_seg12.c */
 extern void setfilekind(); /* files.c */

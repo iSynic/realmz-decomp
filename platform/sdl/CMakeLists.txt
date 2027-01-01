@@ -115,6 +115,7 @@ if(MSVC)
 else()
     target_compile_options(realmz_core PRIVATE
         -std=gnu89
+        -fsigned-char
         -w
         -include "${CMAKE_CURRENT_SOURCE_DIR}/include/MacHeaders.h"
     )

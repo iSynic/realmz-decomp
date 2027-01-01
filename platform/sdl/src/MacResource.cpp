@@ -444,6 +444,12 @@ void ResMgr_Init() {
     std::fprintf(stderr, "[ResMgr] WARNING: App resource file not found; using empty ref 1\n");
 }
 
+void ResMgr_FlushAllWritable() {
+    for (const auto& f : g_files) {
+        write_res_file(f);
+    }
+}
+
 bool ResMgr_GetRawResource(ResType type, short id, std::vector<uint8_t>& out, bool current_only) {
     if (g_files.empty()) ResMgr_Init();
     size_t end = current_only ? std::min(g_search_start + 1, g_files.size()) : g_files.size();

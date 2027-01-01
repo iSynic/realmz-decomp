@@ -1,4 +1,18 @@
 /* Realmz 4.1.2 -- main.c */
+/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+ * Realmz Castle fix: live scrollbar thumb action proc so shop & character item
+ * lists update continuously while dragging the scrollbar thumb.
+ */
+static pascal void shoplivescroll(ControlHandle ctl, short part)
+{
+	(void)ctl;
+	(void)part;
+	skip_s = TRUE;
+	Display(0);
+	skip_s = FALSE;
+}
+/* *** END CHANGES *** */
+
 /**************************** shopchoice (CODE 3 + 0x4B48, 4266B) ****************************/
 /* Handles all shop/inventory window button clicks, scrollbar tracking, and item actions     */
 short shopchoice(short key)
@@ -291,7 +305,7 @@ short shopchoice(short key)
 	{
 		if (thePart == inThumb)
 		{
-			thePart = TrackControl(shopitemsvert, point, 0L);
+			thePart = TrackControl(shopitemsvert, point, (ProcPtr)shoplivescroll);
 			skip_s = TRUE;
 			Display(0);
 			skip_s = FALSE;
@@ -306,7 +320,7 @@ short shopchoice(short key)
 	{
 		if (thePart == inThumb)
 		{
-			thePart = TrackControl(charitemsvert, point, 0L);
+			thePart = TrackControl(charitemsvert, point, (ProcPtr)shoplivescroll);
 			skip_s = TRUE;
 			Display(0);
 			skip_s = FALSE;

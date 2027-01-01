@@ -500,6 +500,19 @@ void DrawString(ConstStr255Param s) {
     auto* surf = QD_FindPortSurface(thePort);
     if (!surf) return;
     std::string text = PStrToStd(s);
+    if (thePort->txMode == srcCopy && !text.empty()) {
+        int tw = FontMgr_MeasureString(thePort->txFont, thePort->txSize, thePort->txFace, text);
+        int fsz = (thePort->txSize > 0) ? thePort->txSize : 12;
+        int asc = std::max(9, fsz);
+        int desc = std::max(3, fsz / 4);
+        Rect bg_r = {
+            static_cast<short>(thePort->pnLoc.v - asc),
+            thePort->pnLoc.h,
+            static_cast<short>(thePort->pnLoc.v + desc),
+            static_cast<short>(thePort->pnLoc.h + tw)
+        };
+        EraseRect(&bg_r);
+    }
     int adv = 0;
     FontMgr_DrawString(surf->image, thePort->pnLoc.h, thePort->pnLoc.v,
                        thePort->txFont, thePort->txSize, thePort->txFace,
@@ -726,74 +739,144 @@ void ScrollRect(const Rect* r, short dh, short dv, RgnHandle) {
     mark_dirty_if_window(surf);
 }
 
+static bool decode_1bit_bitmap_to_image(const void* bits_ptr, ImageRGBA& out) {
+    const auto* bm = static_cast<const BitMap*>(bits_ptr);
+    if (!bm || !bm->baseAddr || (bm->rowBytes & 0x8000) != 0 || bm->rowBytes <= 0) return false;
+    int w = bm->bounds.right - bm->bounds.left;
+    int h = bm->bounds.bottom - bm->bounds.top;
+    if (w <= 0 || h <= 0 || w > 2048 || h > 2048) return false;
+    out.resize(w, h, 0xFFFFFFFFu);
+    const auto* bytes = reinterpret_cast<const uint8_t*>(bm->baseAddr);
+    for (int y = 0; y < h; y++) {
+        const uint8_t* row = bytes + static_cast<size_t>(y) * bm->rowBytes;
+        for (int x = 0; x < w; x++) {
+            bool on = ((row[x >> 3] >> (7 - (x & 7))) & 1) != 0;
+            out.set(x, y, on ? 0x000000FFu : 0xFFFFFFFFu);
+        }
+    }
+    return true;
+}
+
 void CopyBits(const void* srcBits, const void* dstBits, const Rect* srcRect, const Rect* dstRect,
               short mode, RgnHandle) {
     if (!srcBits || !dstBits || !srcRect || !dstRect) return;
 
     Rect sr = *srcRect;
     Rect dr = *dstRect;
-    PortSurface* dst = QD_FindPortSurface(dstBits);
-    if (!dst && dstBits == &screenBits) {
-        WindowPtr fw = FrontWindow();
-        dst = QD_FindPortSurface(fw ? fw : thePort);
-        if (dst) {
-            OffsetRect(&dr, static_cast<short>(-dst->bounds.left), static_cast<short>(-dst->bounds.top));
-        }
-    }
-    if (!dst) return;
-
     uint32_t fg = thePort ? current_fg_rgba(thePort) : 0x000000FFu;
     uint32_t bg = thePort ? current_bg_rgba(thePort) : 0xFFFFFFFFu;
 
-    /* Case 1: Source is a CIcon* (`CopyBits((BitMap *)*iconhand, ...)`) */
-    auto cit = g_cicon_by_ptr.find(srcBits);
-    if (cit != g_cicon_by_ptr.end()) {
-        QD_BlitRGBA(dst->image, cit->second->decoded.color, sr, dr, mode, fg, bg);
-        mark_dirty_if_window(dst);
+    /* Resolve source image (CIcon, PortSurface, composited &screenBits, or raw 1-bit BitMap) */
+    const ImageRGBA* src_img = nullptr;
+    ImageRGBA owned_src;
+    bool src_is_screen = (srcBits == &screenBits);
+    bool dst_is_screen = (dstBits == &screenBits);
+
+    if (src_is_screen) {
+        owned_src = WM_GetCompositedScreen();
+        src_img = &owned_src;
+    } else if (auto cit = g_cicon_by_ptr.find(srcBits); cit != g_cicon_by_ptr.end()) {
+        src_img = &cit->second->decoded.color;
+    } else if (PortSurface* ps = QD_FindPortSurface(srcBits)) {
+        if (!dst_is_screen && QD_FindPortSurface(dstBits) == ps) {
+            owned_src = ps->image;
+            src_img = &owned_src;
+        } else {
+            src_img = &ps->image;
+        }
+    } else if (decode_1bit_bitmap_to_image(srcBits, owned_src)) {
+        const auto* bm = static_cast<const BitMap*>(srcBits);
+        OffsetRect(&sr, static_cast<short>(-bm->bounds.left), static_cast<short>(-bm->bounds.top));
+        src_img = &owned_src;
+    }
+    if (!src_img) return;
+
+    if (dst_is_screen) {
+        WM_BlitFromGlobalImage(*src_img, sr, dr, mode, fg, bg);
         return;
     }
 
-    /* Case 2: Source is a PortSurface (CGrafPort / Window / GWorld / NewPixMap / &screenBits) */
-    PortSurface* src = QD_FindPortSurface(srcBits);
-    if (!src && srcBits == &screenBits) {
-        WindowPtr fw = FrontWindow();
-        src = QD_FindPortSurface(fw ? fw : thePort);
-        if (src) {
-            OffsetRect(&sr, static_cast<short>(-src->bounds.left), static_cast<short>(-src->bounds.top));
-        }
-    }
-    if (src) {
-        /* Handle self-copy cleanly */
-        if (src == dst) {
-            ImageRGBA snap = src->image;
-            QD_BlitRGBA(dst->image, snap, sr, dr, mode, fg, bg);
-        } else {
-            QD_BlitRGBA(dst->image, src->image, sr, dr, mode, fg, bg);
-        }
-        mark_dirty_if_window(dst);
-    }
+    PortSurface* dst = QD_FindPortSurface(dstBits);
+    if (!dst) return;
+
+    QD_BlitRGBA(dst->image, *src_img, sr, dr, mode, fg, bg);
+    mark_dirty_if_window(dst);
 }
 
 void CopyMask(const void* srcBits, const void* maskBits, const void* dstBits,
               const Rect* srcRect, const Rect* maskRect, const Rect* dstRect) {
     if (!srcBits || !maskBits || !dstBits || !srcRect || !maskRect || !dstRect) return;
-    PortSurface* src = QD_FindPortSurface(srcBits);
-    PortSurface* mask = QD_FindPortSurface(maskBits);
     PortSurface* dst = QD_FindPortSurface(dstBits);
-    if (!src || !mask || !dst) return;
+    if (!dst) return;
 
+    /* Case 1: Combat sprites (`drawbody.c:89`) pass CIcon's iconPMap + iconMask.
+     * DecodeCIcon already baked iconMask into decoded.color's alpha channel! */
+    if (auto cit = g_cicon_by_ptr.find(srcBits); cit != g_cicon_by_ptr.end()) {
+        uint32_t fg = thePort ? current_fg_rgba(thePort) : 0x000000FFu;
+        uint32_t bg = thePort ? current_bg_rgba(thePort) : 0xFFFFFFFFu;
+        QD_BlitRGBA(dst->image, cit->second->decoded.color, *srcRect, *dstRect, srcCopy, fg, bg);
+        mark_dirty_if_window(dst);
+        return;
+    }
+
+    PortSurface* src = QD_FindPortSurface(srcBits);
+    if (!src) return;
+
+    /* Per Realmz / IM: QuickDraw quirk, use maskRect's origin with srcRect/dstRect's dimensions. */
     int w = std::min(srcRect->right - srcRect->left, dstRect->right - dstRect->left);
     int h = std::min(srcRect->bottom - srcRect->top, dstRect->bottom - dstRect->top);
-    for (int y = 0; y < h; y++) {
-        for (int x = 0; x < w; x++) {
-            uint32_t mc = mask->image.get(maskRect->left + x, maskRect->top + y);
-            if ((mc & 0xFFFFFF00u) == 0x00000000u && RGBA_A(mc) != 0) {
-                dst->image.set(dstRect->left + x, dstRect->top + y,
-                               src->image.get(srcRect->left + x, srcRect->top + y));
+    if (w <= 0 || h <= 0) return;
+
+    /* Case 2: Mask is a registered PortSurface / GWorld (e.g. PICT 350..356 darkness lantern mask) */
+    if (PortSurface* mask = QD_FindPortSurface(maskBits)) {
+        for (int y = 0; y < h; y++) {
+            int my = maskRect->top + y;
+            int sy = srcRect->top + y;
+            int dy = dstRect->top + y;
+            if (my < 0 || my >= mask->image.height || sy < 0 || sy >= src->image.height ||
+                dy < 0 || dy >= dst->image.height) continue;
+            for (int x = 0; x < w; x++) {
+                int mx = maskRect->left + x;
+                int sx = srcRect->left + x;
+                int dx = dstRect->left + x;
+                if (mx < 0 || mx >= mask->image.width || sx < 0 || sx >= src->image.width ||
+                    dx < 0 || dx >= dst->image.width) continue;
+                uint32_t mc = mask->image.get(mx, my);
+                if (RGBA_A(mc) != 0 && RGBA_R(mc) < 128 && RGBA_G(mc) < 128 && RGBA_B(mc) < 128) {
+                    dst->image.set(dx, dy, src->image.get(sx, sy));
+                }
             }
         }
+        mark_dirty_if_window(dst);
+        return;
     }
-    mark_dirty_if_window(dst);
+
+    /* Case 3: Mask is a raw 1-bit Classic Mac BitMap */
+    const auto* mbm = static_cast<const BitMap*>(maskBits);
+    if (mbm->baseAddr && (mbm->rowBytes & 0x8000) == 0 && mbm->rowBytes > 0) {
+        int mw = mbm->bounds.right - mbm->bounds.left;
+        int mh = mbm->bounds.bottom - mbm->bounds.top;
+        const auto* bytes = reinterpret_cast<const uint8_t*>(mbm->baseAddr);
+        for (int y = 0; y < h; y++) {
+            int my = (maskRect->top + y) - mbm->bounds.top;
+            int sy = srcRect->top + y;
+            int dy = dstRect->top + y;
+            if (my < 0 || my >= mh || sy < 0 || sy >= src->image.height ||
+                dy < 0 || dy >= dst->image.height) continue;
+            const uint8_t* mrow = bytes + static_cast<size_t>(my) * mbm->rowBytes;
+            for (int x = 0; x < w; x++) {
+                int mx = (maskRect->left + x) - mbm->bounds.left;
+                int sx = srcRect->left + x;
+                int dx = dstRect->left + x;
+                if (mx < 0 || mx >= mw || sx < 0 || sx >= src->image.width ||
+                    dx < 0 || dx >= dst->image.width) continue;
+                if ((mrow[mx >> 3] >> (7 - (mx & 7))) & 1) {
+                    dst->image.set(dx, dy, src->image.get(sx, sy));
+                }
+            }
+        }
+        mark_dirty_if_window(dst);
+    }
 }
 
 OSErr NewGWorld(GWorldPtr* offscreenGWorld, short, const Rect* boundsRect, CTabHandle, GDHandle, GWorldFlags) {

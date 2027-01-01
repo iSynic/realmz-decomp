@@ -314,9 +314,19 @@ void centerpict(void)
 	if (!randlevel.tail_odd) {
 		CopyBits(*gbuff1, &look->portBits, &lookrect, &lookrect, 0, 0L);
 	} else {
-		CopyBits(*gdarkPixels, *gbuff2, &dark_src_rect, &lookrect, 0, 0L);
-		CopyMask(*gbuff1, &maskbits, *gbuff2, &copyrect, &bitrect, &copyrect);
+		/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+		 * Fill gbuff2 with black tile tiny[15] and mask through PICT 350..356
+		 * darkness GWorld (replaces removed Data BM / uninitialized maskbits).
+		 */
+		BitMap *dmask = get_dark_mask_bm();
+		CopyBits((BitMap *)*gthePixels, *gbuff2, &tiny[15], &lookrect, 0, 0L);
+		if (dmask) {
+			CopyMask(*gbuff1, dmask, *gbuff2, &copyrect, &bitrect, &copyrect);
+		} else {
+			CopyBits(*gbuff1, *gbuff2, &lookrect, &lookrect, 0, 0L);
+		}
 		CopyBits(*gbuff2, &look->portBits, &lookrect, &lookrect, 0, 0L);
+		/* *** END CHANGES *** */
 	}
 	SetPort(mainwin);
 }

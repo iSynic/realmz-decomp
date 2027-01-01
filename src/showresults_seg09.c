@@ -105,9 +105,44 @@ void showresult(register short target, short iconid, short val)
 	string(val);
 }
 
-/****************************** seg09_2396 (removed in 6.1.2) ********************************/
-/* Data BM was removed in 6.1.2 (buf_ed1c is unused); keep as no-op stub for callers. */
+/****************************** seg09_2396 (loaddark) ****************************************/
+/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+ * Realmz 6.1.2+ replaced Data BM with PICT 350..356 darkness lantern masks drawn
+ * into an offscreen 320x320 GWorld. Restores working dark-map spotlight masking on
+ * both Classic Mac 68k and native SDL3 builds.
+ */
+static GWorldPtr g_dark_mask_gw = 0L;
+
 void seg09_2396(short id)
 {
-	(void)id;
+	Rect r;
+	PicHandle ph;
+	CGrafPtr savedPort;
+	GDHandle savedDev;
+
+	if (id < 0) id = 0;
+	if (id > 6) id = 6;
+	SetRect(&r, 0, 0, 320, 320);
+	if (!g_dark_mask_gw) {
+		if (NewGWorld(&g_dark_mask_gw, 8, &r, 0L, 0L, 0L) != noErr) {
+			g_dark_mask_gw = 0L;
+			return;
+		}
+		LockPixels(g_dark_mask_gw->portPixMap);
+	}
+	ph = GetPicture((short)(350 + id));
+	if (!ph) return;
+	GetGWorld(&savedPort, &savedDev);
+	SetGWorld(g_dark_mask_gw, 0L);
+	DrawPicture(ph, &r);
+	SetGWorld(savedPort, savedDev);
+	ReleaseResource((Handle)ph);
 }
+
+BitMap *get_dark_mask_bm(void)
+{
+	if (!g_dark_mask_gw) seg09_2396(0);
+	if (!g_dark_mask_gw || !g_dark_mask_gw->portPixMap) return 0L;
+	return (BitMap *)(*(g_dark_mask_gw->portPixMap));
+}
+/* *** END CHANGES *** */
