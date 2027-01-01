@@ -5,9 +5,10 @@ short moveicon(void)
 {
 	float charge1, charge2 = 0;
 	register short valu, max;
-	Rect iconpict, iconnp, iconop, iconstore, store;
+	Rect iconpict, iconnp, iconop, iconstore, store, storebg;
 	Point oldpoint;
 	Boolean empty = 0;
+	Boolean haveold = 0;
 	register Boolean doupdateshop = 0;
 	register Boolean prob = 0;
 	register Boolean truejoin = 0;
@@ -19,6 +20,10 @@ short moveicon(void)
 	store.bottom = 32;
 	store.left = 0;
 	store.right = 32;
+	storebg.top = 0;
+	storebg.bottom = 32;
+	storebg.left = 32;
+	storebg.right = 64;
 	TextMode(1);
 	TextFont(font);
 
@@ -188,6 +193,12 @@ short moveicon(void)
 		if (point.h <= 320 + gHOffset / 2) point.h = 500;
 		else point.h = 35;
 	} else {
+		/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+		 * Realmz Castle PR #244: Save a pristine copy of the dragged icon in
+		 * *gbuff2[0..32] and use *gbuff2[32..64] for the saved background under
+		 * the cursor so dragging near the source icon never smears copies onto
+		 * itself, and works cleanly on both Classic Mac 68k and SDL3.
+		 */
 		CopyBits(&screenBits, *gbuff2, &iconpict, &store, 0, 0L);
 
 		while (StillDown()) {
@@ -198,17 +209,23 @@ short moveicon(void)
 				iconnp.bottom = iconnp.top + 32;
 				iconnp.right = iconnp.left + 32;
 				OffsetRect(&iconnp, GlobalLeft, GlobalTop);
-				OffsetRect(&iconop, GlobalLeft, GlobalTop);
-				CopyBits(*gbuff2, &screenBits, &store, &iconop, 0, 0L);
-				CopyBits(&screenBits, *gbuff2, &iconnp, &store, 0, 0L);
-				CopyBits(&screenBits, &screenBits, &iconpict, &iconnp, 36, 0L);
+				if (haveold) {
+					OffsetRect(&iconop, GlobalLeft, GlobalTop);
+					CopyBits(*gbuff2, &screenBits, &storebg, &iconop, 0, 0L);
+				}
+				CopyBits(&screenBits, *gbuff2, &iconnp, &storebg, 0, 0L);
+				CopyBits(*gbuff2, &screenBits, &store, &iconnp, 36, 0L);
 				OffsetRect(&iconnp, -GlobalLeft, -GlobalTop);
 				iconop = iconnp;
 				oldpoint = point;
+				haveold = 1;
 			}
 		}
-		OffsetRect(&iconop, GlobalLeft, GlobalTop);
-		CopyBits(*gbuff2, &screenBits, &store, &iconop, 0, 0L);
+		if (haveold) {
+			OffsetRect(&iconop, GlobalLeft, GlobalTop);
+			CopyBits(*gbuff2, &screenBits, &storebg, &iconop, 0, 0L);
+		}
+		/* *** END CHANGES *** */
 	}
 
 	/* Changed in 3.3: uses BackPixPat(shopbgpat), eraseshopname, eraseshopstats */

@@ -254,11 +254,27 @@ do_enc2_loop:
 				if (extracode[3] < 0) indung = 1;
 				else if (extracode[3] > 0) indung = 0;
 				loadland(templong, 0);
-				if (extracode[1]) doorlist[extracode[1]].pct = (char)extracode[2];
-				if (extracode[3]) {
-					for (i = extracode[3]; i <= extracode[4]; i++)
-						doorlist[i].pct = (char)extracode[2];
+				/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+				 * Realmz Castle #323: Allow Code 13 to target AP 0 when no range is set,
+				 * iterate dungeon ranges over abs(start)..abs(end) within [0, 99] without
+				 * writing negative indices before doorlist[], and preserve non-negative
+				 * APs reached by the original signed loop (e.g. AP 0 from -12..0).
+				 */
+				if (extracode[1] || (!extracode[3] && !extracode[4])) {
+					if (extracode[1] >= 0 && extracode[1] < 100)
+						doorlist[extracode[1]].pct = (char)extracode[2];
 				}
+				if (extracode[3]) {
+					short rstart = (short)abs(extracode[3]);
+					short rend = (short)abs(extracode[4]);
+					for (i = rstart; i <= rend && i < 100; i++)
+						doorlist[i].pct = (char)extracode[2];
+					if (extracode[3] < 0) {
+						for (i = 0; i <= extracode[4] && i < 100; i++)
+							doorlist[i].pct = (char)extracode[2];
+					}
+				}
+				/* *** END CHANGES *** */
 				saveland(templong);
 				indung = save_dung;
 				if (!save_dung) loadland(landlevel, 0);

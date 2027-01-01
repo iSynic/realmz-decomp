@@ -205,6 +205,7 @@ int draw_ttf_line(ImageRGBA* dst, float x, float baseline_y, const TtfFace& face
     float pen_x = x;
     bool faux_bold = ((face_style & bold) != 0) && !used_real_bold;
     bool is_italic = (face_style & italic) != 0;
+    bool is_outline = (face_style & outline) != 0;
     uint8_t cr = RGBA_R(color), cg = RGBA_G(color), cb = RGBA_B(color);
     uint32_t solid_col = MakeRGBA(cr, cg, cb, 255);
     int base_y_i = static_cast<int>(std::lround(baseline_y));
@@ -265,29 +266,74 @@ int draw_ttf_line(ImageRGBA* dst, float x, float baseline_y, const TtfFace& face
                     int gx1 = (xoff2 + gw2 + 1) / 2;
                     int gy1 = (yoff2 + gh2 + 1) / 2;
                     int pen_i = static_cast<int>(std::floor(pen_x + 0.5f));
-                    for (int py = gy0; py < gy1; py++) {
-                        int dy = base_y_i + py;
-                        int shear = is_italic ? ((base_y_i - dy) / 4) : 0;
-                        for (int px = gx0; px < gx1; px++) {
-                            int sum = 0;
-                            for (int sy = 0; sy < 2; sy++) {
-                                int by = py * 2 + sy - yoff2;
-                                if (by < 0 || by >= gh2) continue;
-                                for (int sx = 0; sx < 2; sx++) {
-                                    int bx = px * 2 + sx - xoff2;
-                                    if (bx < 0 || bx >= gw2) continue;
-                                    sum += bm2[by * gw2 + bx];
+                    if (is_outline) {
+                        /* Classic Mac hollow 1px outline (Realmz Castle PR #314: unidentified items) */
+                        int cw = std::max(0, gx1 - gx0);
+                        int ch = std::max(0, gy1 - gy0);
+                        std::vector<uint8_t> cov(static_cast<size_t>(cw * ch), 0);
+                        for (int py = gy0; py < gy1; py++) {
+                            for (int px = gx0; px < gx1; px++) {
+                                int sum = 0;
+                                for (int sy = 0; sy < 2; sy++) {
+                                    int by = py * 2 + sy - yoff2;
+                                    if (by < 0 || by >= gh2) continue;
+                                    for (int sx = 0; sx < 2; sx++) {
+                                        int bx = px * 2 + sx - xoff2;
+                                        if (bx < 0 || bx >= gw2) continue;
+                                        sum += bm2[by * gw2 + bx];
+                                    }
                                 }
+                                int boosted = std::min(255, ((sum / 4) * 290) / 255);
+                                cov[static_cast<size_t>((py - gy0) * cw + (px - gx0))] =
+                                    static_cast<uint8_t>(boosted);
                             }
-                            int avg = sum / 4;
-                            if (avg <= 12) continue;
-                            /* Mild coverage boost keeps small text punchy without dropping stems */
-                            int boosted = std::min(255, (avg * 290) / 255);
-                            uint8_t a = static_cast<uint8_t>(boosted);
-                            int dx = pen_i + px + shear;
-                            dst->blend(dx, dy, MakeRGBA(cr, cg, cb, a));
-                            if (faux_bold && a >= 64) {
-                                dst->blend(dx + 1, dy, MakeRGBA(cr, cg, cb, static_cast<uint8_t>((a * 3) / 4)));
+                        }
+                        auto sample_cov = [&](int px, int py) -> uint8_t {
+                            if (px < gx0 || px >= gx1 || py < gy0 || py >= gy1) return 0;
+                            return cov[static_cast<size_t>((py - gy0) * cw + (px - gx0))];
+                        };
+                        for (int py = gy0 - 1; py <= gy1; py++) {
+                            int dy = base_y_i + py;
+                            int shear = is_italic ? ((base_y_i - dy) / 4) : 0;
+                            for (int px = gx0 - 1; px <= gx1; px++) {
+                                uint8_t dil = 0;
+                                for (int oy = -1; oy <= 1; oy++) {
+                                    for (int ox = -1; ox <= 1; ox++) {
+                                        dil = std::max(dil, sample_cov(px + ox, py + oy));
+                                    }
+                                }
+                                if (dil <= 12) continue;
+                                uint8_t inside = sample_cov(px, py);
+                                uint8_t ring_a = static_cast<uint8_t>((static_cast<int>(dil) * (255 - inside)) / 255);
+                                if (ring_a <= 12) continue;
+                                dst->blend(pen_i + px + shear, dy, MakeRGBA(cr, cg, cb, ring_a));
+                            }
+                        }
+                    } else {
+                        for (int py = gy0; py < gy1; py++) {
+                            int dy = base_y_i + py;
+                            int shear = is_italic ? ((base_y_i - dy) / 4) : 0;
+                            for (int px = gx0; px < gx1; px++) {
+                                int sum = 0;
+                                for (int sy = 0; sy < 2; sy++) {
+                                    int by = py * 2 + sy - yoff2;
+                                    if (by < 0 || by >= gh2) continue;
+                                    for (int sx = 0; sx < 2; sx++) {
+                                        int bx = px * 2 + sx - xoff2;
+                                        if (bx < 0 || bx >= gw2) continue;
+                                        sum += bm2[by * gw2 + bx];
+                                    }
+                                }
+                                int avg = sum / 4;
+                                if (avg <= 12) continue;
+                                /* Mild coverage boost keeps small text punchy without dropping stems */
+                                int boosted = std::min(255, (avg * 290) / 255);
+                                uint8_t a = static_cast<uint8_t>(boosted);
+                                int dx = pen_i + px + shear;
+                                dst->blend(dx, dy, MakeRGBA(cr, cg, cb, a));
+                                if (faux_bold && a >= 64) {
+                                    dst->blend(dx + 1, dy, MakeRGBA(cr, cg, cb, static_cast<uint8_t>((a * 3) / 4)));
+                                }
                             }
                         }
                     }
@@ -315,7 +361,7 @@ int draw_ttf_line(ImageRGBA* dst, float x, float baseline_y, const TtfFace& face
                 }
             }
         }
-        pen_x += adv * scale + (faux_bold ? 0.5f : 0.0f);
+        pen_x += adv * scale + (faux_bold ? 0.5f : 0.0f) + (is_outline ? 1.0f : 0.0f);
         prev_cp = cp;
     }
 

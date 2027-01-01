@@ -76,6 +76,7 @@ short NEW_515_seg02_0C4E(short mode)
 	DrawDialog(dlg);
 	FlushEvents(everyEvent, 0);
 
+	itemHit = 0;
 	do {
 		do {
 			SystemTask();
@@ -89,7 +90,13 @@ short NEW_515_seg02_0C4E(short mode)
 			gTheEvent.message = 0;
 			gTheEvent.when = 0;
 		} else {
+			/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+			 * Realmz Castle PR #299: Ignore dialog events that did not select an item
+			 * so retrying a scenario install does not submit stale itemHit == 1.
+			 */
 			gotEvt = DialogSelect(&gTheEvent, &dummy_dlg, &itemHit);
+			if (!gotEvt) continue;
+			/* *** END CHANGES *** */
 		}
 		t = (short)gotEvt;
 	} while (itemHit != 1);

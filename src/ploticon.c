@@ -72,10 +72,14 @@ void plotitem(short id, short showcurse)
 		if (item.pad1a[3] && !inshop && !showcurse) {
 			GetIndString(tempstr, getitemstr(item.itemid) + identified, item.pad1a[3] + 1);
 		}
-		if (!identified) TextFace(outline);
 		if (initems) SetPort(itemswindow);
 		TextSize(16);
-		TextFace(0);
+		/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+		 * Realmz Castle PR #314: Keep outline TextFace active while drawing
+		 * unidentified item names, then reset afterward.
+		 */
+		TextFace(identified ? 0 : outline);
+		/* *** END CHANGES *** */
 		DrawString(tempstr);
 	}
 	TextFace(0);

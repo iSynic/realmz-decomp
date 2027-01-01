@@ -85,7 +85,14 @@ void textbox(short cls, short index, short click, short different, Rect newrect)
 		SetCCursor(sword);
 	}
 
-	FlushEvents(everyEvent, 0);
+	/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+	 * Realmz Castle PR #304: Only flush queued input on the interactive
+	 * click-to-dismiss path so passive messages do not drop fast clicks
+	 * during treasure screen animations.
+	 */
+	if (click)
+		FlushEvents(everyEvent, 0);
+	/* *** END CHANGES *** */
 	different = 0;
 	TextFace(bold);
 	TextFont(font);

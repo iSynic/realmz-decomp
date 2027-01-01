@@ -486,34 +486,39 @@ doit:
 					specialdam += specdamage;
 					if (specdamage) showresults(chare, -19, mon);
 					break;
+				/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+				 * Realmz Castle PR #320: Apply cold, electrical, chemical, and mental
+				 * protection before accumulating specialdam against monster targets.
+				 */
 				case 12:
 					specdamage = Rand(monst.attacks[attackloop][1]);
 					if (savevs(2, chare)) specdamage /= 2;
-					specialdam += specdamage;
 					if (MON2[chare - 10].condition[12]) specdamage /= 2;
+					specialdam += specdamage;
 					if (specdamage) showresults(chare, -20, mon);
 					break;
 				case 13:
 					specdamage = Rand(monst.attacks[attackloop][1]);
 					if (savevs(3, chare)) specdamage /= 2;
-					specialdam += specdamage;
 					if (MON2[chare - 10].condition[13]) specdamage /= 2;
+					specialdam += specdamage;
 					if (specdamage) showresults(chare, -21, mon);
 					break;
 				case 14:
 					specdamage = Rand(monst.attacks[attackloop][1]);
 					if (savevs(4, chare)) specdamage /= 2;
-					specialdam += specdamage;
 					if (MON2[chare - 10].condition[14]) specdamage /= 2;
+					specialdam += specdamage;
 					if (specdamage) showresults(chare, -22, mon);
 					break;
 				case 15:
 					specdamage = Rand(monst.attacks[attackloop][1]);
 					if (savevs(5, chare)) specdamage /= 2;
-					specialdam += specdamage;
 					if (MON2[chare - 10].condition[15]) specdamage /= 2;
+					specialdam += specdamage;
 					if (specdamage) showresults(chare, -23, mon);
 					break;
+				/* *** END CHANGES *** */
 				/* Added in 3.3: cases 16, 18, 19 */
 				case 16:
 					if ((!savevs(5, chare)) && (MON2[chare - 10].condition[28] > -1)) {

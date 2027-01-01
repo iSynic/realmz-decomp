@@ -423,11 +423,16 @@ Boolean Button(void) {
 }
 
 Boolean StillDown(void) {
+    /* Present live drag frames (e.g. moveicon shop item dragging) and yield briefly */
+    if (WM_IsDirty()) WM_Present(true);
     if (!Button()) return FALSE;
     for (const auto& ev : g_queue) {
         if (ev.what == mouseUp || ev.what == mouseDown) {
             return FALSE;
         }
+    }
+    if (!Platform_IsHeadless()) {
+        SDL_Delay(1);
     }
     return TRUE;
 }
