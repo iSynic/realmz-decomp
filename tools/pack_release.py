@@ -191,6 +191,8 @@ def infer_mac_meta(rel_parts: tuple[str, ...], has_data: bool, has_rsrc: bool) -
             return b"TEXT", b"ttxt", 0
         return b"STrk", b"SNPL", 0
     if top == "Character Files":
+        if name == "Data CD":
+            return b"CDat", b"RLMZ", 0
         return b"Warr", b"RLMZ", 0
     if top == "Scenarios":
         if name == "Scenario":
