@@ -192,8 +192,7 @@ int draw_bitmap_font_line(ImageRGBA* dst, int x, int baseline_y, const DecodedFo
 }
 
 enum class RasterMode {
-    CRISP_1BIT,     /* Classic Mac non-antialiased crisp pixels for small <=14pt in-game text */
-    SHARP_AA,       /* High-contrast AA for >=15pt in-game display text (names, HP, Black Chancery) */
+    SMOOTH_2X,      /* 2x2 supersampled smooth AA for crisp, non-grainy in-game text */
     SMOOTH_HIDPI    /* Full smooth AA for native HiDPI menu bar / dropdown overlays */
 };
 
@@ -255,52 +254,65 @@ int draw_ttf_line(ImageRGBA* dst, float x, float baseline_y, const TtfFace& face
         stbtt_GetCodepointHMetrics(&face.info, cp, &adv, &lsb);
 
         if (dst) {
-            int gw = 0, gh = 0, xoff = 0, yoff = 0;
-            unsigned char* bm = stbtt_GetCodepointBitmap(&face.info, scale, scale, cp, &gw, &gh, &xoff, &yoff);
-            if (bm) {
-                int draw_x = static_cast<int>(std::floor(pen_x + 0.5f)) + xoff;
-                int draw_y = base_y_i + yoff;
-                if (rmode == RasterMode::CRISP_1BIT) {
-                    /* Razor-sharp Classic Mac 1-bit pixel threshold (no gray smudge on 10pt portraits!) */
-                    uint8_t thresh = (px_h <= 10.5f) ? 84 : 104;
-                    for (int gy = 0; gy < gh; gy++) {
-                        int shear = is_italic ? ((base_y_i - (draw_y + gy)) / 4) : 0;
-                        for (int gx = 0; gx < gw; gx++) {
-                            if (bm[gy * gw + gx] >= thresh) {
-                                dst->set(draw_x + gx + shear, draw_y + gy, solid_col);
-                                if (faux_bold) dst->set(draw_x + gx + shear + 1, draw_y + gy, solid_col);
+            if (rmode == RasterMode::SMOOTH_2X) {
+                /* 2x2 supersampling eliminates unhinted thin-stem dropouts and graininess */
+                int gw2 = 0, gh2 = 0, xoff2 = 0, yoff2 = 0;
+                unsigned char* bm2 = stbtt_GetCodepointBitmap(&face.info, scale * 2.0f, scale * 2.0f, cp,
+                                                              &gw2, &gh2, &xoff2, &yoff2);
+                if (bm2) {
+                    int gx0 = (xoff2 >= 0) ? (xoff2 / 2) : ((xoff2 - 1) / 2);
+                    int gy0 = (yoff2 >= 0) ? (yoff2 / 2) : ((yoff2 - 1) / 2);
+                    int gx1 = (xoff2 + gw2 + 1) / 2;
+                    int gy1 = (yoff2 + gh2 + 1) / 2;
+                    int pen_i = static_cast<int>(std::floor(pen_x + 0.5f));
+                    for (int py = gy0; py < gy1; py++) {
+                        int dy = base_y_i + py;
+                        int shear = is_italic ? ((base_y_i - dy) / 4) : 0;
+                        for (int px = gx0; px < gx1; px++) {
+                            int sum = 0;
+                            for (int sy = 0; sy < 2; sy++) {
+                                int by = py * 2 + sy - yoff2;
+                                if (by < 0 || by >= gh2) continue;
+                                for (int sx = 0; sx < 2; sx++) {
+                                    int bx = px * 2 + sx - xoff2;
+                                    if (bx < 0 || bx >= gw2) continue;
+                                    sum += bm2[by * gw2 + bx];
+                                }
+                            }
+                            int avg = sum / 4;
+                            if (avg <= 12) continue;
+                            /* Mild coverage boost keeps small text punchy without dropping stems */
+                            int boosted = std::min(255, (avg * 290) / 255);
+                            uint8_t a = static_cast<uint8_t>(boosted);
+                            int dx = pen_i + px + shear;
+                            dst->blend(dx, dy, MakeRGBA(cr, cg, cb, a));
+                            if (faux_bold && a >= 64) {
+                                dst->blend(dx + 1, dy, MakeRGBA(cr, cg, cb, static_cast<uint8_t>((a * 3) / 4)));
                             }
                         }
                     }
-                } else if (rmode == RasterMode::SHARP_AA) {
-                    /* Tightened contrast curve: crisp strokes without muddy gray halos */
+                    stbtt_FreeBitmap(bm2, nullptr);
+                }
+            } else {
+                int gw = 0, gh = 0, xoff = 0, yoff = 0;
+                unsigned char* bm = stbtt_GetCodepointBitmap(&face.info, scale, scale, cp, &gw, &gh, &xoff, &yoff);
+                if (bm) {
+                    int draw_x = static_cast<int>(std::floor(pen_x + 0.5f)) + xoff;
+                    int draw_y = base_y_i + yoff;
                     for (int gy = 0; gy < gh; gy++) {
                         int shear = is_italic ? ((base_y_i - (draw_y + gy)) / 4) : 0;
-                        for (int gx = 0; gx < gw; gx++) {
-                            uint8_t raw = bm[gy * gw + gx];
-                            if (raw < 44) continue;
-                            uint8_t a = (raw >= 176) ? 255 : static_cast<uint8_t>((static_cast<int>(raw - 44) * 255) / 132);
-                            dst->blend(draw_x + gx + shear, draw_y + gy, MakeRGBA(cr, cg, cb, a));
-                            if (faux_bold && a >= 128) {
-                                dst->blend(draw_x + gx + shear + 1, draw_y + gy, MakeRGBA(cr, cg, cb, a));
-                            }
-                        }
-                    }
-                } else {
-                    /* Smooth native HiDPI rendering (24..48px glyphs on HiDPI overlay) */
-                    for (int gy = 0; gy < gh; gy++) {
                         for (int gx = 0; gx < gw; gx++) {
                             uint8_t alpha = bm[gy * gw + gx];
                             if (alpha > 8) {
-                                dst->blend(draw_x + gx, draw_y + gy, MakeRGBA(cr, cg, cb, alpha));
+                                dst->blend(draw_x + gx + shear, draw_y + gy, MakeRGBA(cr, cg, cb, alpha));
                                 if (faux_bold) {
-                                    dst->blend(draw_x + gx + 1, draw_y + gy, MakeRGBA(cr, cg, cb, alpha));
+                                    dst->blend(draw_x + gx + shear + 1, draw_y + gy, MakeRGBA(cr, cg, cb, alpha));
                                 }
                             }
                         }
                     }
+                    stbtt_FreeBitmap(bm, nullptr);
                 }
-                stbtt_FreeBitmap(bm, nullptr);
             }
         }
         pen_x += adv * scale + (faux_bold ? 0.5f : 0.0f);
@@ -439,7 +451,7 @@ int FontMgr_MeasureString(short font_id, short size, Style face, const std::stri
     bool real_bold = false;
     if (const TtfFace* tf = select_ttf(font_id, face, &real_bold)) {
         float px_h = (size > 0) ? static_cast<float>(size) : 12.0f;
-        return draw_ttf_line(nullptr, 0.0f, 0.0f, *tf, px_h, face, real_bold, RasterMode::CRISP_1BIT, 0, text);
+        return draw_ttf_line(nullptr, 0.0f, 0.0f, *tf, px_h, face, real_bold, RasterMode::SMOOTH_2X, 0, text);
     }
     return draw_fallback_line(nullptr, 0, 0, 0, text);
 }
@@ -467,9 +479,8 @@ void FontMgr_DrawString(ImageRGBA& dst, int x, int y, short font_id, short size,
         bool real_bold = false;
         if (const TtfFace* tf = select_ttf(font_id, face, &real_bold)) {
             float px_h = (size > 0) ? static_cast<float>(size) : 12.0f;
-            RasterMode rmode = (px_h <= 14.0f) ? RasterMode::CRISP_1BIT : RasterMode::SHARP_AA;
             adv = draw_ttf_line(&dst, static_cast<float>(x), static_cast<float>(y), *tf,
-                                px_h, face, real_bold, rmode, color, text);
+                                px_h, face, real_bold, RasterMode::SMOOTH_2X, color, text);
         } else {
             adv = draw_fallback_line(&dst, x, y, color, text);
         }
@@ -483,7 +494,7 @@ void FontMgr_DrawStringHiDPI(ImageRGBA& dst, float x, float y, short font_id, fl
     if (!text.empty()) {
         bool real_bold = false;
         if (const TtfFace* tf = select_ttf(font_id, face, &real_bold)) {
-            RasterMode rmode = (size_px >= 16.0f) ? RasterMode::SMOOTH_HIDPI : RasterMode::CRISP_1BIT;
+            RasterMode rmode = (size_px >= 16.0f) ? RasterMode::SMOOTH_HIDPI : RasterMode::SMOOTH_2X;
             adv = draw_ttf_line(&dst, x, y, *tf, size_px, face, real_bold, rmode, color, text);
         } else {
             adv = draw_fallback_line(&dst, static_cast<int>(x), static_cast<int>(y), color, text);

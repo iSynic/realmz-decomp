@@ -38,6 +38,7 @@ enum class PortFilterMode {
 /* Window Manager internal hooks */
 void WM_Init();
 void WM_MarkDirty();
+bool WM_IsDirty();
 void WM_Present(bool force = false);
 void WM_SetLogicalSize(int w, int h);
 void WM_GetLogicalSize(int& w, int& h);

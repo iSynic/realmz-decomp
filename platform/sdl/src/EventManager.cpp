@@ -43,7 +43,7 @@ void parse_test_script_once() {
             size_t c2 = tok.find(':', c1 + 1);
             st.cmd = (c2 == std::string::npos) ? tok.substr(c1 + 1) : tok.substr(c1 + 1, c2 - c1 - 1);
             st.arg = (c2 == std::string::npos) ? "" : tok.substr(c2 + 1);
-            if (st.cmd == "click") {
+            if (st.cmd == "click" || st.cmd == "mousedown" || st.cmd == "mouseup") {
                 size_t cm = st.arg.find(',');
                 if (cm != std::string::npos) {
                     st.a = std::atoi(st.arg.substr(0, cm).c_str());
@@ -78,6 +78,24 @@ void run_test_script_steps() {
             up.what = mouseUp;
             up.modifiers = activeFlag | btnState;
             g_queue.push_back(up);
+        } else if (st.cmd == "mousedown") {
+            g_mouse_global = {static_cast<short>(st.b), static_cast<short>(st.a)};
+            g_modifiers &= ~btnState;
+            EventRecord ev{};
+            ev.what = mouseDown;
+            ev.when = static_cast<long>(TickCount());
+            ev.where = g_mouse_global;
+            ev.modifiers = static_cast<short>(g_modifiers);
+            g_queue.push_back(ev);
+        } else if (st.cmd == "mouseup") {
+            g_mouse_global = {static_cast<short>(st.b), static_cast<short>(st.a)};
+            g_modifiers |= btnState;
+            EventRecord ev{};
+            ev.what = mouseUp;
+            ev.when = static_cast<long>(TickCount());
+            ev.where = g_mouse_global;
+            ev.modifiers = static_cast<short>(g_modifiers);
+            g_queue.push_back(ev);
         } else if (st.cmd == "key" || st.cmd == "cmdkey") {
             char ch = st.arg.empty() ? 13 : st.arg[0];
             if (st.arg == "RET") ch = 13;
@@ -335,7 +353,25 @@ bool Event_ShouldQuit() { return g_quit_requested; }
 extern "C" {
 
 UInt32 TickCount(void) {
-    return static_cast<UInt32>((SDL_GetTicks() * 60ULL) / 1000ULL);
+    /* Present any dirty frames immediately so delay()-driven combat animations,
+     * spells, missiles, damage popups, and movie() scroll loops animate live! */
+    static uint64_t last_poll_ms = 0;
+    static bool in_tick = false;
+    uint64_t now = SDL_GetTicks();
+    if (!in_tick) {
+        in_tick = true;
+        if (WM_IsDirty()) {
+            WM_Present(true);
+        }
+        if (now == last_poll_ms) {
+            Event_PumpSDL(0);
+            SDL_Delay(1);
+            now = SDL_GetTicks();
+        }
+        last_poll_ms = now;
+        in_tick = false;
+    }
+    return static_cast<UInt32>((now * 60ULL) / 1000ULL);
 }
 
 UInt32 GetDblTime(void) { return 20; }

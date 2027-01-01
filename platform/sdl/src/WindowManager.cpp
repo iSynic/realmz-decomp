@@ -86,6 +86,7 @@ std::vector<uint32_t> g_gamma_buf;
 uint8_t g_gamma_lut[256];
 int g_gamma_lut_built = -1;
 bool g_dirty = true;
+bool g_presenting = false;
 uint64_t g_last_present_ms = 0;
 bool g_caret_on = true;
 uint64_t g_caret_toggle_ms = 0;
@@ -805,6 +806,7 @@ void WM_SetTextInputActive(bool active) {
 }
 
 void WM_MarkDirty() { g_dirty = true; }
+bool WM_IsDirty() { return g_dirty; }
 
 void WM_RenderAllWindows(ImageRGBA& screen, bool include_menu_bar) {
     screen.fill_rect(0, 0, screen.width, screen.height, 0x000000FFu);
@@ -869,10 +871,11 @@ void WM_BlitFromGlobalImage(const ImageRGBA& src, const Rect& src_r, const Rect&
 }
 
 void WM_Present(bool force) {
-    if (!g_sdl_ren || !g_sdl_tex) return;
+    if (!g_sdl_ren || !g_sdl_tex || g_presenting) return;
     uint64_t now = SDL_GetTicks();
     if (!force && !g_dirty && (now - g_last_present_ms) < 16) return;
     if (!force && (now - g_last_present_ms) < 8) return;
+    g_presenting = true;
 
     /* 1. Render game windows (without menu bar) into 800x600 / 640x480 framebuffer */
     WM_RenderAllWindows(g_screen, false);
@@ -945,6 +948,7 @@ void WM_Present(bool force) {
     SDL_RenderPresent(g_sdl_ren);
     g_dirty = false;
     g_last_present_ms = now;
+    g_presenting = false;
 }
 
 bool WM_SaveScreenshotBMP(const std::string& path) {

@@ -243,18 +243,35 @@ struct ImageRGBA {
 
     void blend(int x, int y, uint32_t src) {
         if (!in_bounds(x, y)) return;
-        uint8_t a = RGBA_A(src);
-        if (a == 0) return;
-        if (a == 255) {
+        uint8_t sa = RGBA_A(src);
+        if (sa == 0) return;
+        if (sa == 255) {
             pixels[static_cast<size_t>(y) * width + x] = src;
             return;
         }
         uint32_t dst = pixels[static_cast<size_t>(y) * width + x];
-        uint32_t inv = 255 - a;
-        uint8_t r = static_cast<uint8_t>((RGBA_R(src) * a + RGBA_R(dst) * inv) / 255);
-        uint8_t g = static_cast<uint8_t>((RGBA_G(src) * a + RGBA_G(dst) * inv) / 255);
-        uint8_t b = static_cast<uint8_t>((RGBA_B(src) * a + RGBA_B(dst) * inv) / 255);
-        pixels[static_cast<size_t>(y) * width + x] = MakeRGBA(r, g, b, 255);
+        uint8_t da = RGBA_A(dst);
+        if (da == 0) {
+            /* Preserve glyph RGB and alpha when rendering onto a transparent offscreen buffer */
+            pixels[static_cast<size_t>(y) * width + x] = src;
+            return;
+        }
+        uint32_t inv = 255 - sa;
+        if (da == 255) {
+            uint8_t r = static_cast<uint8_t>((RGBA_R(src) * sa + RGBA_R(dst) * inv) / 255);
+            uint8_t g = static_cast<uint8_t>((RGBA_G(src) * sa + RGBA_G(dst) * inv) / 255);
+            uint8_t b = static_cast<uint8_t>((RGBA_B(src) * sa + RGBA_B(dst) * inv) / 255);
+            pixels[static_cast<size_t>(y) * width + x] = MakeRGBA(r, g, b, 255);
+            return;
+        }
+        /* General Porter-Duff source-over for translucent destinations */
+        uint32_t out_a = sa + (da * inv + 127) / 255;
+        if (out_a == 0) return;
+        uint32_t da_inv = (da * inv) / 255;
+        uint8_t r = static_cast<uint8_t>((RGBA_R(src) * sa + RGBA_R(dst) * da_inv) / out_a);
+        uint8_t g = static_cast<uint8_t>((RGBA_G(src) * sa + RGBA_G(dst) * da_inv) / out_a);
+        uint8_t b = static_cast<uint8_t>((RGBA_B(src) * sa + RGBA_B(dst) * da_inv) / out_a);
+        pixels[static_cast<size_t>(y) * width + x] = MakeRGBA(r, g, b, static_cast<uint8_t>(out_a));
     }
 
     void fill_rect(int x, int y, int w, int h, uint32_t c) {

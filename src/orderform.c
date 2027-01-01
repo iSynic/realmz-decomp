@@ -66,7 +66,11 @@ void orderform(void)
 
 	regscreen = GetNewDialog(300, 0L, (WindowPtr)-1L);
 	gCurrent = regscreen;
-	MoveWindow(regscreen, backrect.left + 42, backrect.top + 1, FALSE);
+	/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+	 * Place Order Form below the 20px menu bar (original backrect.top + 1 = y=1 clipped the top).
+	 */
+	MoveWindow(regscreen, GlobalLeft + gHOffset / 2 + 42, GlobalTop + 1, FALSE);
+	/* *** END CHANGES *** */
 	ShowWindow(regscreen);
 	SetPort(regscreen);
 
