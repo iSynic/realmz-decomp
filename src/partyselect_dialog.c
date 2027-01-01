@@ -90,7 +90,12 @@ bigupdate:
 update:
 	SetPort(party);
 	ForeColor(yellowColor);
-	RGBBackColor(&greycolor);
+	/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+	 * Keep the marble stone BackPixPat(gBackPat) instead of flat RGBBackColor(&greycolor)
+	 * so roster/level/stat fields blend seamlessly with the stone dialog background.
+	 */
+	BackPixPat(gBackPat);
+	/* *** END CHANGES *** */
 	if (mode || charnum > 1) DialogStr(89, "\p");
 	shortupdate(1);
 shortupdate:
@@ -278,7 +283,7 @@ charerror:
 					warn(38);
 					SetPort(party);
 					ForeColor(yellowColor);
-					RGBBackColor(&greycolor);
+					BackPixPat(gBackPat);
 				} else {
 					fread(&characterl, sizeof(characterl), 1, fp);
 #ifdef REALMZ_SDL_BUILD
@@ -339,7 +344,7 @@ charerror:
 					filepick = 0;
 					SetPort(party);
 					ForeColor(yellowColor);
-					RGBBackColor(&greycolor);
+					BackPixPat(gBackPat);
 					goto update;
 				}
 				characterr = c[0];
@@ -400,7 +405,7 @@ charerror:
 				warn(67);
 				SetPort(party);
 				ForeColor(yellowColor);
-				RGBBackColor(&greycolor);
+				BackPixPat(gBackPat);
 			} else {
 				danger = FALSE;
 				for (i = 0; i < c[newcharpick].numitems; i++) {
@@ -414,7 +419,7 @@ charerror:
 					warn(100);
 					SetPort(party);
 					ForeColor(yellowColor);
-					RGBBackColor(&greycolor);
+					BackPixPat(gBackPat);
 					gCurrent = party;
 					if (!yesno(13)) goto bigupdate;
 					danger = FALSE;
