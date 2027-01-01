@@ -7,5 +7,5 @@
 #define enc  (*(EncRecord *)enc_buf)
 #define enc2 (*(Enc2Record *)enc2_buf)
 
-#include "encounters_seg16.c"
+#include "thief_encounter.c"
 #include "charconvert_412.c"

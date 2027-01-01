@@ -4,4 +4,4 @@
 
 #include "fade.c"
 #include "show_splash.c"
-#include "delay_seg16.c"
+#include "delay_aux.c"

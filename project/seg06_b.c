@@ -7,5 +7,5 @@
 
 #include "killbody.c"
 #include "levelup.c"
-#include "loadsavedgame_seg06.c"
-#include "new_515_seg06.c"
+#include "loadsavedgame_entry.c"
+#include "loadtileset.c"

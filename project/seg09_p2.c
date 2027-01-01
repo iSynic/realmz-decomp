@@ -5,5 +5,5 @@
 #include "setupnewgame.c"
 #include "share-movecost-dialog.c"
 #include "showresults.c"
-#include "items_seg09.c"
+#include "showiteminfo.c"
 #include "warn.c"

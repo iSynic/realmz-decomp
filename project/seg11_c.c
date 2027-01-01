@@ -13,5 +13,5 @@
 #include "updateitems.c"
 #include "updatelight.c"
 #include "updatepictbox.c"
-#include "new_515_seg11.c"
-#include "new_8r1.c"
+#include "viewcharacter.c"
+#include "quickinfo_and_shop.c"

@@ -7,7 +7,7 @@
 
 #include "race.c"
 #include "reduce.c"
-#include "class_seg08.c"
+#include "pickclass.c"
 #include "removeitem.c"
 #include "resist.c"
-#include "new_515_seg08.c"
+#include "pickrace_dialog.c"

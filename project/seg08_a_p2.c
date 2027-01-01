@@ -4,4 +4,4 @@
 
 #define reclevel (reclevel[0])
 
-#include "partyselect_seg08.c"
+#include "partyselect_dialog.c"

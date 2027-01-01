@@ -3,5 +3,5 @@
 #include "prototypes.h"
 
 #include "MacrocosmMain.c"
-#include "GWorldInit_seg14.c"
-#include "MacrocosmMain_seg14.c"
+#include "dungeon_render.c"
+#include "dungeon_view.c"

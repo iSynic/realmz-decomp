@@ -38,7 +38,7 @@ Rect r1, r2;
 /****************************** booty (CODE 13 + 0x0E18, 13620B) *****************************/
 /* Post-combat / treasure distribution window: XP, money, item list, hover info, detect magic */
 /* Changed in 5.1.5: mode 10 vault recovery, 60 spellfields, auto-identify, age XP penalty. */
-/* Shared booty state exposed to showiteminfo() in items_seg09.c (matches 6.1.2+ binary globals) */
+/* Shared booty state exposed to showiteminfo() in showiteminfo.c (matches 6.1.2+ binary globals) */
 short g_booty_list[1000];
 short g_booty_itemindex = 0;
 short g_booty_ident_flag = 0;

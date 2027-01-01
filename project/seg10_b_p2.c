@@ -2,7 +2,7 @@
 #include "variables.h"
 #include "prototypes.h"
 
-#include "tickcheck.c-updatetorch_seg10.c"
-#include "misc_seg10.c"
+#include "tickcheck_updatetorch.c"
+#include "downbutton.c"
 #include "upbutton.c"
 #include "tomissle-weap.c"

@@ -5,7 +5,7 @@
 #undef monster
 #define monster ((MonsterRecordOld *)(*monster_ptr))
 
-#include "combatinfo-combatchoice_seg04.c"
+#include "combatinfo.c"
 #include "compactitems.c"
 #include "delay.c"
 #include "Display.c"

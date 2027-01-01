@@ -6,4 +6,4 @@
 #define MON ((MonsterRecordOld *)monster33)
 
 #include "booty.c"
-#include "new_515_seg02.c"
+#include "scenario_and_race_data.c"

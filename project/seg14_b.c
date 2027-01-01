@@ -4,5 +4,5 @@
 
 #include "getappname.c"
 #include "checkserial.c"
-#include "pref_seg14.c"
-#include "new_515_seg14.c"
+#include "pref_io.c"
+#include "checkreg_scenario.c"

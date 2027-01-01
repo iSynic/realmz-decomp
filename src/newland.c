@@ -96,8 +96,8 @@ run_one_op:
 		}
 
 		switch (opcode) {
-#include "code07_b_part2.h"
-#include "code07_b_part1.h"
+#include "ecap_ops_part2.h"
+#include "ecap_ops_part1.h"
 		}
 	}
 

@@ -5,9 +5,9 @@
 #undef monster
 #define monster ((MonsterRecordOld *)(*monster_ptr))
 
-#include "showresults_seg10.c"
+#include "showresults_combat.c"
 #include "showspellinfo.c"
 #include "showstats.c"
-#include "showtargets_seg10.c"
+#include "showtargets_aux.c"
 #include "spelllist.c"
 #include "spelleffect.c"

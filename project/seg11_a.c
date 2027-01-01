@@ -6,6 +6,6 @@
 
 #include "GetVersStr.c"
 #include "menuinit.c"
-#include "misc_seg11.c"
+#include "misc_helpers.c"
 #include "files.c"
 #include "calcw.c"

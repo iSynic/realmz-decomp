@@ -3,6 +3,6 @@
 #include "prototypes.h"
 
 #include "centercursor.c"
-#include "partyselect_seg12.c"
-#include "newcharacter_seg12.c"
+#include "selectportrait.c"
+#include "charactergen.c"
 #include "openmain.c"

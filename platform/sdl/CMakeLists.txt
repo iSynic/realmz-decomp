@@ -146,6 +146,9 @@ set(PLATFORM_SOURCES
     src/FontManager.cpp
     src/QuickDraw.cpp
     src/WindowManager.cpp
+    src/DialogManager.cpp
+    src/ControlManager.cpp
+    src/TextEdit.cpp
     src/MenuManager.cpp
     src/EventManager.cpp
     src/SoundManager.cpp

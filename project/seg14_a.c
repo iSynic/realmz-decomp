@@ -6,7 +6,7 @@
 
 #include "beast.c"
 #include "buildmonster.c"
-#include "GWorldInit_seg14_2.c"
+#include "gworld_setup.c"
 #include "showlogo.c"
 #include "age.c"
 #include "stack.c"
