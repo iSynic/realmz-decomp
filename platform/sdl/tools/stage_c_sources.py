@@ -17,7 +17,7 @@ import re
 import sys
 from pathlib import Path
 
-STAGER_VERSION = "v5"
+STAGER_VERSION = "v6"
 
 
 def _unescaped_c_string_byte_len(content: str) -> int:
@@ -254,6 +254,12 @@ def _ansi_params_to_kr(params: str) -> tuple[str, str] | None:
     return ", ".join(names), " ".join(decls)
 
 
+_ELLIPSIS_PROTO_RE = re.compile(
+    r"^(extern\s+.+?\b[A-Za-z_][A-Za-z0-9_]*)\s*\([^;]*\.\.\.\s*\)\s*;",
+    re.M,
+)
+
+
 def convert_ansi_defs_to_kr(src_out: Path, strip_glue_protos: bool) -> None:
     """
     Convert ANSI function definitions matching empty-parens declarations in prototypes.h
@@ -264,12 +270,12 @@ def convert_ansi_defs_to_kr(src_out: Path, strip_glue_protos: bool) -> None:
     if not proto_path.is_file():
         return
     orig_proto = proto_path.read_text(encoding="latin-1")
-    empty_names = set(re.findall(r"^extern\s+.+?\b([A-Za-z_][A-Za-z0-9_]*)\s*\(\s*\)\s*;", orig_proto, re.M))
-
+    new_proto = _ELLIPSIS_PROTO_RE.sub(r"\1();", orig_proto)
     if strip_glue_protos:
-        new_proto = _EMPTY_GLUE_RE.sub(lambda m: f"/* {m.group(0)} (declared in MacHeaders.h) */", orig_proto)
-        if new_proto != orig_proto:
-            proto_path.write_text(new_proto, encoding="latin-1")
+        new_proto = _EMPTY_GLUE_RE.sub(lambda m: f"/* {m.group(0)} (declared in MacHeaders.h) */", new_proto)
+    if new_proto != orig_proto:
+        proto_path.write_text(new_proto, encoding="latin-1")
+    empty_names = set(re.findall(r"^extern\s+.+?\b([A-Za-z_][A-Za-z0-9_]*)\s*\(\s*\)\s*;", new_proto, re.M))
 
     def _conv_match(m: re.Match) -> str:
         head, name, params, tail = m.group(1), m.group(2), m.group(3), m.group(4)

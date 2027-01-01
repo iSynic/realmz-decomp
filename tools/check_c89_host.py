@@ -28,7 +28,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 STUBS_DIR = REPO_ROOT / "tools" / "mac_stubs"
 STAGING_ROOT = REPO_ROOT / "build" / "_c89_check"
-PREPROC_VERSION = "v5"
+PREPROC_VERSION = "v6"
 
 
 # ---------------------------------------------------------------------------
@@ -296,10 +296,19 @@ def stage_version(ver: str) -> tuple[Path, Path, list[Path]]:
     # into single-line K&R definitions so GCC/Clang -std=gnu89 accept narrow (short/char) params.
     proto_staged = src_out / "prototypes.h"
     if proto_staged.is_file():
+        orig_proto = proto_staged.read_text(encoding="utf-8", errors="replace")
+        new_proto = re.sub(
+            r"^(extern\s+.+?\b[A-Za-z_][A-Za-z0-9_]*)\s*\([^;]*\.\.\.\s*\)\s*;",
+            r"\1();",
+            orig_proto,
+            flags=re.M,
+        )
+        if new_proto != orig_proto:
+            proto_staged.write_text(new_proto, encoding="utf-8")
         empty_names = set(
             re.findall(
                 r"^extern\s+.+?\b([A-Za-z_][A-Za-z0-9_]*)\s*\(\s*\)\s*;",
-                proto_staged.read_text(encoding="utf-8", errors="replace"),
+                new_proto,
                 re.M,
             )
         )
@@ -562,13 +571,15 @@ def compile_gnu_clang(comp: dict, ver: str, src_dir: Path, obj_dir: Path, tus: l
         "-Wno-error=int-conversion",
         "-Wno-error=implicit-function-declaration",
         "-Wno-error=implicit-int",
+        "-Wno-error=return-type",
         "-Dpascal=",
-        "-Dselect=realmz_global_select",
         "-include", mac_hdr,
         f"-I{STUBS_DIR}",
         f"-I{src_dir}",
         f"-I{pp5_inc}",
     ]
+    if comp["kind"] == "clang":
+        base_cmd.append("-Wno-error=return-mismatch")
 
     def _compile_one(tu: Path) -> tuple[list[str], Path | None]:
         out_obj = obj_dir / (tu.stem + ".o")

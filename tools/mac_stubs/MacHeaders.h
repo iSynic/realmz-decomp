@@ -1705,3 +1705,6 @@ Boolean PrValidate();
 short HOpenResFile();
 OSErr HSetVol();
 OSErr PBHSetVolSync();
+
+/* Avoid POSIX <sys/select.h> collision with Realmz global `char select[10]` */
+#define select realmz_global_select
