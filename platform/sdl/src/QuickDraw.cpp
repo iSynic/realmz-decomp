@@ -29,8 +29,10 @@ struct PixPatEntry {
 
 struct CursorEntry {
     DecodedCursor decoded;
+    ImageRGBA scaled_img;
     SDL_Surface* surface = nullptr;
     SDL_Cursor* cursor = nullptr;
+    int built_scale = 0;
     bool orphaned = false;
     ~CursorEntry() {
         if (cursor) SDL_DestroyCursor(cursor);
@@ -60,7 +62,49 @@ PixMapPtr g_main_gd_pixmap_ptr = &g_main_gd_pixmap;
 CTabHandle g_main_clut = nullptr;
 bool g_qd_inited = false;
 int g_cursor_hide_depth = 0;
+int g_cursor_scale = 1;
 CCrsrHandle g_active_cursor = nullptr;
+
+void rebuild_cursor_for_scale(CursorEntry& entry, int scale) {
+    scale = std::clamp(scale, 1, 4);
+    if (entry.cursor && entry.built_scale == scale) return;
+
+    const ImageRGBA& src = entry.decoded.image;
+    if (src.width <= 0 || src.height <= 0) return;
+    int sw = src.width * scale;
+    int sh = src.height * scale;
+
+    ImageRGBA scaled(sw, sh, 0x00000000u);
+    for (int y = 0; y < src.height; y++) {
+        for (int x = 0; x < src.width; x++) {
+            uint32_t c = src.get(x, y);
+            for (int dy = 0; dy < scale; dy++) {
+                for (int dx = 0; dx < scale; dx++) {
+                    scaled.set(x * scale + dx, y * scale + dy, c);
+                }
+            }
+        }
+    }
+
+    SDL_Surface* new_surf = SDL_CreateSurfaceFrom(
+        sw, sh, SDL_PIXELFORMAT_RGBA8888, scaled.pixels.data(), sw * 4);
+    SDL_Cursor* new_cur = nullptr;
+    if (new_surf) {
+        int hx = std::clamp(entry.decoded.hot_x * scale, 0, sw - 1);
+        int hy = std::clamp(entry.decoded.hot_y * scale, 0, sh - 1);
+        new_cur = SDL_CreateColorCursor(new_surf, hx, hy);
+    }
+    if (new_cur) {
+        if (entry.cursor) SDL_DestroyCursor(entry.cursor);
+        if (entry.surface) SDL_DestroySurface(entry.surface);
+        entry.scaled_img = std::move(scaled);
+        entry.surface = new_surf;
+        entry.cursor = new_cur;
+        entry.built_scale = scale;
+    } else if (new_surf) {
+        SDL_DestroySurface(new_surf);
+    }
+}
 
 /* Per-port RGB color & PixPat state (since GrafPort lacks CGrafPort's RGB fields) */
 struct ExtraPortState {
@@ -270,6 +314,21 @@ const ImageRGBA* QD_GetPixPatImage(PixPatHandle pp) {
     if (!pp) return nullptr;
     auto it = g_ppat_map.find(pp);
     return (it != g_ppat_map.end()) ? &it->second->image : nullptr;
+}
+
+void QD_UpdateCursorScale(int scale) {
+    int clamped = std::clamp(scale, 1, 4);
+    if (clamped == g_cursor_scale) return;
+    g_cursor_scale = clamped;
+    if (g_active_cursor) {
+        auto it = g_cursor_map.find(g_active_cursor);
+        if (it != g_cursor_map.end()) {
+            rebuild_cursor_for_scale(*it->second, g_cursor_scale);
+            if (it->second->cursor) {
+                SDL_SetCursor(it->second->cursor);
+            }
+        }
+    }
 }
 
 void QD_OnHandleDisposed(Handle h) {
@@ -1000,17 +1059,7 @@ CCrsrHandle GetCCursor(short crsrID) {
     auto entry = std::make_shared<CursorEntry>();
     if (!DecodeCursor(raw.data(), raw.size(), entry->decoded)) return nullptr;
 
-    /* Create SDL color cursor from RGBA8888 (note: uint32_t 0xRRGGBBAA on LE = SDL_PIXELFORMAT_RGBA8888) */
-    entry->surface = SDL_CreateSurfaceFrom(
-        entry->decoded.image.width, entry->decoded.image.height,
-        SDL_PIXELFORMAT_RGBA8888,
-        entry->decoded.image.pixels.data(),
-        entry->decoded.image.width * 4);
-    if (entry->surface) {
-        int hx = std::clamp(entry->decoded.hot_x, 0, entry->decoded.image.width - 1);
-        int hy = std::clamp(entry->decoded.hot_y, 0, entry->decoded.image.height - 1);
-        entry->cursor = SDL_CreateColorCursor(entry->surface, hx, hy);
-    }
+    rebuild_cursor_for_scale(*entry, g_cursor_scale);
 
     CCrsrHandle h = reinterpret_cast<CCrsrHandle>(NewHandleClear(sizeof(CCrsr)));
     g_cursor_map[h] = entry;
@@ -1018,16 +1067,19 @@ CCrsrHandle GetCCursor(short crsrID) {
 }
 
 void SetCCursor(CCrsrHandle cCrsr) {
-    if (!cCrsr || cCrsr == g_active_cursor) return;
+    if (!cCrsr) return;
     auto it = g_cursor_map.find(cCrsr);
     if (it == g_cursor_map.end()) return;
-    if (g_active_cursor) {
+    bool scale_stale = (it->second->built_scale != g_cursor_scale);
+    if (cCrsr == g_active_cursor && !scale_stale) return;
+    if (g_active_cursor && g_active_cursor != cCrsr) {
         auto oit = g_cursor_map.find(g_active_cursor);
         if (oit != g_cursor_map.end() && oit->second->orphaned) {
             g_cursor_map.erase(oit);
             DisposeHandle(reinterpret_cast<Handle>(g_active_cursor));
         }
     }
+    rebuild_cursor_for_scale(*it->second, g_cursor_scale);
     g_active_cursor = cCrsr;
     if (it->second->cursor) {
         SDL_SetCursor(it->second->cursor);

@@ -17,6 +17,7 @@ struct PortSurface {
 /* QuickDraw internal registry */
 void QD_Init();
 void QD_SetMainDeviceSize(int w, int h);
+void QD_UpdateCursorScale(int scale);
 PortSurface* QD_RegisterPort(GrafPtr port, const Rect& bounds, bool is_window, void* owner_window = nullptr);
 void QD_UnregisterPort(GrafPtr port);
 PortSurface* QD_FindPortSurface(const void* port_or_bitmap_or_pixmap);

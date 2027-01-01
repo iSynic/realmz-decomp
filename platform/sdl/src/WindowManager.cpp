@@ -920,6 +920,16 @@ void WM_Present(bool force) {
                                static_cast<float>(out_h) / static_cast<float>(g_logical_h));
     dpi_scale = std::clamp(dpi_scale, 1.0f, 3.5f);
 
+    /* Keep custom Classic Mac color cursors scaled cleanly to the current window size */
+    {
+        float cur_s = dpi_scale;
+#ifdef __APPLE__
+        float disp_s = g_sdl_win ? SDL_GetWindowDisplayScale(g_sdl_win) : 1.0f;
+        if (disp_s > 0.5f) cur_s /= disp_s;
+#endif
+        QD_UpdateCursorScale(static_cast<int>(std::lround(cur_s)));
+    }
+
     bool tracking = Menu_IsTracking();
     int overlay_log_h = tracking ? g_logical_h : 20;
     int mw = std::max(1, static_cast<int>(std::lround(g_logical_w * dpi_scale)));
@@ -1998,7 +2008,6 @@ void TEDelete(TEHandle hTE) {
     if ((*hTE)->hText) {
         Mem_ReplaceHandleData((*hTE)->hText, txt.data(), txt.size());
     }
-    te_redraw(*it->second);
 }
 
 void TESetText(const void* text, SInt32 length, TEHandle hTE) {
@@ -2015,7 +2024,8 @@ void TESetText(const void* text, SInt32 length, TEHandle hTE) {
     if ((*hTE)->hText) {
         Mem_ReplaceHandleData((*hTE)->hText, it->second->text.data(), it->second->text.size());
     }
-    te_redraw(*it->second);
+    /* Per Inside Macintosh: Text, TESetText updates the text buffer without drawing;
+     * callers (e.g. textbox()) delete the Pascal length byte and call TEUpdate() next. */
 }
 
 void TEStylInsert(const void* text, SInt32 length, StScrpHandle hSt, TEHandle hTE) {
