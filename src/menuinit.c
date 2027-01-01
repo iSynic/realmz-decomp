@@ -40,13 +40,41 @@ void MenuInit(void)
 		DisableItem(gScenario, t + 3);
 	}
 
+	/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+	 * Trim trailing blank NUL placeholder items (items 23..31 in MENU 130)
+	 * so STR# -6003 community scenarios appear right below Half Truth
+	 * separated by a clean divider.
+	 */
+	while (CountMItems(gGame) > 22) {
+		GetItem(gGame, CountMItems(gGame), tempstr);
+		if (tempstr[0] == 0 || (tempstr[0] == 1 && (tempstr[1] == 0 || tempstr[1] == ' ')))
+			DelMenuItem(gGame, CountMItems(gGame));
+		else
+			break;
+	}
+	/* *** END CHANGES *** */
+
 	if (checkreg_515()) {
+		short added_custom = 0;
 		for (menucounter = 1; menucounter < 100; menucounter++) {
 			GetIndString(tempstr, 3, 1);
 			GetIndString(tempstr, -6003, menucounter);
 			if (StringWidth(tempstr)) {
-				AppendMenu(gGame, tempstr);
-				DisableItem(gGame, menucounter + 23);
+				/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+				 * Use AppendMenu("\p ") + SetItem so scenario names containing
+				 * Classic Mac menu metacharacters (e.g. '(' in "Knewsland (Windows)")
+				 * are preserved verbatim, and disable the newly appended item
+				 * (CountMItems, not off-by-one menucounter + 23) before
+				 * updatescenarioavail() enables installed scenarios.
+				 */
+				if (!added_custom) {
+					AppendMenu(gGame, "\p(-");
+					added_custom = 1;
+				}
+				AppendMenu(gGame, "\p ");
+				SetItem(gGame, CountMItems(gGame), tempstr);
+				DisableItem(gGame, CountMItems(gGame));
+				/* *** END CHANGES *** */
 			}
 		}
 		setfree(regserial);

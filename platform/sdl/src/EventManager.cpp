@@ -13,6 +13,8 @@ std::deque<EventRecord> g_queue;
 Point g_mouse_global = {0, 0};
 uint16_t g_modifiers = btnState | activeFlag;
 bool g_quit_requested = false;
+int g_menu_wheel_y = 0;
+int g_menu_nav_key = 0; /* 1=up, 2=down, 3=pgup, 4=pgdn, 5=esc */
 
 struct ScriptStep {
     uint64_t at_ms = 0;
@@ -254,6 +256,14 @@ void handle_sdl_event(SDL_Event& e) {
             g_mouse_global.v = static_cast<short>(e.motion.y);
             break;
 
+        case SDL_EVENT_MOUSE_WHEEL:
+            if (Menu_IsTracking()) {
+                int dy = static_cast<int>(std::lround(e.wheel.y));
+                if (dy == 0 && e.wheel.y != 0.0f) dy = (e.wheel.y > 0.0f) ? 1 : -1;
+                g_menu_wheel_y += dy;
+            }
+            break;
+
         case SDL_EVENT_MOUSE_BUTTON_DOWN:
         case SDL_EVENT_MOUSE_BUTTON_UP:
             if (e.button.button == SDL_BUTTON_LEFT) {
@@ -289,6 +299,14 @@ void handle_sdl_event(SDL_Event& e) {
                 break;
             }
             update_modifiers(e.key.mod);
+            if (Menu_IsTracking()) {
+                if (e.key.key == SDLK_UP) g_menu_nav_key = 1;
+                else if (e.key.key == SDLK_DOWN) g_menu_nav_key = 2;
+                else if (e.key.key == SDLK_PAGEUP) g_menu_nav_key = 3;
+                else if (e.key.key == SDLK_PAGEDOWN) g_menu_nav_key = 4;
+                else if (e.key.key == SDLK_ESCAPE) g_menu_nav_key = 5;
+                break;
+            }
             uint32_t msg = mac_key_message(e.key.key, e.key.mod);
             if (msg != 0 && !Menu_IsTracking()) {
                 /* Emit keyDown for repeats too (Realmz checks == keyDown almost everywhere)
@@ -349,6 +367,8 @@ void Event_ResetMouseState() {
 Point Event_GetGlobalMouse() { return g_mouse_global; }
 bool Event_IsButtonDown() { return (g_modifiers & btnState) == 0; }
 bool Event_ShouldQuit() { return g_quit_requested; }
+int Event_ConsumeMenuWheelY() { int v = g_menu_wheel_y; g_menu_wheel_y = 0; return v; }
+int Event_ConsumeMenuNavKey() { int v = g_menu_nav_key; g_menu_nav_key = 0; return v; }
 
 extern "C" {
 

@@ -26,7 +26,8 @@ std::shared_ptr<MenuBarObj> g_cur_mbar;
 /* Active dropdown tracking state (for in-window rendering) */
 bool g_tracking = false;
 int g_open_menu_idx = -1;
-int g_hover_item_idx = -1; /* 0-based */
+int g_hover_item_idx = -1; /* 0-based; -2 = scroll up arrow, -3 = scroll down arrow */
+int g_menu_scroll_y = 0;   /* pixel scroll offset for tall dropdowns */
 int g_open_sub_id = 0;
 int g_hover_sub_idx = -1;
 short g_hilited_menu_id = 0;
@@ -39,6 +40,7 @@ int g_popup_hover = -1;
 constexpr int kMenuBarH = 20;
 constexpr int kItemH = 18;
 constexpr int kIconItemH = 24;
+constexpr int kScrollArrowH = 14;
 constexpr char kSubmenuCmd = 0x1B;
 
 /* Built-in cross-platform Port menu IDs (never collide with Realmz's 128..239) */
@@ -206,7 +208,14 @@ int item_row_height(const DecodedMenuItem& it) {
     return (it.icon_id > 0) ? kIconItemH : kItemH;
 }
 
-Rect compute_menu_rect(const DecodedMenu& m, int left, int top, int screen_w, int screen_h) {
+struct MenuLayout {
+    Rect rect;
+    int content_h = 0;
+    int max_scroll = 0;
+    bool scrollable = false;
+};
+
+MenuLayout compute_menu_layout(const DecodedMenu& m, int left, int top, int screen_w, int screen_h) {
     int max_w = 110;
     int total_h = 4;
     for (const auto& it : m.items) {
@@ -218,17 +227,44 @@ Rect compute_menu_rect(const DecodedMenu& m, int left, int top, int screen_w, in
         if (w > max_w) max_w = w;
     }
     if (left + max_w > screen_w - 2) left = std::max(2, screen_w - 2 - max_w);
-    if (top + total_h > screen_h - 2) top = std::max(kMenuBarH, screen_h - 2 - total_h);
-    return {static_cast<short>(top), static_cast<short>(left),
-            static_cast<short>(top + total_h), static_cast<short>(left + max_w)};
+    int max_avail_h = std::max(kItemH * 4, screen_h - kMenuBarH - 2);
+    MenuLayout lay;
+    lay.content_h = total_h - 4;
+    if (total_h > max_avail_h) {
+        lay.scrollable = true;
+        top = kMenuBarH;
+        int rect_h = max_avail_h;
+        lay.rect = {static_cast<short>(top), static_cast<short>(left),
+                    static_cast<short>(top + rect_h), static_cast<short>(left + max_w)};
+        int inner_h = rect_h - 4;
+        lay.max_scroll = std::max(0, lay.content_h - inner_h);
+    } else {
+        if (top + total_h > screen_h - 2) top = std::max(kMenuBarH, screen_h - 2 - total_h);
+        lay.rect = {static_cast<short>(top), static_cast<short>(left),
+                    static_cast<short>(top + total_h), static_cast<short>(left + max_w)};
+        lay.scrollable = false;
+        lay.max_scroll = 0;
+    }
+    return lay;
 }
 
-int hit_test_menu_items(const DecodedMenu& m, const Rect& r, Point pt, int* out_item_top = nullptr) {
+Rect compute_menu_rect(const DecodedMenu& m, int left, int top, int screen_w, int screen_h) {
+    return compute_menu_layout(m, left, top, screen_w, screen_h).rect;
+}
+
+int hit_test_menu_items(const DecodedMenu& m, const Rect& r, Point pt,
+                        int scroll_y = 0, int max_scroll = 0, int* out_item_top = nullptr) {
     if (!PtInRect(pt, &r)) return -1;
-    int y = r.top + 2;
+    bool has_up = (max_scroll > 0 && scroll_y > 0);
+    bool has_dn = (max_scroll > 0 && scroll_y < max_scroll);
+    int vis_top = r.top + 2 + (has_up ? kScrollArrowH : 0);
+    int vis_bot = r.bottom - 2 - (has_dn ? kScrollArrowH : 0);
+    if (has_up && pt.v < vis_top) return -2;
+    if (has_dn && pt.v >= vis_bot) return -3;
+    int y = r.top + 2 - scroll_y;
     for (size_t i = 0; i < m.items.size(); i++) {
         int h = item_row_height(m.items[i]);
-        if (pt.v >= y && pt.v < y + h) {
+        if (pt.v >= y && pt.v < y + h && y + h > vis_top && y < vis_bot) {
             if (out_item_top) *out_item_top = y;
             return static_cast<int>(i);
         }
@@ -237,7 +273,8 @@ int hit_test_menu_items(const DecodedMenu& m, const Rect& r, Point pt, int* out_
     return -1;
 }
 
-void draw_menu_popup(ImageRGBA& dst, const DecodedMenu& m, const Rect& r, int hover_idx, float s) {
+void draw_menu_popup(ImageRGBA& dst, const DecodedMenu& m, const Rect& r, int hover_idx, float s,
+                     int scroll_y = 0, int max_scroll = 0) {
     auto S = [s](float v) -> int { return static_cast<int>(std::lround(v * s)); };
     int rl = S(static_cast<float>(r.left));
     int rt = S(static_cast<float>(r.top));
@@ -258,10 +295,19 @@ void draw_menu_popup(ImageRGBA& dst, const DecodedMenu& m, const Rect& r, int ho
     dst.fill_rect(rl, rt, bw, h, 0x000000FFu);
     dst.fill_rect(rr - bw, rt, bw, h, 0x000000FFu);
 
-    int ly = r.top + 2;
+    bool has_up = (max_scroll > 0 && scroll_y > 0);
+    bool has_dn = (max_scroll > 0 && scroll_y < max_scroll);
+    int vis_top = r.top + 2 + (has_up ? kScrollArrowH : 0);
+    int vis_bot = r.bottom - 2 - (has_dn ? kScrollArrowH : 0);
+
+    int ly = r.top + 2 - scroll_y;
     for (size_t i = 0; i < m.items.size(); i++) {
         const auto& it = m.items[i];
         int rh = item_row_height(it);
+        if (ly < vis_top || ly + rh > vis_bot) {
+            ly += rh;
+            continue;
+        }
         int py0 = S(static_cast<float>(ly));
         int py1 = S(static_cast<float>(ly + rh));
         int prh = std::max(1, py1 - py0);
@@ -337,6 +383,32 @@ void draw_menu_popup(ImageRGBA& dst, const DecodedMenu& m, const Rect& r, int ho
 
         ly += rh;
     }
+
+    /* Classic Mac scroll indicator bars (▲ / ▼) when dropdown overflows screen height */
+    if (has_up) {
+        int ay0 = rt + bw;
+        int ay1 = S(static_cast<float>(vis_top));
+        bool ahi = (hover_idx == -2);
+        dst.fill_rect(rl + bw, ay0, w - bw * 2, std::max(1, ay1 - ay0), ahi ? 0x000080FFu : 0xF0F0F0FFu);
+        dst.fill_rect(rl + bw, ay1 - bw, w - bw * 2, bw, 0xCCCCCCFFu);
+        uint32_t afg = ahi ? 0xFFFFFFFFu : 0x222222FFu;
+        int cx = (rl + rr) / 2;
+        int ar = std::max(3, S(4.0f));
+        int cy = (ay0 + ay1) / 2 - ar / 2;
+        for (int d = 0; d <= ar; d++) dst.hline(cx - d, cx + d, cy + d, afg);
+    }
+    if (has_dn) {
+        int ay0 = S(static_cast<float>(vis_bot));
+        int ay1 = rb - bw;
+        bool ahi = (hover_idx == -3);
+        dst.fill_rect(rl + bw, ay0, w - bw * 2, std::max(1, ay1 - ay0), ahi ? 0x000080FFu : 0xF0F0F0FFu);
+        dst.fill_rect(rl + bw, ay0, w - bw * 2, bw, 0xCCCCCCFFu);
+        uint32_t afg = ahi ? 0xFFFFFFFFu : 0x222222FFu;
+        int cx = (rl + rr) / 2;
+        int ar = std::max(3, S(4.0f));
+        int cy = (ay0 + ay1) / 2 + ar / 2;
+        for (int d = 0; d <= ar; d++) dst.hline(cx - d, cx + d, cy - d, afg);
+    }
 }
 
 } // namespace
@@ -382,16 +454,17 @@ void Menu_RenderOverlay(ImageRGBA& screen, float dpi_scale) {
     /* Draw active dropdown + optional hierarchical submenu */
     if (g_tracking && g_open_menu_idx >= 0 && g_open_menu_idx < static_cast<int>(boxes.size())) {
         const auto& b = boxes[g_open_menu_idx];
-        Rect mr = compute_menu_rect(b.menu->data, b.x0, kMenuBarH, sw_log, sh_log);
-        draw_menu_popup(screen, b.menu->data, mr, g_hover_item_idx, s);
+        MenuLayout lay = compute_menu_layout(b.menu->data, b.x0, kMenuBarH, sw_log, sh_log);
+        int sy = std::clamp(g_menu_scroll_y, 0, lay.max_scroll);
+        draw_menu_popup(screen, b.menu->data, lay.rect, g_hover_item_idx, s, sy, lay.max_scroll);
 
         if (g_open_sub_id != 0) {
             if (auto sub = find_submenu(static_cast<int16_t>(g_open_sub_id))) {
-                int y = mr.top + 2;
+                int y = lay.rect.top + 2 - sy;
                 for (int j = 0; j < g_hover_item_idx && j < static_cast<int>(b.menu->data.items.size()); j++) {
                     y += item_row_height(b.menu->data.items[j]);
                 }
-                Rect sr = compute_menu_rect(sub->data, mr.right - 2, y, sw_log, sh_log);
+                Rect sr = compute_menu_rect(sub->data, lay.rect.right - 2, y, sw_log, sh_log);
                 draw_menu_popup(screen, sub->data, sr, g_hover_sub_idx, s);
             }
         }
@@ -412,8 +485,11 @@ SInt32 Menu_TrackBar(Point start_pt) {
     g_tracking = true;
     g_open_menu_idx = -1;
     g_hover_item_idx = -1;
+    g_menu_scroll_y = 0;
     g_open_sub_id = 0;
     g_hover_sub_idx = -1;
+    Event_ConsumeMenuWheelY();
+    Event_ConsumeMenuNavKey();
 
     for (size_t i = 0; i < boxes.size(); i++) {
         if (start_pt.h >= boxes[i].x0 && start_pt.h < boxes[i].x1 && boxes[i].menu->data.enabled) {
@@ -432,6 +508,7 @@ SInt32 Menu_TrackBar(Point start_pt) {
     /* Support both classic press-drag-release AND modern click-open-click-select! */
     bool released_in_bar = false;
     bool was_down = Event_IsButtonDown();
+    uint64_t last_auto_scroll_ms = 0;
     long chosen = 0;
 
     while (!Event_ShouldQuit()) {
@@ -446,6 +523,7 @@ SInt32 Menu_TrackBar(Point start_pt) {
                     if (g_open_menu_idx != static_cast<int>(i)) {
                         g_open_menu_idx = static_cast<int>(i);
                         g_hover_item_idx = -1;
+                        g_menu_scroll_y = 0;
                         g_open_sub_id = 0;
                         g_hover_sub_idx = -1;
                         WM_MarkDirty();
@@ -456,13 +534,36 @@ SInt32 Menu_TrackBar(Point start_pt) {
         }
 
         const auto& b = boxes[g_open_menu_idx];
-        Rect mr = compute_menu_rect(b.menu->data, b.x0, kMenuBarH, sw, sh);
+        MenuLayout lay = compute_menu_layout(b.menu->data, b.x0, kMenuBarH, sw, sh);
+        const Rect& mr = lay.rect;
+
+        /* Mouse wheel & keyboard navigation for tall scrollable dropdowns */
+        int nav_key = Event_ConsumeMenuNavKey();
+        if (nav_key == 5) { /* Escape closes menu */
+            chosen = 0;
+            break;
+        }
+        int wheel_y = Event_ConsumeMenuWheelY();
+        int scroll_delta = 0;
+        if (wheel_y != 0) scroll_delta -= wheel_y * kItemH * 3;
+        if (nav_key == 1) scroll_delta -= kItemH;
+        else if (nav_key == 2) scroll_delta += kItemH;
+        else if (nav_key == 3) scroll_delta -= kItemH * 10;
+        else if (nav_key == 4) scroll_delta += kItemH * 10;
+        if (scroll_delta != 0 && lay.max_scroll > 0) {
+            int next_sy = std::clamp(g_menu_scroll_y + scroll_delta, 0, lay.max_scroll);
+            if (next_sy != g_menu_scroll_y) {
+                g_menu_scroll_y = next_sy;
+                WM_MarkDirty();
+            }
+        }
+        g_menu_scroll_y = std::clamp(g_menu_scroll_y, 0, lay.max_scroll);
 
         /* Check submenu hover first if open */
         bool in_sub = false;
         if (g_open_sub_id != 0) {
             if (auto sub = find_submenu(static_cast<int16_t>(g_open_sub_id))) {
-                int y = mr.top + 2;
+                int y = mr.top + 2 - g_menu_scroll_y;
                 for (int j = 0; j < g_hover_item_idx && j < static_cast<int>(b.menu->data.items.size()); j++) {
                     y += item_row_height(b.menu->data.items[j]);
                 }
@@ -482,7 +583,7 @@ SInt32 Menu_TrackBar(Point start_pt) {
         }
 
         if (!in_sub) {
-            int hover = hit_test_menu_items(b.menu->data, mr, pt);
+            int hover = hit_test_menu_items(b.menu->data, mr, pt, g_menu_scroll_y, lay.max_scroll);
             if (hover != g_hover_item_idx) {
                 g_hover_item_idx = hover;
                 g_hover_sub_idx = -1;
@@ -495,6 +596,18 @@ SInt32 Menu_TrackBar(Point start_pt) {
                 }
                 WM_MarkDirty();
             }
+            /* Classic Mac OS hover-at-arrow auto-scroll */
+            if ((hover == -2 || hover == -3) && lay.max_scroll > 0) {
+                uint64_t now_ms = SDL_GetTicks();
+                if (now_ms - last_auto_scroll_ms >= 50) {
+                    int next_sy = std::clamp(g_menu_scroll_y + (hover == -3 ? kItemH : -kItemH), 0, lay.max_scroll);
+                    if (next_sy != g_menu_scroll_y) {
+                        g_menu_scroll_y = next_sy;
+                        WM_MarkDirty();
+                    }
+                    last_auto_scroll_ms = now_ms;
+                }
+            }
         }
 
         WM_Present();
@@ -504,6 +617,12 @@ SInt32 Menu_TrackBar(Point start_pt) {
             if (pt.v >= 0 && pt.v < kMenuBarH && !released_in_bar) {
                 /* User clicked a menu title and released -> keep menu open for click-select! */
                 released_in_bar = true;
+            } else if ((g_hover_item_idx == -2 || g_hover_item_idx == -3) && lay.max_scroll > 0) {
+                /* Clicking a scroll arrow bar scrolls without dismissing the menu */
+                int step = (g_hover_item_idx == -3 ? 3 : -3) * kItemH;
+                g_menu_scroll_y = std::clamp(g_menu_scroll_y + step, 0, lay.max_scroll);
+                released_in_bar = true;
+                WM_MarkDirty();
             } else {
                 if (g_open_sub_id != 0 && g_hover_sub_idx >= 0) {
                     if (auto sub = find_submenu(static_cast<int16_t>(g_open_sub_id))) {
@@ -527,6 +646,7 @@ SInt32 Menu_TrackBar(Point start_pt) {
     g_tracking = false;
     g_open_menu_idx = -1;
     g_hover_item_idx = -1;
+    g_menu_scroll_y = 0;
     g_open_sub_id = 0;
     g_hover_sub_idx = -1;
     WM_MarkDirty();
@@ -645,6 +765,15 @@ void DeleteMenu(short menuID) {
     rem(g_cur_mbar->menus);
     rem(g_cur_mbar->submenus);
     WM_MarkDirty();
+}
+
+void DelMenuItem(MenuHandle theMenu, short item) {
+    auto it = g_menus_by_handle.find(theMenu);
+    if (it == g_menus_by_handle.end()) return;
+    if (item >= 1 && item <= static_cast<short>(it->second->data.items.size())) {
+        it->second->data.items.erase(it->second->data.items.begin() + (item - 1));
+        WM_MarkDirty();
+    }
 }
 
 void AppendMenu(MenuHandle menu, ConstStr255Param data) {

@@ -12,26 +12,49 @@ short usercheck2(void)
 void updatescenarioavail(void)
 {
 	short i;
+	short nitems;
+	char scenpath[512];
+	FILE *fp;
 
-	for (i = 7; i < 20; i++) {
+	/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+	 * Probe all Adventure menu scenario entries through CountMItems(gGame)
+	 * (not just 7..19) so War in the Sword Lands, Wrath of the Mind Lords,
+	 * Half Truth, and all STR# -6003 community scenarios are enabled if
+	 * present. Keep Preferences version rows to items < 20 so MENU 137
+	 * easter-egg indices and 800x600/44kHz toggles stay within items 1..31.
+	 */
+	nitems = CountMItems(gGame);
+	for (i = 7; i <= nitems; i++) {
 		GetIndString(tempstr, 3, 1);
 		GetItem(gGame, i, tempstr);
-		if (StringWidth(tempstr)) {
+		if (tempstr[0] > 0 && tempstr[1] != 0 && tempstr[1] != '-' && StringWidth(tempstr)) {
 			PtoCstr(tempstr);
-			if (selectscenario((char *)tempstr, FALSE)) {
-				EnableItem(gGame, i);
-				GetItem(gGame, i, tempstr);
-				getversion(2, 0);
-				PtoCstr(tempstr);
-				PtoCstr(versionstr);
-				strcat((char *)tempstr, " - ");
-				if (temp == -1) strcat((char *)tempstr, "Unknown");
-				else strcat((char *)tempstr, (char *)versionstr);
-				CtoPstr((char *)tempstr);
-				AppendMenu(prefer, tempstr);
+			if (i < 20) {
+				if (selectscenario((char *)tempstr, FALSE)) {
+					EnableItem(gGame, i);
+					GetItem(gGame, i, tempstr);
+					getversion(2, 0);
+					PtoCstr(tempstr);
+					PtoCstr(versionstr);
+					strcat((char *)tempstr, " - ");
+					if (temp == -1) strcat((char *)tempstr, "Unknown");
+					else strcat((char *)tempstr, (char *)versionstr);
+					CtoPstr((char *)tempstr);
+					AppendMenu(prefer, tempstr);
+				}
+			} else {
+				strcpy(scenpath, ":Scenarios:");
+				strcat(scenpath, (char *)tempstr);
+				strcat(scenpath, ":");
+				strcat(scenpath, (char *)tempstr);
+				if ((fp = fopen(scenpath, "rb")) != 0L) {
+					fclose(fp);
+					EnableItem(gGame, i);
+				}
 			}
 		}
 	}
+	/* *** END CHANGES *** */
 	GetItem(gGame, 10, tempstr);
 	PtoCstr(tempstr);
 	selectscenario((char *)tempstr, FALSE);

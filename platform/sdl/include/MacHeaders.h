@@ -1159,6 +1159,7 @@ MenuHandle GetMenu(short resourceID);
 MenuHandle GetMHandle(short menuID);
 void InsertMenu(MenuHandle theMenu, short beforeID);
 void DeleteMenu(short menuID);
+void DelMenuItem(MenuHandle theMenu, short item);
 void AppendMenu(MenuHandle menu, ConstStr255Param data);
 void EnableItem(MenuHandle theMenu, short item);
 void DisableItem(MenuHandle theMenu, short item);

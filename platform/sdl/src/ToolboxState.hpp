@@ -84,6 +84,8 @@ void Event_ResetMouseState();
 Point Event_GetGlobalMouse();
 bool Event_IsButtonDown();
 bool Event_ShouldQuit();
+int Event_ConsumeMenuWheelY();
+int Event_ConsumeMenuNavKey();
 
 /* Resource Manager flush on quit */
 void ResMgr_FlushAllWritable();

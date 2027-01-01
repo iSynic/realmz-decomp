@@ -1465,6 +1465,7 @@ short LMGetMBarHeight();
 void AddResMenu();
 void AppendMenu();
 void DeleteMenu();
+void DelMenuItem();
 short CountMItems();
 long PopUpMenuSelect();
 void GetItemMark();

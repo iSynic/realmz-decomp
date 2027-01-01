@@ -138,7 +138,8 @@ short install_scenario(short mode)
 					if (res != 0) {
 						set_ind_string_515(tempstr, -6003, t);
 						flashmessage("\pScenario has been added.", 135, 80, 180, 5000);
-						AppendMenu(gGame, tempstr);
+						AppendMenu(gGame, "\p ");
+						SetItem(gGame, CountMItems(gGame), tempstr);
 					}
 					goto done;
 				}

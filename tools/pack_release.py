@@ -42,9 +42,8 @@ INSTALLATION (Classic Mac OS 7.5-9.2 / Basilisk II / SheepShaver / Systemless)
 ------------------------------------------------------------------------------
 This archive is a complete, ready-to-play Realmz 8.0.7 distribution
 including Data Files, Realmz Music, PlayerPRO 5 Plugs, starter
-Character Files, and 40 bundled scenarios (all 13 official scenarios
-plus 27 community scenarios installable via Adventure -> Install
-Scenario):
+Character Files, and all 40 bundled scenarios (13 official + 27
+community scenarios, all pre-registered in the Adventure menu):
 
 1. Expand the archive onto your Macintosh volume.
 2. Open the "Realmz 8.0.7" folder and double-click "Realmz 8.0.7"!
