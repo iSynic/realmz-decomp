@@ -1,0 +1,385 @@
+{
+  "version": "4.3.4",
+  "app_name": "Realmz 4.3.4",
+  "empty_dirs": [
+    "Save"
+  ],
+  "files": {
+    "Character Files/Bubalak": {
+      "sha256": "2fa542d6cf38c8d5943f4e252fa90cc54dc350e960214cc8faa6742a9274c69a",
+      "size": 520
+    },
+    "Character Files/Cindred": {
+      "sha256": "4962ece4d92157022ddb251019771b4ba0e619b3aec100fa9d27d75289627859",
+      "size": 520
+    },
+    "Character Files/Corvalis": {
+      "sha256": "2b20bfdfe42b256e28d0e70253ffcfa91f4b549ca456e584b79fda3b8ec2e0e3",
+      "size": 520
+    },
+    "Character Files/Data CD": {
+      "sha256": "a838c4ce8b8e608fd2a32407a3dc1c299a77fc642f1ef077f39806f7cd2b7d35",
+      "size": 416
+    },
+    "Character Files/Kevlar": {
+      "sha256": "fc3f7124c6eebd0b17056a1a0e18f020c0f4440261629ce96a1f9017aeac10fc",
+      "size": 520
+    },
+    "Character Files/Methrin": {
+      "sha256": "6746c7367a3c071d59a04f06c75e07c849a6af386f1b83ac8b30d8eb6cdd316e",
+      "size": 520
+    },
+    "Character Files/Midnight": {
+      "sha256": "0fc6ea45bbeae5a3cab3e351bf0c46cfa8eff5eff222403c755c57a8ac64c648",
+      "size": 520
+    },
+    "Character Files/Morbius": {
+      "sha256": "ec347dd74c0c2bf494808ed51f0ec6e39e065b06ed274f6c42cc6107107edd9c",
+      "size": 520
+    },
+    "Character Files/Mugwug": {
+      "sha256": "95d182bce266ab9fbdf5e10b13798b57e5163882a20bbf73e4fb5fe7ae66de61",
+      "size": 520
+    },
+    "Character Files/Solestri": {
+      "sha256": "32b785a46bce4d33473cd48b40a2cff1c0b669def9318af97eb5efbe86540275",
+      "size": 520
+    },
+    "Character Files/Treswil": {
+      "sha256": "e1ccc3712092aa2dd4b691dc167bffbf80f316650d3e104f29a827713da8381a",
+      "size": 520
+    },
+    "Character Files/Tristan": {
+      "sha256": "9e66f980d9523ee5a3a06570390f02305f5398d8798951618281ff8056b83be5",
+      "size": 520
+    },
+    "Character Files/Wormwood": {
+      "sha256": "5a38d65fda42be9207c2b575c0c77026fdec18a358eb58ff5651dc5957f8407e",
+      "size": 520
+    },
+    "Data Files/Combat Data": {
+      "sha256": "fd773eb351ea735d4920a81da5c556b17132f66651ac185b5097353c51ed8f7b",
+      "size": 61440
+    },
+    "Data Files/Custom Names": {
+      "sha256": "90c273495e8bf393b45fd765f247bd056152648901eeaad1362a08b6aaab5ee1",
+      "size": 44
+    },
+    "Data Files/Custom Names.rsrc": {
+      "sha256": "39c27928fb3b88dc39a6b2635c9b78aa72b58141bcb585196fb4e17965b24166",
+      "size": 8986
+    },
+    "Data Files/Data 1.rsrc": {
+      "sha256": "7972ead5739db4be0835834cb46ab3669042605415f572ae162768142d52e19d",
+      "size": 311706
+    },
+    "Data Files/Data AD": {
+      "sha256": "2db5422bb858d8eaf24218d0b1828537a77b888b070367296e4f2ef6f0c138a0",
+      "size": 882
+    },
+    "Data Files/Data BM": {
+      "sha256": "a58c1536dd0acf0f8a0d5fc53965d7c85b9299e7bdcb9b74bf549e5e300563ea",
+      "size": 82944
+    },
+    "Data Files/Data Castle": {
+      "sha256": "50396babcac583709f3d8adca43844006f1c8c38f927bbfbe6f08533e11e981c",
+      "size": 204800
+    },
+    "Data Files/Data Castle.rsrc": {
+      "sha256": "438562141808b1a0427b85fc209beaaeac252fc177b0b3fa07320d108423adca",
+      "size": 368
+    },
+    "Data Files/Data Desert": {
+      "sha256": "4e309f9b982e09de8280a439ed43b68f86e2bff282e03056429739da3e9209d0",
+      "size": 204800
+    },
+    "Data Files/Data Desert.rsrc": {
+      "sha256": "407d522603bc4cf8c1b5760169bebec60a4bd942775f2b548edfacd2140974ad",
+      "size": 368
+    },
+    "Data Files/Data I1": {
+      "sha256": "addf1758aa7050af70704ec3ff7bc85f018f6d007caa771efeaf3208386fe263",
+      "size": 204800
+    },
+    "Data Files/Data I1.rsrc": {
+      "sha256": "71236b0b64b17c5f65fd8b0a9c099aef8e596541a1475dff4b6c415337c7c2f6",
+      "size": 368
+    },
+    "Data Files/Data I2": {
+      "sha256": "875967f2afc0b02d927d39dbdf60c7a39484e6bcf7959ce67a64d35571d46261",
+      "size": 204800
+    },
+    "Data Files/Data ID": {
+      "sha256": "90fd94691c6d525dbdbf9d4ff9c22345320ae9341d0d7f31762d29c9c15cbdb1",
+      "size": 80000
+    },
+    "Data Files/Data ID.rsrc": {
+      "sha256": "1327c864bcf38a4642635eb93a6e87f6f74357d48387a6e640f336ba65268629",
+      "size": 46437
+    },
+    "Data Files/Data P": {
+      "sha256": "d7c918b938d1e2ac774630322a29e0017dab6a9dcf6b27fac5aefb749c9df7ba",
+      "size": 204800
+    },
+    "Data Files/Data P.rsrc": {
+      "sha256": "085ee2efec874c425a6694f90a5e3919426478abdee2d651237697b3f026abd3",
+      "size": 368
+    },
+    "Data Files/Data RI": {
+      "sha256": "98cd6bbdebb887341f5c524dd3120eb87c8789fd74da1a8afb57b26299453df0",
+      "size": 308
+    },
+    "Data Files/Data RI.rsrc": {
+      "sha256": "50ae906756fbd1b524542a330cae7199ed490fcc3d9c682ad571b93f39929428",
+      "size": 368
+    },
+    "Data Files/Data Race": {
+      "sha256": "0976b542940301dbeb6832ddd3efda27e87bde53905f7a62805c13e24fee4e2c",
+      "size": 28800
+    },
+    "Data Files/Data Race.rsrc": {
+      "sha256": "2dadac74fa3fd1db24135db755c6fc8dd65973d23a9a5fe99f57607e0661a31e",
+      "size": 368
+    },
+    "Data Files/Data S": {
+      "sha256": "d4665bffde267e535973345a91d046a38518cfa75337027bf40caf358aa8e7f4",
+      "size": 12600
+    },
+    "Data Files/Data S.rsrc": {
+      "sha256": "7b3a6d0827991a1b2956dc5cdac6984288684c853a4032aca1abe2061f90bece",
+      "size": 448
+    },
+    "Data Files/Data SUB": {
+      "sha256": "24b8a760aaa1e40a8384ae760a1032df9e25db18b93a11642a60fbcc83f40404",
+      "size": 204800
+    },
+    "Data Files/Icon": {
+      "sha256": "9c89dfb821e5df838509ad7fc97aad411123300e5d6d3b4684d29a065556a96f",
+      "size": 44
+    },
+    "Data Files/Portraits.rsrc": {
+      "sha256": "209e1a04bb3ff2cf6a08130e666705eef0948e4116c2d09b6452124441883617",
+      "size": 359088
+    },
+    "Data Files/Tacticals.rsrc": {
+      "sha256": "f01e77f565147629c303f3da7498e4af82d2e6d30319142f349ed61c44f8acae",
+      "size": 372440
+    },
+    "Realmz Music/Outdoor Music": {
+      "sha256": "0ba9022f65d5cee0b57103c64264fc64f8fb0f84d63cf70445f2747ead9f2471",
+      "size": 60224
+    },
+    "Realmz Music/Temple Music": {
+      "sha256": "cd9355e46d826708041908653cdfbe50b66303444677067c807b377c16cf3486",
+      "size": 13670
+    },
+    "Realmz Music/Where to find more music files": {
+      "sha256": "997bb8570e3ad9279d171e0627fe01e79b27515d4ac7d1bc730ed1f25603e4b5",
+      "size": 461
+    },
+    "Realmz Music/Where to find more music files.rsrc": {
+      "sha256": "54e6436f70c807f91450615a717c2dc460169601b21c7aecfe4f7359a5f8be76",
+      "size": 434
+    },
+    "Save/Game A/Data A1": {
+      "sha256": "52cab3faedaddb69e74e37e7ae9cf755978461a47365c973b644459e1e6659c4",
+      "size": 202608
+    },
+    "Save/Game A/Data B1": {
+      "sha256": "59231d583a6f804b4b6048a875a6ff46c45855c6d99c2e8422640db7a2b1b6f9",
+      "size": 41688
+    },
+    "Save/Game A/Data C1": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "Save/Game A/Data D1": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "Save/Game A/Data E1": {
+      "sha256": "25ee0df4fa57a50eff179a74e884f465cc5fa2dd7761834e2be8f306858295be",
+      "size": 60040
+    },
+    "Save/Game A/Data F1": {
+      "sha256": "31614616b52548bdba49350e6eaae36b16734bef945742988bfa44d2b6e391af",
+      "size": 7668
+    },
+    "Save/Game A/Data G1": {
+      "sha256": "66a8c54c290d40696f9ea3dd507221b8658f224f855dd49119dee9ca6d4fad77",
+      "size": 22360
+    },
+    "Save/Game A/Data H1": {
+      "sha256": "058725f9d70782bac69a1043ceb2b98614a136b7f9a6ff75ca16afa6fa4376a9",
+      "size": 1062
+    },
+    "Save/Game A/Data I1": {
+      "sha256": "46006b2c139e1febc7d27e44b632a098489df1bbf12c6de78764787087c3284c",
+      "size": 8361
+    },
+    "Save/Game A/Data TD3": {
+      "sha256": "e6144be1a63e9e6b390582d9172255027f182162c012fd328dea5bc5f88f275e",
+      "size": 480
+    },
+    "Save/Game B/Data A1": {
+      "sha256": "299b20b293c1c386e45cf0bb7136816a0db657b99ad2b5869130f882b7cfc7fd",
+      "size": 202608
+    },
+    "Save/Game B/Data B1": {
+      "sha256": "59231d583a6f804b4b6048a875a6ff46c45855c6d99c2e8422640db7a2b1b6f9",
+      "size": 41688
+    },
+    "Save/Game B/Data C1": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "Save/Game B/Data D1": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "Save/Game B/Data E1": {
+      "sha256": "25ee0df4fa57a50eff179a74e884f465cc5fa2dd7761834e2be8f306858295be",
+      "size": 60040
+    },
+    "Save/Game B/Data F1": {
+      "sha256": "31614616b52548bdba49350e6eaae36b16734bef945742988bfa44d2b6e391af",
+      "size": 7668
+    },
+    "Save/Game B/Data G1": {
+      "sha256": "66a8c54c290d40696f9ea3dd507221b8658f224f855dd49119dee9ca6d4fad77",
+      "size": 22360
+    },
+    "Save/Game B/Data H1": {
+      "sha256": "058725f9d70782bac69a1043ceb2b98614a136b7f9a6ff75ca16afa6fa4376a9",
+      "size": 1062
+    },
+    "Save/Game B/Data I1": {
+      "sha256": "83bfcc189ad9dd7ea3e5af78b8cb41c7153b024bcd3e053e5d8b94ac4be72c87",
+      "size": 8361
+    },
+    "Save/Game B/Data TD3": {
+      "sha256": "e6144be1a63e9e6b390582d9172255027f182162c012fd328dea5bc5f88f275e",
+      "size": 480
+    },
+    "Save/Game Descriptions": {
+      "sha256": "1b7f058b61968d2001a8b65e1bc776655e8d4220f39e0782332990411386a83b",
+      "size": 2560
+    },
+    "Scenarios/City Of Bywater/City of Bywater": {
+      "sha256": "14fdcb77105e0ea9e323d595ce3da7aa843dbcc6d18d349bd9b249d76c2a3f15",
+      "size": 316
+    },
+    "Scenarios/City Of Bywater/Data BD": {
+      "sha256": "9200f76561af8c7343fdd31f83b892ae6f48c07b7fa679a85a0024d3bd884e5a",
+      "size": 87192
+    },
+    "Scenarios/City Of Bywater/Data CS": {
+      "sha256": "14fdcb77105e0ea9e323d595ce3da7aa843dbcc6d18d349bd9b249d76c2a3f15",
+      "size": 316
+    },
+    "Scenarios/City Of Bywater/Data DD": {
+      "sha256": "df179aa548496b41e097f8077ccde69f4186710495b7367868bf1878b01fbf0a",
+      "size": 36000
+    },
+    "Scenarios/City Of Bywater/Data DDD": {
+      "sha256": "be27d903c299a583c604e11f2013c98d56c9b9f15a8e39a02fb55a93eee832a0",
+      "size": 8000
+    },
+    "Scenarios/City Of Bywater/Data DES": {
+      "sha256": "a5344c947e3ae53ba3044ccf5e06aa61c0390390a04efac2742f32474b42db78",
+      "size": 74496
+    },
+    "Scenarios/City Of Bywater/Data DL": {
+      "sha256": "837801ccd5f23323944e810de45cc56134285f729d883fef9501c561d7b9a5dd",
+      "size": 32400
+    },
+    "Scenarios/City Of Bywater/Data ED": {
+      "sha256": "dd0a4d2ebb267da9d46a929227de4a215b10a874c9e8c01fd5d95073cdc4e378",
+      "size": 8520
+    },
+    "Scenarios/City Of Bywater/Data ED2": {
+      "sha256": "0f5b9e534dd2cd4c49c2b8bb781866437c611c1ac76c0490d70bae32ce953158",
+      "size": 6760
+    },
+    "Scenarios/City Of Bywater/Data ED3": {
+      "sha256": "a455b2651535c94489941f06d6004cd1315cd4acd60277fb447cb957dd326d5b",
+      "size": 9560
+    },
+    "Scenarios/City Of Bywater/Data EDCD": {
+      "sha256": "8f6365aba6d79d4386e810a801cbad0bf5d3136e6c5ba363ceeb7ca32c44eac1",
+      "size": 52820
+    },
+    "Scenarios/City Of Bywater/Data LD": {
+      "sha256": "ff744e16f853c4373b26dca3a706231c97f002594cc9f491f91efda8b8e5acc4",
+      "size": 145800
+    },
+    "Scenarios/City Of Bywater/Data MD": {
+      "sha256": "26988273232a0f6ae85e7fbbf2c1e51af62e3cbeeb3527273b0e873a4087f3ea",
+      "size": 32550
+    },
+    "Scenarios/City Of Bywater/Data MD-1": {
+      "sha256": "d6f07830c9f7df8690e500b16a7bed35ee348633a88661f3525b94b77f0b4aa7",
+      "size": 28980
+    },
+    "Scenarios/City Of Bywater/Data MD1": {
+      "sha256": "3202cf3cc825386663a084dcec4aa647f12d1b88693a48e8e77ff0839be94d3b",
+      "size": 28770
+    },
+    "Scenarios/City Of Bywater/Data MD2": {
+      "sha256": "09cd2694e3a4a32d90abfb7d3bfd8707c9c205380417f66f8614a6564cfb1fde",
+      "size": 5440
+    },
+    "Scenarios/City Of Bywater/Data MENU": {
+      "sha256": "dd37443ceaa368763ff3aa77fd9b92e8eb3d7c67723902326d495d99ef064df8",
+      "size": 502
+    },
+    "Scenarios/City Of Bywater/Data NI": {
+      "sha256": "de2e5a1cd667e3788c7e6b7ef44e1489f9745a987ad8a0efc48a9d2e975d6fbb",
+      "size": 20000
+    },
+    "Scenarios/City Of Bywater/Data OD": {
+      "sha256": "382cde0b110ade335639d3f18dbc7e3874385b32e103518ca0de901bdf7e911a",
+      "size": 1275
+    },
+    "Scenarios/City Of Bywater/Data RD": {
+      "sha256": "412948a821045832ab080a5cf327dba050abda41c6d4f3c47f5a988628e7ff6f",
+      "size": 5796
+    },
+    "Scenarios/City Of Bywater/Data RDD": {
+      "sha256": "b4197a3200a32f5c56051663936e990b36e353a7f4c12e643340a3be0c00d39b",
+      "size": 1288
+    },
+    "Scenarios/City Of Bywater/Data SD": {
+      "sha256": "b225fbf14f416b1364a45f3178fd86efc5dc039c15e5902fa9061a31cc1abda5",
+      "size": 60040
+    },
+    "Scenarios/City Of Bywater/Data SD2": {
+      "sha256": "527c5d37c60e71b9a76e1f5beacc0178843bbf387ed0de318f744c4c2c4dfe44",
+      "size": 221952
+    },
+    "Scenarios/City Of Bywater/Data Solids": {
+      "sha256": "3bb0f3d7d9e9302770a1381c338f7d4abb8ec76f81f6614828a49b1bd0915d7e",
+      "size": 1024
+    },
+    "Scenarios/City Of Bywater/Data TD": {
+      "sha256": "23adb97678ba802a3042e0cd59f67e8b8661bd7ca49795d93fe68d16ab89ec63",
+      "size": 3600
+    },
+    "Scenarios/City Of Bywater/Data TD2": {
+      "sha256": "840306ad4fdf315e3f09b3ad1e3c97db1f5ac212dd5f805ac11518b35519a5e0",
+      "size": 944
+    },
+    "Scenarios/City Of Bywater/Data TD3": {
+      "sha256": "8bebd990181a87af958ce924679c0e0e125ac14796b04a28ecbaf0af48be9d35",
+      "size": 80
+    },
+    "Scenarios/City Of Bywater/Scenario": {
+      "sha256": "e9b05b101b3053c58865e1039e587d900ea1bcf6b97942734288378d2e5437d5",
+      "size": 600
+    },
+    "Scenarios/City Of Bywater/Scenario.rsrc": {
+      "sha256": "512b1ac7cc80a0c03f1a4ee42679b106c1283db0ceda6e8b5fbdf77ed97116cf",
+      "size": 113795
+    }
+  }
+}

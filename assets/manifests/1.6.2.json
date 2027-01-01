@@ -1,0 +1,193 @@
+{
+  "version": "1.6.2",
+  "app_name": "Realmz 1.6.2",
+  "empty_dirs": [
+    "Save"
+  ],
+  "files": {
+    "Character Files/Cindred": {
+      "sha256": "638b2fbd7b6c8d7f5c585589d46315b709250f54a9146da9ce11d3ffdeb73f1f",
+      "size": 520
+    },
+    "Character Files/Midnight": {
+      "sha256": "f6d190504788bd8333c82dff48e53266d7c6709dfdf6a1ead373cd27e90b34f0",
+      "size": 520
+    },
+    "Character Files/Revelor": {
+      "sha256": "1d64bb13a68f3ad548a83b6245902650b8d51b3b1a786bdea3e4da952ba38064",
+      "size": 520
+    },
+    "Character Files/Solestri": {
+      "sha256": "2baece9efa696dbaa56eb55ef3114a819bf8c6b68993cf6d38b30b22b01823ae",
+      "size": 520
+    },
+    "Character Files/Tristan": {
+      "sha256": "e58ed8912f60110dba88dd99a03c1e0ac20582071ae123a2bbc85bd5d048d103",
+      "size": 520
+    },
+    "Character Files/Worm Wood": {
+      "sha256": "4ab18b358de761f88a7a701eb22311268ca073f531c5c7828f85cf8a05939e43",
+      "size": 520
+    },
+    "Data Files/Data AD": {
+      "sha256": "2db5422bb858d8eaf24218d0b1828537a77b888b070367296e4f2ef6f0c138a0",
+      "size": 882
+    },
+    "Data Files/Data BM": {
+      "sha256": "47c25b3eb2f597b9673630761e981b31d839a52122261095f974307cfba6d0c9",
+      "size": 82944
+    },
+    "Data Files/Data CD": {
+      "sha256": "7003570ed059ee160b9f802a2246509dd36cee9c8b35196974d61361e2ea12e2",
+      "size": 672
+    },
+    "Data Files/Data D": {
+      "sha256": "0ac833ce10aa257f779fb180221532bb9f933e4cf8b0f17fe89a0d1c2e7ddb14",
+      "size": 4
+    },
+    "Data Files/Data I1": {
+      "sha256": "41b850f6db45f19058c53b1fe7fe5add3afc7020c072224af888e815a157dd13",
+      "size": 204800
+    },
+    "Data Files/Data I1.rsrc": {
+      "sha256": "7db4d9c39f8987059ee1b6b679b05d2d47ce28ede4479d781283a042310eaeaa",
+      "size": 368
+    },
+    "Data Files/Data I2": {
+      "sha256": "6e6eb1c1371fce2003cfd2c9497b4627e59af8ddada77c5b8c8656bf51a5d99b",
+      "size": 204800
+    },
+    "Data Files/Data P": {
+      "sha256": "8a6136ae6672c65bc8d5de13190661520dadd68e2261428c3fc0805e80cab837",
+      "size": 204800
+    },
+    "Data Files/Data P.rsrc": {
+      "sha256": "8d1ec43c1de766348b569b0d153e6c90302090eddef03ca97f9357af70e7a65b",
+      "size": 368
+    },
+    "Data Files/Data RI": {
+      "sha256": "1880cf887584ee16a7bc78d475cf535de95385065be0edaee810b450e3c47e26",
+      "size": 280
+    },
+    "Data Files/Data RI.rsrc": {
+      "sha256": "efb4dd315b19e7bd8ec88cf02539dd1738fe89ea40587739a06995a75286c640",
+      "size": 368
+    },
+    "Data Files/Data SUB": {
+      "sha256": "8a693032c79e4b21e8ac338b684f11226b31c5ec5771861720f6f2dce30c2a5e",
+      "size": 204800
+    },
+    "Data Files/Icon": {
+      "sha256": "9c89dfb821e5df838509ad7fc97aad411123300e5d6d3b4684d29a065556a96f",
+      "size": 44
+    },
+    "Data Files/Realmz Preferences": {
+      "sha256": "35140981643ec3827fc3a8153e8a16ab52bb883b87116171f3dcca2e0ad26657",
+      "size": 2592
+    },
+    "Scenarios/City Of Bywater/City of Bywater": {
+      "sha256": "4a0e738f603e17d47021414f7880cb0ec1ba94a4d2a00fc29c500fbc5f98ce0d",
+      "size": 24
+    },
+    "Scenarios/City Of Bywater/Data A": {
+      "sha256": "5c83b2d6e9244c24ef8e514802629a795b36cf745e22bcbe3b28c85e786e0f9b",
+      "size": 100000
+    },
+    "Scenarios/City Of Bywater/Data BD": {
+      "sha256": "a58b77c5730919836b0e60bd34451a4106854ac07b37474a98fe4c148031ad9d",
+      "size": 70930
+    },
+    "Scenarios/City Of Bywater/Data DD": {
+      "sha256": "2cace66777c2b666b4ac1057a60761bf6c24b12f17695a6feef0d89d2b152bcd",
+      "size": 24000
+    },
+    "Scenarios/City Of Bywater/Data DDD": {
+      "sha256": "88bbb8f0b52814bdede3b6d0a2999e9d45697580c091dc8928cb87c9e0023b8a",
+      "size": 16000
+    },
+    "Scenarios/City Of Bywater/Data DES": {
+      "sha256": "d30a1779deb0a6449551515ed2f2fb2d88561b3316535946324699b21d13231b",
+      "size": 76800
+    },
+    "Scenarios/City Of Bywater/Data DL": {
+      "sha256": "49cae9af1ae142211b2373a302aba9ffc198237b98e0c71ce1a308a0eb4edf98",
+      "size": 64800
+    },
+    "Scenarios/City Of Bywater/Data ED": {
+      "sha256": "8d2d03db3e8b761f3bd139961a38da23c3f8acf8e78c85ac1ad9db20ba554505",
+      "size": 9798
+    },
+    "Scenarios/City Of Bywater/Data ED2": {
+      "sha256": "f673d210a25c7326bcbfc938966426bc1d5414fa0d747b84056bc776f87d485d",
+      "size": 8320
+    },
+    "Scenarios/City Of Bywater/Data ED3": {
+      "sha256": "32561a5a7b7cddec99137f98a5fc7af42093368a1335a9294481a3f4294ae049",
+      "size": 4000
+    },
+    "Scenarios/City Of Bywater/Data EDCD": {
+      "sha256": "67f9efd4b0dfb10e2b8f467936aca8a67db3808c870a321bb9b89bae31bee61c",
+      "size": 12640
+    },
+    "Scenarios/City Of Bywater/Data LD": {
+      "sha256": "d670c29d5f5bfd869021fafe2b4c07ebfe7061146a8ac973ac31e6d775917af0",
+      "size": 97200
+    },
+    "Scenarios/City Of Bywater/Data MD": {
+      "sha256": "9faa863b5be6724b56cd1d92e2218001ea00d83734aecf7d088d485e9af103b6",
+      "size": 64470
+    },
+    "Scenarios/City Of Bywater/Data MD2": {
+      "sha256": "54cac617455e7ee341c90e468fcfc59d01744596dbb13d3d3ed136fc5aa2a458",
+      "size": 4420
+    },
+    "Scenarios/City Of Bywater/Data MENU": {
+      "sha256": "6fb5621dd32e5e3ed31d7c4fac52fc2594a55ce53f6e46234c2f00efe4c2e12c",
+      "size": 502
+    },
+    "Scenarios/City Of Bywater/Data OD": {
+      "sha256": "e17a6d8e60b1ae1c1fdef3246b66af6ad894bb351b3cd6a29520ff0837646e9a",
+      "size": 1025
+    },
+    "Scenarios/City Of Bywater/Data RD": {
+      "sha256": "726d279e7e08b6775ea80e1ff7e627845c9d47f5335526a5e6069871ca293f89",
+      "size": 3864
+    },
+    "Scenarios/City Of Bywater/Data RDD": {
+      "sha256": "8d7b85d08fb28e4c8824df75ec16c53bd46a8f01214f3bfd4274f17ee4121af2",
+      "size": 2576
+    },
+    "Scenarios/City Of Bywater/Data S": {
+      "sha256": "3f0fea551c9f290f08b6ce49fc3cf0b0fd5ca094773262f63325bd2207edc2a9",
+      "size": 12600
+    },
+    "Scenarios/City Of Bywater/Data S.rsrc": {
+      "sha256": "7a27c3cc4c497feaed915c81229e846d676006fa764335bb07e637966737a783",
+      "size": 368
+    },
+    "Scenarios/City Of Bywater/Data SD": {
+      "sha256": "56968e990b6eff334097ecbe9041098c2354d2bf171f24180289268f16ce7a9d",
+      "size": 90060
+    },
+    "Scenarios/City Of Bywater/Data SD2": {
+      "sha256": "62db7ad95bca16ba2aeb04f17f0850093bb13b00fb160f2363682678fbd787e9",
+      "size": 209408
+    },
+    "Scenarios/City Of Bywater/Data TD": {
+      "sha256": "c376500b90eb4848201c3d755f53109bb08eb36ff8d5b527ea7c8b3b21ebd6bc",
+      "size": 9600
+    },
+    "Scenarios/City Of Bywater/Data TD2": {
+      "sha256": "d796e7d24c867c14e12c3b206c9edaee92cd766cf6e63686f7be28c07b2b9054",
+      "size": 4000
+    },
+    "Scenarios/City Of Bywater/Data TD3": {
+      "sha256": "efb1ea2c43dee3e98f1fed2b92636e5339ada89524cc852041f5d80828525972",
+      "size": 644
+    },
+    "Scenarios/City Of Bywater/Scenario.rsrc": {
+      "sha256": "ce590ba352c957d35d8d4aeb08d86b9f5751ac125f4869af4603facc098ab7e9",
+      "size": 15646
+    }
+  }
+}

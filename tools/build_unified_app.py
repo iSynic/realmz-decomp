@@ -752,10 +752,20 @@ def main() -> int:
     ap.add_argument("version", default="1.2.2", nargs="?")
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--rebuild-pi", action="store_true")
+    ap.add_argument("--package", action="store_true", help="Bundle rebuilt binary with runtime support files from assets/")
+    ap.add_argument("--package-dir", type=Path, default=None, help="Output directory for --package (default: build/packages/Realmz <ver>)")
+    ap.add_argument("--zip", action="store_true", help="Also create build/releases/Realmz_<ver>_rebuilt.zip (implies --package)")
     args = ap.parse_args()
 
     out_path = args.out or Path(f"build/Realmz_{args.version}_rebuilt.rsrc")
     build_unified_app(args.version, out_path, rebuild_pi=args.rebuild_pi)
+    if args.package or args.zip:
+        import package_release
+        pkg_dir = package_release.materialize_package(args.version, out_path, args.package_dir)
+        print(f"[{args.version}] Packaged full playable release -> {pkg_dir}")
+        if args.zip:
+            zp = package_release.build_zip(args.version, pkg_dir)
+            print(f"[{args.version}] Created release archive -> {zp} ({zp.stat().st_size / 1048576.0:.2f} MB)")
     return 0
 
 
