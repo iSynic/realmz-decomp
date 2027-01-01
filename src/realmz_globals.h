@@ -14,6 +14,10 @@
 
 #ifdef REALMZ_SDL_BUILD
 #pragma pack(push, 2)
+#endif
+#ifndef RMZ_S32_DEFINED
+#define RMZ_S32_DEFINED
+#ifdef REALMZ_SDL_BUILD
 typedef SInt32 rmz_s32;
 typedef UInt32 rmz_u32;
 #elif defined(__LP64__) || defined(_LP64)
@@ -22,6 +26,7 @@ typedef unsigned int rmz_u32;
 #else
 typedef long rmz_s32;
 typedef unsigned long rmz_u32;
+#endif
 #endif
 
 typedef struct {

@@ -12,6 +12,17 @@
 #include <Packages.h>
 #include <Sound.h>
 
+#ifndef RMZ_S32_DEFINED
+#define RMZ_S32_DEFINED
+#if defined(__LP64__) || defined(_LP64)
+typedef int rmz_s32;
+typedef unsigned int rmz_u32;
+#else
+typedef long rmz_s32;
+typedef unsigned long rmz_u32;
+#endif
+#endif
+
 #undef GetIndString
 #undef NumToString
 #undef StringToNum
