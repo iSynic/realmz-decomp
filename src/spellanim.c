@@ -117,11 +117,7 @@ bypass:
 				if (newhit > 1000 && tiledef_515[newhit - 1000].opaque) {
 					sound(-10082);
 					if (target_g[loop_g][1] < 3) {
-#ifdef REALMZ_UNIFIED_BUILD
 						bodyground(target_g[loop_g][0], 0);
-#else
-						bodyground(target_g[loop_g][0]);
-#endif
 						drawbody(target_g[loop_g][0], 0, 0);
 					}
 					target_g[loop_g][0] = target_g[loop_g][1] = -1;

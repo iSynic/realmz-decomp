@@ -709,17 +709,10 @@ backup:
 			moveon:
 				updateitems(itemselectnew, itemselectnew);
 				if (theControl != describe) goto backup;
-#ifdef REALMZ_UNIFIED_BUILD
 				showiteminfo(c[charselectnew].items[itemselectnew + incr_w].id,
 				             c[charselectnew].items[itemselectnew + incr_w].ident,
 				             c[charselectnew].items[itemselectnew + incr_w].charge,
 				             c[charselectnew].items[itemselectnew + incr_w].equip);
-#else
-				iteminfo(c[charselectnew].items[itemselectnew + incr_w].id,
-				         c[charselectnew].items[itemselectnew + incr_w].ident,
-				         c[charselectnew].items[itemselectnew + incr_w].charge,
-				         c[charselectnew].items[itemselectnew + incr_w].equip);
-#endif
 				BackPixPat(gBackPat);
 				DrawDialog(charstat);
 				goto backup;
@@ -870,11 +863,7 @@ backup:
 				charselectold = charselectnew;
 				if (!incombat_w && indung) {
 					updatemain(TRUE, -1);
-#ifdef REALMZ_UNIFIED_BUILD
 					threed(-1L, 0, 0, 0);
-#else
-					threed(-1L, 0, 0);
-#endif
 					mainloop2(-1);
 				}
 				return (-3);

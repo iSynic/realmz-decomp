@@ -2,12 +2,8 @@
 #include "variables.h"
 #include "prototypes.h"
 
-#ifdef REALMZ_UNIFIED_BUILD
 #undef monster
 #define monster ((MonsterRecordOld *)(*monster_ptr))
-#else
-#define monster ((MonsterRecordOld *)monster)
-#endif
 
 #include "showresults_seg10.c"
 #include "showspellinfo.c"

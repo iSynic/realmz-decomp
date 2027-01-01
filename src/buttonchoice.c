@@ -349,15 +349,9 @@ moveon:
 		}
 	}
 
-#ifdef REALMZ_UNIFIED_BUILD
 	if ((gCurCtrl == tradebut) && (charnum)) {
 		sound(141);
 		ploticon3(129, (**tradebut).contrlRect);
-#else
-	if ((gCurCtrl == swapbut) && (charnum)) {
-		sound(141);
-		ploticon3(129, (**swapbut).contrlRect);
-#endif
 		if (!skipin) in_func();
 		characterl = c[charselectnew];
 		cl = charselectnew;
@@ -400,11 +394,7 @@ moveon:
 		sound(141);
 		if (!skipin) in_func();
 		if (skipin != -1) ploticon3(129, (**orderbut).contrlRect);
-#ifdef REALMZ_UNIFIED_BUILD
 		reply_v = items();
-#else
-		reply_v = do_order();
-#endif
 		if (reply_v < -99) {
 			updatemain(0, -1);
 godooritem:

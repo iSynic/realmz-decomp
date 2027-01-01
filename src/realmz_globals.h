@@ -125,45 +125,6 @@ typedef struct {
 	char pad_515_tail[96];   /* +0x308 .. +0x367 (total 0x368 = 872 B) */
 } CharRecord;
 
-#ifndef REALMZ_UNIFIED_BUILD
-/* 170-byte (0xAA) monster record (monster[] @ 0x7FFEFeb4) */
-typedef struct {
-	char pad0_0;
-	char pad0_1;
-	char pad0_2;
-	unsigned char pict;    /* +0x03 */
-	char pad0_4[4];        /* +0x04 .. +0x07 */
-	char traiter;          /* +0x08 */
-	char size;             /* +0x09 */
-	char pad1;             /* +0x0A */
-	char type1;            /* +0x0B */
-	char pad2a_0[10];      /* +0x0C .. +0x15 */
-	char attacks[6][4];    /* +0x16 .. +0x2D */
-	char save[6];          /* +0x2E .. +0x33 */
-	char immune[6];        /* +0x34 .. +0x39 */
-	char pad2b[26];        /* +0x3A .. +0x53 */
-	short items[6];        /* +0x54 .. +0x5F */
-	short weapon;          /* +0x60 .. +0x61 */
-	short f62;             /* +0x62 .. +0x63 (iconid) */
-	short pad64[2];        /* +0x64 .. +0x67 */
-	short stamina;         /* +0x68 */
-	short staminamax;      /* +0x6A */
-	short f6c;             /* +0x6C */
-	short f6e;             /* +0x6E */
-	short f70;             /* +0x70 */
-	short f72;             /* +0x72 */
-	char target;           /* +0x74 */
-	char pad4_a;           /* +0x75 */
-	char pad4_b;           /* +0x76 */
-	char pad4_c;           /* +0x77 */
-	char movement;         /* +0x78 */
-	char pad5;             /* +0x79 */
-	char condition[40];    /* +0x7A .. +0xA1 */
-	char lr;               /* +0xA2 */
-	char pad6_odd;         /* +0xA3 */
-	char pad6[6];          /* +0xA4 .. +0xA9 (total 0xAA = 170) */
-} MonsterRecord;
-#endif
 
 /* 340-byte (0x154) map metadata record (themap @ 0x7FFEEB28) */
 typedef struct {
@@ -194,18 +155,6 @@ typedef struct {
 	unsigned short b[255];
 } FadeSteps;
 
-#ifndef REALMZ_UNIFIED_BUILD
-/* 18-byte (0x12) active spell field record (spellfield[20] @ 0x7FFEF722) */
-typedef struct {
-	char pad[10];          /* +0x00 .. +0x09 */
-	short icon;            /* +0x0A .. +0x0B */
-	char x;                /* +0x0C */
-	char y;                /* +0x0D */
-	char shape;            /* +0x0E */
-	char active;           /* +0x0F */
-	short pad10;           /* +0x10 .. +0x11 */
-} SpellField;
-#endif
 
 /* 100-byte (0x64) item record (item @ 0x7FFF32DE) */
 typedef struct {
@@ -267,19 +216,11 @@ extern long x;
 extern char tyme[18];
 extern char treasure_buf[0x76];
 extern char enc_buf[0x6A];
-#ifdef REALMZ_UNIFIED_BUILD
 extern char *str_buf[9];
-#else
-extern char str_buf[9][256];
-#endif
 extern char enc2_buf[0xA0];
-#ifdef REALMZ_UNIFIED_BUILD
 typedef char HB_note_buf_T[0x104];
 extern HB_note_buf_T *note_buf_ptr;
 #define note_buf (*note_buf_ptr)
-#else
-extern char note_buf[0x104];
-#endif
 extern MenuHandle gGame;
 extern long dunglevel;
 extern long lookx;
@@ -289,9 +230,6 @@ extern long partyx;
 extern long partyy;
 extern long fieldx;
 extern long fieldy;
-#ifndef REALMZ_UNIFIED_BUILD
-extern SpellField spellfield[20];
-#endif
 extern char filename[256];
 extern long templong;
 extern char needupdate;
@@ -302,23 +240,15 @@ extern char demodata[40];
 extern DialogPtr scroll;
 extern DialogPtr spellwindow;
 extern DialogPtr templewindow;
-#ifdef REALMZ_UNIFIED_BUILD
 typedef MapRecord HB_themap_T;
 extern HB_themap_T *themap_ptr;
 #define themap (*themap_ptr)
-#else
-extern MapRecord themap;
-#endif
 extern Rect buttonrect;
 extern char mapstats[0x2C];
 extern WindowPtr itemswindow;
-#ifdef REALMZ_UNIFIED_BUILD
 typedef RandLevelRecord HB_randlevel_T;
 extern HB_randlevel_T *randlevel_ptr;
 #define randlevel (*randlevel_ptr)
-#else
-extern RandLevelRecord randlevel;
-#endif
 extern BitMap **gbuff2;
 extern RGBColor greycolor;
 extern RGBColor cyancolor;
@@ -354,27 +284,13 @@ extern PicHandle picLightRed;
 extern PicHandle marker;
 extern Rect spellrect;
 extern char killmon;
-#ifdef REALMZ_UNIFIED_BUILD
 extern short charunder_33[10];
-#endif
 extern char spellinfo[30];
-#ifdef REALMZ_UNIFIED_BUILD
 extern char monpos[100][2];
-#else
-extern char monpos[40][2];
-#endif
 extern char pos[10][2];
-#ifndef REALMZ_UNIFIED_BUILD
-extern MonsterRecord monster[];
-#endif
 extern short delayspeed;
-#ifdef REALMZ_UNIFIED_BUILD
 extern char q[112];
 #define lightthresh up
-#else
-extern char q[60];
-extern char lightthresh;
-#endif
 extern unsigned char incr;
 extern char spellx;
 extern char spelly;
@@ -409,39 +325,23 @@ extern WindowPtr mainwin;
 extern WindowPtr look;
 extern WindowPtr bootywindow;
 extern EventRecord gTheEvent;
-#ifdef REALMZ_UNIFIED_BUILD
 typedef CharRecord HB_characterl_T;
 extern HB_characterl_T *characterl_ptr;
 #define characterl (*characterl_ptr)
-#else
-extern CharRecord characterl;
-#endif
-#ifdef REALMZ_UNIFIED_BUILD
 typedef CharRecord HB_characterr_T;
 extern HB_characterr_T *characterr_ptr;
 #define characterr (*characterr_ptr)
-#else
-extern CharRecord characterr;
-#endif
 extern CharRecord c[];
 extern ItemRecord item;
 extern unsigned char nummon;
 extern Str255 tempstr;
-#ifdef REALMZ_UNIFIED_BUILD
 typedef short HB_field_T[90][90];
 extern HB_field_T *field_ptr;
 #define field (*field_ptr)
-#else
-extern short field[90][90];
-#endif
 extern char door[4000];
-#ifdef REALMZ_UNIFIED_BUILD
 typedef char HB_logdata_T[3002];
 extern HB_logdata_T *logdata_ptr;
 #define logdata (*logdata_ptr)
-#else
-extern char logdata[3002];
-#endif
 
 #ifdef REALMZ_SDL_BUILD
 #pragma pack(pop)

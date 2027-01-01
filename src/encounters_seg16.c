@@ -39,11 +39,7 @@ update:
 	SelectWindow(win);
 	SetPort(win);
 	gCurrent = win;
-#ifdef REALMZ_UNIFIED_BUILD
 	TextFont(font);
-#else
-	TextFont(defaultfont);
-#endif
 	ForeColor(yellowColor);
 	TextFont(font);
 	TextSize(14);
@@ -239,11 +235,7 @@ short encounter(short id, short mode)
 	SetCCursor(sword);
 	if (mode) {
 		sound(20005);
-#ifdef REALMZ_UNIFIED_BUILD
 		if ((fp = fopen(":Data Files:CE", "rb")) == NULL) scratch(53);
-#else
-		if ((fp = fopen(":Data Files Data:CE", "rb")) == NULL) scratch(53);
-#endif
 		fseek(fp, id * (sizeof(EncRecord) + 320), SEEK_SET);
 		fread(&enc, sizeof(EncRecord), 1, fp);
 #ifdef REALMZ_SDL_BUILD
@@ -267,11 +259,7 @@ short encounter(short id, short mode)
 	SetCCursor(sword);
 	win = GetNewDialog(147, 0L, (WindowPtr)-1L);
 	SetPort(win);
-#ifdef REALMZ_UNIFIED_BUILD
 	TextFont(font);
-#else
-	TextFont(defaultfont);
-#endif
 	ForeColor(yellowColor);
 	if (!enc.canbackout) SizeWindow(win, 259, 267, 0);
 	else SizeWindow(win, 259, 320, 0);
@@ -279,9 +267,7 @@ short encounter(short id, short mode)
 	ShowWindow(win);
 	BackPixPat(backpat);
 	EraseRect(&thePort->portRect);
-#ifdef REALMZ_UNIFIED_BUILD
 	DrawDialog(win);
-#endif
 
 	FlushEvents(everyEvent, 0);
 	delay(15);

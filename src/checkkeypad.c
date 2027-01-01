@@ -149,11 +149,7 @@ char checkkeypad(short opt_mode)
 		castlevel = quickspells[charselectnew][quickslot_b].level;
 		castnum = quickspells[charselectnew][quickslot_b].num;
 		powerlevel = quickspells[charselectnew][quickslot_b].power;
-#ifdef REALMZ_UNIFIED_BUILD
 		loadspell(castcaste, castlevel, castnum);
-#else
-		loadspell(castlevel);
-#endif
 		last_cast_flag_515 = 1;
 		if (incombat_s) c[charup].stat_spellscast++;
 		if (BitAnd(gTheEvent.modifiers, cmdKey)) {
@@ -161,11 +157,7 @@ char checkkeypad(short opt_mode)
 				SetPort(mainwin);
 				BackPixPat(gBackPixPat);
 				flag_5105 = 1;
-#ifdef REALMZ_UNIFIED_BUILD
 				textbox(3, 1, 0, 0, textrect);
-#else
-				textbox(3, 1);
-#endif
 				flag_5105 = 0;
 				TextMode(srcOr);
 				TextSize(20);
@@ -187,11 +179,7 @@ char checkkeypad(short opt_mode)
 		} else {
 			SetPort(mainwin);
 			flag_5105 = 1;
-#ifdef REALMZ_UNIFIED_BUILD
 			textbox(3, 1, 0, 0, textrect);
-#else
-			textbox(3, 1);
-#endif
 			flag_5105 = 0;
 			TextSize(20);
 			TextMode(srcOr);
@@ -208,11 +196,7 @@ char checkkeypad(short opt_mode)
 				DrawString("\pUndefined Spell");
 				sound(-143);
 				flag_5105 = 1;
-#ifdef REALMZ_UNIFIED_BUILD
 				textbox(3, 1, 0, 0, textrect);
-#else
-				textbox(3, 1);
-#endif
 				flag_5105 = 0;
 			}
 		}

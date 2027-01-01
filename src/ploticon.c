@@ -14,12 +14,10 @@ void ploticon(short id)
 	}
 }
 
-#ifdef REALMZ_UNIFIED_BUILD
 void ploticon2(short id)
 {
 	ploticon(id);
 }
-#endif
 
 /****************************** ploticon3 (CODE 8 + 0x31B4, 56B) *****************************/
 /* Draw cicn `id` scaled to `r` and immediately dispose the handle. */

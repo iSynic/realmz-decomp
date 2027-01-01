@@ -125,13 +125,11 @@ tryagain:
 #ifdef REALMZ_SDL_BUILD
 			BE_SwapLongs(startinfo, 5);
 #endif
-#ifdef REALMZ_UNIFIED_BUILD
 			reclevel[0] = startinfo[0];
 			maxlevel = startinfo[1];
 			landlevel = startinfo[2];
 			partyx = startinfo[3];
 			partyy = startinfo[4];
-#endif
 			lookx = 0;
 			looky = 0;
 			loadland(landlevel, 1);
@@ -329,11 +327,7 @@ tryagain:
 #endif
 			numnpc++;
 			temp_mon.stamina = temp_mon.staminamax = temp_mon.hd * 6 + temp_mon.bonus;
-#ifdef REALMZ_UNIFIED_BUILD
 			temp_mon.maxspellpoints = temp_mon.spellpoints;
-#else
-			temp_mon.f_a8 = temp_mon.pad64[0];
-#endif
 			temp_mon.traiter = 0;
 			npc[numnpc - 1] = temp_mon;
 			updatenpcs();
@@ -360,11 +354,7 @@ tryagain:
 		if (spell < 1101) goto backup;
 
 		updatecontrols();
-#ifdef REALMZ_UNIFIED_BUILD
 		updatecharshort(charselectnew, 0);
-#else
-		updatecharshort(charselectnew);
-#endif
 		cleartarget();
 		sound(spellinfo2.sound2 + 600);
 

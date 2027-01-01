@@ -2,11 +2,7 @@
 
 /****************************** openshop (CODE 9 + 0x2FDC, 924B) *****************************/
 /* Opens and lays out the shop/camp exchange window (WIND 129) and its scrollbar controls */
-#ifdef REALMZ_UNIFIED_BUILD
 short openshop(short mode)
-#else
-void openshop(short mode)
-#endif
 {
 	inshop = 1;
 	SetMenuBar(gShopMenuBar);

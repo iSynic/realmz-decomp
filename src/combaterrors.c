@@ -22,9 +22,5 @@ char err;
 	pict(156 + inspell_s * 18, errrect);
 	if (inspell_s) updatespell(1);
 	else number();
-#ifdef REALMZ_UNIFIED_BUILD
 	upbutton(FALSE);
-#else
-	upbutton();
-#endif
 }

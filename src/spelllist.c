@@ -49,11 +49,7 @@ short spelllist(short who, short special)
 
 	/* Disarm / fumble weapon (67) */
 	if ((special == 67) && (!fumble_disabled)) {
-#ifdef REALMZ_UNIFIED_BUILD
 		if (checksave(7, who))
-#else
-		if (checksave(who))
-#endif
 			return (0);
 		if ((who < 9) && ((c[who].armor[2]) || (c[who].armor[15]))) {
 			temp = c[who].armor[2];
@@ -66,11 +62,7 @@ short spelllist(short who, short special)
 						sound(651);
 						sound(651);
 						dropped_items_33[numdropped_33++] = temp;
-#ifdef REALMZ_UNIFIED_BUILD
 						dropitem(who, temp, fumble_loop, 1);
-#else
-						dropitem(temp, 1);
-#endif
 						c[who].missilenum = 0;
 						c[who].armor[2] = 0;
 						break;
@@ -219,11 +211,7 @@ short spelllist(short who, short special)
 		monster33[who - 10].stamina += ((short *)tyme)[7] / (180 - 30 * howhard);
 		monster33[who - 10].staminamax = monster33[who - 10].stamina;
 		if (monster33[who - 10].weapon < 0)
-#ifdef REALMZ_UNIFIED_BUILD
 			monster33[who - 10].weapon = monster33[who - 10].items[0] = combatsetup(monster33[who - 10].weapon, 0, 0);
-#else
-			monster33[who - 10].weapon = monster33[who - 10].items[0] = combatsetup(monster33[who - 10].weapon, 0);
-#endif
 	}
 
 	if (special == 58) {
@@ -256,11 +244,7 @@ short spelllist(short who, short special)
 						for (loop2 = 109; loop2 > 0; loop2--) {
 							if (q[loop2] == -1) {
 								q[loop2] = loop1 + 10;
-#ifdef REALMZ_UNIFIED_BUILD
 								showresults(loop1 + 10, -12, 0);
-#else
-								showresults(loop1 + 10, -12);
-#endif
 								break;
 							}
 						}
@@ -297,11 +281,7 @@ short spelllist(short who, short special)
 						monster33[loop1].stamina += ((short *)tyme)[7] / (180 - 30 * howhard);
 						monster33[loop1].staminamax = monster33[loop1].stamina;
 						if (monster33[loop1].weapon < 0)
-#ifdef REALMZ_UNIFIED_BUILD
 							monster33[loop1].weapon = monster33[loop1].items[0] = combatsetup(monster33[loop1].weapon, 0, 0);
-#else
-							monster33[loop1].weapon = monster33[loop1].items[0] = combatsetup(monster33[loop1].weapon, 0);
-#endif
 						placemonster(monpos[loop1][0], monpos[loop1][1], loop1);
 						spelleffect(loop1 + 10, 0);
 						return (0);
@@ -309,11 +289,7 @@ short spelllist(short who, short special)
 				}
 			}
 			sound(133);
-#ifdef REALMZ_UNIFIED_BUILD
 			showresults(q[lightthresh], -9, 0);
-#else
-			showresults(q[lightthresh], -9);
-#endif
 			return (0);
 		}
 	}
@@ -337,11 +313,7 @@ short spelllist(short who, short special)
 				numenemy--;
 				undead--;
 				sound(630);
-#ifdef REALMZ_UNIFIED_BUILD
 				showresults(who, -13, 0);
-#else
-				showresults(who, -13);
-#endif
 				monster33[who - 10].traiter = c[charup].traiter;
 				spelleffect(who, 0);
 			}

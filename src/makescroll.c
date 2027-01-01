@@ -112,11 +112,7 @@ redraw:
 		if (itemHit == 19) {
 			ploticon3(129, buttonrect);
 			sound(141);
-#ifdef REALMZ_UNIFIED_BUILD
 			viewcharacter(charselectnew, 0);
-#else
-			viewcharacter(charselectnew);
-#endif
 			needupdate = 1;
 			updatemain(0, -1);
 			SelectWindow(scroll);

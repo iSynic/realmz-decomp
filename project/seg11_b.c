@@ -2,12 +2,8 @@
 #include "variables.h"
 #include "prototypes.h"
 
-#ifdef REALMZ_UNIFIED_BUILD
 #undef mon33
 #define mon33 ((Monster33 *)(*mon33_ptr))
-#else
-#define mon33 ((Monster33 *)mon33)
-#endif
 
 #include "showgold.c"
 #include "cleargoldboxes.c"

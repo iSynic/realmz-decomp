@@ -313,11 +313,7 @@ ctd3_done:
 	itemRect.right = itemRect.left + 38;
 	EraseRect(&itemRect);
 	MoveTo(585 + gHOffset, 401 + gVOffset);
-#ifdef REALMZ_UNIFIED_BUILD
 	string(tmptr->tm_yday + 1);
-#else
-	string(tmptr->tm_yday);
-#endif
 
 	SetPort(oldport);
 	TextFont(font);

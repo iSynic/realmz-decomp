@@ -132,7 +132,6 @@ void savegame(short mode)
 		for (ci = 0; ci < 6; ci++) BE_SwapCharRecord(&c[ci]);
 #endif
 		for (ci = 0; ci < 6; ci++) fixup_char_read_612(&c[ci]);
-#ifdef REALMZ_UNIFIED_BUILD
 		{
 #ifdef REALMZ_SDL_BUILD
 #pragma pack(push, 2)
@@ -185,12 +184,6 @@ void savegame(short mode)
 #endif
 			fwrite(&sb, sizeof(sb), 1, op);
 		}
-#else
-		fwrite(&currentscenario, 2, 13, op);
-		fwrite(&percent, 4, 2, op);
-		fwrite(&deltax, 1, 0x1BE, op);
-		fwrite(&x, 4, 19, op);
-#endif
 #ifdef REALMZ_SDL_BUILD
 		BE_SwapTyme(&tyme);
 		fwrite(&tyme, 18, 1, op);
@@ -368,11 +361,7 @@ float dy;
 /****************************** order (CODE 9 + 0x0E4E, 270B) ********************************/
 /* Prompts player to reorder party marching slots and redraws the party roster */
 /* Changed in 3.3: zeroes each character's 10 cached UI rects while reordering. */
-#ifdef REALMZ_UNIFIED_BUILD
 short order(void)
-#else
-void order(void)
-#endif
 {
 	CharRecord tempc[6];
 	short i, j;

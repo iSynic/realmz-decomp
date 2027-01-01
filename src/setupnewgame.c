@@ -164,12 +164,10 @@ void initscenario(void)
 #ifdef REALMZ_SDL_BUILD
 	BE_SwapLongs(reclevel, 5);
 #endif
-#ifdef REALMZ_UNIFIED_BUILD
 	maxlevel = reclevel[1];
 	landlevel = reclevel[2];
 	partyx = reclevel[3];
 	partyy = reclevel[4];
-#endif
 
 	for (t = 0; t < 128; t++) {
 		if (t <= templong) quest[t] = 0;

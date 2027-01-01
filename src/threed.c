@@ -150,15 +150,11 @@ move:
 				SetCCursor(sword);
 				lastdir = 20;
 			} else {
-#ifdef REALMZ_UNIFIED_BUILD
 				dir_cursor = GetCCursor(130);
 				if (dir_cursor) {
 					SetCCursor(dir_cursor);
 					DisposCCursor(dir_cursor);
 				}
-#else
-				SetCCursor(nokeys);
-#endif
 			}
 		}
 

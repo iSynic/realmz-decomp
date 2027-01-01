@@ -40,11 +40,7 @@ if(G==monsterbut)
 {
 B=(*monsterbut)->contrlRect;
 in(); downbutton(TRUE);
-#ifdef REALMZ_UNIFIED_BUILD
 if(lastshown>9) beast(lastshown,2,0);
-#else
-if(lastshown>9) beast(lastshown,2);
-#endif
 else viewcharacter(lastshown,0);
 out(); centerstage(0); combatupdate2(lastshown); updatecontrols();
 FlushEvents(everyEvent,0);
@@ -71,11 +67,7 @@ if(G==attacks)
 if(lastshown>9)
 {
 B=(*attacks)->contrlRect;
-#ifdef REALMZ_UNIFIED_BUILD
 downbutton(TRUE); beast(lastshown,0,0);
-#else
-downbutton(TRUE); beast(lastshown,0);
-#endif
 if(inwindow(charup)) combatupdate2(lastshown);
 }
 else sound(6000);
@@ -115,11 +107,7 @@ for(t=0;t<=charnum;t++)
 {
 if(C[t].bleeding)
 {
-#ifdef REALMZ_UNIFIED_BUILD
 flashmessage("\pBandaging wounded character.",30,100,120,10105);
-#else
-flashmessage("Bandaging wounded character.",30,100,120,10105);
-#endif
 C[t].bleeding=FALSE;
 if(Rand(100)<50) sound(10121);
 else sound(10123);
@@ -134,11 +122,7 @@ if((undead33)&&(turnundead_avail)&&(!C[charup].traiter)&&(!C[charup].hasturned)&
 B.top=366+gVOffset; B.bottom=B.top+38; B.left=522+gHOffset; B.right=B.left+33;
 downbutton(TRUE); C[charup].hasturned=TRUE;
 temptemp=C[charup].spec[13];
-#ifdef REALMZ_UNIFIED_BUILD
 flashmessage("\pAttempting to turn any undead or nether spawn.",30,100,120,659);
-#else
-flashmessage("Attempting to turn any undead or nether spawn.",30,100,120,659);
-#endif
 for(t=0;t<nummon33;t++)
 {
 if(((M[t].m.type1)||(M[t].m.pad2a_0[0]))&&(M[t].m.traiter)&&(M[t].m.attacks[5][3]!=-1)&&(M[t].m.stamina>0))
@@ -152,11 +136,7 @@ if(temp>0)
 if(temp<30)
 {
 undead33--; C[charup].exp+=25*(unsigned char)M[t].m.pad0_0;
-#ifdef REALMZ_UNIFIED_BUILD
 M[t].m.stamina=0; killbody(t+10,0);
-#else
-M[t].m.stamina=0; killbody(t+10);
-#endif
 C[charup].stat_s10++;
 }
 else
@@ -302,11 +282,7 @@ if(!quickcast_flag) { scribing33=1; castspell(); FlushEvents(everyEvent,0); }
 else { inspell33=1; quickcast_flag=0; in(); }
 wand:
 spellrange=abs(SP[0]+powerlevel*SP[1]);
-#ifdef REALMZ_UNIFIED_BUILD
 if(!skipload) { updatemain(TRUE,-1); updatecharshort(charup,0); combatupdate2(charup); updatecontrols(); centerpict(); }
-#else
-if(!skipload) { updatemain(TRUE,-1); updatecharshort(charup); combatupdate2(charup); updatecontrols(); centerpict(); }
-#endif
 if(castnum<0) return;
 if(SP[25]==58)
 {
@@ -491,11 +467,7 @@ if(PtInRect(point,&goodrect))
 temp=field[pos[temptemp][0]+fieldx][pos[temptemp][1]+fieldy];
 if(temp>=1000 && tiledef_515[temp-1000].solid==0)
 {
-#ifdef REALMZ_UNIFIED_BUILD
 charunder[temptemp]=temp;
-#else
-C[temptemp].pad2_10=temp;
-#endif
 field[pos[temptemp][0]+fieldx][pos[temptemp][1]+fieldy]=temptemp;
 goto good2;
 }
@@ -551,11 +523,7 @@ if(!SP[23]) numoftar--;
 spellrange=abs(SP[0]+SP[1]*powerlevel);
 updatespell(TRUE);
 compassnew=GetCCursor(147+numoftar-targetnum); SetCCursor(compassnew); DisposeCCursor(compassnew);
-#ifdef REALMZ_UNIFIED_BUILD
 if(last_cast_flag_515==1) C[charup].spellpoints+=SP[10]; updatecharshort(charup,0); delay(5);
-#else
-if(last_cast_flag_515==1) C[charup].spellpoints+=SP[10]; updatecharshort(charup); delay(5);
-#endif
 combatupdate2(charup); showspellinfo(); updatespell(TRUE); drawspell();
 }
 else sound(142);
@@ -569,11 +537,7 @@ powerlevel++;
 if(!SP[23]) numoftar++;
 spellrange=abs(SP[0]+SP[1]*powerlevel);
 compassnew=GetCCursor(147+numoftar-targetnum); SetCCursor(compassnew); DisposeCCursor(compassnew);
-#ifdef REALMZ_UNIFIED_BUILD
 C[charup].spellpoints-=SP[10]; updatecharshort(charup,0);
-#else
-C[charup].spellpoints-=SP[10]; updatecharshort(charup);
-#endif
 combatupdate2(charup); showspellinfo(); updatespell(TRUE); drawspell();
 }
 else sound(142);
@@ -805,11 +769,7 @@ deltax=deltay=0;
 if((pos[charup][0]+deltax+fieldx<1)||(pos[charup][1]+deltay+fieldy<1)||
 (pos[charup][0]+deltax+fieldx>88)||(pos[charup][1]+deltay+fieldy>88))
 {
-#ifdef REALMZ_UNIFIED_BUILD
 flashmessage("\pSorry...This PCs position forces him to flee from battle.",100,100,0,6000);
-#else
-flashmessage("Sorry...This PCs position forces him to flee from battle.",100,100,0,6000);
-#endif
 goto forceflee;
 }
 if(question3("\pEmbrace Cowardice","\pStay and Fight")==2)
@@ -887,11 +847,7 @@ if(hit<10)
 {
 temptemp=pos[charup][0]; pos[charup][0]=pos[hit][0]; pos[hit][0]=temptemp;
 temptemp=pos[charup][1]; pos[charup][1]=pos[hit][1]; pos[hit][1]=temptemp;
-#ifdef REALMZ_UNIFIED_BUILD
 temp=charunder[charup]; charunder[charup]=charunder[hit]; charunder[hit]=temp;
-#else
-temp=C[charup].pad2_10; C[charup].pad2_10=C[hit].pad2_10; C[hit].pad2_10=temp;
-#endif
 field[pos[charup][0]+fieldx][pos[charup][1]+fieldy]=charup;
 field[pos[hit][0]+fieldx][pos[hit][1]+fieldy]=hit;
 }
@@ -899,11 +855,7 @@ else
 {
 temptemp=pos[charup][0]; pos[charup][0]=MN[hit-10][0]; MN[hit-10][0]=temptemp;
 temptemp=pos[charup][1]; pos[charup][1]=MN[hit-10][1]; MN[hit-10][1]=temptemp;
-#ifdef REALMZ_UNIFIED_BUILD
 temp=charunder[charup]; charunder[charup]=M[hit-10].m.underneath[1][1]; M[hit-10].m.underneath[1][1]=temp;
-#else
-temp=C[charup].pad2_10; C[charup].pad2_10=M[hit-10].m.underneath[1][1]; M[hit-10].m.underneath[1][1]=temp;
-#endif
 field[pos[charup][0]+fieldx][pos[charup][1]+fieldy]=charup;
 field[MN[hit-10][0]+fieldx][MN[hit-10][1]+fieldy]=hit;
 }
@@ -931,13 +883,8 @@ if(checkforenemy(2)) { getup(FALSE); return; }
 C[charup].pad3d-=cost;
 if(C[charup].pad1a!=beenattacked) updatecontrols();
 bodyground(charup,0);
-#ifdef REALMZ_UNIFIED_BUILD
 field[pos[charup][0]+fieldx][pos[charup][1]+fieldy]=charunder[charup];
 charunder[charup]=field[pos[charup][0]+fieldx+deltax][pos[charup][1]+fieldy+deltay];
-#else
-field[pos[charup][0]+fieldx][pos[charup][1]+fieldy]=(unsigned char)C[charup].pad2_10;
-C[charup].pad2_10=field[pos[charup][0]+fieldx+deltax][pos[charup][1]+fieldy+deltay];
-#endif
 field[pos[charup][0]+fieldx+deltax][pos[charup][1]+fieldy+deltay]=charup;
 pos[charup][0]+=deltax; pos[charup][1]+=deltay;
 drawbody(charup,0,0); sound(tiledef_515[charunder[charup]-1000].sound); collide(charup,FALSE);

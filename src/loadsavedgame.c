@@ -6,11 +6,7 @@ void loadlog(short id)
 	FILE *fp = NULL;
 
 	if (id) currentlog = id;
-#ifdef REALMZ_UNIFIED_BUILD
 	if ((fp = fopen(":Data Files:CS", "rb")) == NULL) scratch(99);
-#else
-	if ((fp = fopen(":Data Files:Log", "rb")) == NULL) scratch(99);
-#endif
 	fseek(fp, currentlog * (long)sizeof(logdata), SEEK_SET);
 	fread(&logdata, sizeof(logdata), 1, fp);
 	fclose(fp);
@@ -33,11 +29,7 @@ char *destname;
 	FILE *fp = NULL, *fp2;
 
 	if (mode == 1) {
-#ifdef REALMZ_UNIFIED_BUILD
 		if ((fp = fopen(":Data Files:CS", "r+b")) == NULL) scratch(100);
-#else
-		if ((fp = fopen(":Data Files:Log", "r+b")) == NULL) scratch(100);
-#endif
 		fseek(fp, currentlog * (long)sizeof(logdata), SEEK_SET);
 #ifdef REALMZ_SDL_BUILD
 		BE_SwapShopRec(&logdata);
@@ -49,11 +41,7 @@ char *destname;
 		fclose(fp);
 	}
 	if (mode == 2) {
-#ifdef REALMZ_UNIFIED_BUILD
 		if ((fp = fopen(":Data Files:CS", "rb")) == NULL) scratch(101);
-#else
-		if ((fp = fopen(":Data Files:Log", "rb")) == NULL) scratch(101);
-#endif
 		if ((fp2 = fopen(destname, "wb")) == NULL) scratch(102);
 		while (fread(&logdata, sizeof(logdata), 1, fp)) {
 			if (!fwrite(&logdata, sizeof(logdata), 1, fp2)) scratch(103);
@@ -144,7 +132,6 @@ short load(void)
 	for (t = 0; t < 6; t++) BE_SwapCharRecord(&c[t]);
 #endif
 	for (t = 0; t < 6; t++) fixup_char_read_612(&c[t]);
-#ifdef REALMZ_UNIFIED_BUILD
 	{
 #ifdef REALMZ_SDL_BUILD
 #pragma pack(push, 2)
@@ -197,12 +184,6 @@ short load(void)
 		fieldx = sb.s_fieldx; fieldy = sb.s_fieldy; floorx = sb.s_floorx; floory = sb.s_floory;
 		BlockMove(sb.s_moneypool, moneypool, 12L);
 	}
-#else
-	fread(&currentscenario, 2, 13, fp);
-	fread(&percent, 4, 2, fp);
-	fread(&deltax, 1, 0x1BE, fp);
-	fread(&x, 4, 19, fp);
-#endif
 	fread(&tyme, 18, 1, fp);
 	fread(extra_save33, 1, 30, fp);
 #ifdef REALMZ_SDL_BUILD

@@ -22,17 +22,10 @@ short CharacterGen(void)
 	flag_4010 = 1;
 	flag_50e9 = 0;
 	characterl.portrait = (*(short *)(race_rec_515 + 0x14E)) * 6 + 251;
-#ifdef REALMZ_UNIFIED_BUILD
 	pickportrait(1);
 	characterl.iconid = characterl.portrait + 8743;
 	iconselect(1);
 	newcharacter(race);
-#else
-	pickportrait(1);
-	characterl.iconid = characterl.portrait + 8743;
-	iconselect(1);
-	newcharacter(race);
-#endif
 	if (characterl.spellpoints)
 	{
 		for (t = 0; t < 7; t++)
@@ -42,11 +35,7 @@ short CharacterGen(void)
 				characterl.spellbook[t][tt] = 0;
 			}
 		}
-#ifdef REALMZ_UNIFIED_BUILD
 		spelllist(0, 0);
-#else
-		spelllist(0, 0);
-#endif
 		gCurrent = gGeneration;
 		ShowStats(0);
 	}

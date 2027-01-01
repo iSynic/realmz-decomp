@@ -3,11 +3,7 @@
 #include "prototypes.h"
 
 #define lastspell lastspell33
-#ifdef REALMZ_UNIFIED_BUILD
 #undef monster
 #define monster ((MonsterRecordOld *)(*monster_ptr))
-#else
-#define monster ((MonsterRecordOld *)monster)
-#endif
 
 #include "resolvespell.c"

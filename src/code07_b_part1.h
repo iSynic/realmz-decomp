@@ -25,11 +25,7 @@
 				if (extracode[3]) textmsg(-1, extracode[3], 0, 0);
 				if (!extracode[1]) mon_group = extracode[0];
 				else mon_group = randrange(extracode[0], extracode[1]);
-#ifdef REALMZ_UNIFIED_BUILD
 				combat(0, 0);
-#else
-				combatsetup(0, 0);
-#endif
 				if (party_fled) return 0;
 				booty(extracode[4]);
 				for (r = 0; r <= charnum; r++) c[idx].inbattle = 1;
@@ -320,11 +316,7 @@ do_enc2_loop:
 
 			case 17:
 				loadextracode(i);
-#ifdef REALMZ_UNIFIED_BUILD
 				loadspell2(extracode[0]);
-#else
-				loadspell(extracode[0]);
-#endif
 				powerlevel = (char)extracode[1];
 				spell_bonus += (char)extracode[2];
 				if (extracode[3]) spell_flag = 3;
@@ -348,11 +340,7 @@ do_enc2_loop:
 				loadextracode(i);
 				for (r = 0; r < 110; r++) track[r] = 0;
 				for (r = 0; r <= charnum; r++) track[r] = 1;
-#ifdef REALMZ_UNIFIED_BUILD
 				loadspell2(extracode[0]);
-#else
-				loadspell(extracode[0]);
-#endif
 				powerlevel = (char)extracode[1];
 				spell_bonus += (char)extracode[2];
 				if (extracode[3]) spell_flag = 3;
@@ -739,11 +727,7 @@ do_load_door:
 				if (extracode[3]) textmsg(-1, extracode[3], 0, 0);
 				mon_group = randrange(extracode[0], extracode[1]);
 				saved_mode = enc_mode;
-#ifdef REALMZ_UNIFIED_BUILD
 				combat(1, 0);
-#else
-				combatsetup(1, 0);
-#endif
 				if (party_fled) return 0;
 				enc_mode = saved_mode;
 				reply = 0;
@@ -910,11 +894,7 @@ do_load_door:
 				if (!extracode[1]) mon_group = extracode[0];
 				else mon_group = randrange(extracode[0], extracode[1]);
 				flee_door = extracode[2];
-#ifdef REALMZ_UNIFIED_BUILD
 				combat(0, 0);
-#else
-				combatsetup(0, 0);
-#endif
 				if (party_fled) return 0;
 				lastpix = -1;
 				if (!indung) loadland(landlevel, 1);

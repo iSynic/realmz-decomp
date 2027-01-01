@@ -292,11 +292,7 @@ short shopchoice(short key)
 		if (indung)
 		{
 			updatemain(TRUE, -1);
-#ifdef REALMZ_UNIFIED_BUILD
 			threed(-1L, 0, 0, 0);
-#else
-			threed(-1L, 0L, 0L);
-#endif
 		}
 		return -3;
 	}
@@ -491,12 +487,7 @@ long compactheap(void)
 /* Screen gamma fade-in (0) / fade-out (1) wrapper. */
 void fadeinout(short mode, short speed)
 {
-#ifdef REALMZ_UNIFIED_BUILD
 	fade_gamma(mode, speed);
-#else
-	if (!mode) fade_gamma(0, speed);
-	else fade_gamma(1, speed);
-#endif
 }
 
 /****************************** regscen_pc_custom (0xA0023BDE, 1316B) **********************/

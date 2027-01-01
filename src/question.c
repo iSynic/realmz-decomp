@@ -9,11 +9,7 @@ short yesno(short id)
 	DialogPtr dlg, unused;
 
 	GetPort(&oldport);
-#ifdef REALMZ_UNIFIED_BUILD
 	SetCCursor(ask);
-#else
-	SetCCursor(mouse);
-#endif
 	for (t = 0; t <= maxsnd; t++) stopsound(t);
 	compactheap();
 	sound(20005);
@@ -31,9 +27,7 @@ short yesno(short id)
 	MoveWindow(dlg, GlobalLeft + 384 + gHOffset, GlobalTop + 182 + gVOffset, FALSE);
 	ShowWindow(dlg);
 	EraseRect(&thePort->portRect);
-#ifdef REALMZ_UNIFIED_BUILD
 	DrawDialog(dlg);
-#endif
 	FlushEvents(everyEvent, 0);
 	for (;;) {
 		WaitNextEvent(everyEvent, &gTheEvent, 0L, 0L);
@@ -76,11 +70,7 @@ short choice2(short id1, short id2)
 	compactheap();
 	sound(20005);
 	GetPort(&oldport);
-#ifdef REALMZ_UNIFIED_BUILD
 	SetCCursor(ask);
-#else
-	SetCCursor(mouse);
-#endif
 	if (id1) {
 		GetIndString(s1, 3, 1);
 		GetIndString(s2, 3, 1);
@@ -113,9 +103,7 @@ short choice2(short id1, short id2)
 	MoveWindow(dlg, GlobalLeft + 322 + gHOffset, GlobalTop + 301 + gVOffset, FALSE);
 	ShowWindow(dlg);
 	EraseRect(&thePort->portRect);
-#ifdef REALMZ_UNIFIED_BUILD
 	DrawDialog(dlg);
-#endif
 	if (id1) {
 		key1 = tolower(s1[1]);
 		key2 = tolower(s2[1]);
@@ -162,11 +150,7 @@ short question3(StringPtr p1, StringPtr p2)
 	compactheap();
 	sound(20005);
 	GetPort(&oldport);
-#ifdef REALMZ_UNIFIED_BUILD
 	SetCCursor(ask);
-#else
-	SetCCursor(mouse);
-#endif
 	if (p1) {
 		ParamText(p1, p2, "\p", "\p");
 		dlog = 136;
@@ -179,9 +163,7 @@ short question3(StringPtr p1, StringPtr p2)
 	MoveWindow(dlg, GlobalLeft + 322 + gHOffset, GlobalTop + 301 + gVOffset, FALSE);
 	ShowWindow(dlg);
 	EraseRect(&thePort->portRect);
-#ifdef REALMZ_UNIFIED_BUILD
 	DrawDialog(dlg);
-#endif
 	key1 = (unsigned char)tolower(p1[1]);
 	key2 = (unsigned char)tolower(p2[1]);
 	FlushEvents(everyEvent, 0);

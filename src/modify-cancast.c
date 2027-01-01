@@ -1,11 +1,7 @@
 /* Realmz 3.3 -- modify-cancast.c */
 /****************************** modify (0xA0070004, 346B) ******************************/
 /* Loads selected party member's character file, updates portrait or icon, and saves. */
-#ifdef REALMZ_UNIFIED_BUILD
 short modify(short mode)
-#else
-void modify(short mode)
-#endif
 {
 	FILE *fp = NULL;
 	char name[256];

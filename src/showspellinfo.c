@@ -161,7 +161,6 @@ void spellinfoupdate(void)
 	}
 }
 
-#ifdef REALMZ_UNIFIED_BUILD
 void drawspell(void)
 {
 	if (spellinfo[23] == 5 || !incombat) return;
@@ -172,4 +171,3 @@ void drawspell(void)
 		CopyBits(&gmaps, &look->portBits, &bigspellrect, &showspell, srcXor, 0L);
 	}
 }
-#endif

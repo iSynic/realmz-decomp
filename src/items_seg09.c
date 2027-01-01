@@ -6,11 +6,7 @@ extern short g_booty_list[1000];
 extern short g_booty_itemindex;
 extern short g_booty_ident_flag;
 
-#ifdef REALMZ_UNIFIED_BUILD
 void showiteminfo(short id, short ident, short charge, short flag)
-#else
-void iteminfo(short id, short ident, short charge, short flag)
-#endif
 {
 	DialogPtr info;
 	WindowPtr clickwin;

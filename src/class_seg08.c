@@ -16,11 +16,7 @@ short pickclass(StringPtr s1, StringPtr s2)
 	templong = MaxMem(&grow);
 	sound(20005);
 	GetPort(&oldport);
-#ifdef REALMZ_UNIFIED_BUILD
 	SetCCursor(ask);
-#else
-	SetCCursor(mouse);
-#endif
 	if (s1) {
 		ParamText(s1, s2, "\p", "\p");
 		dlog = 136;
@@ -33,9 +29,7 @@ short pickclass(StringPtr s1, StringPtr s2)
 	MoveWindow(dlg, GlobalLeft + 322, GlobalTop + 301, FALSE);
 	ShowWindow(dlg);
 	EraseRect(&thePort->portRect);
-#ifdef REALMZ_UNIFIED_BUILD
 	DrawDialog(dlg);
-#endif
 	if (s1) key1 = tolower(s1[1]);
 	if (s2) key2 = tolower(s2[1]);
 	FlushEvents(everyEvent, 0);

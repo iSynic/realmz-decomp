@@ -67,7 +67,6 @@ void killbody(short mon, short defer_idx)
 
 			/* Changed in 3.3: queue size expanded from 57 to 110 */
 			for (t = 1; t < 110; t++) if (q[t] == mon) q[t] = -1;
-#ifdef REALMZ_UNIFIED_BUILD
 			if (mon < 9) {
 				if (c[mon].stamina > -10) showresults(mon, -11, 0);
 				else showresults(mon, -2, 0);
@@ -75,15 +74,6 @@ void killbody(short mon, short defer_idx)
 				if (monster33[mon - 10].type1) showresults(mon, -14, 0);
 				else if (monster33[mon - 10].stamina > -10) showresults(mon, -11, 0);
 				else showresults(mon, -2, 0);
-#else
-			if (mon < 9) {
-				if (c[mon].stamina > -10) showresults(mon, -11);
-				else showresults(mon, -2);
-			} else {
-				if (monster33[mon - 10].type1) showresults(mon, -14);
-				else if (monster33[mon - 10].stamina > -10) showresults(mon, -11);
-				else showresults(mon, -2);
-#endif
 
 				/* Added in 3.3: monster death-event trigger / queue */
 				if (monster33[mon - 10].deathevent) {

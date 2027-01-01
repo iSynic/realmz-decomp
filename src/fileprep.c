@@ -41,11 +41,7 @@ short fileprep(short mode)
 	DrawPicture(on, &itemRect);
 
 update:
-#ifdef REALMZ_UNIFIED_BUILD
 	if ((fp = fopen(":Save:Game Descriptions", "rb")) != NULL) {
-#else
-	if ((fp = fopen(":Data Files:Save Game Descriptions", "rb")) != NULL) {
-#endif
 		fseek(fp, ((oldchoice - 4) * sizeof(descript)) + 40, SEEK_SET);
 		if (fread(&descript, sizeof(descript), 1, fp))
 			DialogStr(41, descript);
@@ -54,19 +50,11 @@ update:
 		fclose(fp);
 	} else {
 		DialogStr(41, "\pNo Game Description");
-#ifdef REALMZ_UNIFIED_BUILD
 		if ((fp = fopen(":Save:Game Descriptions", "wb")) != NULL) {
 			fclose(fp);
 			setfiletype(":Save:Game Descriptions", "save");
 			goto update;
 		}
-#else
-		if ((fp = fopen(":Data Files:Save Game Descriptions", "wb")) != NULL) {
-			fclose(fp);
-			setfiletype(":Data Files:Save Game Descriptions", "save");
-			goto update;
-		}
-#endif
 	}
 
 	strcpy(hold, ":Save:Game ");
@@ -116,11 +104,7 @@ update:
 		if (((itemHit > 2) && (itemHit < 14)) || (itemHit == 1)) {
 			GetDItem(savewindow, 41, &itemType, &itemHandle, &itemRect);
 			GetIText(itemHandle, descript);
-#ifdef REALMZ_UNIFIED_BUILD
 			if ((fp = fopen(":Save:Game Descriptions", "r+b")) != NULL) {
-#else
-			if ((fp = fopen(":Data Files:Save Game Descriptions", "r+b")) != NULL) {
-#endif
 				fseek(fp, ((oldchoice - 4) * sizeof(descript)) + 40, SEEK_SET);
 				fwrite(&descript, sizeof(descript), 1, fp);
 				fclose(fp);

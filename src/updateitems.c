@@ -23,11 +23,7 @@ char top, bottom;
 		if (characterl.items[t + incr].id) {
 			shopequip = characterl.items[t + incr].equip;
 			lg = characterl.items[t + incr].ident;
-#ifdef REALMZ_UNIFIED_BUILD
 			plotitem(characterl.items[t + incr].id, 0);
-#else
-			ploticon(characterl.items[t + incr].id, 0);
-#endif
 			if (characterl.items[t + incr].equip) lg = 1;
 			/* Changed in 3.3: showcharge2 takes ident flag as 2nd param */
 			showcharge2(characterl.items[t + incr].charge, lg);

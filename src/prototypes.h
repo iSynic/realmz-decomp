@@ -129,10 +129,8 @@ extern short drawline(); /* GWorldInit.c */
 extern void drawparty(); /* drawparty.c */
 extern void drawquickslot(); /* drawquickslot.c */
 extern void drawspellfields(); /* showitems-showspecial.c */
-#ifdef REALMZ_UNIFIED_BUILD
 extern void drawspell(); /* showspellinfo.c */
 extern void ploticon2(); /* ploticon.c */
-#endif
 extern void dropitem(); /* dropitem.c */
 extern void emptyque(); /* emptyque.c */
 extern short encounter(); /* encounters_seg16.c */
@@ -360,9 +358,6 @@ extern short yesno(); /* question.c */
 #define draw_dungeon updatewalls
 #define drawbody1(b) drawbody((b), 0, 0)
 #define drawmap UpdateWindow
-#ifndef REALMZ_UNIFIED_BUILD
-#define drawspell drawspellfields
-#endif
 #define drawstr flashmessage
 #define enc1_dialog encounter
 #define enc2_dialog encounter2
@@ -406,9 +401,6 @@ extern short yesno(); /* question.c */
 #define pan_before centercursor
 #define pickchar partyselect
 #define playmusic music
-#ifndef REALMZ_UNIFIED_BUILD
-#define ploticon2 ploticon
-#endif
 #define pool poolmoney
 #define portrait(x) pickportrait(x)
 #define post_combatchoice emptyque
@@ -578,7 +570,6 @@ extern short stringnozeronoplus(); /* new_8r1.c */
 extern short updateshopwings(); /* new_8r1.c */
 #define Caste chooseclass
 
-#ifdef REALMZ_UNIFIED_BUILD
 extern unsigned char *CtoPstr(void *vp);
 extern char *PtoCstr(void *vp);
 extern pascal void realmz_GetIndString(StringPtr theString, short strListID, short index);
@@ -630,6 +621,5 @@ extern void ansi_gama_dispose(void);
 #define GetHandleSize realmz_GetHandleSize
 #define Gestalt realmz_Gestalt
 #define FindFolder(v, t, c, fv, fd) FindFolder_glue((short)(v), (OSType)(t), (Boolean)(c), (fv), (fd))
-#endif
 
 #endif /* REALMZ_PROTOTYPES_H */

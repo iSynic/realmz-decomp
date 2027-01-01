@@ -2,12 +2,8 @@
 #include "variables.h"
 #include "prototypes.h"
 
-#ifdef REALMZ_UNIFIED_BUILD
 #undef monster
 #define monster ((MonsterRecord10 *)(*monster_ptr))
-#else
-#define monster ((MonsterRecord10 *)monster)
-#endif
 #define monpick (*(MonsterRecord10 *)&monpick)
 #define phase active2
 

@@ -122,7 +122,6 @@ char mode;
 		DialogNum(7, magres);
 		DialogNum(8, tohit);
 		if (characterl.normattacks > 12) characterl.normattacks = 12;
-#ifdef REALMZ_UNIFIED_BUILD
 		switch (characterl.normattacks) {
 			case 0: DialogStr(9, "\p0   1"); break;
 			case 1: DialogStr(9, "\p1   2"); break;
@@ -138,23 +137,6 @@ char mode;
 			case 11: DialogStr(9, "\p11  2"); break;
 			case 12: DialogStr(9, "\p6   1"); break;
 		}
-#else
-		switch (characterl.normattacks) {
-			case 0: DialogStr(9, "0   1"); break;
-			case 1: DialogStr(9, "1   2"); break;
-			case 2: DialogStr(9, "1   1"); break;
-			case 3: DialogStr(9, "3   2"); break;
-			case 4: DialogStr(9, "2   1"); break;
-			case 5: DialogStr(9, "5   2"); break;
-			case 6: DialogStr(9, "3   1"); break;
-			case 7: DialogStr(9, "7   2"); break;
-			case 8: DialogStr(9, "4   1"); break;
-			case 9: DialogStr(9, "9   2"); break;
-			case 10: DialogStr(9, "5   1"); break;
-			case 11: DialogStr(9, "11  2"); break;
-			case 12: DialogStr(9, "6   1"); break;
-		}
-#endif
 	}
 
 	updatespec(characterl.caste, 0);

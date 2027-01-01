@@ -618,14 +618,10 @@ update2:
 				break;
 
 			case inContent:
-#ifdef REALMZ_UNIFIED_BUILD
 				SetPort(bootywindow);
 				point = gTheEvent.where;
 				GlobalToLocal(&point);
 				thePart = FindControl(point, bootywindow, &gCurCtrl);
-#else
-				thePart = FindControl(gTheEvent.where, bootywindow, &gCurCtrl);
-#endif
 
 		if (gCurCtrl == done) {
 			ploticon3(129, (**done).contrlRect);

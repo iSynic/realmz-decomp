@@ -203,20 +203,12 @@ void combatupdate2(short body)
 	}
 	else
 	{
-#ifdef REALMZ_UNIFIED_BUILD
 		string(monster[body - 10].ac);
-#else
-		string(monster[body - 10].pad0_5[0]);
-#endif
 		MoveTo(169, 341 + gVOffset);
 		if (monster[body - 10].stamina < monster[body - 10].staminamax) ForeColor(whiteColor);
 		string(monster[body - 10].stamina);
 		MoveTo(173, 390 + gVOffset);
-#ifdef REALMZ_UNIFIED_BUILD
 		if (monster[body - 10].spellpoints < monster[body - 10].maxspellpoints) ForeColor(whiteColor);
-#else
-		if (monster[body - 10].spellpoints < monster[body - 10].spellpointsmax) ForeColor(whiteColor);
-#endif
 		else ForeColor(yellowColor);
 		string(monster[body - 10].spellpoints);
 	}

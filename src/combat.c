@@ -45,18 +45,10 @@ void combat(short suprise, short mode)
 
 	switch (suprise) {
 		case 1:
-#ifdef REALMZ_UNIFIED_BUILD
 			flashmessage5("\pYou have suprise on your side!            You move first.  (Click Mouse)", 30, 100, -1, 6001);
-#else
-			flashmessage5("You have suprise on your side!            You move first.  (Click Mouse)", 30, 100, -1, 6001);
-#endif
 			break;
 		case -1:
-#ifdef REALMZ_UNIFIED_BUILD
 			flashmessage5("\pThey have suprised you!                   They move first. (Click Mouse)", 30, 100, -1, 6001);
-#else
-			flashmessage5("They have suprised you!                   They move first. (Click Mouse)", 30, 100, -1, 6001);
-#endif
 			break;
 	}
 
@@ -72,9 +64,6 @@ void combat(short suprise, short mode)
 
 	/********** main combat turn loop **********/
 	while (incombat_s) {
-#ifndef REALMZ_UNIFIED_BUILD
-		playmusic(-2, 11);
-#endif
 		if (killmon >= numenemy) {
 			incombat_s = 0;
 			if (!indung) loadland(landlevel, 1);
@@ -463,15 +452,10 @@ endmonturn:
 							break;
 						case inContent:
 							if (q[lightthresh] < 9) {
-#ifdef REALMZ_UNIFIED_BUILD
 								SetPort(mainwin);
 								GlobalToLocal(&gTheEvent.where);
 								point = gTheEvent.where;
 								SetRect(&holdrect, 308 + gHOffset, 321 + gVOffset, 640 + gHOffset, 460 + gVOffset);
-#else
-								point = gTheEvent.where;
-								GlobalToLocal(&point);
-#endif
 								thePart = FindControl(gTheEvent.where, mainwin, &theControl);
 								if (PtInRect(gTheEvent.where, &holdrect)) {
 									key = 0;
@@ -633,11 +617,7 @@ gotkey:
 								warn(84);
 								upbutton(1);
 							} else {
-#ifdef REALMZ_UNIFIED_BUILD
 								flashmessage5("\pSelect character to bandage.", 30, 100, -1, 10105);
-#else
-								flashmessage5("Select character to bandage.", 30, 100, -1, 10105);
-#endif
 								SetPort(mainwin);
 								getchoice(0, 0, 1);
 								SetPort(look);

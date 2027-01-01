@@ -226,11 +226,7 @@ short resolvespell(void)
 		if (track[i] > 0) {
 doagain:
 			damage = adjdam;
-#ifdef REALMZ_UNIFIED_BUILD
 			monst = ((MonsterRecord *)monster)[i - 10];
-#else
-			monst = monster[i - 10];
-#endif
 			if (i < 9) {
 				if (i != q[lightthresh] && c[i].spellpointsmax && c[i].condition[35] && incombat && q[lightthresh] > 9) {
 					c[i].spellpoints += curControlValue;

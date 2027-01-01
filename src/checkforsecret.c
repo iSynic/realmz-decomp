@@ -43,11 +43,7 @@ char force;
 							else field[t][tt] += 1000;
 							centerpict();
 							GetIndString(tempstr, 138, reply_s);
-#ifdef REALMZ_UNIFIED_BUILD
 							flashmessage(tempstr, 30, 375, 0, 5000);
-#else
-							flashmessage(tempstr, 30, 375, 5000);
-#endif
 							if (t == fieldx + 1 && tt == fieldy + 1) return 1;
 						}
 					}
@@ -57,11 +53,7 @@ char force;
 							BitSet(&field[t][tt], 9L);
 							BitSet(&field[t][tt], 2L);
 							GetIndString(tempstr, 139, reply_s);
-#ifdef REALMZ_UNIFIED_BUILD
 							flashmessage(tempstr, 30, 375, 0, 5000);
-#else
-							flashmessage(tempstr, 30, 375, 5000);
-#endif
 							return 1;
 						}
 					}

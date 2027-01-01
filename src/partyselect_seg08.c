@@ -20,11 +20,7 @@ void partyselect(short mode)
 
 	inpartyselect_8r1 = 1;
 	strcpy((char *)types, "APPL");
-#ifdef REALMZ_UNIFIED_BUILD
 	SetCCursor(sword);
-#else
-	SetCCursor(mouse);
-#endif
 	oldcharpick = newcharpick = index = filepick = totallevel = required = 0;
 	needdungeonupdate = 1;
 	party = GetNewDialog(145, 0L, (WindowPtr)-1L);
