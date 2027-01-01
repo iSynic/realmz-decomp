@@ -86,3 +86,80 @@ jobs:
         with:
           name: Realmz-8.0.7-Linux-x64
           path: dist/Realmz-Linux-x64
+
+  build-macos:
+    name: macOS Universal (arm64 + x86_64, SDL3)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: brew install ninja
+      - name: Configure CMake (Universal arm64 + x86_64)
+        run: |
+          cmake -S platform/sdl -B build/sdl -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+      - name: Build Realmz
+        run: cmake --build build/sdl
+      - name: Assemble standalone Realmz 8.0.7.app bundle
+        run: |
+          APP="dist/Realmz 8.0.7.app"
+          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+          cp build/sdl/bin/Realmz "$APP/Contents/MacOS/Realmz"
+          chmod +x "$APP/Contents/MacOS/Realmz"
+          cp build/sdl/bin/Realmz_807_68k_resources.rsrc "$APP/Contents/Resources/"
+          cp build/sdl/bin/Realmz_Update_Gem_8.rsrc "$APP/Contents/Resources/"
+          cp build/sdl/bin/LICENSE "$APP/Contents/Resources/"
+          cp "build/sdl/bin/Realmz Manual" "$APP/Contents/Resources/"
+          cp "build/sdl/bin/Realmz Manual.rsrc" "$APP/Contents/Resources/"
+          cp -R "build/sdl/bin/Data Files" "$APP/Contents/Resources/Data Files"
+          cp -R "build/sdl/bin/Realmz Music" "$APP/Contents/Resources/Realmz Music"
+          cp -R "build/sdl/bin/Scenarios" "$APP/Contents/Resources/Scenarios"
+          cp -R "build/sdl/bin/Character Files" "$APP/Contents/Resources/Character Files"
+          cat > "$APP/Contents/Info.plist" << 'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleDevelopmentRegion</key>
+            <string>en</string>
+            <key>CFBundleExecutable</key>
+            <string>Realmz</string>
+            <key>CFBundleIdentifier</key>
+            <string>com.fantasoft.realmz807</string>
+            <key>CFBundleInfoDictionaryVersion</key>
+            <string>6.0</string>
+            <key>CFBundleName</key>
+            <string>Realmz 8.0.7</string>
+            <key>CFBundleDisplayName</key>
+            <string>Realmz 8.0.7</string>
+            <key>CFBundlePackageType</key>
+            <string>APPL</string>
+            <key>CFBundleShortVersionString</key>
+            <string>8.0.7</string>
+            <key>CFBundleVersion</key>
+            <string>8.0.7</string>
+            <key>LSMinimumSystemVersion</key>
+            <string>11.0</string>
+            <key>NSHighResolutionCapable</key>
+            <true/>
+          </dict>
+          </plist>
+          EOF
+          codesign --force --deep --sign - "$APP"
+          file "$APP/Contents/MacOS/Realmz"
+          lipo -info "$APP/Contents/MacOS/Realmz"
+      - name: Headless boot smoke test on macOS .app bundle
+        run: |
+          "dist/Realmz 8.0.7.app/Contents/MacOS/Realmz" --headless --test-script "2500:quit"
+      - name: Package macOS Universal zip
+        run: |
+          mkdir -p dist-pkg
+          ditto -c -k --sequesterRsrc --keepParent "dist/Realmz 8.0.7.app" "dist-pkg/Realmz-8.0.7-macOS-Universal.zip"
+          cp LICENSE README.md dist-pkg/
+          ls -lh dist-pkg/Realmz-8.0.7-macOS-Universal.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Realmz-8.0.7-macOS-Universal
+          path: dist-pkg/Realmz-8.0.7-macOS-Universal.zip

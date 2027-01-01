@@ -1,7 +1,7 @@
 /* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
- * Realmz 8.0.7 (8r1) removed PlayerPRO music on PPC; this file restores full
- * PlayerPRO 5 / MADH + Plugs/ playback for 68k, plus a 22.05/44.1 kHz rate
- * preference (pref_hq_audio) and MADStopDriver() before re-attaching tracks.
+ * Realmz 8.0.7 (8r1) removed PlayerPRO music; this file restores full
+ * PlayerPRO 5 / MADH + Plugs/ playback for 68k, plus live 22.05/44.1 kHz
+ * and Mono/Stereo switching (MADStopDriver() before re-attaching tracks).
  */
 
 static void DoCorrectBugMADRepeat(void)
