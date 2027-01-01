@@ -180,6 +180,7 @@ void initscenario(void)
 	moneypool[0] = moneypool[1] = moneypool[2] = 0;
 	heldover = 0;
 	updatedir = 1;
+	viewtype = 1;
 	multiview = 0;
 	inboat = 0;
 	flag_07cc = 1;

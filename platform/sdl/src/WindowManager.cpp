@@ -499,26 +499,35 @@ void WM_BlitFromGlobalImage(const ImageRGBA& src, const Rect& src_r, const Rect&
     int dh = global_dst_r.bottom - global_dst_r.top;
     if (sw <= 0 || sh <= 0 || dw <= 0 || dh <= 0) return;
 
-    for (auto& win : g_windows) {
-        if (!win->visible || !win->surface) continue;
-        const Rect& wb = win->surface->bounds;
-        Rect inter{};
-        if (!SectRect(&global_dst_r, &wb, &inter)) continue;
+    /* Only write each global pixel (gx, gy) into the TOPMOST visible window covering it,
+     * matching Classic Mac physical screenBits semantics so hidden windows underneath
+     * (such as gWindow behind look) are never polluted by warn()/flashmessage() restores. */
+    int base_mode = mode & 0x3F;
+    for (int y = 0; y < dh; y++) {
+        int gy = global_dst_r.top + y;
+        int sy = src_r.top + (y * sh) / dh;
+        if (sy < 0 || sy >= src.height) continue;
+        for (int x = 0; x < dw; x++) {
+            int gx = global_dst_r.left + x;
+            int sx = src_r.left + (x * sw) / dw;
+            if (sx < 0 || sx >= src.width) continue;
 
-        /* Map intersected global rect to both src_r and win local coordinates */
-        Rect local_dst = {
-            static_cast<short>(inter.top - wb.top),
-            static_cast<short>(inter.left - wb.left),
-            static_cast<short>(inter.bottom - wb.top),
-            static_cast<short>(inter.right - wb.left)
-        };
-        Rect sub_src = {
-            static_cast<short>(src_r.top + ((inter.top - global_dst_r.top) * sh) / dh),
-            static_cast<short>(src_r.left + ((inter.left - global_dst_r.left) * sw) / dw),
-            static_cast<short>(src_r.top + ((inter.bottom - global_dst_r.top) * sh) / dh),
-            static_cast<short>(src_r.left + ((inter.right - global_dst_r.left) * sw) / dw)
-        };
-        QD_BlitRGBA(win->surface->image, src, sub_src, local_dst, mode, fg_col, bg_col);
+            uint32_t sc = src.get(sx, sy);
+            if (RGBA_A(sc) == 0) continue;
+            if (base_mode == 36 /* transparent */ && sc == bg_col) continue;
+            if (base_mode == 1 /* srcOr */ && sc == 0xFFFFFFFFu) continue;
+            if (base_mode == 1 && sc == 0x000000FFu) sc = fg_col;
+
+            for (auto it = g_windows.rbegin(); it != g_windows.rend(); ++it) {
+                auto& win = *it;
+                if (!win->visible || !win->surface) continue;
+                const Rect& wb = win->surface->bounds;
+                if (gx >= wb.left && gx < wb.right && gy >= wb.top && gy < wb.bottom) {
+                    win->surface->image.set(gx - wb.left, gy - wb.top, sc);
+                    break;
+                }
+            }
+        }
     }
     WM_MarkDirty();
 }

@@ -45,7 +45,10 @@ void UpdateWindow(short titleonly)
 
 	if ((incombat33) || (viewtype != 1)) return;
 
-	if (FrontWindow() != gWindow) SelectWindow(gWindow);
+	if (FrontWindow() != gWindow) {
+		SelectWindow(gWindow);
+		titleonly = FALSE;
+	}
 
 	SetPort(gWindow);
 	ForeColor(blackColor);

@@ -408,7 +408,7 @@
 			case 96:
 				if (dung_torch) warn(97);
 				dung_torch = 0;
-				if (dung_light == -1) {
+				if (dung_light != 1) {
 					dung_light = 1;
 					UpdateWindow(0);
 				} else {

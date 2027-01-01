@@ -77,6 +77,7 @@ void ToolBoxInit(void)
 	GetPort(&savedPortGlobal);
 	monsterset = 1;
 	updatedir = 1;
+	viewtype = 1;
 	flag_07cc = 1;
 	charnum = -1;
 

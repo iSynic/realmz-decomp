@@ -1733,7 +1733,7 @@ extern RealmzState *gS_ptr;
 #define leftscroll (gS.leftscroll)
 #define leftshift GlobalLeft
 #define levitate_flag multiview /* unify Wizard Eye wear-off check */
-#define levitate_redraw (gS.levitate_redraw)
+#define levitate_redraw viewtype /* unify Wizard Eye wear-off 3D view restore */
 #define lightgrey (gS.lightgrey)
 #define lightgrey_ppat light
 #define linebm (gS.linebm)
