@@ -130,14 +130,15 @@ bool convert_madg_to_xm(const std::vector<uint8_t>& in, std::vector<uint8_t>& ou
         write_u16le(w, rows);
         write_u16le(w, packed_sz);
 
-        const uint8_t* src = pats[p].cells.data();
+        const uint8_t* base = pats[p].cells.data();
         for (uint16_t row = 0; row < rows; row++) {
             for (int ch = 0; ch < num_chn; ch++) {
+                /* MADG stores pattern commands column-major: track * rows + row! */
+                const uint8_t* src = base + (static_cast<size_t>(ch) * rows + row) * 4;
                 uint8_t ins = src[0];
                 uint8_t note = src[1];
                 uint8_t cmd = src[2];
                 uint8_t arg = src[3];
-                src += 4;
 
                 uint8_t xm_note = 0;
                 if (note == 0xFE) {
