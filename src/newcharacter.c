@@ -14,7 +14,7 @@ void newcharacter(register short level)
 	load_race_caste_515(characterl.race, characterl.caste);
 
 	for (i = 0; i < 7; i++) {
-		characterl.pad3b[i] = 0;
+		characterl.nspells[i] = 0;
 		for (tt = 0; tt < 12; tt++) characterl.spellbook[i][tt] = 0;
 	}
 	for (i = 0; i < 20; i++) characterl.armor[i] = 0;
@@ -53,7 +53,7 @@ void newcharacter(register short level)
 		for (i = 0; i < 8; i++) characterl.save[i] = c_short[0x1C + i] + r_short[0x16 + i] + 50;
 		for (i = 0; i < 8; i++) characterl.special[i] = r_short[i];
 
-		characterl.pad3b[0] = 0;
+		characterl.nspells[0] = 0;
 		characterl.missile = 0;
 		characterl.numitems = 0;
 		characterl.nohands = 0;
@@ -77,10 +77,10 @@ void newcharacter(register short level)
 		characterl.stat_s11 = 0;
 
 		characterl.normattacks = c_short[0x82] + r_short[0x66];
-		characterl.pad3b_odd = characterl.normattacks;
-		NEW_515_seg02_1348(level + 1, characterl.caste, -1);
+		characterl.attacks = characterl.normattacks;
+		set_caste_exp(level + 1, characterl.caste, -1);
 
-		characterl.pad6a2 = c_short[0x76];
+		characterl.handtohand = c_short[0x76];
 		characterl.ac = 0;
 		characterl.magst = 0;
 		characterl.maglu = 0;
@@ -128,11 +128,11 @@ void newcharacter(register short level)
 		characterl.tohit += temp;
 
 		characterl.agegroup = 0;
-		NEW_515_seg03_535A(characterl.race, 1, 1);
-		if (c_short[0x7D] > 1) NEW_515_seg03_535A(characterl.race, 2, 1);
-		if (c_short[0x7D] > 2) NEW_515_seg03_535A(characterl.race, 3, 1);
-		if (c_short[0x7D] > 3) NEW_515_seg03_535A(characterl.race, 4, 1);
-		if (c_short[0x7D] > 4) NEW_515_seg03_535A(characterl.race, 5, 1);
+		apply_age_mods(characterl.race, 1, 1);
+		if (c_short[0x7D] > 1) apply_age_mods(characterl.race, 2, 1);
+		if (c_short[0x7D] > 2) apply_age_mods(characterl.race, 3, 1);
+		if (c_short[0x7D] > 3) apply_age_mods(characterl.race, 4, 1);
+		if (c_short[0x7D] > 4) apply_age_mods(characterl.race, 5, 1);
 
 		for (i = 0; i < 7; i++) {
 			idx = (i == 6) ? 5 : i;
@@ -183,7 +183,7 @@ void newcharacter(register short level)
 		characterl.dodge = c_short[0x70] + characterl.de * 2;
 		characterl.age = randrange(r_short[0x75 + c_short[0x7D] * 2], r_short[0x76 + c_short[0x7D] * 2]);
 		characterl.magres += r_short[0x63];
-		characterl.pad0c = c_short[0x80] + r_short[0x64];
+		characterl.twohand = c_short[0x80] + r_short[0x64];
 		characterl.missile = c_short[0x74] + r_short[0x65];
 		if (!c_short[0x6A]) characterl.missile = 0;
 		characterl.movementmax = c_short[0x7E] + r_short[0x62];

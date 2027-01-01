@@ -1,8 +1,8 @@
 /* Realmz 5.1.5 -- code08_b_segment.c */
 
-/****************************** NEW_515_seg08_36C6 (CODE 08 + 0x36C6, 366B) ******************/
+/****************************** show_scenario_restrictions (CODE 08 + 0x36C6, 366B) ******************/
 /* Display scenario character/race/caste restrictions dialog (DLOG -7931 / 0xE105). */
-short NEW_515_seg08_36C6(void)
+short show_scenario_restrictions(void)
 {
 	DialogPtr dlg;
 

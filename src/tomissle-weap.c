@@ -40,7 +40,7 @@ char from, to;
 short toweap(short who)
 {
 	if ((who < 0) || (who > charnum)) return 0;
-	*(char *)&c[who].pad6a2 = 0;
+	*(char *)&c[who].handtohand = 0;
 	if (c[who].armor[2]) {
 		loaditem(c[who].armor[2]);
 		c[who].weaponsound = item.sound;

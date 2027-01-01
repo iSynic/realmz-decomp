@@ -309,7 +309,7 @@ charerror:
 				}
 			}
 			/* Validate/convert party characters (bandaid) */
-			NEW_515_seg02_35F4();
+			validate_party_chars();
 			return;
 		}
 		if (itemHit > 1 && itemHit < 14) {

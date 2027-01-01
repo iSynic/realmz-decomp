@@ -160,7 +160,7 @@ void showresults(short tar, short special, short from)
 		bypass:
 			if (damage) {
 				if (tar < 9) {
-					c[tar].pad1a = TRUE;
+					c[tar].beenattacked = TRUE;
 					updatecharshort(tar, 0);
 					if (tar == q[lightthresh]) updatecontrols();
 				} else {

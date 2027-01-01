@@ -37,7 +37,7 @@ char who;
 	short t;
 	CharRecord tempchar, tempsave;
 
-	NEW_515_seg02_373A(who);
+	set_char_verify(who);
 	if (who < 0) {
 		tempchar = characterl;
 	} else {

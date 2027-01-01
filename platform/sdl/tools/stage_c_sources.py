@@ -289,7 +289,7 @@ def convert_ansi_defs_to_kr(src_out: Path, strip_glue_protos: bool) -> None:
         return f"{head}({kr[0]}) {kr[1]}{nl}{tail}"
 
     for p in sorted(list(src_out.glob("*.c")) + list(src_out.glob("*.h"))):
-        if p.name in ("prototypes.h", "variables.h", "realmz_globals.h"):
+        if p.name in ("prototypes.h", "variables.h", "realmz_globals.h", "realmz_types.h"):
             continue
         txt = p.read_text(encoding="latin-1")
         new_txt = _ANSI_FN_DEF_RE.sub(_conv_match, txt)

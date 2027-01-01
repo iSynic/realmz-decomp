@@ -439,9 +439,9 @@ void ecap_op_misc(short op_val, short i)
 							}
 							break;
 						case 6:
-							if (c[r].pad6a2) {
-								c[r].pad6a2 += extracode[1];
-								if (c[r].pad6a2 < 1) c[r].pad6a2 = 1;
+							if (c[r].handtohand) {
+								c[r].handtohand += extracode[1];
+								if (c[r].handtohand < 1) c[r].handtohand = 1;
 							}
 							break;
 						case 7:

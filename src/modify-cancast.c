@@ -65,7 +65,7 @@ short cancast(short who, short quiet)
 		    c[who].spellpoints < 1 || c[who].stamina < 1)
 			ok = FALSE;
 		if (incombat_w) {
-			if (c[who].pad1a) ok = FALSE;
+			if (c[who].beenattacked) ok = FALSE;
 			if (c[who].spells_cast_round >= c[who].max_spells_round) ok = FALSE;
 		}
 	}

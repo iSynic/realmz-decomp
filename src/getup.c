@@ -30,7 +30,7 @@ short getup(short skip)
 startover:
 	if (!skip) {
 		if ((q[up] > 9 && monster[monsterup].guarding) ||
-		    (q[up] < 9 && c[q[up]].pad1b)) {
+		    (q[up] < 9 && c[q[up]].guarding)) {
 			showresults(q[up], -5, 0);
 		}
 	}
@@ -81,7 +81,7 @@ getnew:
 
 		for (loc_t = 0; loc_t <= charnum; loc_t++) {
 			updatelight(loc_t, 0);
-			c[loc_t].pad1a = FALSE;
+			c[loc_t].beenattacked = FALSE;
 			for (loc_tt = 0; loc_tt < 61; loc_tt++) collide_skip[loc_tt] = 0;
 			if (c[loc_t].stamina > 0) collide(loc_t, FALSE, FALSE);
 			if (c[loc_t].bleeding) {
@@ -216,15 +216,15 @@ getnew:
 		}
 
 		movecalc(charup);
-		c[charup].pad3d = c[charup].movementmax;
+		c[charup].movement = c[charup].movementmax;
 		c[charup].spells_cast_round = 0;
 		combatupdate2(charup);
 		updatecontrols();
 
-		if (c[charup].pad3b_odd > 0) c[charup].pad3b_odd = 1;
-		if (c[charup].pad3b_odd < 0) c[charup].pad3b_odd = 0;
-		c[charup].pad3b_odd += c[charup].normattacks + c[charup].attackbonus;
-		if (c[charup].condition[23]) c[charup].pad3b_odd += 4;
+		if (c[charup].attacks > 0) c[charup].attacks = 1;
+		if (c[charup].attacks < 0) c[charup].attacks = 0;
+		c[charup].attacks += c[charup].normattacks + c[charup].attackbonus;
+		if (c[charup].condition[23]) c[charup].attacks += 4;
 
 		if (!inwindow(charup)) centerfield(pos[charup][0], pos[charup][1]);
 		else centerfield(screensize ? 7 : 5, screensize ? 6 : 5);

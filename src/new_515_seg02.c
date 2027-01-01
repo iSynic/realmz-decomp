@@ -46,9 +46,9 @@ static OSErr set_ind_string_515(StringPtr theString, short strListID, short inde
 	return ResError();
 }
 
-/****************************** NEW_515_seg02_0C4E (CODE 02 + 0x0C4E, 914B) ******************/
+/****************************** install_scenario (CODE 02 + 0x0C4E, 914B) ******************/
 /* Install (mode != 0) or uninstall (mode == 0) a scenario in STR# -6003 (0xE88D) & gGame. */
-short NEW_515_seg02_0C4E(short mode)
+short install_scenario(short mode)
 {
 	DialogPtr dlg;
 	Str255 nameBuf;
@@ -153,13 +153,13 @@ done:
 	return 0;
 }
 
-/****************************** NEW_515_seg02_1348 (CODE 02 + 0x1348, 88B) *******************/
+/****************************** set_caste_exp (CODE 02 + 0x1348, 88B) *******************/
 /* Set or adjust character XP requirement from caste_rec_515 XP table (replaces getexp). */
-short NEW_515_seg02_1348(short lvl, short casteId, short who)
+short set_caste_exp(short lvl, short casteId, short who)
 {
 	long xp;
 
-	NEW_515_seg02_355C(0, casteId);
+	load_race_caste(0, casteId);
 	if (lvl > 30) lvl = 30;
 	xp = -(*(long *)(&caste_rec_515[0x104] + lvl * 4));
 	if (who == -1) {
@@ -170,19 +170,19 @@ short NEW_515_seg02_1348(short lvl, short casteId, short who)
 	return 0;
 }
 
-/****************************** NEW_515_seg02_3256 (CODE 02 + 0x3256, 70B) *******************/
+/****************************** checkreg_game (CODE 02 + 0x3256, 70B) *******************/
 /* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
  * Registration gating disabled (matches modern Realmz Castle build).
  */
-short NEW_515_seg02_3256(void)
+short checkreg_game(void)
 {
 	return 1;
 }
 /* *** END CHANGES *** */
 
-/****************************** NEW_515_seg02_329C (CODE 02 + 0x329C, 132B) ******************/
+/****************************** DialogSignedNum (CODE 02 + 0x329C, 132B) ******************/
 /* Set dialog item text to signed integer ("+N", "-N", or "" for 0). */
-void NEW_515_seg02_329C(short itemNum, short val)
+void DialogSignedNum(short itemNum, short val)
 {
 	GetDItem(gCurrent, itemNum, &itemType, &itemHandle, &itemRect);
 	if (val == 0) {
@@ -198,9 +198,9 @@ void NEW_515_seg02_329C(short itemNum, short val)
 	}
 }
 
-/****************************** NEW_515_seg02_3502 (CODE 02 + 0x3502, 90B) *******************/
+/****************************** remove_resource_id (CODE 02 + 0x3502, 90B) *******************/
 /* Remove resource (rtype, resId) from resFile if present, else SysBeep(20). */
-short NEW_515_seg02_3502(short resFile, ResType rtype, short resId)
+short remove_resource_id(short resFile, ResType rtype, short resId)
 {
 	Handle h = 0L;
 	short savedRes, id;
@@ -222,9 +222,9 @@ short NEW_515_seg02_3502(short resFile, ResType rtype, short resId)
 	return 0;
 }
 
-/****************************** NEW_515_seg02_3472 (CODE 02 + 0x3472, 144B) ******************/
+/****************************** copy_resource_id (CODE 02 + 0x3472, 144B) ******************/
 /* Copy resource (rtype, srcId) from srcRes to dstRes as (rtype, dstId). */
-short NEW_515_seg02_3472(short srcRes, short dstRes, ResType rtype, short dstId, short srcId)
+short copy_resource_id(short srcRes, short dstRes, ResType rtype, short dstId, short srcId)
 {
 	Handle srcH, existingH;
 	short savedRes, attrs, id;
@@ -241,7 +241,7 @@ short NEW_515_seg02_3472(short srcRes, short dstRes, ResType rtype, short dstId,
 	UseResFile(dstRes);
 	existingH = Get1Resource(rtype, dstId);
 	if (existingH != 0L) {
-		NEW_515_seg02_3502(dstRes, rtype, dstId);
+		remove_resource_id(dstRes, rtype, dstId);
 	}
 	AddResource(srcH, rtype, dstId, name);
 	SetResAttrs(srcH, attrs);
@@ -252,9 +252,9 @@ short NEW_515_seg02_3472(short srcRes, short dstRes, ResType rtype, short dstId,
 	return 0;
 }
 
-/****************************** NEW_515_seg02_3320 (CODE 02 + 0x3320, 338B) ******************/
+/****************************** drag_custom_icon (CODE 02 + 0x3320, 338B) ******************/
 /* Drag-and-drop custom portrait/tactical icon in dialog gCurrent and copy 'cicn' resource. */
-short NEW_515_seg02_3320(short id, short mode)
+short drag_custom_icon(short id, short mode)
 {
 	Rect limitR;
 	RgnHandle rgn;
@@ -275,9 +275,9 @@ short NEW_515_seg02_3320(short id, short mode)
 		if (PtInRect(point, &itemRect)) {
 			slot = s - 2;
 			if (mode == 0) {
-				NEW_515_seg02_3472(res_file_403a, res_file_4052, 'cicn', s + 254, id);
+				copy_resource_id(res_file_403a, res_file_4052, 'cicn', s + 254, id);
 			} else {
-				NEW_515_seg02_3472(res_file_403c, res_file_4054, 'cicn', s + 8997, id);
+				copy_resource_id(res_file_403c, res_file_4054, 'cicn', s + 8997, id);
 			}
 			break;
 		}
@@ -288,9 +288,9 @@ short NEW_515_seg02_3320(short id, short mode)
 	return slot + 8999;
 }
 
-/****************************** NEW_515_seg02_4D1A (CODE 02 + 0x4D1A, 62B) *******************/
+/****************************** open_data_races (CODE 02 + 0x4D1A, 62B) *******************/
 /* Open scenario or default Data Race file into race_caste_fp. */
-short NEW_515_seg02_4D1A(void)
+short open_data_races(void)
 {
 	makepath("Data Race");
 	race_caste_fp = fopen(filename, "rb");
@@ -300,9 +300,9 @@ short NEW_515_seg02_4D1A(void)
 	return 0;
 }
 
-/****************************** NEW_515_seg02_4D58 (CODE 02 + 0x4D58, 62B) *******************/
+/****************************** open_data_castes (CODE 02 + 0x4D58, 62B) *******************/
 /* Open scenario or default Data Caste file into race_caste_fp. */
-short NEW_515_seg02_4D58(void)
+short open_data_castes(void)
 {
 	makepath("Data Caste");
 	race_caste_fp = fopen(filename, "rb");
@@ -312,12 +312,12 @@ short NEW_515_seg02_4D58(void)
 	return 0;
 }
 
-/****************************** NEW_515_seg02_355C (CODE 02 + 0x355C, 152B) ******************/
+/****************************** load_race_caste (CODE 02 + 0x355C, 152B) ******************/
 /* Load 0x198-byte race record and/or 0x240-byte caste record into race_rec_515/caste_rec_515. */
-short NEW_515_seg02_355C(short raceId, short casteId)
+short load_race_caste(short raceId, short casteId)
 {
 	if (raceId != 0) {
-		NEW_515_seg02_4D1A();
+		open_data_races();
 		if (race_caste_fp != NULL) {
 			fseek(race_caste_fp, (long)(raceId - 1) * 0x198L, SEEK_SET);
 			fread(race_rec_515, 0x198, 1, race_caste_fp);
@@ -328,7 +328,7 @@ short NEW_515_seg02_355C(short raceId, short casteId)
 		}
 	}
 	if (casteId != 0) {
-		NEW_515_seg02_4D58();
+		open_data_castes();
 		if (race_caste_fp != NULL) {
 			fseek(race_caste_fp, (long)(casteId - 1) * 0x240L, SEEK_SET);
 			fread(caste_rec_515, 0x240, 1, race_caste_fp);
@@ -341,35 +341,35 @@ short NEW_515_seg02_355C(short raceId, short casteId)
 	return 0;
 }
 
-/****************************** NEW_515_seg02_388C (CODE 02 + 0x388C, 130B) ******************/
+/****************************** check_char_verify (CODE 02 + 0x388C, 130B) ******************/
 /* Verify character integrity checksums on c[who]; returns 0 if valid, 1 if mismatch. */
-short NEW_515_seg02_388C(short who)
+short check_char_verify(short who)
 {
 	short bad = 0;
 
-	if ((short)(c[who].level + c[who].staminamax + c[who].magco) != c[who].pad6a2)
+	if ((short)(c[who].level + c[who].staminamax + c[who].attackbonus) != c[who].verify1)
 		bad = 1;
-	if ((short)(c[who].tohit + c[who].spellpointsmax + c[who].st + c[who].in) != c[who].weaponnum)
+	if ((short)(c[who].tohit + c[who].spellpointsmax + c[who].st + c[who].in) != c[who].verify2)
 		bad = 1;
-	if ((short)(c[who].magres + c[who].de + c[who].staminamax * 2 + c[who].ac) != c[who].pad_515_align)
+	if ((short)(c[who].ac + c[who].staminamax + c[who].de + c[who].staminamax + c[who].magres) != c[who].verify3)
 		bad = 1;
 	return bad;
 }
 
-/****************************** NEW_515_seg02_373A (CODE 02 + 0x373A, 338B) ******************/
+/****************************** set_char_verify (CODE 02 + 0x373A, 338B) ******************/
 /* Compute character checksums and copy quickspells into c[who].quickspell[0..9]. */
-short NEW_515_seg02_373A(short who)
+short set_char_verify(short who)
 {
 	short i;
 
 	if (who == -1) {
-		characterl.pad6a2 = characterl.level + characterl.staminamax + characterl.magco;
-		characterl.weaponnum = characterl.tohit + characterl.spellpointsmax + characterl.st + characterl.in;
-		characterl.pad_515_align = characterl.magres + characterl.de + characterl.staminamax * 2 + characterl.ac;
+		characterl.verify1 = characterl.level + characterl.staminamax + characterl.attackbonus;
+		characterl.verify2 = characterl.tohit + characterl.spellpointsmax + characterl.st + characterl.in;
+		characterl.verify3 = characterl.ac + characterl.staminamax + characterl.de + characterl.staminamax + characterl.magres;
 	} else {
-		c[who].pad6a2 = c[who].level + c[who].staminamax + c[who].magco;
-		c[who].weaponnum = c[who].tohit + c[who].spellpointsmax + c[who].st + c[who].in;
-		c[who].pad_515_align = c[who].magres + c[who].de + c[who].staminamax * 2 + c[who].ac;
+		c[who].verify1 = c[who].level + c[who].staminamax + c[who].attackbonus;
+		c[who].verify2 = c[who].tohit + c[who].spellpointsmax + c[who].st + c[who].in;
+		c[who].verify3 = c[who].ac + c[who].staminamax + c[who].de + c[who].staminamax + c[who].magres;
 		for (i = 0; i < 10; i++) {
 			short *qs = (short *)((char *)(char_extra_1e0) + who * 80 + i * 8);
 			c[who].quickspell_515[i][0] = qs[0];
@@ -381,9 +381,9 @@ short NEW_515_seg02_373A(short who)
 	return 0;
 }
 
-/****************************** NEW_515_seg02_35F4 (CODE 02 + 0x35F4, 326B) ******************/
+/****************************** validate_party_chars (CODE 02 + 0x35F4, 326B) ******************/
 /* Validate loaded party characters (items, turn_pct, spellcaste, format check). */
-short NEW_515_seg02_35F4(void)
+short validate_party_chars(void)
 {
 	Boolean badItems;
 	Boolean oldFormat;
@@ -395,8 +395,8 @@ short NEW_515_seg02_35F4(void)
 	if (charnum >= 0) {
 		setspellsmenu();
 		for (s = 0; s <= charnum; s++) {
-			NEW_515_seg02_388C(s);
-			NEW_515_seg02_355C(c[s].race, c[s].caste);
+			check_char_verify(s);
+			load_race_caste(c[s].race, c[s].caste);
 			temp = *(short *)(&caste_rec_515[0x1A]) +
 			       *(short *)(&race_rec_515[0x2A]) +
 			       (c[s].level - 1) * (*(short *)(&caste_rec_515[0x36]));
@@ -405,7 +405,7 @@ short NEW_515_seg02_35F4(void)
 			}
 			for (i = c[s].numitems - 1; i >= 0; i--) {
 				if (c[s].items[i].id != 0) {
-					NEW_515_seg06_6478(c[s].items[i].id);
+					loaditem_fast(c[s].items[i].id);
 					if (item.icon == 0) {
 						badItems = TRUE;
 						dropitem(s, c[s].items[i].id, i, 0, TRUE);
@@ -438,9 +438,9 @@ short NEW_515_seg02_35F4(void)
 	return 0;
 }
 
-/****************************** NEW_515_seg02_3F00 (CODE 02 + 0x3F00, 192B) ******************/
+/****************************** selectmusic_515 (CODE 02 + 0x3F00, 192B) ******************/
 /* Select overland/dungeon/boat music track (5.1.5 replacement for selectmusic in CODE 02). */
-void NEW_515_seg02_3F00(void)
+void selectmusic_515(void)
 {
 	updatemusic();
 }

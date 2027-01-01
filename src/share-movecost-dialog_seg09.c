@@ -37,10 +37,10 @@ void DialogStr(short item, Str255 str)
 	SetIText(itemHandle, str);
 }
 
-/****************************** seg09_15ae (CODE 9 + 0x1FA6, 202B) ***************************/
+/****************************** check_los_weight (CODE 9 + 0x1FA6, 202B) ***************************/
 /* Tallies ranged/line-of-sight obstruction weight for target tile */
 /* Changed in 3.3: normalizes tile IDs > 999 by subtracting 1000. */
-short seg09_15ae(short who)
+short check_los_weight(short who)
 {
 	char cnt = 0;
 

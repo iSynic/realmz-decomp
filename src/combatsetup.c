@@ -76,18 +76,18 @@ short combatsetup(short mode, short suprise, short combatmode)
 	for (t = 0; t <= charnum; t++) {
 		start = -1;
 		stop = 1;
-		NEW_515_seg02_355C(0, c[t].caste);
-		c[t].pad1a = 0;
+		load_race_caste(0, c[t].caste);
+		c[t].beenattacked = 0;
 		c[t].spells_cast_round = 0;
 		c[t].max_spells_round = *(short *)(&caste_rec_515[0x1BE]);
-		c[t].pad1b = 0;
+		c[t].guarding = 0;
 		c[t].traiter = 0;
 		c[t].bleeding = 0;
 		c[t].toggle = 0;
 		c[t].iconset = 0;
 
 		if (c[t].armor[2]) {
-			NEW_515_seg06_6478(c[t].armor[2]);
+			loaditem_fast(c[t].armor[2]);
 			c[t].weaponsound = item.sound;
 		} else if (c[t].armor[15]) {
 			c[t].toggle = 1;
@@ -126,12 +126,12 @@ tryagain2:
 
 good2:
 		c[t].target = -1;
-		c[t].pad1a = 0;
+		c[t].beenattacked = 0;
 		c[t].hasturned = 0;
-		c[t].pad3b_odd = 0;
+		c[t].attacks = 0;
 		if (c[t].stamina > 0) {
 			movecalc(t);
-			c[t].pad3d = c[t].movementmax;
+			c[t].movement = c[t].movementmax;
 		}
 	}
 
@@ -324,7 +324,7 @@ skipmonster:
 
 	for (t = 0; t <= charnum; t++) {
 		c[t].inbattle = 1;
-		c[t].pad1b = 0;
+		c[t].guarding = 0;
 		if ((c[t].stamina < 1) || ((combatmode) && (!track[t]))) {
 			bodyfield(t);
 			c[t].inbattle = 0;

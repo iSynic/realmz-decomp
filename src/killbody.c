@@ -49,7 +49,7 @@ void killbody(short mon, short defer_idx)
 				updatelight(mon, 0);
 				if (c[mon].traiter) killmon++;
 				else if (!c[mon].traiter && c[mon].condition[25] < 1) killparty++;
-				c[mon].condition[25] = c[mon].pad3b_odd = 0;
+				c[mon].condition[25] = c[mon].attacks = 0;
 				for (t = 0; t < 40; t++) if (c[mon].condition[t] > 0) c[mon].condition[t] = 0;
 			}
 

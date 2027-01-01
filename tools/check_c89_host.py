@@ -343,7 +343,7 @@ def stage_version(ver: str) -> tuple[Path, Path, list[Path]]:
             return f"{head}({', '.join(names)}) {' '.join(decls)}{nl}{tail}"
 
         for p in sorted(list(src_out.glob("*.c")) + list(src_out.glob("*.h"))):
-            if p.name in ("prototypes.h", "variables.h", "realmz_globals.h"):
+            if p.name in ("prototypes.h", "variables.h", "realmz_globals.h", "realmz_types.h"):
                 continue
             txt = p.read_text(encoding="utf-8", errors="replace")
             ntxt = ifdef_fn_re.sub(_conv_kr, ansi_fn_re.sub(_conv_kr, txt))

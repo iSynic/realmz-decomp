@@ -112,7 +112,7 @@ C[t].bleeding=FALSE;
 if(Rand(100)<50) sound(10121);
 else sound(10123);
 SetPort(mainwin); updatepictbox(t,TRUE,0);
-C[charup].pad3b_odd=0; return;
+C[charup].attacks=0; return;
 }
 }
 }
@@ -149,7 +149,7 @@ C[charup].stat_s11++;
 }
 }
 }
-C[charup].pad3b_odd-=2; updatecontrols(); return;
+C[charup].attacks-=2; updatecontrols(); return;
 }
 }
 }
@@ -237,11 +237,11 @@ if(C[charup].items[itemnum].charge>0) { C[charup].items[itemnum].charge--; C[cha
 if((!C[charup].items[itemnum].charge)&&(item.pad60[1])) dropitem(charup,itemused,itemnum,1,FALSE);
 inspell33=TRUE; combatupdate2(charup); showspellinfo(); inspell33=FALSE;
 finddxdy(charup,target[0][0]); targetnum=1;
-if(SP[27]==9) C[charup].pad3b_odd-=2;
-else C[charup].pad3b_odd=0;
+if(SP[27]==9) C[charup].attacks-=2;
+else C[charup].attacks=0;
 cast(targetnum,charup);
-if(C[charup].pad3b_odd>1) combatupdate(charup);
-if(C[charup].stamina<1) C[charup].pad3b_odd=0;
+if(C[charup].attacks>1) combatupdate(charup);
+if(C[charup].stamina<1) C[charup].attacks=0;
 return;
 }
 else { getnew: C[charup].target=randrange(0,109); goto tryover; }
@@ -372,12 +372,12 @@ else
 for(t=0;t<=charnum;t++) if((C[t].traiter)&&(C[t].inbattle)) track[t]=TRUE;
 for(t=0;t<nummon33;t++) if((M[t].m.traiter)&&(M[t].m.stamina>0)) track[t+10]=TRUE;
 }
-inspell33=TRUE; C[charup].pad3d-=12;
-if(C[charup].pad3d<0) C[charup].pad3d=0;
-C[charup].pad3b_odd-=2;
+inspell33=TRUE; C[charup].movement-=12;
+if(C[charup].movement<0) C[charup].movement=0;
+C[charup].attacks-=2;
 resolvespell(); cleartarget(); inspell33=0;
-if(C[charup].pad3b_odd>1) { combatupdate2(charup); updatecontrols(); }
-if(C[charup].stamina<1) { C[charup].pad3b_odd=0; return; }
+if(C[charup].attacks>1) { combatupdate2(charup); updatecontrols(); }
+if(C[charup].stamina<1) { C[charup].attacks=0; return; }
 return;
 }
 GetMouse(&point);
@@ -500,7 +500,7 @@ good2:
 sound(631);
 if(C[temptemp].condition[6]>-1) C[temptemp].condition[6]=3;
 C[temptemp].traiter=C[temptemp].bleeding=inspell33=0;
-C[temptemp].target=-1; C[temptemp].pad1a=C[temptemp].inbattle=TRUE;
+C[temptemp].target=-1; C[temptemp].beenattacked=C[temptemp].inbattle=TRUE;
 if(C[temptemp].condition[5]>-1) C[temptemp].condition[5]=2;
 for(t=109;t>0;t--)
 {
@@ -567,10 +567,10 @@ case 0x0061:
 B.top=327+gVOffset; B.bottom=B.top+18; B.left=417+gHOffset; B.right=B.left+49;
 downbutton(TRUE); drawspell();
 inspell33=infocombat=FALSE; gQuit33=TRUE; SetCCursor(sword);
-C[charup].pad3d-=3;
+C[charup].movement-=3;
 if(last_cast_flag_515 && charup<6) C[charup].spells_cast_round--;
 cleartarget();
-if(C[charup].pad3d<0) C[charup].pad3d=0;
+if(C[charup].movement<0) C[charup].movement=0;
 if(!usescroll && last_cast_flag_515==1) C[charup].spellpoints+=(short)(0.66*(SP[10]*powerlevel));
 last_cast_flag_515=0; usescroll=FALSE; combatupdate2(charup); updatecharshort2(charup,FALSE);
 updatecontrols(); centerstage(0); return;
@@ -611,12 +611,12 @@ B.top=327+gVOffset; B.bottom=B.top+39; B.left=471+gHOffset; B.right=B.left+49;
 downbutton(TRUE);
 if(!targetnum) { combaterrors(1); goto pass; }
 if((SP[23]>1)&&(!checkrange(charup,spellx,spelly))) { combaterrors(2); goto pass; }
-gQuit33=TRUE; drawspell(); C[charup].pad3d-=12;
-if(C[charup].pad3d<0) C[charup].pad3d=0;
-C[charup].pad3b_odd-=2;
+gQuit33=TRUE; drawspell(); C[charup].movement-=12;
+if(C[charup].movement<0) C[charup].movement=0;
+C[charup].attacks-=2;
 cast(targetnum,charup); cleartarget();
-if(C[charup].pad3b_odd>1) { combatupdate2(charup); updatecontrols(); }
-if(C[charup].stamina<1) { C[charup].pad3b_odd=0; return; }
+if(C[charup].attacks>1) { combatupdate2(charup); updatecontrols(); }
+if(C[charup].stamina<1) { C[charup].attacks=0; return; }
 return;
 case 0x1174:
 B.top=327+gVOffset; B.bottom=B.top+18; B.left=364+gHOffset; B.right=B.left+49;
@@ -816,12 +816,12 @@ getup(FALSE); return;
 }
 }
 moveforward:
-pass=hit=-1; beenattacked=C[charup].pad1a;
+pass=hit=-1; beenattacked=C[charup].beenattacked;
 checkforenemy(0); checkforenemy(1);
 loopposs:
 if(((poss)||(C[charup].condition[25]))&&(hit>-1))
 {
-if((pass++>20)||(C[charup].pad3d<0)) { checkforenemy(0); C[charup].pad1b=TRUE; getup(FALSE); return; }
+if((pass++>20)||(C[charup].movement<0)) { checkforenemy(0); C[charup].guarding=TRUE; getup(FALSE); return; }
 else { deltax=-2+Rand(3); deltay=-2+Rand(3); }
 }
 hit=abs(field[pos[charup][0]+deltax+fieldx][pos[charup][1]+deltay+fieldy]);
@@ -848,16 +848,16 @@ SetPort(look); ForeColor(blackColor); BackColor(whiteColor); warn(39); key=1; re
 }
 }
 noweapon:
-C[charup].pad3d-=3; C[charup].pad3b_odd-=2;
-if(C[charup].pad3d<0) C[charup].pad3d=0;
+C[charup].movement-=3; C[charup].attacks-=2;
+if(C[charup].movement<0) C[charup].movement=0;
 combatupdate(charup); attack(charup,hit);
 /* Changed in 3.3: clear attacks if character died, redraw pict 207 */
-if(C[charup].stamina<1) C[charup].pad3b_odd=0;
+if(C[charup].stamina<1) C[charup].attacks=0;
 SetPort(mainwin); pict(207,spellrect); return;
 }
 if(hit==Q[lightthresh]) return;
 /* Added in 4.1.2: Swap Positions vs Attack Friend dialog */
-if((((hit<10)||((hit>9)&&(M[hit-10].m.size==0)))&&(C[charup].pad3d>4)))
+if((((hit<10)||((hit>9)&&(M[hit-10].m.size==0)))&&(C[charup].movement>4)))
 {
 if((!poss)&&(!C[charup].condition[25]))
 {
@@ -885,7 +885,7 @@ temp=charunder[charup]; charunder[charup]=M[hit-10].m.underneath[1][1]; M[hit-10
 field[pos[charup][0]+fieldx][pos[charup][1]+fieldy]=charup;
 field[MN[hit-10][0]+fieldx][MN[hit-10][1]+fieldy]=hit;
 }
-sound(654); deltax=deltay=0; centerfield(screensize?7:5,screensize?6:5); C[charup].pad3d-=5; combatupdate2(charup); return;
+sound(654); deltax=deltay=0; centerfield(screensize?7:5,screensize?6:5); C[charup].movement-=5; combatupdate2(charup); return;
 }
 else
 {
@@ -903,24 +903,24 @@ if(hit>=1000 && tiledef_515[hit-1000].solid!=0)
 if((!poss)&&(!C[charup].condition[25])) sound(-129);
 else goto loopposs;
 }
-else if(C[charup].pad3d-cost>-1)
+else if(C[charup].movement-cost>-1)
 {
 if(checkforenemy(2)) { getup(FALSE); return; }
-C[charup].pad3d-=cost;
-if(C[charup].pad1a!=beenattacked) updatecontrols();
+C[charup].movement-=cost;
+if(C[charup].beenattacked!=beenattacked) updatecontrols();
 bodyground(charup,0);
 field[pos[charup][0]+fieldx][pos[charup][1]+fieldy]=charunder[charup];
 charunder[charup]=field[pos[charup][0]+fieldx+deltax][pos[charup][1]+fieldy+deltay];
 field[pos[charup][0]+fieldx+deltax][pos[charup][1]+fieldy+deltay]=charup;
 pos[charup][0]+=deltax; pos[charup][1]+=deltay;
 drawbody(charup,0,0); sound(tiledef_515[charunder[charup]-1000].sound); collide(charup,FALSE);
-if(C[charup].stamina<1) { C[charup].pad3d=C[charup].pad3b_odd=0; return; }
+if(C[charup].stamina<1) { C[charup].movement=C[charup].attacks=0; return; }
 }
 else { if(checkforenemy(2)) { getup(FALSE); return; } }
 combatupdate(charup);
 if((pos[charup][0]<2)||(pos[charup][0]>(screensize?12:7))||(pos[charup][1]<2)||(pos[charup][1]>(screensize?10:7)))
 centerfield(pos[charup][0],pos[charup][1]);
-if((C[charup].pad3d-cost<0)||((deltax==0)&&(deltay==0)))
+if((C[charup].movement-cost<0)||((deltax==0)&&(deltay==0)))
 {
 if((poss)||(C[charup].condition[25])) goto loopposs;
 sound(-130);

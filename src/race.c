@@ -1,6 +1,6 @@
 /* Realmz 5.1.5 -- race.c */
 /****************************** plotportrait (CODE 8 + 0x3F56, 972B) *************************/
-/* Rewritten in 5.1.5 (NEW_515_seg08_3F56, replaces 4.1.2 3-arg plotportrait & removed pickrace).
+/* Rewritten in 5.1.5 (plotportrait, replaces 4.1.2 3-arg plotportrait & removed pickrace).
  * Draws character portrait cicn (insetting 44px portraits), optional condition status badges
  * (cicns 180..185) when who >= 0, and optional caste name label overlay when showcaste != 0. */
 void plotportrait(short id, Rect where, char caste, char who)

@@ -82,10 +82,10 @@ newenemy:
 	/********** resolve guarding / disengagement opportunity attacks **********/
 	for (ttt = 0; ttt < num; ttt++) {
 		if (enemy[ttt] < 9) {
-			if ((c[enemy[ttt]].pad1b || code == 2) && !c[enemy[ttt]].condition[1]) {
+			if ((c[enemy[ttt]].guarding || code == 2) && !c[enemy[ttt]].condition[1]) {
 				tag = 1;
 				combatupdate2(enemy[ttt]);
-				c[enemy[ttt]].pad1b = 0;
+				c[enemy[ttt]].guarding = 0;
 				if (attack(enemy[ttt], q[lightthresh])) {
 					num = tag = 0;
 					kill = 1;

@@ -120,7 +120,7 @@ redraw_main:
 			}
 			if (itemHit == 96) {
 				characterl = c[who];
-				NEW_515_seg03_4598(1);
+				view_caste_info(1);
 				break;
 			}
 			if (itemHit == 100) {

@@ -25,7 +25,7 @@ void combatinfo(short tempold)
 
 			if (temp < 9)
 			{
-				if (c[temp].pad1b) SetCCursor(shield);
+				if (c[temp].guarding) SetCCursor(shield);
 				else SetCCursor(sword);
 			}
 			else

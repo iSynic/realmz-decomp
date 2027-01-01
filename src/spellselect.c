@@ -160,7 +160,7 @@ over:
 				characterl.spellbook[spelllevel][itemHit - 10] = 0;
 				points += cost[spelllevel];
 				DialogNum(40, points);
-				characterl.pad3b[spelllevel]++;
+				characterl.nspells[spelllevel]++;
 				skiptest = TRUE;
 			}
 			if ((characterl.spellbook[spelllevel][itemHit - 10] == 0) && (points >= cost[spelllevel]) && (!skiptest)) {
@@ -179,7 +179,7 @@ over:
 				points -= cost[spelllevel];
 				DialogNum(40, points);
 				characterl.spellbook[spelllevel][itemHit - 10] = 1;
-				characterl.pad3b[spelllevel]--;
+				characterl.nspells[spelllevel]--;
 			}
 		}
 	}

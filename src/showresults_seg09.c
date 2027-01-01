@@ -105,7 +105,7 @@ void showresult(register short target, short iconid, short val)
 	string(val);
 }
 
-/****************************** seg09_2396 (loaddark) ****************************************/
+/****************************** load_dark_mask (loaddark) ****************************************/
 /* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
  * Realmz 6.1.2+ replaced Data BM with PICT 350..356 darkness lantern masks drawn
  * into an offscreen 320x320 GWorld. Restores working dark-map spotlight masking on
@@ -113,7 +113,7 @@ void showresult(register short target, short iconid, short val)
  */
 static GWorldPtr g_dark_mask_gw = 0L;
 
-void seg09_2396(short id)
+void load_dark_mask(short id)
 {
 	Rect r;
 	PicHandle ph;
@@ -141,7 +141,7 @@ void seg09_2396(short id)
 
 BitMap *get_dark_mask_bm(void)
 {
-	if (!g_dark_mask_gw) seg09_2396(0);
+	if (!g_dark_mask_gw) load_dark_mask(0);
 	if (!g_dark_mask_gw || !g_dark_mask_gw->portPixMap) return 0L;
 	return (BitMap *)(*(g_dark_mask_gw->portPixMap));
 }

@@ -173,8 +173,8 @@ short resolvespell(void)
 				field[pos[charup][0] + fieldx][pos[charup][1] + fieldy] = charup;
 				sound(658);
 				spelleffect(charup, 0);
-				if (!spellinfo[24]) c[charup].pad3b_odd = 0;
-				c[charup].pad1a = 1;
+				if (!spellinfo[24]) c[charup].attacks = 0;
+				c[charup].beenattacked = 1;
 			} else {
 				field[pos[charup][0] + fieldx][pos[charup][1] + fieldy] = charup;
 				sound(658);
@@ -316,7 +316,7 @@ doagain:
 							if (c[i].stamina < 0 && damage > 0) continue;
 							c[i].stamina -= damage;
 							select[i] = -1;
-							if (damage > 0) c[i].pad1a = 1;
+							if (damage > 0) c[i].beenattacked = 1;
 							if (c[i].stamina <= 0 && c[i].stamina + damage > 0) {
 								killbody(i, 0);
 							} else {

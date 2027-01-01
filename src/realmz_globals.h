@@ -37,15 +37,15 @@ typedef struct {
 	short tohit;           /* +0x04 */
 	short dodge;           /* +0x06 */
 	short missile;         /* +0x08 */
-	short pad0c;           /* +0x0A (twohand) */
+	short twohand;           /* +0x0A (twohand) */
 	short traiter;         /* +0x0C */
 	short normattacks;     /* +0x0E */
-	short pad1a;           /* +0x10 (beenattacked) */
-	short pad1b;           /* +0x12 (guarding) */
+	short beenattacked;    /* +0x10 */
+	short guarding;           /* +0x12 (guarding) */
 	short target;          /* +0x14 */
 	short numitems;        /* +0x16 */
 	short weaponsound;     /* +0x18 */
-	short pad2_10;         /* +0x1A (underneath) */
+	short underneath;         /* +0x1A (underneath) */
 	short iconset;         /* +0x1C (face / iconset) */
 	short attackbonus;     /* +0x1E */
 	short magco;           /* +0x20 */
@@ -61,10 +61,10 @@ typedef struct {
 	short spellcaste;      /* +0x34 (spellcastertype) */
 	short gender;          /* +0x36 */
 	short level;           /* +0x38 */
-	short pad3d;           /* +0x3A (movement) */
+	short movement;           /* +0x3A (movement) */
 	short movementmax;     /* +0x3C */
-	short pad3b_odd;       /* +0x3E (attacks) */
-	short pad3b[7];        /* +0x40 .. +0x4D (nspells[7]) */
+	short attacks;       /* +0x3E (attacks) */
+	short nspells[7];        /* +0x40 .. +0x4D (nspells[7]) */
 	short stamina;         /* +0x4E */
 	short staminamax;      /* +0x50 */
 	short portrait;        /* +0x52 (pictid) */
@@ -74,7 +74,7 @@ typedef struct {
 	short nohands;         /* +0x5A */
 	short weaponnum;       /* +0x5C */
 	short missilenum;      /* +0x5E */
-	short pad6a2;          /* +0x60 (handtohand) */
+	short handtohand;          /* +0x60 (handtohand) */
 	short condition[40];   /* +0x62 .. +0xB1 */
 	short special[12];     /* +0xB2 .. +0xC9 */
 	short armor[20];       /* +0xCA .. +0xF1 */
@@ -105,7 +105,7 @@ typedef struct {
 	char pad_20b_align;    /* +0x20B (explicit pad matching THINK C even-array alignment) */
 	char spellbook[7][12]; /* +0x20C .. +0x25F */
 	char name[30];         /* +0x260 .. +0x27D */
-	short pad_515_align;   /* +0x27E .. +0x27F (verify3) */
+	short verify3;   /* +0x27E .. +0x27F (verify3) */
 	long stat_damtaken;    /* +0x280 (5.1.5 career stats[0..12]) */
 	long stat_damdealt;    /* +0x284 */
 	long stat_hits;        /* +0x288 */

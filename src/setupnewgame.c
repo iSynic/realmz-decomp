@@ -40,7 +40,7 @@ void initscenario(void)
 	map_e808[0] = 1;
 	journal_idx = 1;
 	for (t = 0; t < 3000; t++) journal_seen[t] = 0;
-	seg09_2396(0);
+	load_dark_mask(0);
 	/* Changed in 4.1.2: calls setspellsmenu() instead of loadpixmap() */
 	setspellsmenu();
 

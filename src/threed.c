@@ -8,7 +8,7 @@ void updatewalls(long x, long y)
 	Rect srcr, dstr;
 
 	if (Rand(100) < 10) {
-		if (!NEW_515_seg14_28A6() && currentscenario > 10) {
+		if (!checkreg_scenario() && currentscenario > 10) {
 			scratch(452);
 		}
 	}

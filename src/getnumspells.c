@@ -1,7 +1,7 @@
 /* Realmz 5.1.5 -- getnumspells.c */
 
 /********************************** getnumspells (CODE 05 + 0x2710, 152B) ****/
-/* Rewritten in 5.1.5 (NEW_515_seg05_2710): loads caste record via load_race_caste_515(0, caste)
+/* Rewritten in 5.1.5 (getnumspells): loads caste record via load_race_caste_515(0, caste)
  * and computes total spell picks using caste min-level offsets and characterl.in / characterl.wi. */
 short getnumspells(short spelltype, short caste, short level)
 {

@@ -15,7 +15,7 @@ void combatupdate(short body)
 
 	if (body < 6)
 	{
-		temp = c[body].pad3d;
+		temp = c[body].movement;
 		tempmax = c[body].movementmax;
 		stam = c[body].stamina;
 		stammax = c[body].staminamax;

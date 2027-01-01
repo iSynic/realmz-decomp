@@ -320,8 +320,8 @@ short load(void)
 		if (c[t].stamina < 1 || c[t].condition[25]) killparty++;
 	}
 
-	if (partycondition[0]) seg09_2396(partycondition[0] / 30 + 1);
-	else seg09_2396(0);
+	if (partycondition[0]) load_dark_mask(partycondition[0] / 30 + 1);
+	else load_dark_mask(0);
 
 	strcpy(filename, hold);
 	strcat(filename, "Data H1");
@@ -459,7 +459,7 @@ short load(void)
 	} else {
 		if (showing) flashmessage("\p", 25, 350 + gVOffset, -1, 0);
 	}
-	NEW_515_seg02_35F4();
+	validate_party_chars();
 	if (splash) DisposeWindow(splash);
 	return 1;
 }

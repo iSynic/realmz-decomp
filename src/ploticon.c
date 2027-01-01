@@ -83,7 +83,7 @@ void plotitem(short id, short showcurse)
 	TextFace(0);
 }
 
-/* Note: 5.1.5 4-arg plotportrait (NEW_515_seg08_3F56) is now defined in race.c. */
+/* Note: 5.1.5 4-arg plotportrait (plotportrait) is now defined in race.c. */
 
 /****************************** updateport (CODE 8 + 0x350E, 296B) ***************************/
 /* Redraw left/right party portrait thumbnails in the shop/swap window. */

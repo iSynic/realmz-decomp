@@ -1,8 +1,8 @@
 /* Realmz 5.1.5 -- loadland-loadpixmap.c */
 
-/****************************** NEW_515_seg06_6478 (CODE 06 + 0x6478, 270B) ******************/
+/****************************** loaditem_fast (CODE 06 + 0x6478, 270B) ******************/
 /* Fast in-memory item lookup (5.1.5): copies 100B ItemRecord from cached banks & abs(type). */
-void NEW_515_seg06_6478(short id)
+void loaditem_fast(short id)
 {
 	short bank;
 

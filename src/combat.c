@@ -604,7 +604,7 @@ gotkey:
 							buttonrect.right = buttonrect.left + 49;
 							sound(10121);
 							downbutton(1);
-							c[charup].pad1b = 1;
+							c[charup].guarding = 1;
 							getup(0);
 							break;
 						case 0x0b62:
@@ -644,8 +644,8 @@ gotkey:
 							upbutton(1);
 							goto backfromrange;
 						case 0x0264:
-							if (c[charup].pad3d == c[charup].movementmax) {
-								c[charup].pad3b_odd -= c[charup].attackbonus + c[charup].normattacks;
+							if (c[charup].movement == c[charup].movementmax) {
+								c[charup].attacks -= c[charup].attackbonus + c[charup].normattacks;
 								buttonrect.top = 326 + gVOffset;
 								buttonrect.left = 417 + gHOffset;
 								buttonrect.bottom = buttonrect.top + 18;
@@ -762,7 +762,7 @@ gotkey:
 								upbutton(1);
 							} else if (!c[charup].condition[1] && !c[charup].traiter && !c[charup].condition[29]) {
 								sound(664);
-								c[charup].pad3b_odd -= c[charup].attackbonus + c[charup].normattacks;
+								c[charup].attacks -= c[charup].attackbonus + c[charup].normattacks;
 								drawbody(charup, 0, 0);
 								bodyfield(charup);
 								pos[charup][0] = prevx - fieldx;
@@ -781,8 +781,8 @@ gotkey:
 							buttonrect.bottom = buttonrect.top + 18;
 							buttonrect.right = buttonrect.left + 50;
 							downbutton(1);
-							c[charup].pad1b = 0;
-							c[charup].pad3d = 0;
+							c[charup].guarding = 0;
+							c[charup].movement = 0;
 							getup(0);
 							break;
 					}
@@ -844,7 +844,7 @@ gotkey:
 					if (theControl && q[lightthresh] < 9) {
 						if (killparty > charnum) partyloss(0);
 						combatchoice();
-						if (c[charup].pad3b_odd < 2) getup(0);
+						if (c[charup].attacks < 2) getup(0);
 					}
 					goto loopend;
 
@@ -859,7 +859,7 @@ doaction:
 		combatchoice();
 		if (!incombat_s) return;
 		post_combatchoice();
-		if (c[charup].pad3b_odd < 2) {
+		if (c[charup].attacks < 2) {
 			getup(0);
 		} else {
 			if (!inwindow(charup)) nexttarget(0);

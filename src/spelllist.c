@@ -108,8 +108,8 @@ short spelllist(short who, short special)
 	if ((special == 53) || (special == 54)) {
 		if (who < 9) {
 			c[who].condition[1] += duration;
-			c[who].pad3b_odd = 0;
-			c[who].pad3d = 0;
+			c[who].attacks = 0;
+			c[who].movement = 0;
 			updatechar(who, 3);
 		} else {
 			monster33[who - 10].condition[1] += duration;
@@ -360,7 +360,7 @@ short spelllist(short who, short special)
 
 	if (special == 2) {
 		if (who < 9) {
-			c[who].pad3d = 0;
+			c[who].movement = 0;
 			updatechar(who, 3);
 		} else {
 			monster33[who - 10].movement = 0;
@@ -369,7 +369,7 @@ short spelllist(short who, short special)
 
 	if ((special == 7) || (special == 3)) {
 		if (who < 9) {
-			c[who].pad3d = c[who].pad3d / 2;
+			c[who].movement = c[who].movement / 2;
 			updatechar(who, 3);
 		} else {
 			monster33[who - 10].movement = monster33[who - 10].movement / 2;
@@ -402,11 +402,11 @@ short spelllist(short who, short special)
 		age_delta = (short)(tempfloat * (float)age_delta);
 		c[who].age += age_delta;
 		characterl = c[who];
-		temp = NEW_515_seg03_4FC4(c[who].age, c[who].race, c[who].agegroup);
+		temp = check_age_group(c[who].age, c[who].race, c[who].agegroup);
 		c[who] = characterl;
 		if (temp != 0) {
 			if (FrontWindow() == look) saveback();
-			NEW_515_seg03_506C(who, c[who].agegroup, 0);
+			show_age_group_dialog(who, c[who].agegroup, 0);
 			if (FrontWindow() == look) updatemain(FALSE, -1);
 			else if (FrontWindow() == charstat) cleanage = 1;
 		}
@@ -424,11 +424,11 @@ short spelllist(short who, short special)
 		c[who].stamina -= temp;
 		if (c[who].stamina < 1) c[who].stamina = 1;
 		characterl = c[who];
-		temp = NEW_515_seg03_4FC4(c[who].age, c[who].race, c[who].agegroup);
+		temp = check_age_group(c[who].age, c[who].race, c[who].agegroup);
 		c[who] = characterl;
 		if (temp != 0) {
 			if (FrontWindow() == look) saveback();
-			NEW_515_seg03_506C(who, c[who].agegroup, 1);
+			show_age_group_dialog(who, c[who].agegroup, 1);
 			if (FrontWindow() == look) updatemain(FALSE, -1);
 			else if (FrontWindow() == charstat) cleanage = 1;
 		}

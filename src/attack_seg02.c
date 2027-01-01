@@ -49,7 +49,7 @@ short attack(short chare, short mon)
 			loadspell2(item.sp2);
 			if (spellinfo[26] == 9) {
 				if (character.condition[25]) {
-					if (character.pad6a2 >= 8) return 0;
+					if (character.handtohand >= 8) return 0;
 					if (toweap(chare)) {
 						character = c[chare];
 						loaditem_515(character.armor[2]);
@@ -211,7 +211,7 @@ moveon:
 
 		if (character.condition[21]) damage += 3;
 		if (!character.armor[2]) {
-			damage += Rand(character.pad6a2);
+			damage += Rand(character.handtohand);
 		} else {
 			if (mon > 9) {
 				MON2[mon - 10].pad77 = 1;
@@ -307,7 +307,7 @@ moveon:
 				showresults(mon, -40, chare);
 			}
 			if (c[mon].condition[1]) damage = c[mon].stamina;
-			c[mon].pad1a = 1;
+			c[mon].beenattacked = 1;
 			c[mon].stamina -= (damage + specialdam);
 			c[mon].stat_damtaken += (long)(damage + specialdam);
 			if (c[mon].stamina <= 0) {

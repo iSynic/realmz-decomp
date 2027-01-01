@@ -582,7 +582,7 @@ doit:
 			c[chare].stamina -= specialdam;
 			c[chare].stamina -= damage;
 			if ((c[chare].stamina < 1) && (c[chare].stamina > -10)) c[chare].bleeding = 1;
-			c[chare].pad1a = 1;
+			c[chare].beenattacked = 1;
 		} else {
 			/* Added in 3.3: weapon condition-on-hit */
 			if (addcond) {

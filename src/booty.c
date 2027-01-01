@@ -269,7 +269,7 @@ skip_combat_booty:
 	for (t = 0; t <= charnum; t++) {
 		if ((c[t].stamina > 0) && (c[t].condition[25] >= 0) && (c[t].inbattle)) {
 			charxp = (float)shareamount;
-			NEW_515_seg02_355C(c[t].race, 0);
+			load_race_caste(c[t].race, 0);
 			if ((c[t].age / 365L) >= *(short *)(&race_rec_515[0xC0])) {
 				charxp *= 0.6666666f;
 			}
@@ -664,7 +664,7 @@ update2:
 			for (t = 0; t <= charnum; t++) {
 				flag[t] = 0;
 				if ((c[t].exp > 0) && (c[t].stamina > 0)) {
-					NEW_515_seg02_1348(c[t].level, c[t].caste, t);
+					set_caste_exp(c[t].level, c[t].caste, t);
 					if (levelup(t, 0) && c[t].spellpointsmax) {
 						if (c[t].spellcaste) {
 							if (*(short *)(caste_rec_515 + 0x56 + (c[t].spellcaste - 1) * 6) <= c[t].level)

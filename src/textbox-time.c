@@ -186,11 +186,11 @@ typedef struct MacTm18 {
 					for (t = 0; t <= charnum; t++) {
 						c[t].age++;
 						characterl = c[t];
-						temp = NEW_515_seg03_4FC4(c[t].age, c[t].race, c[t].agegroup);
+						temp = check_age_group(c[t].age, c[t].race, c[t].agegroup);
 						c[t] = characterl;
 						if (temp) {
 							in_func();
-							NEW_515_seg03_506C(t, c[t].agegroup, (temp < 0) ? 1 : 0);
+							show_age_group_dialog(t, c[t].agegroup, (temp < 0) ? 1 : 0);
 							updatemain(1, -1);
 							centerpict(0);
 							updatecontrols();

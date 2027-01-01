@@ -782,11 +782,11 @@ short HandleMenuChoice(void)
 			break;
 
 		case 5: /* Install Scenario (6.1.2) */
-			NEW_515_seg02_0C4E(1);
+			install_scenario(1);
 			break;
 
 		case 6: /* Uninstall Scenario (6.1.2) */
-			NEW_515_seg02_0C4E(0);
+			install_scenario(0);
 			break;
 
 		default: /* Select Scenario */

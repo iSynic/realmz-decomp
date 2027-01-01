@@ -108,7 +108,7 @@ void ShowStats(short show_score)
 	DialogNum(35, characterl.dodge);
 	TextSize(16);
 	RGBForeColor(&cyancolor);
-	DialogNum(36, characterl.pad6a2);
+	DialogNum(36, characterl.handtohand);
 
 	TextSize(20);
 	DialogNum(32, characterl.level);

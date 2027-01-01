@@ -81,7 +81,7 @@ void updatespec(short caste, short mode)
 	characterl.dodge = clamp_515(characterl.dodge, 0, 100);
 	characterl.missile = clamp_515(characterl.missile, 0, 100);
 	characterl.magres = clamp_515(characterl.magres, 0, 100);
-	characterl.pad0c = clamp_515(characterl.pad0c, 0, 100);
+	characterl.twohand = clamp_515(characterl.twohand, 0, 100);
 	characterl.damage = clamp_515(characterl.damage, 0, 200);
-	characterl.pad6a2 = clamp_515(characterl.pad6a2, 0, 200);
+	characterl.handtohand = clamp_515(characterl.handtohand, 0, 200);
 }

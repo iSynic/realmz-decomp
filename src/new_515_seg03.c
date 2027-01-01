@@ -1,8 +1,8 @@
 /* Realmz 5.1.5 -- new_515_seg03.c */
 
-/****************************** NEW_515_seg03_2748 (CODE 03 + 0x2748, 326B) ******************/
+/****************************** checklayout_grid (CODE 03 + 0x2748, 326B) ******************/
 /* Checks scenario Layout grid (8x16 shorts) for adjacent land level when crossing map edge. */
-short NEW_515_seg03_2748(long cur_land)
+short checklayout_grid(long cur_land)
 {
 	FILE *fp;
 	short cur_id, row, col;
@@ -35,9 +35,9 @@ found:
 	return mapgrid_515[row][col];
 }
 
-/****************************** NEW_515_seg03_3472 (CODE 03 + 0x3472, 102B) ******************/
+/****************************** count_party_item_charges (CODE 03 + 0x3472, 102B) ******************/
 /* Counts total charges of item `itemid` across all party members. */
-short NEW_515_seg03_3472(short itemid)
+short count_party_item_charges(short itemid)
 {
 	short total = 0;
 	short i, j;
@@ -51,9 +51,9 @@ short NEW_515_seg03_3472(short itemid)
 	return total;
 }
 
-/****************************** NEW_515_seg03_4598 (CODE 03 + 0x4598, 1844B) *****************/
+/****************************** view_caste_info (CODE 03 + 0x4598, 1844B) *****************/
 /* Interactive Caste Info browser dialog (DLOG 131 + popup MENU 131). */
-short NEW_515_seg03_4598(short mode)
+short view_caste_info(short mode)
 {
 	DialogPtr dlg;
 	MenuHandle popup;
@@ -225,9 +225,9 @@ redraw:
 	}
 }
 
-/****************************** NEW_515_seg03_535A (CODE 03 + 0x535A, 282B) ******************/
+/****************************** apply_age_mods (CODE 03 + 0x535A, 282B) ******************/
 /* Applies (sign = +1) or reverses (sign = -1) racial age-group stat modifiers to characterl. */
-short NEW_515_seg03_535A(short race, short agegroup, short sign)
+short apply_age_mods(short race, short agegroup, short sign)
 {
 	signed char *mods;
 	short i;
@@ -260,9 +260,9 @@ short NEW_515_seg03_535A(short race, short agegroup, short sign)
 	return 0;
 }
 
-/****************************** NEW_515_seg03_4FC4 (CODE 03 + 0x4FC4, 168B) ******************/
+/****************************** check_age_group (CODE 03 + 0x4FC4, 168B) ******************/
 /* Checks whether `age` (in days) crosses a racial age-group boundary for `race`. */
-short NEW_515_seg03_4FC4(long age, short race, short cur_agegroup)
+short check_age_group(long age, short race, short cur_agegroup)
 {
 	short years, i, grp;
 	short *ranges;
@@ -277,11 +277,11 @@ short NEW_515_seg03_4FC4(long age, short race, short cur_agegroup)
 			if (cur_agegroup != grp) {
 				if (cur_agegroup < grp && cur_agegroup < 5) {
 					characterl.agegroup++;
-					NEW_515_seg03_535A(race, characterl.agegroup, 1);
+					apply_age_mods(race, characterl.agegroup, 1);
 					return 1;
 				}
 				if (grp < cur_agegroup && cur_agegroup > 1) {
-					NEW_515_seg03_535A(race, characterl.agegroup, -1);
+					apply_age_mods(race, characterl.agegroup, -1);
 					characterl.agegroup--;
 					return -1;
 				}
@@ -291,9 +291,9 @@ short NEW_515_seg03_4FC4(long age, short race, short cur_agegroup)
 	return 0;
 }
 
-/****************************** NEW_515_seg03_506C (CODE 03 + 0x506C, 750B) ******************/
+/****************************** show_age_group_dialog (CODE 03 + 0x506C, 750B) ******************/
 /* Displays character age-group transition dialog (DLOG 192). */
-short NEW_515_seg03_506C(short who, short agegroup, short younger)
+short show_age_group_dialog(short who, short agegroup, short younger)
 {
 	DialogPtr dlg;
 	signed char *mods;

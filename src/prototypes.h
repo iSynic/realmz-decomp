@@ -241,8 +241,8 @@ extern void scratch(); /* misc_seg11.c */
 extern void scratch2(); /* misc_seg11.c */
 extern pascal void scrollitems(ControlHandle dummycontrol, short theCode); /* main_seg11.c */
 extern void scrolltext(); /* scrolltext.c */
-extern short seg09_15ae(); /* share-movecost-dialog_seg09.c */
-extern void seg09_2396(); /* showresults_seg09.c */
+extern short check_los_weight(); /* share-movecost-dialog_seg09.c */
+extern void load_dark_mask(); /* showresults_seg09.c */
 extern BitMap *get_dark_mask_bm(); /* showresults_seg09.c */
 extern void selectmusic(); /* selectmusic.c */
 extern short selectportrait(); /* partyselect_seg12.c */
@@ -390,7 +390,7 @@ extern short yesno(); /* question.c */
 #define items_func items
 #define kill_monster_33 destroymonster
 #define killchar(x) partyloss(0)
-#define loaddark seg09_2396
+#define loaddark load_dark_mask
 #define loadpref_aux getpref
 #define loadspell3 loadspell2
 #define mainscreeninit openmain
@@ -479,49 +479,37 @@ extern short showiteminfo_515(); /* new_515_seg09.c */
 extern short clamp_515(); /* new_515_seg08.c */
 extern void equip_start_items_515(); /* new_515_seg08.c */
 extern void pickrace_515(); /* new_515_seg08.c */
-extern short NEW_515_seg08_36C6(); /* code08_b_segment.c */
-extern short NEW_515_seg02_0C4E(); /* new_515_seg02.c */
-extern short NEW_515_seg02_1348(); /* new_515_seg02.c */
-extern short NEW_515_seg02_3256(); /* new_515_seg02.c */
-extern void NEW_515_seg02_329C(); /* new_515_seg02.c */
-extern short NEW_515_seg02_3320(); /* new_515_seg02.c */
-extern short NEW_515_seg02_3472(); /* new_515_seg02.c */
-extern short NEW_515_seg02_3502(); /* new_515_seg02.c */
-extern short NEW_515_seg02_355C(); /* new_515_seg02.c */
-extern short NEW_515_seg02_35F4(); /* new_515_seg02.c */
-extern short NEW_515_seg02_373A(); /* new_515_seg02.c */
-extern short NEW_515_seg02_388C(); /* new_515_seg02.c */
-extern void NEW_515_seg02_3F00(); /* new_515_seg02.c */
-extern short NEW_515_seg02_4D1A(); /* new_515_seg02.c */
-extern short NEW_515_seg02_4D58(); /* new_515_seg02.c */
-extern short NEW_515_seg03_2748(); /* new_515_seg03.c */
-extern short NEW_515_seg03_3472(); /* new_515_seg03.c */
-extern short NEW_515_seg03_4598(); /* new_515_seg03.c */
-extern short NEW_515_seg03_4FC4(); /* new_515_seg03.c */
-extern short NEW_515_seg03_506C(); /* new_515_seg03.c */
-extern short NEW_515_seg03_535A(); /* new_515_seg03.c */
-extern void NEW_515_seg06_6478(); /* loadland-loadpixmap.c */
+extern short show_scenario_restrictions(); /* code08_b_segment.c */
+extern short install_scenario(); /* new_515_seg02.c */
+extern short set_caste_exp(); /* new_515_seg02.c */
+extern short checkreg_game(); /* new_515_seg02.c */
+extern void DialogSignedNum(); /* new_515_seg02.c */
+extern short drag_custom_icon(); /* new_515_seg02.c */
+extern short copy_resource_id(); /* new_515_seg02.c */
+extern short remove_resource_id(); /* new_515_seg02.c */
+extern short load_race_caste(); /* new_515_seg02.c */
+extern short validate_party_chars(); /* new_515_seg02.c */
+extern short set_char_verify(); /* new_515_seg02.c */
+extern short check_char_verify(); /* new_515_seg02.c */
+extern void selectmusic_515(); /* new_515_seg02.c */
+extern short open_data_races(); /* new_515_seg02.c */
+extern short open_data_castes(); /* new_515_seg02.c */
+extern short checklayout_grid(); /* new_515_seg03.c */
+extern short count_party_item_charges(); /* new_515_seg03.c */
+extern short view_caste_info(); /* new_515_seg03.c */
+extern short check_age_group(); /* new_515_seg03.c */
+extern short show_age_group_dialog(); /* new_515_seg03.c */
+extern short apply_age_mods(); /* new_515_seg03.c */
+extern void loaditem_fast(); /* loadland-loadpixmap.c */
 extern short loadtileset_515(); /* new_515_seg06.c */
-extern short NEW_515_seg14_28A6(); /* new_515_seg14.c */
-#define checkreg_515 NEW_515_seg02_3256
-#define selectmusic NEW_515_seg02_3F00
-#define DialogSignedNum NEW_515_seg02_329C
-#define load_race_caste_515 NEW_515_seg02_355C
-#define open_data_races_515 NEW_515_seg02_4D1A
-#define loaditem_515 NEW_515_seg06_6478
-#define NEW_515_seg05_2710 getnumspells
-#define NEW_515_seg08_0A96 clamp_515
-#define NEW_515_seg08_0ABC equip_start_items_515
-#define NEW_515_seg08_3F56 plotportrait
-#define NEW_515_seg08_5A9E pickrace_515
-#define NEW_515_seg09_566C getmovecost_515
-#define NEW_515_seg09_5E56 popup_strlist
-#define NEW_515_seg09_6950 canuseitem
-#define NEW_515_seg09_6B16 showiteminfo_515
+extern short checkreg_scenario(); /* new_515_seg14.c */
+#define checkreg_515 checkreg_game
+#define selectmusic selectmusic_515
+#define load_race_caste_515 load_race_caste
+#define open_data_races_515 open_data_races
+#define loaditem_515 loaditem_fast
 #undef getmovecost
 #define getmovecost getmovecost_515
-#define NEW_515_seg06_6798 loadtileset_515
-#define NEW_515_seg11_3E34 viewcharacter
 
 /* Realmz 6.1.2 new cross-segment prototypes */
 extern short showcondition(); /* showcondition.c */

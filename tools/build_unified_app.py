@@ -388,11 +388,14 @@ def build_10_slot_wrappers(ver_dir: Path, thinkc_dir: Path = build_thinkc5.DEFAU
         )
 
     rg_txt = _strip_sys_includes((src_dir / "realmz_globals.h").read_text(encoding="utf-8", errors="replace"))
+    rt_path = src_dir / "realmz_types.h"
+    rt_txt = _strip_sys_includes(rt_path.read_text(encoding="utf-8", errors="replace")) if rt_path.exists() else ""
     pp5_h_path = ver_dir / "libs" / "playerpro5" / "include" / "PlayerPRO5.h"
     pp5_h_txt = _strip_sys_includes(pp5_h_path.read_text(encoding="utf-8", errors="replace")) if pp5_h_path.exists() else ""
     vh_txt = _strip_sys_includes(
         (src_dir / "variables.h").read_text(encoding="utf-8", errors="replace")
         .replace('#include "realmz_globals.h"', rg_txt)
+        .replace('#include "realmz_types.h"', rt_txt)
         .replace('#include "PlayerPRO5.h"', pp5_h_txt)
     )
     ph_txt = _strip_sys_includes((src_dir / "prototypes.h").read_text(encoding="utf-8", errors="replace"))
@@ -607,11 +610,14 @@ def build_13_slot_wrappers_33(ver_dir: Path, thinkc_dir: Path = build_thinkc5.DE
         )
 
     rg_txt = _strip_sys_includes((src_dir / "realmz_globals.h").read_text(encoding="utf-8", errors="replace"))
+    rt_path = src_dir / "realmz_types.h"
+    rt_txt = _strip_sys_includes(rt_path.read_text(encoding="utf-8", errors="replace")) if rt_path.exists() else ""
     pp5_h_path = ver_dir / "libs" / "playerpro5" / "include" / "PlayerPRO5.h"
     pp5_h_txt = _strip_sys_includes(pp5_h_path.read_text(encoding="utf-8", errors="replace")) if pp5_h_path.exists() else ""
     vh_txt = _strip_sys_includes(
         (src_dir / "variables.h").read_text(encoding="utf-8", errors="replace")
         .replace('#include "realmz_globals.h"', rg_txt)
+        .replace('#include "realmz_types.h"', rt_txt)
         .replace('#include "PlayerPRO5.h"', pp5_h_txt)
     )
     ph_txt = _strip_sys_includes((src_dir / "prototypes.h").read_text(encoding="utf-8", errors="replace"))
