@@ -277,7 +277,7 @@ skip_combat_booty:
 #ifdef REALMZ_UNIFIED_BUILD
 	MoveWindow(bootywindow, GlobalLeft, GlobalTop, 0);
 #else
-	MoveWindow(bootywindow, backrect.left, backrect.top, 0);
+	MoveWindow(bootywindow, GlobalLeft, GlobalTop, 0);
 #endif
 	ShowWindow(bootywindow);
 	EraseRect(&bootywindow->portRect);

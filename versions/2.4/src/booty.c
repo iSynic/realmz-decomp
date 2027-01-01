@@ -169,7 +169,7 @@ char mode;
 	bootywindow = GetNewCWindow(130, 0L, (WindowPtr)-1L);
 	SetPort(bootywindow);
 	TextFont(font);
-	MoveWindow(bootywindow, backrect.left, backrect.top, 0);
+	MoveWindow(bootywindow, GlobalLeft, GlobalTop, 0);
 	ShowWindow(bootywindow);
 
 update2:

@@ -27,10 +27,10 @@ void beast(short who, short mode)
 	ForeColor(yellowColor);
 
 	if (winjump) {
-		MoveWindow(gGeneration, backrect.left + 142, backrect.top + 40, 0);
+		MoveWindow(gGeneration, GlobalLeft + 142, GlobalTop + 40, 0);
 		ShowWindow(gGeneration);
 	} else {
-		MoveWindow(gGeneration, backrect.left + 80, backrect.top + 333, 0);
+		MoveWindow(gGeneration, GlobalLeft + 80, GlobalTop + 333, 0);
 		ShowWindow(gGeneration);
 	}
 

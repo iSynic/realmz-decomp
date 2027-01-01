@@ -21,7 +21,7 @@ refresh:
 
 	needdungeonupdate = TRUE;
 
-	MoveWindow(preferwindow, backrect.left + 70, backrect.top, FALSE);
+	MoveWindow(preferwindow, GlobalLeft + 70, GlobalTop, FALSE);
 	ShowWindow(preferwindow);
 	EraseRect(&thePort->portRect);
 	gCurrent = preferwindow;

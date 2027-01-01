@@ -66,7 +66,7 @@ void orderform(void)
 
 	regscreen = GetNewDialog(146, 0L, (WindowPtr)-1L);
 	gCurrent = regscreen;
-	MoveWindow(regscreen, backrect.left + 42, backrect.top + 1, FALSE);
+	MoveWindow(regscreen, GlobalLeft + 42, GlobalTop + 1, FALSE);
 	ShowWindow(regscreen);
 	SetPort(regscreen);
 

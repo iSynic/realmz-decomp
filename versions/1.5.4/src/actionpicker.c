@@ -27,7 +27,7 @@ short actionpicker(void)
 	TextFont(font);
 	ForeColor(blackColor);
 	BackColor(whiteColor);
-	MoveWindow(gGeneration, backrect.left + 407, backrect.top + 4, 0);
+	MoveWindow(gGeneration, GlobalLeft + 407, GlobalTop + 4, 0);
 	ShowWindow(gGeneration);
 
 	GetDItem(gGeneration, 9, &itemType, &itemHandle, &temp);
