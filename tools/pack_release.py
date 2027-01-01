@@ -67,17 +67,134 @@ NOTES
 """
 
 
+_CRC16_ARC_TABLE = tuple(
+    (lambda c: [c := ((c >> 1) ^ 0xA001) if (c & 1) else (c >> 1) for _ in range(8)][-1])(i)
+    for i in range(256)
+)
+
+
 def crc16_arc(data: bytes) -> int:
     """Classic StuffIt 1.5.1 CRC-16 (CRC-16/ARC, reflected poly 0xA001, init 0)."""
+    table = _CRC16_ARC_TABLE
     crc = 0
     for b in data:
-        crc ^= b
-        for _ in range(8):
-            if crc & 1:
-                crc = (crc >> 1) ^ 0xA001
-            else:
-                crc >>= 1
+        crc = (crc >> 8) ^ table[(crc ^ b) & 0xFF]
     return crc & 0xFFFF
+
+
+def lzw_compress_sit14(data: bytes) -> bytes:
+    """StuffIt 1.5.1 Method 2 (14-bit LSB-first LZW, Unix compress block mode).
+
+    Codes 0..255 are literal bytes; 256 is CLEAR (followed by 0-code padding to
+    the next 8-code block boundary); dictionary codes 257..16383 grow from 9 to
+    14 bits, matching StuffIt Expander 1.5.1+, The Unarchiver, and Systemless.
+    """
+    n = len(data)
+    if n < 4:
+        return data
+
+    out = bytearray()
+    bit_buf = 0
+    bit_count = 0
+    code_size = 9
+    max_for_width = 512  # 1 << code_size
+    next_code = 257
+    codes_in_block = 0
+    table: dict[int, int] = {}
+
+    # Adaptive clear checkpoint (Unix compress style) once dictionary fills
+    CHECK_GAP = 10000
+    checkpoint = CHECK_GAP
+    best_ratio = 0.0
+    in_bytes = 1
+    out_bytes_start = 0
+
+    w = data[0]
+    table_get = table.get
+    out_append = out.append
+
+    for b in data[1:]:
+        in_bytes += 1
+        key = (w << 8) | b
+        nxt = table_get(key)
+        if nxt is not None:
+            w = nxt
+            continue
+
+        # Emit w using current code_size (LSB-first)
+        bit_buf |= w << bit_count
+        bit_count += code_size
+        while bit_count >= 8:
+            out_append(bit_buf & 0xFF)
+            bit_buf >>= 8
+            bit_count -= 8
+        codes_in_block += 1
+
+        if next_code < 16384:
+            table[key] = next_code
+            next_code += 1
+            if next_code > max_for_width and code_size < 14:
+                code_size += 1
+                max_for_width <<= 1
+        elif in_bytes >= checkpoint:
+            checkpoint = in_bytes + CHECK_GAP
+            cur_out = len(out) - out_bytes_start
+            ratio = (in_bytes / cur_out) if cur_out > 0 else 1e9
+            if ratio >= best_ratio:
+                best_ratio = ratio
+            else:
+                # Compression degraded after table filled: emit CLEAR (256)
+                # and pad to an 8-code block boundary.
+                bit_buf |= 256 << bit_count
+                bit_count += code_size
+                while bit_count >= 8:
+                    out_append(bit_buf & 0xFF)
+                    bit_buf >>= 8
+                    bit_count -= 8
+                codes_in_block += 1
+
+                rem = codes_in_block & 7
+                if rem:
+                    pad_bits = (8 - rem) * code_size
+                    bit_count += pad_bits
+                    while bit_count >= 8:
+                        out_append(bit_buf & 0xFF)
+                        bit_buf >>= 8
+                        bit_count -= 8
+
+                table.clear()
+                code_size = 9
+                max_for_width = 512
+                next_code = 257
+                codes_in_block = 0
+                best_ratio = 0.0
+                out_bytes_start = len(out)
+                in_bytes = 1
+                checkpoint = CHECK_GAP
+
+        w = b
+
+    # Emit final code and flush any remaining partial byte
+    bit_buf |= w << bit_count
+    bit_count += code_size
+    while bit_count >= 8:
+        out_append(bit_buf & 0xFF)
+        bit_buf >>= 8
+        bit_count -= 8
+    if bit_count:
+        out_append(bit_buf & 0xFF)
+
+    return bytes(out)
+
+
+def sit_compress_fork(raw: bytes, compress: bool = True) -> tuple[int, bytes]:
+    """Return (method, payload): Method 2 (14-bit LZW) if smaller, else Method 0 (stored)."""
+    if not compress or len(raw) < 16:
+        return 0, raw
+    comp = lzw_compress_sit14(raw)
+    if len(comp) < len(raw):
+        return 2, comp
+    return 0, raw
 
 
 def crc16_xmodem(data: bytes) -> int:
@@ -108,18 +225,24 @@ def sit_header(
     fndr_flags: int,
     ctime: int,
     mtime: int,
-    rsrc_data: bytes,
-    data_fork: bytes,
+    rsrc_raw: bytes,
+    data_raw: bytes,
+    rsrc_comp: bytes | None = None,
+    data_comp: bytes | None = None,
 ) -> bytes:
-    """Build a 112-byte StuffIt 1.5.1 entry header + forks (method 0 stored, 32/33 folder)."""
+    """Build a 112-byte StuffIt 1.5.1 entry header + forks (method 0/2 file, 32/33 folder)."""
     name_bytes = name.encode("mac_roman")
     if len(name_bytes) > 63:
         raise ValueError(f"Mac filename too long (>63 bytes): {name!r}")
     name_padded = name_bytes + b"\x00" * (63 - len(name_bytes))
-    rlen = len(rsrc_data)
-    dlen = len(data_fork)
-    rcrc = crc16_arc(rsrc_data) if rlen else 0
-    dcrc = crc16_arc(data_fork) if dlen else 0
+    rsrc_payload = rsrc_raw if rsrc_comp is None else rsrc_comp
+    data_payload = data_raw if data_comp is None else data_comp
+    rlen = len(rsrc_raw)
+    dlen = len(data_raw)
+    crlen = len(rsrc_payload)
+    cdlen = len(data_payload)
+    rcrc = crc16_arc(rsrc_raw) if rlen else 0
+    dcrc = crc16_arc(data_raw) if dlen else 0
 
     hdr_110 = struct.pack(
         ">BBB63s4s4sHIIIIIIHH6s",
@@ -134,15 +257,15 @@ def sit_header(
         mtime,
         rlen,
         dlen,
-        rlen,
-        dlen,
+        crlen,
+        cdlen,
         rcrc,
         dcrc,
         b"\x00" * 6,
     )
     assert len(hdr_110) == 110
     hcrc = crc16_arc(hdr_110)
-    return hdr_110 + struct.pack(">H", hcrc) + rsrc_data + data_fork
+    return hdr_110 + struct.pack(">H", hcrc) + rsrc_payload + data_payload
 
 
 def build_macbinary2(
@@ -229,7 +352,7 @@ def collect_dual_fork_entries(dir_path: Path) -> tuple[list[tuple[str, bytes, by
 
 def build_archives(app_rsrc: bytes, gem_rsrc: bytes, base_dir: Path, readme_utf8: bytes,
                    readme_mac: bytes, license_utf8: bytes, license_mac: bytes, ts: int,
-                   sit_path: Path, zip_path: Path) -> None:
+                   sit_path: Path, zip_path: Path, sit_compress: bool = True) -> None:
     top_name = "Realmz 8.0.7"
     sit_body = bytearray()
 
@@ -243,7 +366,9 @@ def build_archives(app_rsrc: bytes, gem_rsrc: bytes, base_dir: Path, readme_utf8
         sit_body.extend(sit_header(33, 33, name, b"\x00\x00\x00\x00", b"\x00\x00\x00\x00", 0, ts, ts, b"", b""))
 
     def add_sit_file(name: str, ft: bytes, fc: bytes, flags: int, df: bytes, rf: bytes) -> None:
-        sit_body.extend(sit_header(0, 0, name, ft, fc, flags, ts, ts, rf, df))
+        comp_r, rf_payload = sit_compress_fork(rf, sit_compress)
+        comp_d, df_payload = sit_compress_fork(df, sit_compress)
+        sit_body.extend(sit_header(comp_r, comp_d, name, ft, fc, flags, ts, ts, rf, df, rf_payload, df_payload))
 
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         def add_zip_blob(arcname: str, payload: bytes) -> None:
@@ -323,6 +448,7 @@ def main() -> int:
     ap.add_argument("--gem", type=Path, default=DEFAULT_GEM_RSRC)
     ap.add_argument("--base-dir", type=Path, default=DEFAULT_BASE_DIR)
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
+    ap.add_argument("--no-compress", action="store_true", help="Store forks uncompressed (Method 0) in .sit")
     args = ap.parse_args()
 
     app_rsrc = args.app.read_bytes()
@@ -339,7 +465,8 @@ def main() -> int:
     zip_path = args.out_dir / "Realmz-8.0.7-68k-Music-MacBinary.zip"
 
     build_archives(app_rsrc, gem_rsrc, args.base_dir, readme_utf8, readme_mac,
-                   license_utf8, license_mac, ts, sit_path, zip_path)
+                   license_utf8, license_mac, ts, sit_path, zip_path,
+                   sit_compress=not args.no_compress)
 
     print(f"Wrote {sit_path} ({sit_path.stat().st_size:,} B)")
     print(f"Wrote {zip_path} ({zip_path.stat().st_size:,} B)")
