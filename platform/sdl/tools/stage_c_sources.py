@@ -191,10 +191,11 @@ def normalize_c_types_and_pascal_strings(text: str) -> str:
     return "".join(out)
 
 
-def sync_dir(in_dir: Path, out_dir: Path, exts: tuple[str, ...], force: bool) -> None:
+def sync_dir(in_dir: Path, out_dir: Path, exts: tuple[str, ...], force: bool) -> set[str]:
     out_dir.mkdir(parents=True, exist_ok=True)
     existing = {p.name for p in out_dir.iterdir() if p.is_file()}
     seen: set[str] = set()
+    updated: set[str] = set()
     for p in in_dir.iterdir():
         if not p.is_file() or not p.name.endswith(exts):
             continue
@@ -205,9 +206,11 @@ def sync_dir(in_dir: Path, out_dir: Path, exts: tuple[str, ...], force: bool) ->
         raw = p.read_bytes().decode("latin-1")
         processed = normalize_c_types_and_pascal_strings(raw)
         dst.write_bytes(processed.encode("latin-1"))
+        updated.add(p.name)
     for stale in existing - seen:
         if stale != "_sdl_seg15_game.c":
             (out_dir / stale).unlink(missing_ok=True)
+    return updated
 
 
 def main() -> int:
@@ -233,9 +236,20 @@ def main() -> int:
     proj_out = out_dir / "project"
     pp5_inc_out = out_dir / "libs" / "playerpro5" / "include"
 
-    sync_dir(repo_root / "src", src_out, (".c", ".h"), force)
+    updated_src = sync_dir(repo_root / "src", src_out, (".c", ".h"), force)
     sync_dir(repo_root / "project", proj_out, (".c", ".h"), force)
     sync_dir(repo_root / "libs" / "playerpro5" / "include", pp5_inc_out, (".h",), force)
+
+    # Touch any segment wrapper that includes a modified src/ file so Ninja rebuilds it
+    if updated_src:
+        any_hdr = any(name.endswith(".h") for name in updated_src)
+        for wrapper in proj_out.glob("*.c"):
+            if any_hdr:
+                wrapper.touch()
+            else:
+                wtext = wrapper.read_text(encoding="latin-1")
+                if any(f'"{name}"' in wtext for name in updated_src):
+                    wrapper.touch()
 
     # Create _sdl_seg15_game.c containing only the 3 game files from seg15_c.c
     seg15_game = proj_out / "_sdl_seg15_game.c"

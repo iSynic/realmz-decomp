@@ -1,10 +1,18 @@
 cmake_minimum_required(VERSION 3.24)
+if(POLICY CMP0091)
+    cmake_policy(SET CMP0091 NEW)
+endif()
 
 project(RealmzSDL
     VERSION 8.0.7
     DESCRIPTION "Realmz 8.0.7 Native Cross-Platform SDL3 Port"
     LANGUAGES C CXX
 )
+
+if(MSVC)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>" CACHE STRING "" FORCE)
+    set(SDL_FORCE_STATIC_VCRT ON CACHE BOOL "" FORCE)
+endif()
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -109,7 +117,7 @@ if(MSVC)
     target_compile_options(realmz_core PRIVATE
         /TC
         /W0
-        /Zi
+        $<$<NOT:$<CONFIG:Release>>:/Zi>
         "/FI${CMAKE_CURRENT_SOURCE_DIR}/include/MacHeaders.h"
     )
 else()
@@ -174,8 +182,12 @@ target_link_libraries(Realmz PRIVATE
 if(WIN32)
     target_link_libraries(Realmz PRIVATE dbghelp)
     if(MSVC)
-        target_compile_options(Realmz PRIVATE /Zi)
-        target_link_options(Realmz PRIVATE /DEBUG)
+        target_compile_options(Realmz PRIVATE $<$<NOT:$<CONFIG:Release>>:/Zi>)
+        target_link_options(Realmz PRIVATE
+            $<$<NOT:$<CONFIG:Release>>:/DEBUG>
+            $<$<OR:$<CONFIG:Release>,$<CONFIG:MinSizeRel>>:/SUBSYSTEM:WINDOWS>
+            $<$<OR:$<CONFIG:Release>,$<CONFIG:MinSizeRel>>:/ENTRY:mainCRTStartup>
+        )
     endif()
 endif()
 
