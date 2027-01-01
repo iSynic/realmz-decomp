@@ -322,6 +322,23 @@ short HandleMenuChoice(void)
 					flashmessage("\pMusic set to 44.1 kHz. Relaunch Realmz to apply.", 50, 50, 0, 5000);
 				else
 					flashmessage("\pMusic set to 22.05 kHz. Relaunch Realmz to apply.", 50, 50, 0, 5000);
+			} else if (gMonoAudioMenuItem > 0 && theItem == gMonoAudioMenuItem) {
+				pref_mono_audio = !pref_mono_audio;
+				CheckItem(prefer, gMonoAudioMenuItem, pref_mono_audio);
+				saveprefs();
+#ifdef REALMZ_SDL_BUILD
+				if (MADDriver != 0L)
+					MADDriver->DriverSettings.outPutMode = pref_mono_audio ? P5_OUT_MONO : P5_OUT_DELUXE;
+				if (pref_mono_audio)
+					flashmessage("\pMusic set to Mono.", 50, 50, 0, 5000);
+				else
+					flashmessage("\pMusic set to Stereo.", 50, 50, 0, 5000);
+#else
+				if (pref_mono_audio)
+					flashmessage("\pMusic set to Mono. Relaunch Realmz to apply.", 50, 50, 0, 5000);
+				else
+					flashmessage("\pMusic set to Stereo. Relaunch Realmz to apply.", 50, 50, 0, 5000);
+#endif
 			}
 			/* *** END CHANGES *** */
 			break;

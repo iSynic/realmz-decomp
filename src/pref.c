@@ -109,13 +109,14 @@ void savepref(void)
 	(**(PrefHandle33)new_data_handle).blank1 = blank1;
 	(**(PrefHandle33)new_data_handle).blank2 = (char)currentscenario;
 	/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
-	 * Persist dual-viewport (blank3: 1=640x480, 2=800x600) and music sample rate
-	 * (blank4: 1=22.05 kHz, 2=44.1 kHz) in PRFN #128.
+	 * Persist dual-viewport (blank3: 1=640x480, 2=800x600), music sample rate
+	 * (blank4: 1=22.05 kHz, 2=44.1 kHz), and mono music (blank5: 1=Stereo,
+	 * 2=Mono) in PRFN #128.
 	 */
 	(**(PrefHandle33)new_data_handle).blank3 = pref_screensize ? 2 : 1;
 	(**(PrefHandle33)new_data_handle).blank4 = pref_hq_audio ? 2 : 1;
+	(**(PrefHandle33)new_data_handle).blank5 = pref_mono_audio ? 2 : 1;
 	/* *** END CHANGES *** */
-	(**(PrefHandle33)new_data_handle).blank5 = 0;
 	(**(PrefHandle33)new_data_handle).blank6 = 0;
 	(**(PrefHandle33)new_data_handle).blank7 = 0;
 	(**(PrefHandle33)new_data_handle).blank8 = 0;
@@ -238,6 +239,7 @@ void getpref(void)
 		pref_screensize = (blank3 == 1) ? 0 : 1;
 		pref_hq_audio = (blank4 == 2) ? 1 : 0;
 	}
+	pref_mono_audio = (blank5 == 2) ? 1 : 0;
 	screensize = pref_screensize;
 	/* *** END CHANGES *** */
 

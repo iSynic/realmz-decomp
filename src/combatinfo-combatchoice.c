@@ -754,6 +754,7 @@ if(checkforenemy(1)) C[charup].target=enemy[0];
 else if(C[charup].target<0)
 {
 getnewt:
+if(killmon>=numenemy) { C[charup].attacks=0; return; }
 temp=randrange(0,109);
 if(((temp<6)&&(C[temp].traiter!=C[charup].traiter)&&(C[temp].inbattle))||
 ((temp>9)&&(C[charup].traiter!=M[temp-10].m.traiter)&&(M[temp-10].m.stamina>0)))
@@ -885,7 +886,9 @@ temp=charunder[charup]; charunder[charup]=M[hit-10].m.underneath[1][1]; M[hit-10
 field[pos[charup][0]+fieldx][pos[charup][1]+fieldy]=charup;
 field[MN[hit-10][0]+fieldx][MN[hit-10][1]+fieldy]=hit;
 }
-sound(654); deltax=deltay=0; centerfield(screensize?7:5,screensize?6:5); C[charup].movement-=5; combatupdate2(charup); return;
+sound(654); deltax=deltay=0; centerfield(screensize?7:5,screensize?6:5); C[charup].movement-=5; combatupdate2(charup);
+if((poss)||(C[charup].condition[25])) delay(delayspeed/2);
+return;
 }
 else
 {
@@ -914,6 +917,13 @@ charunder[charup]=field[pos[charup][0]+fieldx+deltax][pos[charup][1]+fieldy+delt
 field[pos[charup][0]+fieldx+deltax][pos[charup][1]+fieldy+deltay]=charup;
 pos[charup][0]+=deltax; pos[charup][1]+=deltay;
 drawbody(charup,0,0); sound(tiledef_515[charunder[charup]-1000].sound); collide(charup,FALSE);
+/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+ * Pace auto-combat / possessed character movement step-by-step (matching
+ * movemonster.c's delay(delayspeed / 2)) so characters visibly walk tile-by-tile
+ * instead of teleporting instantaneously on fast hosts.
+ */
+if((poss)||(C[charup].condition[25])) delay(delayspeed/2);
+/* *** END CHANGES *** */
 if(C[charup].stamina<1) { C[charup].movement=C[charup].attacks=0; return; }
 }
 else { if(checkforenemy(2)) { getup(FALSE); return; } }

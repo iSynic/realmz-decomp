@@ -311,6 +311,8 @@ void centerpict(void)
 	}
 
 	/********** blit offscreen buffer to look window (with dark mask if needed) **********/
+	ForeColor(blackColor);
+	BackColor(whiteColor);
 	if (!randlevel.tail_odd) {
 		CopyBits(*gbuff1, &look->portBits, &lookrect, &lookrect, 0, 0L);
 	} else {

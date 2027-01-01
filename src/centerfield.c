@@ -96,6 +96,9 @@ char x, y;
 
 	/* Added in 3.3: redraw spell targets and blit gbuff1 to look window */
 	if (inspell_s) showtargets(1);
+	SetPort(look);
+	ForeColor(blackColor);
+	BackColor(whiteColor);
 	/* Added in 6.1.2: draw range hashmarks via gedge when active combatant is PC */
 	if ((q[lightthresh] < 9) && (usehashmarks)) {
 		CopyBits(*gbuff1, (BitMap *)*gedge, &backrect, &backrect, 0, 0L);

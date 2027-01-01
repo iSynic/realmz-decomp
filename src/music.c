@@ -33,6 +33,8 @@ void music(short mode, short song)
 		MADGetBestDriver(&gMADInit);
 		if (!pref_hq_audio && gMADInit.outPutRate > 0x56220000UL)
 			gMADInit.outPutRate = 0x56220000UL; /* 22.05 kHz */
+		if (pref_mono_audio)
+			gMADInit.outPutMode = P5_OUT_MONO;
 		gMADInit.repeatMusic = TRUE;
 		gMADInit.MicroDelaySize = 0;
 		gMADInit.Reverb = FALSE;

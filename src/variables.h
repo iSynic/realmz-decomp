@@ -716,7 +716,6 @@ typedef struct {
 	Boolean gPlayMode;
 	Player3D gPlayer;
 	char gPlaying;
-	short gQuit33;
 	Boolean gReading;
 	Boolean gRepeatMusic;
 	ControlHandle gRightCtrl;
@@ -934,7 +933,6 @@ typedef struct {
 	ControlHandle moneybut;
 	MonsterRecord204 monpick204;
 	MonRec33 monpick33;
-	char monpos33[100][2];
 	char monpos_flag;
 	ControlHandle monsterbut;
 	short monstercastblock;
@@ -1223,7 +1221,6 @@ typedef struct {
 	TymeStruct33 tyme33;
 	short tyme_day;
 	short tyme_yday;
-	short undead33;
 	short undead_33;
 	char undox204;
 	char undoy204;
@@ -1351,6 +1348,8 @@ typedef struct {
 	short gScreenSizeMenuItem;
 	short pref_hq_audio;
 	short gAudioRateMenuItem;
+	short pref_mono_audio;
+	short gMonoAudioMenuItem;
 	rmz_s32 gProfileScore;
 } RealmzState;
 extern RealmzState *gS_ptr;
@@ -1618,7 +1617,7 @@ extern RealmzState *gS_ptr;
 #define gPillarsPix (gS.gPillarsPix)
 #define gPillarsWorld (gS.gPillarsWorld)
 #define gPlayer (gS.gPlayer)
-#define gQuit33 (gS.gQuit33)
+#define gQuit33 gQuit
 #define gReading (gS.gReading)
 #define gRepeatMusic (gS.gRepeatMusic)
 #define gRightCtrl shopitemsvert
@@ -1778,7 +1777,7 @@ extern RealmzState *gS_ptr;
 #define mon_turn_idx lightthresh
 #define moneybut (gS.moneybut)
 #define monpick33 (*(MonRec33 *)&monpick)
-#define monpos33 (gS.monpos33)
+#define monpos33 monpos
 #define monpos_flag (spellinfo[23]) /* spellinfo.targettype */
 #define monsterbut (gS.monsterbut)
 #define monstercastblock didattack /* unify monster cast-after-melee block */
@@ -2013,7 +2012,7 @@ extern RealmzState *gS_ptr;
 #define tyme33 (*(TymeStruct33 *)tyme)
 #define tyme_day (((short *)tyme)[7])
 #define tyme_yday tyme_day
-#define undead33 (gS.undead33)
+#define undead33 undead
 #define undox204 (gS.undox204)
 #define undoy204 (gS.undoy204)
 #define up_g up
@@ -2146,6 +2145,8 @@ extern RealmzState *gS_ptr;
 #define gScreenSizeMenuItem (gS.gScreenSizeMenuItem)
 #define pref_hq_audio (gS.pref_hq_audio)
 #define gAudioRateMenuItem (gS.gAudioRateMenuItem)
+#define pref_mono_audio (gS.pref_mono_audio)
+#define gMonoAudioMenuItem (gS.gMonoAudioMenuItem)
 #define gProfileScore (gS.gProfileScore)
 #define musicvol oldvolume
 #define save_opts musictoggle

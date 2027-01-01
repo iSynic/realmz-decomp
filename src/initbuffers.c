@@ -30,8 +30,25 @@ void initbuffers(void)
 
 	allocbuffers();
 
-	gColorTable = (**(**gMainDevice).gdPMap).pmTable;
-	err = HandToHand((Handle *)&gColorTable);
+	/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+	 * Use standard 8-bit System CLUT (GetCTable(8)) when the display is in
+	 * 16/32-bit direct color (e.g. SheepShaver Thousands/Millions of colors),
+	 * where gdPMap->pmTable has no 256-color table.
+	 */
+#ifndef REALMZ_SDL_BUILD
+	if ((**(**gMainDevice).gdPMap).pixelSize != 8 ||
+	    (**(**(**gMainDevice).gdPMap).pmTable).ctSize < 255)
+	{
+		gColorTable = GetCTable(8);
+		err = (gColorTable != 0L) ? noErr : memFullErr;
+	}
+	else
+#endif
+	{
+		gColorTable = (**(**gMainDevice).gdPMap).pmTable;
+		err = HandToHand((Handle *)&gColorTable);
+	}
+	/* *** END CHANGES *** */
 	if (err == noErr)
 	{
 		(**gColorTable).ctFlags = 0;

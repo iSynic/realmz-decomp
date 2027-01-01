@@ -242,7 +242,9 @@ PortSurface* QD_RegisterPort(GrafPtr port, const Rect& bounds, bool is_window, v
     port->portRect = {0, 0, static_cast<short>(h), static_cast<short>(w)};
     port->portBits.bounds = port->portRect;
     port->pnSize = {1, 1};
+    port->pnMode = patCopy;
     port->txSize = 12;
+    port->txMode = srcOr; /* Classic Mac OpenPort/OpenCPort default (transparent text) */
     port->fgColor = blackColor;
     port->bkColor = whiteColor;
 

@@ -249,10 +249,17 @@ void SDLCALL music_audio_cb(void* userdata, SDL_AudioStream* stream, int additio
             if (rc != 0) {
                 std::memset(drv->mix_buf, 0, chunk_bytes);
             } else {
-                /* Apply live VolGlobal (0..64) scaling */
+                /* Apply live VolGlobal (0..64) scaling and optional Mono downmix */
                 long vg = std::clamp<long>(drv->public_rec.VolGlobal, 0, 64);
-                if (vg < 64) {
-                    int n_samples = chunk_bytes / 2;
+                bool mono = (drv->public_rec.DriverSettings.outPutMode == P5_OUT_MONO);
+                int n_samples = chunk_bytes / 2;
+                if (mono) {
+                    for (int i = 0; i + 1 < n_samples; i += 2) {
+                        int32_t m = (static_cast<int32_t>(drv->mix_buf[i]) + static_cast<int32_t>(drv->mix_buf[i + 1])) >> 1;
+                        if (vg < 64) m = (m * vg) >> 6;
+                        drv->mix_buf[i] = drv->mix_buf[i + 1] = static_cast<int16_t>(m);
+                    }
+                } else if (vg < 64) {
                     for (int i = 0; i < n_samples; i++) {
                         drv->mix_buf[i] = static_cast<int16_t>((static_cast<int32_t>(drv->mix_buf[i]) * vg) >> 6);
                     }

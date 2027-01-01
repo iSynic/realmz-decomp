@@ -302,14 +302,26 @@ void ToolBoxInit(void)
 	HLock((Handle)picGen);
 
 	gMainDevice = GetGDevice();
-	gColorTable = (**(**gMainDevice).gdPMap).pmTable;
-	HandToHand((Handle *)&gColorTable);
-	(**gColorTable).ctFlags = 0;
-	for (t = 0; t <= (**gColorTable).ctSize; t++)
-		(**gColorTable).ctTable[t].value = t;
-	(**gthePixels).pmTable = gColorTable;
-	(**gbuff2pm).pmTable = gColorTable;
-	(**gbuff3pm).pmTable = gColorTable;
+#ifndef REALMZ_SDL_BUILD
+	if ((**(**gMainDevice).gdPMap).pixelSize != 8 ||
+	    (**(**(**gMainDevice).gdPMap).pmTable).ctSize < 255)
+	{
+		gColorTable = GetCTable(8);
+	}
+	else
+#endif
+	{
+		gColorTable = (**(**gMainDevice).gdPMap).pmTable;
+		HandToHand((Handle *)&gColorTable);
+	}
+	if (gColorTable != 0L) {
+		(**gColorTable).ctFlags = 0;
+		for (t = 0; t <= (**gColorTable).ctSize; t++)
+			(**gColorTable).ctTable[t].value = t;
+		(**gthePixels).pmTable = gColorTable;
+		(**gbuff2pm).pmTable = gColorTable;
+		(**gbuff3pm).pmTable = gColorTable;
+	}
 
 	OpenResFile("\p:Data Files:Data ID");
 

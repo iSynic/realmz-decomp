@@ -214,6 +214,9 @@ void MenuInit(void)
 	AppendMenu(prefer, "\p44 kHz High-Quality Music");
 	gAudioRateMenuItem = CountMItems(prefer);
 	CheckItem(prefer, gAudioRateMenuItem, pref_hq_audio);
+	AppendMenu(prefer, "\pMono Music");
+	gMonoAudioMenuItem = CountMItems(prefer);
+	CheckItem(prefer, gMonoAudioMenuItem, pref_mono_audio);
 	/* *** END CHANGES *** */
 }
 

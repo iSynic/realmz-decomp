@@ -44,18 +44,30 @@ short loadtileset_515(short set)
 	if (pic != 0L) {
 		SetRect(&r, 0, 0, 640, 320);
 		GetGWorld(&oldPort, &oldDev);
-		if (NewGWorld(&gw, 8, &r, 0L, 0L, 0L) == noErr && gw != 0L) {
+		/* *** CHANGED FROM ORIGINAL IMPLEMENTATION ***
+		 * Copy into gthePixels while gw is still active with black ForeColor /
+		 * white BackColor and matching gColorTable; restoring oldPort first
+		 * caused Color QuickDraw (SheepShaver / Basilisk / real Macs) to
+		 * colorize terrain tiles bright yellow whenever mainwin left
+		 * ForeColor(yellowColor) active.
+		 */
+		if (NewGWorld(&gw, 8, &r, gColorTable, 0L, 0L) == noErr && gw != 0L) {
 			SetGWorld(gw, 0L);
+			ForeColor(blackColor);
+			BackColor(whiteColor);
 			pm = gw->portPixMap;
 			LockPixels(pm);
 			DrawPicture(pic, &(**pic).picFrame);
-			SetGWorld(oldPort, oldDev);
+			ForeColor(blackColor);
+			BackColor(whiteColor);
 			CopyBits((BitMap *)*pm, (BitMap *)*gthePixels, &r, &r, 0, 0L);
 			UnlockPixels(pm);
+			SetGWorld(oldPort, oldDev);
 			DisposeGWorld(gw);
 		} else {
 			SetGWorld(oldPort, oldDev);
 		}
+		/* *** END CHANGES *** */
 		ReleaseResource((Handle)pic);
 	} else {
 		flashmessage((StringPtr)"\pCould not locate required map data.", 50, 50, 0, 5000);
