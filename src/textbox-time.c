@@ -44,7 +44,7 @@ void textbox(short cls, short index, short click, short different, Rect newrect)
 		GetIndString(tempstr, cls, index);
 	}
 
-	TextFont(textfont204);
+	TextFont(defaultfont);
 	TextSize(12);
 	TextFace(0);
 	/* Added in 3.3: TextMode(1) and BackPixPat(grey_ppat) */
@@ -285,7 +285,7 @@ ctd3_done:
 	itemRect.right = itemRect.left + 70;
 	EraseRect(&itemRect);
 	TextMode(1);
-	TextFont(textfont204);
+	TextFont(defaultfont);
 	TextSize(12);
 	TextFace(bold);
 	RGBBackColor(&greycolor);

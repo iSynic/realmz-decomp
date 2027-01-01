@@ -34,7 +34,7 @@ short temple(void)
 bigupdate:
 	SelectWindow(templewindow);
 	SetPort(templewindow);
-	TextFont(textfont204);
+	TextFont(defaultfont);
 	gCurrent = templewindow;
 	TextFont(font);
 	TextSize(14);

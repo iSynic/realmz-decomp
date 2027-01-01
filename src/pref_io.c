@@ -41,7 +41,7 @@ short openpref(short mode)
 {
 	Str255 pref_file_name;
 	short vol_ref;
-	long dir_ID;
+	rmz_s32 dir_ID;
 	FSSpec pref_FSSpec;
 	short file_ref_num = -1;
 

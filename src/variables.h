@@ -1982,7 +1982,7 @@ extern RealmzState *gS_ptr;
 #define temple_id (gS.temple_id)
 #define templecost temple_id /* unify temple price percentage */
 #define tempvalue (gS.tempvalue)
-#define textfont204 font
+#define textfont204 defaultfont
 #define theControl gCurCtrl
 #define theItem (gS.theItem)
 #define theMenu (gS.theMenu)
