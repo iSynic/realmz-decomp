@@ -131,6 +131,13 @@ else()
         -Wno-error=implicit-int
         -include "${CMAKE_CURRENT_SOURCE_DIR}/include/MacHeaders.h"
     )
+    if(CMAKE_C_COMPILER_ID MATCHES "Clang")
+        target_compile_options(realmz_core PRIVATE
+            -Wno-error=return-mismatch
+            -Wno-error=return-type
+            -Wno-error=incompatible-function-pointer-types
+        )
+    endif()
 endif()
 
 # ---------------------------------------------------------------------------
