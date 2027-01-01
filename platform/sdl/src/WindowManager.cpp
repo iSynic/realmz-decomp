@@ -397,6 +397,93 @@ void draw_control(ImageRGBA& dst, const ControlObj& ctl) {
     }
 }
 
+void draw_edit_box(WindowObj& win, ImageRGBA& dst, const Rect& r, const DialogItemObj& it,
+                   bool focused, int pat_ox = 0, int pat_oy = 0) {
+    int w = r.right - r.left, h = r.bottom - r.top;
+    if (w <= 0 || h <= 0) return;
+
+    GrafPtr port = &win.rec.window.port;
+    const ImageRGBA* bk_pat = QD_GetPortBackPixPat(port);
+
+    GrafPtr saved = thePort;
+    SetPort(port);
+    RGBColor fg_rgb{0, 0, 0};
+    RGBColor bg_rgb{0xFFFF, 0xFFFF, 0xFFFF};
+    GetForeColor(&fg_rgb);
+    GetBackColor(&bg_rgb);
+    short fid = port->txFont;
+    short fsz = port->txSize > 0 ? port->txSize : 12;
+    Style fface = port->txFace;
+    SetPort(saved);
+
+    uint32_t fg_col = RGBColorToRGBA(fg_rgb);
+    uint32_t bg_col = RGBColorToRGBA(bg_rgb);
+
+    if (bk_pat && bk_pat->width > 0 && bk_pat->height > 0) {
+        /* Seamless stone/marble BackPixPat fill (e.g. Map Note DITL 1169, Note Keeper) */
+        int x0 = std::max<int>(0, r.left);
+        int y0 = std::max<int>(0, r.top);
+        int x1 = std::min<int>(dst.width, r.right);
+        int y1 = std::min<int>(dst.height, r.bottom);
+        for (int y = y0; y < y1; y++) {
+            int py = ((y - pat_oy) % bk_pat->height + bk_pat->height) % bk_pat->height;
+            for (int x = x0; x < x1; x++) {
+                int px = ((x - pat_ox) % bk_pat->width + bk_pat->width) % bk_pat->width;
+                dst.set(x, y, bk_pat->get(px, py));
+            }
+        }
+        if (h > 28) {
+            /* Multi-line stone/marble text box (Map Note / Note Keeper) */
+            Rect tr = {static_cast<short>(r.top + 2), static_cast<short>(r.left + 3),
+                       static_cast<short>(r.bottom - 2), static_cast<short>(r.right - 3)};
+            FontMgr_DrawWrapped(dst, tr, fid, fsz, fface, fg_col, teJustLeft, it.text, false);
+            return;
+        }
+    } else {
+        /* Standard white Classic Mac edit field (Order Form, Registration Code, etc.) */
+        dst.fill_rect(r.left, r.top, w, h, bg_col);
+        dst.hline(r.left, r.right - 1, r.top, 0x000000FFu);
+        dst.hline(r.left, r.right - 1, r.bottom - 1, 0x000000FFu);
+        dst.vline(r.left, r.top, r.bottom - 1, 0x000000FFu);
+        dst.vline(r.right - 1, r.top, r.bottom - 1, 0x000000FFu);
+        if (h > 28 && it.text.find('\r') != std::string::npos) {
+            Rect tr = {static_cast<short>(r.top + 2), static_cast<short>(r.left + 4),
+                       static_cast<short>(r.bottom - 2), static_cast<short>(r.right - 4)};
+            FontMgr_DrawWrapped(dst, tr, 0, 12, 0, fg_col, teJustLeft, it.text, false);
+            return;
+        }
+    }
+
+    short use_fid = bk_pat ? fid : 0;
+    short use_fsz = bk_pat ? fsz : 12;
+    Style use_fface = bk_pat ? fface : 0;
+    int tx = r.left + 4;
+    int ty = r.top + std::min(h - 3, 14);
+    size_t ss = std::min(it.sel_start, it.text.size());
+    size_t se = std::min(it.sel_end, it.text.size());
+    if (ss > se) std::swap(ss, se);
+
+    if (focused && se > ss) {
+        int x0 = tx + FontMgr_MeasureString(use_fid, use_fsz, use_fface, it.text.substr(0, ss));
+        int x1 = tx + FontMgr_MeasureString(use_fid, use_fsz, use_fface, it.text.substr(0, se));
+        int hx0 = std::clamp(x0, r.left + 2, r.right - 2);
+        int hx1 = std::clamp(x1, hx0, r.right - 2);
+        dst.fill_rect(hx0, r.top + 2, hx1 - hx0, std::max(1, h - 4), 0x3366CCFFu);
+        int adv0 = 0, adv1 = 0;
+        FontMgr_DrawString(dst, tx, ty, use_fid, use_fsz, use_fface, fg_col, it.text.substr(0, ss), &adv0);
+        FontMgr_DrawString(dst, tx + adv0, ty, use_fid, use_fsz, use_fface, 0xFFFFFFFFu, it.text.substr(ss, se - ss), &adv1);
+        FontMgr_DrawString(dst, tx + adv0 + adv1, ty, use_fid, use_fsz, use_fface, fg_col, it.text.substr(se));
+    } else {
+        FontMgr_DrawString(dst, tx, ty, use_fid, use_fsz, use_fface, fg_col, it.text);
+        if (focused && g_caret_on) {
+            int cx = tx + FontMgr_MeasureString(use_fid, use_fsz, use_fface, it.text.substr(0, ss));
+            if (cx >= r.left + 2 && cx < r.right - 1) {
+                dst.vline(cx, r.top + 3, r.bottom - 4, fg_col);
+            }
+        }
+    }
+}
+
 void render_dialog_items_into_port(WindowObj& win) {
     if (!win.surface) return;
     ImageRGBA& dst = win.surface->image;
@@ -447,66 +534,16 @@ void render_dialog_items_into_port(WindowObj& win) {
                 FontMgr_DrawWrapped(dst, it->rect, fid, fsz, fface, col, teJustLeft, it->text, true);
                 break;
             }
-            case DecodedDitlItem::EDIT_TEXT: {
-                int w = it->rect.right - it->rect.left;
-                int h = it->rect.bottom - it->rect.top;
-                dst.fill_rect(it->rect.left, it->rect.top, w, h, 0xFFFFFFFFu);
-                dst.hline(it->rect.left, it->rect.right - 1, it->rect.top, 0x000000FFu);
-                dst.hline(it->rect.left, it->rect.right - 1, it->rect.bottom - 1, 0x000000FFu);
-                dst.vline(it->rect.left, it->rect.top, it->rect.bottom - 1, 0x000000FFu);
-                dst.vline(it->rect.right - 1, it->rect.top, it->rect.bottom - 1, 0x000000FFu);
-                int tx = it->rect.left + 4;
-                int ty = it->rect.top + std::min(h - 3, 14);
-                int adv = 0;
-                FontMgr_DrawString(dst, tx, ty, 0, 12, 0, 0x000000FFu, it->text, &adv);
-                if (static_cast<int>(i) == win.focused_edit_idx && g_caret_on) {
-                    dst.vline(tx + adv + 1, it->rect.top + 3, it->rect.bottom - 4, 0x000000FFu);
-                }
+            case DecodedDitlItem::EDIT_TEXT:
+                draw_edit_box(win, dst, it->rect, *it, static_cast<int>(i) == win.focused_edit_idx, 0, 0);
                 break;
-            }
             default:
                 break;
         }
     }
 }
 
-void draw_edit_box(ImageRGBA& dst, const Rect& r, const DialogItemObj& it, bool focused) {
-    int w = r.right - r.left, h = r.bottom - r.top;
-    if (w <= 0 || h <= 0) return;
-    dst.fill_rect(r.left, r.top, w, h, 0xFFFFFFFFu);
-    dst.hline(r.left, r.right - 1, r.top, 0x000000FFu);
-    dst.hline(r.left, r.right - 1, r.bottom - 1, 0x000000FFu);
-    dst.vline(r.left, r.top, r.bottom - 1, 0x000000FFu);
-    dst.vline(r.right - 1, r.top, r.bottom - 1, 0x000000FFu);
-
-    int tx = r.left + 4;
-    int ty = r.top + std::min(h - 3, 14);
-    size_t ss = std::min(it.sel_start, it.text.size());
-    size_t se = std::min(it.sel_end, it.text.size());
-    if (ss > se) std::swap(ss, se);
-
-    if (focused && se > ss) {
-        int x0 = tx + FontMgr_MeasureString(0, 12, 0, it.text.substr(0, ss));
-        int x1 = tx + FontMgr_MeasureString(0, 12, 0, it.text.substr(0, se));
-        int hx0 = std::clamp(x0, r.left + 2, r.right - 2);
-        int hx1 = std::clamp(x1, hx0, r.right - 2);
-        dst.fill_rect(hx0, r.top + 2, hx1 - hx0, std::max(1, h - 4), 0x3366CCFFu);
-        int adv0 = 0, adv1 = 0;
-        FontMgr_DrawString(dst, tx, ty, 0, 12, 0, 0x000000FFu, it.text.substr(0, ss), &adv0);
-        FontMgr_DrawString(dst, tx + adv0, ty, 0, 12, 0, 0xFFFFFFFFu, it.text.substr(ss, se - ss), &adv1);
-        FontMgr_DrawString(dst, tx + adv0 + adv1, ty, 0, 12, 0, 0x000000FFu, it.text.substr(se));
-    } else {
-        FontMgr_DrawString(dst, tx, ty, 0, 12, 0, 0x000000FFu, it.text);
-        if (focused && g_caret_on) {
-            int cx = tx + FontMgr_MeasureString(0, 12, 0, it.text.substr(0, ss));
-            if (cx >= r.left + 2 && cx < r.right - 1) {
-                dst.vline(cx, r.top + 3, r.bottom - 4, 0x000000FFu);
-            }
-        }
-    }
-}
-
-void render_edit_items_overlay(const WindowObj& win, ImageRGBA& screen, int ox, int oy) {
+void render_edit_items_overlay(WindowObj& win, ImageRGBA& screen, int ox, int oy) {
     /* Keep blinking caret & selection live on focused edit text boxes */
     if (!win.is_dialog || win.focused_edit_idx < 0 ||
         win.focused_edit_idx >= static_cast<int>(win.items.size())) return;
@@ -518,7 +555,7 @@ void render_edit_items_overlay(const WindowObj& win, ImageRGBA& screen, int ox, 
         static_cast<short>(it->rect.bottom + oy),
         static_cast<short>(it->rect.right + ox)
     };
-    draw_edit_box(screen, r, *it, true);
+    draw_edit_box(win, screen, r, *it, true, ox, oy);
 }
 
 short hit_test_scrollbar(const ControlObj& ctl, Point pt) {
@@ -811,7 +848,7 @@ bool WM_IsDirty() { return g_dirty; }
 void WM_RenderAllWindows(ImageRGBA& screen, bool include_menu_bar) {
     screen.fill_rect(0, 0, screen.width, screen.height, 0x000000FFu);
 
-    for (const auto& win : g_windows) {
+    for (auto& win : g_windows) {
         if (!win->visible || !win->surface) continue;
         const Rect& wb = win->surface->bounds;
         if (win->is_dialog && (win->proc_id == dBoxProc || win->proc_id == altDBoxProc)) {
@@ -1409,8 +1446,8 @@ void SetIText(Handle item, ConstStr255Param text) {
                     FontMgr_DrawWrapped(win->surface->image, r, fid, fsz, fface,
                                         RGBColorToRGBA(fg_rgb), teJustLeft, wi->text, true);
                 } else if (wi->type == DecodedDitlItem::EDIT_TEXT) {
-                    draw_edit_box(win->surface->image, wi->rect, *wi,
-                                  static_cast<int>(idx) == win->focused_edit_idx);
+                    draw_edit_box(*win, win->surface->image, wi->rect, *wi,
+                                  static_cast<int>(idx) == win->focused_edit_idx, 0, 0);
                 }
                 WM_MarkDirty();
                 return;

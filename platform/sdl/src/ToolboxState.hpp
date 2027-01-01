@@ -24,6 +24,7 @@ PortSurface* QD_FindPortSurface(const void* port_or_bitmap_or_pixmap);
 void QD_ResizePort(GrafPtr port, int w, int h, uint32_t fill_rgba = 0xFFFFFFFFu);
 const ImageRGBA* QD_GetCIconImage(int16_t icon_id);
 const ImageRGBA* QD_GetPixPatImage(PixPatHandle pp);
+const ImageRGBA* QD_GetPortBackPixPat(GrafPtr port);
 void QD_BlitRGBA(ImageRGBA& dst, const ImageRGBA& src, const Rect& src_r, const Rect& dst_r,
                  int mode, uint32_t fg_col, uint32_t bg_col);
 void QD_TilePixPat(ImageRGBA& dst, const ImageRGBA& pat, const Rect& r);

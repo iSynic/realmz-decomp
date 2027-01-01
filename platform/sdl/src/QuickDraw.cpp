@@ -316,6 +316,13 @@ const ImageRGBA* QD_GetPixPatImage(PixPatHandle pp) {
     return (it != g_ppat_map.end()) ? &it->second->image : nullptr;
 }
 
+const ImageRGBA* QD_GetPortBackPixPat(GrafPtr port) {
+    if (!port) return nullptr;
+    auto it = g_port_extra.find(port);
+    if (it == g_port_extra.end()) return nullptr;
+    return QD_GetPixPatImage(it->second.bk_ppat);
+}
+
 void QD_UpdateCursorScale(int scale) {
     int clamped = std::clamp(scale, 1, 4);
     if (clamped == g_cursor_scale) return;
