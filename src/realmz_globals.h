@@ -16,6 +16,9 @@
 #pragma pack(push, 2)
 typedef SInt32 rmz_s32;
 typedef UInt32 rmz_u32;
+#elif defined(__LP64__) || defined(_LP64)
+typedef int rmz_s32;
+typedef unsigned int rmz_u32;
 #else
 typedef long rmz_s32;
 typedef unsigned long rmz_u32;

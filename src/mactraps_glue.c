@@ -80,7 +80,7 @@ pascal void realmz_GetIndString(StringPtr theString, short strListID, short inde
 	HUnlock(h);
 }
 
-pascal void realmz_NumToString(long theNum, StringPtr theString)
+pascal void realmz_NumToString(rmz_s32 theNum, StringPtr theString)
 {
 	char buf[32];
 	short len;
@@ -91,7 +91,7 @@ pascal void realmz_NumToString(long theNum, StringPtr theString)
 	BlockMove(buf, &theString[1], (long)len);
 }
 
-pascal void realmz_StringToNum(ConstStr255Param theString, long *theNum)
+pascal void realmz_StringToNum(ConstStr255Param theString, rmz_s32 *theNum)
 {
 	char buf[256];
 	short len = theString[0];
@@ -168,7 +168,7 @@ pascal OSErr realmz_HandToHand(Handle *theHndl)
 #endif
 }
 
-pascal OSErr realmz_DIBadMount(Point where, long evtMessage)
+pascal OSErr realmz_DIBadMount(Point where, rmz_s32 evtMessage)
 {
 	(void)where;
 	(void)evtMessage;
@@ -196,7 +196,7 @@ pascal OSErr realmz_FSClose(short refNum)
 	return PBCloseSync(&pb);
 }
 
-pascal OSErr realmz_FSRead(short refNum, long *count, void *buffPtr)
+pascal OSErr realmz_FSRead(short refNum, rmz_s32 *count, void *buffPtr)
 {
 	ParamBlockRec pb;
 	OSErr err;
@@ -209,7 +209,7 @@ pascal OSErr realmz_FSRead(short refNum, long *count, void *buffPtr)
 	return err;
 }
 
-pascal OSErr realmz_GetVInfo(short drvNum, StringPtr volName, short *vRefNum, long *freeBytes)
+pascal OSErr realmz_GetVInfo(short drvNum, StringPtr volName, short *vRefNum, rmz_s32 *freeBytes)
 {
 	ParamBlockRec pb;
 	OSErr err;
@@ -244,7 +244,7 @@ pascal OSErr realmz_SetVol(ConstStr255Param volName, short vRefNum)
 	return PBSetVolSync(&pb);
 }
 
-pascal OSErr realmz_GetEOF(short refNum, long *logEOF)
+pascal OSErr realmz_GetEOF(short refNum, rmz_s32 *logEOF)
 {
 	ParamBlockRec pb;
 	OSErr err;
@@ -255,7 +255,7 @@ pascal OSErr realmz_GetEOF(short refNum, long *logEOF)
 	return err;
 }
 
-pascal OSErr realmz_SetFPos(short refNum, short posMode, long posOff)
+pascal OSErr realmz_SetFPos(short refNum, short posMode, rmz_s32 posOff)
 {
 	ParamBlockRec pb;
 	memset(&pb, 0, sizeof(pb));
@@ -265,7 +265,7 @@ pascal OSErr realmz_SetFPos(short refNum, short posMode, long posOff)
 	return PBSetFPosSync(&pb);
 }
 
-pascal OSErr realmz_HGetVol(StringPtr volName, short *vRefNum, long *dirID)
+pascal OSErr realmz_HGetVol(StringPtr volName, short *vRefNum, rmz_s32 *dirID)
 {
 	WDPBRec pb;
 	OSErr err;
@@ -279,7 +279,7 @@ pascal OSErr realmz_HGetVol(StringPtr volName, short *vRefNum, long *dirID)
 	return err;
 }
 
-pascal OSErr realmz_HSetVol(StringPtr volName, short vRefNum, long dirID)
+pascal OSErr realmz_HSetVol(StringPtr volName, short vRefNum, rmz_s32 dirID)
 {
 	WDPBRec pb;
 	memset(&pb, 0, sizeof(pb));
@@ -309,7 +309,7 @@ void ansi_gama_dispose(void)
 {
 }
 
-pascal long realmz_NGetTrapAddress(short trapNum, short tTyp)
+pascal rmz_s32 realmz_NGetTrapAddress(short trapNum, short tTyp)
 {
 #ifdef THINK_C
 	long addr;
@@ -375,7 +375,7 @@ pascal Size realmz_GetHandleSize(Handle h)
 #endif
 }
 
-pascal OSErr realmz_Gestalt(OSType selector, long *response)
+pascal OSErr realmz_Gestalt(OSType selector, rmz_s32 *response)
 {
 #ifdef THINK_C
 	OSErr err;
