@@ -7,8 +7,8 @@ release archives (CC BY-NC-SA 4.0):
   2) Realmz-8.0.7-68k-Music-MacBinary.zip (ZIP of MacBinary II .bin files + Read Me)
 
 Packages the complete standalone Realmz 8.0.7 game folder (application, Data Files
-with Realmz Update Gem 8, Realmz Music, PlayerPRO 5 Plugs, Character Files, all 13
-official Scenarios, Save folder, Read Me, and CC BY-NC-SA 4.0 LICENSE).
+with Realmz Update Gem 8, Realmz Music, PlayerPRO 5 Plugs, Character Files, all 40
+bundled Scenarios (13 official + 27 community), Save folder, Read Me, and CC BY-NC-SA 4.0 LICENSE).
 """
 
 from __future__ import annotations
@@ -42,7 +42,9 @@ INSTALLATION (Classic Mac OS 7.5-9.2 / Basilisk II / SheepShaver / Systemless)
 ------------------------------------------------------------------------------
 This archive is a complete, ready-to-play Realmz 8.0.7 distribution
 including Data Files, Realmz Music, PlayerPRO 5 Plugs, starter
-Character Files, and all 13 official scenarios:
+Character Files, and 40 bundled scenarios (all 13 official scenarios
+plus 27 community scenarios installable via Adventure -> Install
+Scenario):
 
 1. Expand the archive onto your Macintosh volume.
 2. Open the "Realmz 8.0.7" folder and double-click "Realmz 8.0.7"!

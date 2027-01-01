@@ -66,7 +66,7 @@ cmake --build build/sdl
 ```
 
 ### Running
-The build automatically copies all **Realmz 8.0.7** assets (`Data Files/`, `Realmz Music/`, all 13 official `Scenarios/`, and `Character Files/`) alongside `Realmz` / `Realmz.exe` in `build/sdl/bin/`, so it runs completely standalone out of the box!
+The build automatically copies all **Realmz 8.0.7** assets (`Data Files/`, `Realmz Music/`, all 40 bundled `Scenarios/` — 13 official + 27 community — and `Character Files/`) alongside `Realmz` / `Realmz.exe` in `build/sdl/bin/`, so it runs completely standalone out of the box!
 
 All saves, preferences (`PRFN #128`), and `Port` display settings are automatically written to a separate writable user directory (`--user-dir`, defaulting to `SDL_GetPrefPath("Fantasoft", "Realmz")`), leaving the bundled game folder untouched.
 
@@ -86,7 +86,7 @@ All saves, preferences (`PRFN #128`), and `Port` display settings are automatica
 
 ## Installation (Classic Mac OS / Basilisk II / SheepShaver / Mini vMac / Systemless)
 
-The 68k release archives (`Realmz-8.0.7-68k-Music.sit` and `Realmz-8.0.7-68k-Music-MacBinary.zip`) are **complete, ready-to-play Realmz 8.0.7 distributions** containing `Realmz 8.0.7`, `Data Files/` (including `The Family Jewels` and `Realmz Update Gem 8`), `Realmz Music/`, `Plugs/` (the 8 PlayerPRO 5 format plug-ins), `Character Files/`, and all 13 official `Scenarios/`:
+The 68k release archives (`Realmz-8.0.7-68k-Music.sit` and `Realmz-8.0.7-68k-Music-MacBinary.zip`) are **complete, ready-to-play Realmz 8.0.7 distributions** containing `Realmz 8.0.7`, `Data Files/` (including `The Family Jewels` and `Realmz Update Gem 8`), `Realmz Music/`, `Plugs/` (the 8 PlayerPRO 5 format plug-ins), `Character Files/`, and all 40 bundled `Scenarios/` (13 official + 27 community):
 
 1. Expand the archive onto your Macintosh volume.
 2. Open the **`Realmz 8.0.7`** folder and double-click **`Realmz 8.0.7`**!
