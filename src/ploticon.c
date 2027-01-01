@@ -64,11 +64,12 @@ void plotitem(short id, short showcurse)
 			DisposCIcon(iconhand);
 		}
 		ForeColor(blackColor);
-		/* Changed in 3.3: string index relative to itemstr_offset */
-		GetIndString(tempstr, getitemstr(item.itemid) + identified, item.itemid - itemstr_offset + 1);
+		/* Changed in 3.3: resolve itemstr_offset before GetIndString (avoid C arg eval-order UB) */
+		getitemstr(item.itemid);
+		GetIndString(tempstr, itemstr_offset + identified, item.itemid - itemstr_offset + 1);
 		/* Changed in 4.1.2: cursed/hidden name index is item.pad1a[3] + 1 */
 		if (item.pad1a[3] && !inshop && !showcurse) {
-			GetIndString(tempstr, getitemstr(item.itemid) + identified, item.pad1a[3] + 1);
+			GetIndString(tempstr, itemstr_offset + identified, item.pad1a[3] + 1);
 		}
 		if (initems) SetPort(itemswindow);
 		TextSize(16);

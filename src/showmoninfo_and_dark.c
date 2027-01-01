@@ -34,7 +34,8 @@ char mode;
 				if (monster204[mon].items[t]) {
 					count++;
 					loaditem(monster204[mon].items[t]);
-					GetIndString(tempstr, getselection(item.itemid), item.itemid - tempselection + 1);
+					getselection(item.itemid);
+					GetIndString(tempstr, tempselection, item.itemid - tempselection + 1);
 					AppendMenu(menu, tempstr);
 					if (monster204[mon].items[t] < 0) CheckItem(menu, count, 1);
 				}

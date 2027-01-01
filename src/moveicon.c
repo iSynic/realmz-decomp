@@ -126,12 +126,15 @@ short moveicon(void)
 	ForeColor(yellowColor);
 	eraseshopname(0);
 	TextSize(13);
-	GetIndString(tempstr, getselection(item.itemid) + identified, item.itemid - tempselection + 1);
+	getselection(item.itemid);
+	GetIndString(tempstr, tempselection + identified, item.itemid - tempselection + 1);
 	if (item.pad1a[3]) {
 		temp = getselection(item.pad1a[3]);
 		GetIndString(tempstr, temp + identified, item.pad1a[3] - temp + 1);
-		if ((cr == -1) && (point.h > 320 + gHOffset / 2))
-			GetIndString(tempstr, getselection(item.itemid) + identified, item.itemid - tempselection + 1);
+		if ((cr == -1) && (point.h > 320 + gHOffset / 2)) {
+			getselection(item.itemid);
+			GetIndString(tempstr, tempselection + identified, item.itemid - tempselection + 1);
+		}
 	}
 	DrawString(tempstr);
 	TextSize(16);

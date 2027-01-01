@@ -232,7 +232,8 @@ void combatupdate2(short body)
 				loaditem(c[body].armor[15]);
 				reply = 0;
 				if (c[body].missilenum) reply = 1;
-				GetIndString(tempstr, getselection(item.itemid) + reply, (item.itemid - tempselection) + 1);
+				getselection(item.itemid);
+				GetIndString(tempstr, tempselection + reply, (item.itemid - tempselection) + 1);
 				iconhand = GetCIcon(item.icon);
 			}
 			else
@@ -249,7 +250,8 @@ void combatupdate2(short body)
 				loaditem(c[body].armor[2]);
 				reply = 0;
 				if (c[body].weaponnum) reply = 1;
-				GetIndString(tempstr, getselection(item.itemid) + reply, (item.itemid - tempselection) + 1);
+				getselection(item.itemid);
+				GetIndString(tempstr, tempselection + reply, (item.itemid - tempselection) + 1);
 				iconhand = GetCIcon(item.icon);
 			}
 			else
@@ -274,7 +276,8 @@ void combatupdate2(short body)
 		if (monster[body - 10].weapon)
 		{
 			loaditem(monster[body - 10].weapon);
-			GetIndString(tempstr, getselection(item.itemid), (item.itemid - tempselection) + 1);
+			getselection(item.itemid);
+			GetIndString(tempstr, tempselection, (item.itemid - tempselection) + 1);
 			iconhand = GetCIcon(item.icon);
 		}
 		else
