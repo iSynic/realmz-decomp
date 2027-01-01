@@ -26,6 +26,9 @@ TtfFace g_black_chancery_bold;
 TtfFace g_ui_font;
 TtfFace g_ui_bold_font;
 TtfFace g_chicago_font;
+TtfFace g_serif_font;
+TtfFace g_serif_bold_font;
+TtfFace g_mono_font;
 std::unordered_map<short, DecodedFont> g_bm_fonts;
 std::array<std::string, 4> g_param_text;
 bool g_fonts_inited = false;
@@ -108,8 +111,12 @@ const TtfFace* select_ttf(short font_id, Style face_style, bool* out_used_real_b
     bool want_bold = (face_style & bold) != 0;
     if (out_used_real_bold) *out_used_real_bold = false;
 
-    /* 1602 = Black Chancery; 0 = Chicago (systemFont); 1/3/1603 = Geneva/UI */
-    if (font_id == 1602) {
+    /* Classic Mac font IDs:
+     *   0 = Chicago; 1/3/21 = Geneva/Helvetica (UI sans);
+     *   4/22 = Monaco/Courier (monospace);
+     *   2/16/20/2001/2010 = New York/Palatino/Times (serif);
+     *   1602/2011 = Black Chancery */
+    if (font_id == 1602 || font_id == 2011) {
         if (want_bold && g_black_chancery_bold.valid) {
             if (out_used_real_bold) *out_used_real_bold = true;
             return &g_black_chancery_bold;
@@ -119,6 +126,16 @@ const TtfFace* select_ttf(short font_id, Style face_style, bool* out_used_real_b
     if (font_id == 0 && g_chicago_font.valid) {
         if (out_used_real_bold) *out_used_real_bold = true;
         return &g_chicago_font;
+    }
+    if ((font_id == 4 || font_id == 22) && g_mono_font.valid) {
+        return &g_mono_font;
+    }
+    if (font_id == 2 || font_id == 16 || font_id == 20 || font_id == 2001 || font_id == 2010) {
+        if (want_bold && g_serif_bold_font.valid) {
+            if (out_used_real_bold) *out_used_real_bold = true;
+            return &g_serif_bold_font;
+        }
+        if (g_serif_font.valid) return &g_serif_font;
     }
     if (want_bold && g_ui_bold_font.valid) {
         if (out_used_real_bold) *out_used_real_bold = true;
@@ -141,6 +158,7 @@ int draw_bitmap_font_line(ImageRGBA* dst, int x, int baseline_y, const DecodedFo
     size_t missing_idx = static_cast<size_t>(f.last_char - f.first_char) + 1;
 
     for (unsigned char ch : text) {
+        if (ch < 0x20 || ch == 0x7F) continue;
         size_t gi = (ch >= f.first_char && ch <= f.last_char)
                         ? static_cast<size_t>(ch - f.first_char)
                         : missing_idx;
@@ -187,6 +205,7 @@ int draw_ttf_line(ImageRGBA* dst, float x, float baseline_y, const TtfFace& face
     float scale = stbtt_ScaleForPixelHeight(&face.info, px_h * 1.15f);
     float pen_x = x;
     bool faux_bold = ((face_style & bold) != 0) && !used_real_bold;
+    bool is_italic = (face_style & italic) != 0;
     uint8_t cr = RGBA_R(color), cg = RGBA_G(color), cb = RGBA_B(color);
     uint32_t solid_col = MakeRGBA(cr, cg, cb, 255);
     int base_y_i = static_cast<int>(std::lround(baseline_y));
@@ -211,6 +230,23 @@ int draw_ttf_line(ImageRGBA* dst, float x, float baseline_y, const TtfFace& face
             continue;
         }
 
+        /* Classic Mac TextEdit treats TAB (0x09) as a space advance (never a tofu box),
+         * and QuickDraw never draws visible .notdef boxes for NUL/control bytes
+         * (e.g. placeholder "\x00" items in MENU 130 Adventure). */
+        if (cp == 0x09) {
+            int adv = 0, lsb = 0;
+            stbtt_GetCodepointHMetrics(&face.info, ' ', &adv, &lsb);
+            pen_x += adv * scale;
+            prev_cp = ' ';
+            continue;
+        }
+        if (cp < 0x20 || cp == 0x7F) {
+            continue;
+        }
+        if (cp != 0x20 && cp != 0xA0 && stbtt_FindGlyphIndex(&face.info, cp) == 0) {
+            continue;
+        }
+
         if (prev_cp) {
             pen_x += stbtt_GetCodepointKernAdvance(&face.info, prev_cp, cp) * scale;
         }
@@ -228,23 +264,25 @@ int draw_ttf_line(ImageRGBA* dst, float x, float baseline_y, const TtfFace& face
                     /* Razor-sharp Classic Mac 1-bit pixel threshold (no gray smudge on 10pt portraits!) */
                     uint8_t thresh = (px_h <= 10.5f) ? 84 : 104;
                     for (int gy = 0; gy < gh; gy++) {
+                        int shear = is_italic ? ((base_y_i - (draw_y + gy)) / 4) : 0;
                         for (int gx = 0; gx < gw; gx++) {
                             if (bm[gy * gw + gx] >= thresh) {
-                                dst->set(draw_x + gx, draw_y + gy, solid_col);
-                                if (faux_bold) dst->set(draw_x + gx + 1, draw_y + gy, solid_col);
+                                dst->set(draw_x + gx + shear, draw_y + gy, solid_col);
+                                if (faux_bold) dst->set(draw_x + gx + shear + 1, draw_y + gy, solid_col);
                             }
                         }
                     }
                 } else if (rmode == RasterMode::SHARP_AA) {
                     /* Tightened contrast curve: crisp strokes without muddy gray halos */
                     for (int gy = 0; gy < gh; gy++) {
+                        int shear = is_italic ? ((base_y_i - (draw_y + gy)) / 4) : 0;
                         for (int gx = 0; gx < gw; gx++) {
                             uint8_t raw = bm[gy * gw + gx];
                             if (raw < 44) continue;
                             uint8_t a = (raw >= 176) ? 255 : static_cast<uint8_t>((static_cast<int>(raw - 44) * 255) / 132);
-                            dst->blend(draw_x + gx, draw_y + gy, MakeRGBA(cr, cg, cb, a));
+                            dst->blend(draw_x + gx + shear, draw_y + gy, MakeRGBA(cr, cg, cb, a));
                             if (faux_bold && a >= 128) {
-                                dst->blend(draw_x + gx + 1, draw_y + gy, MakeRGBA(cr, cg, cb, a));
+                                dst->blend(draw_x + gx + shear + 1, draw_y + gy, MakeRGBA(cr, cg, cb, a));
                             }
                         }
                     }
@@ -340,6 +378,36 @@ void FontMgr_Init() {
     }
     for (const char* p : bold_candidates) {
         if (!g_chicago_font.valid && load_ttf_from_file(g_chicago_font, p)) break;
+    }
+
+    const char* serif_candidates[] = {
+        "C:/Windows/Fonts/georgia.ttf",
+        "C:/Windows/Fonts/times.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+        "/System/Library/Fonts/Times.ttc"
+    };
+    const char* serif_bold_candidates[] = {
+        "C:/Windows/Fonts/georgiab.ttf",
+        "C:/Windows/Fonts/timesbd.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
+    };
+    const char* mono_candidates[] = {
+        "C:/Windows/Fonts/consola.ttf",
+        "C:/Windows/Fonts/cour.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+        "/System/Library/Fonts/Menlo.ttc"
+    };
+    for (const char* p : serif_candidates) {
+        if (!g_serif_font.valid && load_ttf_from_file(g_serif_font, p)) break;
+    }
+    for (const char* p : serif_bold_candidates) {
+        if (!g_serif_bold_font.valid && load_ttf_from_file(g_serif_bold_font, p)) break;
+    }
+    for (const char* p : mono_candidates) {
+        if (!g_mono_font.valid && load_ttf_from_file(g_mono_font, p)) break;
     }
 }
 

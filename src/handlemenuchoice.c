@@ -111,7 +111,7 @@ short HandleMenuChoice(void)
 		}
 		break;
 
-	case 128: /* Apple menu (updated in 6.1.2) */
+	case 128: /* Apple / Info menu (updated to match 8r1 MENU 128 & TEXT 1128..1151) */
 		in_func();
 		switch (theItem) {
 		case 1:
@@ -123,35 +123,50 @@ short HandleMenuChoice(void)
 		case 3:
 			showcontactinfo();
 			break;
-		case 4:
+		case 4:  /* About Fantasoft */
 			movie(1128, 129, 1);
 			break;
-		case 5:
-			movie(1129, 129, 0);
-			break;
-		case 6:
+		case 5:  /* Prelude to Pestilence */
 			movie(1130, 129, 0);
 			break;
-		case 7:
-			movie(1131, 129, 0);
+		case 6:  /* Assault on Giant Mountain */
+			movie(1129, 129, 0);
 			break;
-		case 8:
+		case 7:  /* Destroy the Necronomicon */
 			movie(1132, 129, 0);
 			break;
-		case 9:
-			movie(1133, 129, 0);
+		case 8:  /* Castle in the Clouds */
+			movie(1131, 129, 0);
 			break;
-		case 10:
+		case 9:  /* Grilochs Revenge */
 			movie(1134, 129, 0);
 			break;
-		case 11:
+		case 10: /* White Dragon */
+			movie(1133, 129, 0);
+			break;
+		case 11: /* Mithril Vault */
+			movie(1136, 129, 0);
+			break;
+		case 12: /* Twin Sands of Time */
+			movie(1138, 129, 0);
+			break;
+		case 13: /* Trouble in the Sword Lands */
 			movie(1135, 129, 0);
 			break;
-		case 13:
-			movie(1137, 128, 0);
+		case 14: /* War in the Sword Lands */
+			movie(1137, 129, 0);
 			break;
-		case 14:
-			movie(1138, 128, 0);
+		case 15: /* Wrath of the Mind Lords */
+			movie(1139, 129, 0);
+			break;
+		case 16: /* Half Truth */
+			movie(1140, 128, 0);
+			break;
+		case 19: /* Realmz Character Editor */
+			movie(1150, 128, 0);
+			break;
+		case 20: /* About Divinity */
+			movie(1151, 128, 0);
 			break;
 		default:
 			GetItem(gApple, theItem, tempstr);

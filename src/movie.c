@@ -47,6 +47,7 @@ void movie(short textid, short patid, short align)
 
 	te = TEStylNew(&r, &r);
 	textH = GetResource('TEXT', textid);
+	if (!textH) goto done;
 	HLock(textH);
 	stylH = (StScrpHandle)GetResource('styl', textid);
 	TEStylInsert(*textH, SizeResource(textH), stylH, te);
