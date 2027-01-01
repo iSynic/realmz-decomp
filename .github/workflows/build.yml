@@ -38,6 +38,8 @@ jobs:
           Copy-Item build/sdl/bin/Realmz_807_68k_resources.rsrc dist/Realmz-Windows-x64/
           Copy-Item build/sdl/bin/Realmz_Update_Gem_8.rsrc dist/Realmz-Windows-x64/
           Copy-Item build/sdl/bin/LICENSE dist/Realmz-Windows-x64/
+          Copy-Item "build/sdl/bin/Realmz Manual" "dist/Realmz-Windows-x64/"
+          Copy-Item "build/sdl/bin/Realmz Manual.rsrc" "dist/Realmz-Windows-x64/"
           Copy-Item -Recurse "build/sdl/bin/Data Files" "dist/Realmz-Windows-x64/Data Files"
           Copy-Item -Recurse "build/sdl/bin/Realmz Music" "dist/Realmz-Windows-x64/Realmz Music"
           Copy-Item -Recurse "build/sdl/bin/Scenarios" "dist/Realmz-Windows-x64/Scenarios"
@@ -73,6 +75,8 @@ jobs:
           cp build/sdl/bin/Realmz_807_68k_resources.rsrc dist/Realmz-Linux-x64/
           cp build/sdl/bin/Realmz_Update_Gem_8.rsrc dist/Realmz-Linux-x64/
           cp build/sdl/bin/LICENSE dist/Realmz-Linux-x64/
+          cp "build/sdl/bin/Realmz Manual" dist/Realmz-Linux-x64/
+          cp "build/sdl/bin/Realmz Manual.rsrc" dist/Realmz-Linux-x64/
           cp -r "build/sdl/bin/Data Files" "dist/Realmz-Linux-x64/Data Files"
           cp -r "build/sdl/bin/Realmz Music" "dist/Realmz-Linux-x64/Realmz Music"
           cp -r "build/sdl/bin/Scenarios" "dist/Realmz-Linux-x64/Scenarios"

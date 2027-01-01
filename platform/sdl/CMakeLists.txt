@@ -214,6 +214,12 @@ add_custom_command(TARGET Realmz POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${REALMZ_REPO_ROOT}/LICENSE"
         "$<TARGET_FILE_DIR:Realmz>/LICENSE"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${REALMZ_ASSETS_DIR}/Realmz Manual"
+        "$<TARGET_FILE_DIR:Realmz>/Realmz Manual"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${REALMZ_ASSETS_DIR}/Realmz Manual.rsrc"
+        "$<TARGET_FILE_DIR:Realmz>/Realmz Manual.rsrc"
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${REALMZ_ASSETS_DIR}/Data Files"
         "$<TARGET_FILE_DIR:Realmz>/Data Files"
