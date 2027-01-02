@@ -32,7 +32,7 @@ char attacknum;
 			reply = 1;
 	}
 	if (!reply) {
-		killmon = nummon_33;
+		killmon = numenemy;
 		return 0;
 	}
 
@@ -133,14 +133,14 @@ trynewweapon:
 	if (att < 10) att = 10;
 	if (Rand(100) <= att) success = 1;
 
-	/* Added in 3.3: monster weapon fumble check */
+	/* Added in 3.3 / updated in 8.0.7: monster weapon fumble check scales with HD */
 	if (allowfumble) {
-		templong = Rand(1000);
+		templong = Rand(600 + 50 * MON2[mon - 10].f00);
 		if ((templong > 20) && (templong < 35) && (MON2[mon - 10].weapon)) {
 			MON2[mon - 10].weapon = 0;
-			sound(149);
-			sound(630);
 			combatupdate2(mon);
+			sound(-10121);
+			sound(-655);
 			showresults(mon, -46, mon);
 			success = 0;
 		}
@@ -188,7 +188,8 @@ trynewweapon:
 		chare = mon;
 	else if ((chare > 9) && (MON2[chare - 10].condition[31]) && (Rand(100) < 34) && (!MON2[mon - 10].weaponimmune))
 		chare = mon;
-	else if ((chare < 9) && (character.condition[1])) {
+
+	if ((chare < 9) && (character.condition[1])) {
 		damage = character.stamina + Rand(10);
 		goto doit;
 	} else if ((chare > 9) && (MON2[chare - 10].condition[1])) {
@@ -278,14 +279,14 @@ doit:
 					}
 					break;
 				case 2:
-					if ((!savevs(4, chare)) && (character.condition[1] > -1)) {
+					if ((!savevs(5, chare)) && (character.condition[1] > -1)) {
 						if (c[chare].condition[1] < 30) c[chare].condition[1] += abs(specdamage);
 						sound(630);
 						showresults(chare, -32, mon);
 					}
 					break;
 				case 3:
-					if ((!savevs(6, chare)) && (character.condition[3] > -1)) {
+					if ((!savevs(7, chare)) && (character.condition[3] > -1)) {
 						if (c[chare].condition[3] < 30) c[chare].condition[3] += abs(specdamage);
 						sound(630);
 						showresults(chare, -31, mon);
@@ -382,7 +383,7 @@ doit:
 					break;
 				/* Added in 3.3: cases 16..19 */
 				case 16:
-					if ((!savevs(5, chare)) && (character.condition[28] > -1)) {
+					if ((!savevs(4, chare)) && (character.condition[28] > -1)) {
 						if (c[chare].condition[28] < 30) c[chare].condition[28] += abs(specdamage);
 						sound(630);
 						showresults(chare, -34, mon);
@@ -411,13 +412,13 @@ doit:
 					}
 					break;
 				case 18:
-					if (!savevs(5, chare)) {
+					if (!savevs(7, chare)) {
 						showresults(chare, -47, mon);
 						c[chare].condition[27] = -1;
 					}
 					break;
 				case 19:
-					if (!savevs(5, chare)) {
+					if (!savevs(7, chare)) {
 						c[chare].stamina = 0;
 						c[chare].condition[26] = -1;
 						showresults(chare, -49, mon);
@@ -437,14 +438,14 @@ doit:
 					}
 					break;
 				case 2:
-					if ((!savevs(4, chare)) && (MON2[chare - 10].condition[1] > -1)) {
+					if ((!savevs(5, chare)) && (MON2[chare - 10].condition[1] > -1)) {
 						MON2[chare - 10].condition[1] += abs(specdamage);
 						sound(630);
 						showresults(chare, -32, mon);
 					}
 					break;
 				case 3:
-					if ((!savevs(6, chare)) && (MON2[chare - 10].condition[3] > -1)) {
+					if ((!savevs(7, chare)) && (MON2[chare - 10].condition[3] > -1)) {
 						MON2[chare - 10].condition[3] += abs(specdamage);
 						sound(630);
 						showresults(chare, -31, mon);
@@ -539,20 +540,20 @@ doit:
 				/* *** END CHANGES *** */
 				/* Added in 3.3: cases 16, 18, 19 */
 				case 16:
-					if ((!savevs(5, chare)) && (MON2[chare - 10].condition[28] > -1)) {
+					if ((!savevs(4, chare)) && (MON2[chare - 10].condition[28] > -1)) {
 						MON2[chare - 10].condition[28] += abs(specdamage);
-						sound(630);
+						sound(684);
 						showresults(chare, -34, mon);
 					}
 					break;
 				case 18:
-					if (!savevs(5, chare)) {
+					if (!savevs(7, chare)) {
 						MON2[chare - 10].condition[27] = -1;
 						showresults(chare, -47, mon);
 					}
 					break;
 				case 19:
-					if (!savevs(5, chare)) {
+					if (!savevs(7, chare)) {
 						MON2[chare - 10].condition[26] = 1;
 						MON2[chare - 10].stamina = 0;
 						showresults(chare, -49, mon);
@@ -566,7 +567,7 @@ doit:
 		if ((partycondition[2]) && (damage > 1) && (chare < 9)) {
 			damage -= 5;
 			if (damage < 1) damage = 1;
-			sound(689);
+			sound(-694);
 		}
 
 		if (chare < 9) {

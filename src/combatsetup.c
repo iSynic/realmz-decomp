@@ -67,11 +67,16 @@ short combatsetup(short mode, short suprise, short combatmode)
 	mony = (sin(degree) * battle.dist) - 5;
 
 	fled_flag = coward = undead33 = numenemy = nummon33 = 0;
+	ud = 1;
 	shiftlr = -1;
 	swi = 0;
 
 	if (((direction < 45.0) || (direction > 315.0)) || ((direction > 135.0) && (direction < 225.0)))
 		swi = 1;
+	if (direction < 180.0)
+		ud = -1;
+	if ((direction > 90.0) && (direction < 270.0))
+		shiftlr = 1;
 
 	for (t = 0; t <= charnum; t++) {
 		start = -1;
@@ -101,10 +106,10 @@ tryagain2:
 			for (looplr = start; looplr < stop; looplr++) {
 				if (!swi) {
 					pos[t][0] = t - 3 * abs(t / 3) + abs(t / 3) * shiftlr + looplr;
-					pos[t][1] = -(t / 3) + loopud;
+					pos[t][1] = (t / 3) * ud + loopud;
 				} else {
 					pos[t][0] = (t / 3) * shiftlr + looplr;
-					pos[t][1] = t - 3 * abs(t / 3) - abs(t / 3) + loopud;
+					pos[t][1] = t - 3 * abs(t / 3) + abs(t / 3) * ud + loopud;
 				}
 
 				point.h = pos[t][0] + fieldx;
@@ -277,7 +282,7 @@ good:
 					monster33[nummon33].stamina += Rand(8);
 				weapon = monster33[nummon33].weapon;
 
-				if (monster33[nummon33].magres < 99)
+				if ((monster33[nummon33].magres < 99) && (monster33[nummon33].magres > 9))
 					monster33[nummon33].magres += 3 * howhard;
 				for (loop = 0; loop < 6; loop++)
 					monster33[nummon33].save[loop] += 10 * howhard;

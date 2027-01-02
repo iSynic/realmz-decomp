@@ -7,10 +7,11 @@ void drawbody(short body, short force, short where)
 	Rect bound;
 	Boolean helpless = FALSE;
 
-	bound.top = 64;
+	/* 6.1.2/8.0.7 PICT 302 (640x640): ally/enemy highlight tiles live at y=384..416 (+128 helpless) */
+	bound.top = 384;
 	bound.left = 480;
 	bound.right = 512;
-	bound.bottom = 96;
+	bound.bottom = 416;
 
 	if ((!incombat) || (body < 0)) return;
 

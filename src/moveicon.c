@@ -76,6 +76,7 @@ short moveicon(void)
 		item.pad1a[2] = charge1;
 	}
 
+	TextSize(14);
 	RGBForeColor(&cyancolor);
 	MoveTo(212 + gHOffset / 2, 427);
 	string(item.pad1a[0] + item.pad1a[2] * item.pad60[0]);
@@ -128,6 +129,9 @@ short moveicon(void)
 	TextSize(13);
 	getselection(item.itemid);
 	GetIndString(tempstr, tempselection + identified, item.itemid - tempselection + 1);
+	if (identified && tempstr[0] == 0) {
+		GetIndString(tempstr, tempselection, item.itemid - tempselection + 1);
+	}
 	if (item.pad1a[3]) {
 		temp = getselection(item.pad1a[3]);
 		GetIndString(tempstr, temp + identified, item.pad1a[3] - temp + 1);
@@ -202,6 +206,8 @@ short moveicon(void)
 		 * the cursor so dragging near the source icon never smears copies onto
 		 * itself, and works cleanly on both Classic Mac 68k and SDL3.
 		 */
+		oldpoint.h = -1;
+		oldpoint.v = -1;
 		CopyBits(&screenBits, *gbuff2, &iconpict, &store, 0, 0L);
 
 		while (StillDown()) {
@@ -289,7 +295,7 @@ twoscrolls:
 				if (characterr.items[t].id == item.itemid) {
 					characterr.items[t].charge += item.pad1a[2];
 					truejoin = TRUE;
-					if ((t - valu < 9) && (t - leftscroll > -1)) {
+					if ((t - valu < 9) && (t - valu > -1)) {
 						icon.top = 16 + 40 * (t - valu);
 						identified = characterr.items[t].ident;
 						shopequip = characterr.items[t].equip;
@@ -387,7 +393,7 @@ trymore:
 				if (characterl.items[t].id == item.itemid) {
 					characterl.items[t].charge += item.pad1a[2];
 					truejoin = TRUE;
-					if ((t - valu < 9) && (t - leftscroll > -1)) {
+					if ((t - valu < 9) && (t - valu > -1)) {
 						icon.top = 16 + 40 * (t - valu);
 						identified = characterl.items[t].ident;
 						shopequip = characterl.items[t].equip;
@@ -537,4 +543,5 @@ done_sell:
 		skip = 0;
 		Display(0);
 	}
+	return 0;
 }

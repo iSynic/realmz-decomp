@@ -27,7 +27,7 @@ void movie(short textid, short patid, short align)
 	ppat = GetPixPat(patid);
 	BackPixPat(ppat);
 	TextSize(10);
-	TextFont(10);
+	TextFont(3);
 	TextMode(srcOr);
 	if (FrontWindow() != (WindowPtr)background)
 		MoveWindow(win, GlobalLeft, GlobalTop, TRUE);

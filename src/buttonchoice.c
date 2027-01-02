@@ -467,7 +467,7 @@ godooritem:
 		if (spellinfo[23] == 5) {
 			track[charselectnew] = 1;
 		} else if (t < charnum) {
-			textbox(3, 47, 0, 0, &textrect);
+			textbox(3, 47, 0, 0, textrect);
 			if (!getchoice(t, 0, 1)) return 0;
 		} else {
 			for (tt = 0; tt <= charnum; tt++) track[tt] = 1;

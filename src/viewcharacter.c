@@ -86,7 +86,7 @@ redraw_main:
 
 			if ((itemHit == 3) && (look)) {
 				downbutton(0);
-				if (showpartyinfo(who, who, 0, 1, who) >= 0) {
+				if (showcondition(who, who, 1, 0, who) > -1) {
 					characterl = c[who];
 					ShowStats(1);
 				}
@@ -94,7 +94,7 @@ redraw_main:
 			}
 			if ((itemHit == 2) && (look)) {
 				downbutton(0);
-				showpartyinfo(who, who, 0, 0, who);
+				showcondition(who, who, 0, 0, who);
 				upbutton(0);
 			}
 			if ((itemHit == 4) && (look)) {
@@ -106,7 +106,7 @@ redraw_main:
 			}
 			if ((itemHit == 5) && (look)) {
 				downbutton(0);
-				showpartyinfo(who, who, 0, 2, who);
+				showcondition(who, who, 2, 0, who);
 				upbutton(0);
 			}
 

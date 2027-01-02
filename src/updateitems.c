@@ -14,7 +14,7 @@ char top, bottom;
 	TextFont(font);
 	ForeColor(blackColor);
 	characterl = c[charselectnew];
-	if (!curitemswindow) curitemswindow = gitems;
+	if (!gCurCtrl) gCurCtrl = monsterbut;
 	for (t = top; t < bottom + 1; t++) {
 		icon.top = 15 + 40 * t;
 		icon.bottom = icon.top + 32;

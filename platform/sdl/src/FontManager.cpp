@@ -19,6 +19,7 @@ struct TtfFace {
     std::vector<uint8_t> bytes;
     stbtt_fontinfo info{};
     bool valid = false;
+    bool is_mac_roman_cmap = false;
 };
 
 TtfFace g_black_chancery;
@@ -34,12 +35,61 @@ std::array<std::string, 4> g_param_text;
 bool g_fonts_inited = false;
 bool g_sfnt_tried = false;
 
+bool patch_mac_roman_cmap(std::vector<uint8_t>& data) {
+    if (data.size() < 12) return false;
+    auto r16 = [&](size_t o) -> uint16_t {
+        return static_cast<uint16_t>((data[o] << 8) | data[o + 1]);
+    };
+    auto r32 = [&](size_t o) -> uint32_t {
+        return (static_cast<uint32_t>(data[o]) << 24) | (static_cast<uint32_t>(data[o + 1]) << 16) |
+               (static_cast<uint32_t>(data[o + 2]) << 8) | static_cast<uint32_t>(data[o + 3]);
+    };
+    uint16_t ntables = r16(4);
+    if (12 + static_cast<size_t>(ntables) * 16 > data.size()) return false;
+    uint32_t cmap_off = 0, cmap_len = 0;
+    for (uint16_t i = 0; i < ntables; i++) {
+        size_t rec = 12 + static_cast<size_t>(i) * 16;
+        if (data[rec] == 'c' && data[rec + 1] == 'm' && data[rec + 2] == 'a' && data[rec + 3] == 'p') {
+            cmap_off = r32(rec + 8);
+            cmap_len = r32(rec + 12);
+            break;
+        }
+    }
+    if (cmap_off == 0 || cmap_off + 4 > data.size() || cmap_off + cmap_len > data.size()) return false;
+    uint16_t nsub = r16(cmap_off + 2);
+    if (cmap_off + 4 + static_cast<size_t>(nsub) * 8 > data.size()) return false;
+    for (uint16_t i = 0; i < nsub; i++) {
+        size_t er = cmap_off + 4 + static_cast<size_t>(i) * 8;
+        uint16_t pid = r16(er);
+        uint16_t eid = r16(er + 2);
+        uint32_t suboff = r32(er + 4);
+        if (pid == 1 && eid == 0 && cmap_off + suboff + 2 <= data.size()) {
+            uint16_t fmt = r16(cmap_off + suboff);
+            if (fmt == 0 || fmt == 6) {
+                /* Classic Mac sfnt resources (e.g. Black Chancery sfnt 19240) often contain only
+                 * a Mac Roman cmap (platformID=1, encodingID=0, format=0), which stb_truetype
+                 * skips in stbtt_InitFont even though stbtt_FindGlyphIndex handles format=0.
+                 * Re-tag platformID 1 -> 0 in our in-memory copy and feed raw Mac Roman bytes. */
+                data[er] = 0;
+                data[er + 1] = 0;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 bool load_ttf_from_memory(TtfFace& face, std::vector<uint8_t> data) {
     if (data.size() < 64) return false;
     face.bytes = std::move(data);
+    face.is_mac_roman_cmap = false;
     int offset = stbtt_GetFontOffsetForIndex(face.bytes.data(), 0);
     if (offset < 0) return false;
-    if (!stbtt_InitFont(&face.info, face.bytes.data(), offset)) return false;
+    if (!stbtt_InitFont(&face.info, face.bytes.data(), offset)) {
+        if (!patch_mac_roman_cmap(face.bytes)) return false;
+        if (!stbtt_InitFont(&face.info, face.bytes.data(), offset)) return false;
+        face.is_mac_roman_cmap = true;
+    }
     face.valid = true;
     return true;
 }
@@ -57,8 +107,8 @@ void try_load_embedded_sfnt() {
     if (g_sfnt_tried || g_black_chancery.valid) return;
     std::vector<uint8_t> sfnt;
     if (ResMgr_GetFirstOfType(0x73666E74u /* 'sfnt' */, sfnt)) {
+        g_sfnt_tried = true;
         if (load_ttf_from_memory(g_black_chancery, std::move(sfnt))) {
-            g_sfnt_tried = true;
             std::fprintf(stderr, "[FontMgr] Loaded embedded Black Chancery sfnt from resource fork!\n");
         }
     }
@@ -200,8 +250,11 @@ int draw_ttf_line(ImageRGBA* dst, float x, float baseline_y, const TtfFace& face
                   float px_h, Style face_style, bool used_real_bold, RasterMode rmode,
                   uint32_t color, const std::string& text) {
     if (px_h <= 0.0f) px_h = 12.0f;
-    /* Classic Mac point sizes run slightly taller than raw em-square at small sizes */
-    float scale = stbtt_ScaleForPixelHeight(&face.info, px_h * 1.15f);
+    /* Classic Mac sfnt TrueType scales 1:1 by point-size / unitsPerEm (em-to-pixels),
+     * whereas modern OS sans/serif fonts have larger ascent-descent ratios and need a 1.15x boost. */
+    float scale = face.is_mac_roman_cmap
+        ? stbtt_ScaleForMappingEmToPixels(&face.info, px_h)
+        : stbtt_ScaleForPixelHeight(&face.info, px_h * 1.15f);
     float pen_x = x;
     bool faux_bold = ((face_style & bold) != 0) && !used_real_bold;
     bool is_italic = (face_style & italic) != 0;
@@ -210,14 +263,25 @@ int draw_ttf_line(ImageRGBA* dst, float x, float baseline_y, const TtfFace& face
     uint32_t solid_col = MakeRGBA(cr, cg, cb, 255);
     int base_y_i = static_cast<int>(std::lround(baseline_y));
 
-    std::string utf8 = MacRomanToUTF8(text);
-    const unsigned char* p = reinterpret_cast<const unsigned char*>(utf8.data());
-    const unsigned char* end = p + utf8.size();
+    std::string utf8;
+    const unsigned char* p = nullptr;
+    const unsigned char* end = nullptr;
+    if (face.is_mac_roman_cmap) {
+        p = reinterpret_cast<const unsigned char*>(text.data());
+        end = p + text.size();
+    } else {
+        utf8 = MacRomanToUTF8(text);
+        p = reinterpret_cast<const unsigned char*>(utf8.data());
+        end = p + utf8.size();
+    }
 
     int prev_cp = 0;
     while (p < end) {
         int cp = 0;
-        if (*p < 0x80) {
+        if (face.is_mac_roman_cmap) {
+            cp = *p++;
+            if (cp == 0xCA) cp = ' '; /* Mac Roman NBSP */
+        } else if (*p < 0x80) {
             cp = *p++;
         } else if ((*p & 0xE0) == 0xC0 && p + 1 < end) {
             cp = ((*p & 0x1F) << 6) | (p[1] & 0x3F);

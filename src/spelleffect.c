@@ -81,7 +81,7 @@ short spelleffect(short t, short multi)
 					bodyrect.right = bodyrect.left + 32;
 					if (size == 1 || size == 3) bodyrect.top -= 32;
 					if (size > 1) bodyrect.left -= 32;
-					if (SectRect(&bodyrect, &lookrect, &temprect)) {
+					if (SectRect(&bodyrect, &lookrect, &temprect) && iconhand) {
 						if (!plotted) {
 							PlotCIcon(&bodyrect, iconhand);
 							plotted = TRUE;

@@ -20,7 +20,7 @@ void combatinfo(short tempold)
 		if ((temp <= 110) && (temp != tempold) && (temp >= 0))
 		{
 			bodyground(tempold, 0);
-			drawbody(tempold, 0, 0);
+			drawbody(tempold, inspell, 0);
 			drawbody(temp, 1, 0);
 
 			if (temp < 9)

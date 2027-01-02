@@ -35,6 +35,8 @@ void ploticon3(short id, Rect r)
 /* Draw item icon and name in the shop/swap list (unidentified items use outline TextFace). */
 void plotitem(short id, short showcurse)
 {
+	short curse_base;
+
 	loaditemnotype(id);
 	if (gCurCtrl == gRightCtrl) {
 		icon.left = 390 + gHOffset / 2;
@@ -51,8 +53,8 @@ void plotitem(short id, short showcurse)
 	EraseRect(&icon);
 	icon.right = icon.left + 32;
 	if (item.icon) {
-		/* Changed in 3.3: special background icon 131 for quest/cursed items in shop */
-		if (inshop) {
+		/* Equipped item backdrop: cicn 131 for quest/special/cursed, cicn 176 for normal equipped */
+		if (shopequip) {
 			if (item.type == 25 || item.type == 23 || item.type < 0) ploticon3(131, icon);
 			else ploticon3(176, icon);
 		}
@@ -67,9 +69,13 @@ void plotitem(short id, short showcurse)
 		/* Changed in 3.3: resolve itemstr_offset before GetIndString (avoid C arg eval-order UB) */
 		getitemstr(item.itemid);
 		GetIndString(tempstr, itemstr_offset + identified, item.itemid - itemstr_offset + 1);
-		/* Changed in 4.1.2: cursed/hidden name index is item.pad1a[3] + 1 */
-		if (item.pad1a[3] && !inshop && !showcurse) {
-			GetIndString(tempstr, itemstr_offset + identified, item.pad1a[3] + 1);
+		if (identified && tempstr[0] == 0) {
+			GetIndString(tempstr, itemstr_offset, item.itemid - itemstr_offset + 1);
+		}
+		/* Changed in 7.1/8.0.7: cursed/hidden disguise item ID is resolved via getselection() */
+		if (item.pad1a[3] && !shopequip && !showcurse) {
+			curse_base = getselection(item.pad1a[3]);
+			GetIndString(tempstr, curse_base + identified, item.pad1a[3] - curse_base + 1);
 		}
 		if (initems) SetPort(itemswindow);
 		TextSize(16);

@@ -20,7 +20,7 @@ short yesno(short id)
 	SetPort(dlg);
 	/* Added in 3.3: patterned dialog background */
 	BackPixPat(gBackPat);
-	TextFont(font2);
+	TextFont(defaultfont);
 	ForeColor(yellowColor);
 	GetIndString(tempstr, 135, id);
 	ParamText(tempstr, "\p", "\p", "\p");
@@ -100,7 +100,7 @@ short choice2(short id1, short id2)
 	SetPort(dlg);
 	/* Added in 3.3: patterned dialog background */
 	BackPixPat(gBackPat);
-	TextFont(font2);
+	TextFont(defaultfont);
 	ForeColor(yellowColor);
 	MoveWindow(dlg, GlobalLeft + 322 + gHOffset, GlobalTop + 301 + gVOffset, FALSE);
 	ShowWindow(dlg);
@@ -160,7 +160,7 @@ short question3(StringPtr p1, StringPtr p2)
 	dlg = GetNewDialog(dlog, 0L, (WindowPtr)-1L);
 	SetPort(dlg);
 	BackPixPat(gBackPat);
-	TextFont(font2);
+	TextFont(defaultfont);
 	ForeColor(yellowColor);
 	MoveWindow(dlg, GlobalLeft + 322 + gHOffset, GlobalTop + 301 + gVOffset, FALSE);
 	ShowWindow(dlg);

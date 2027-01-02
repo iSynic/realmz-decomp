@@ -5,7 +5,7 @@ FILE *fp=NULL,*pickfile;
 Boolean arrowused=FALSE,bad,skipload,beenattacked;
 short start,stop,loopud,looplr,trypick=0,temp;
 short hit,temptarget,hit0,hit1,hit2,hit3,itemnum;
-float dx,dy;
+float dx=0,dy=0;
 char targetx,targety,pass,temptemp,shottry;
 long oldtick;
 char t,tt,cost,spellindex,sumsize,sumsizelow,rotateindex=0;
@@ -157,7 +157,8 @@ if(C[charup].condition[25])
 {
 if(!tomissle(charup))
 {
-temp=C[charup].toggle; toweap(charup);
+temp=C[charup].toggle;
+if(C[charup].handtohand<8) toweap(charup);
 if(C[charup].toggle!=temp) combatupdate2(charup);
 G=movelook;
 }
@@ -309,7 +310,7 @@ scenario_md_num=0; warn(102);
 for(;;)
 {
 if(trypick++>100) { sumsize=200; sumsizelow=1; }
-if(trypick>400) { flashmessage("\p",50,30,0,26260); inspell33=0; fclose(pickfile); return; }
+if(trypick>400) { flashmessage("\pThe gods deny your request puny mortal!",30,50,0,26260); inspell33=0; fclose(pickfile); return; }
 if(itemused)
 {
 loaditem_515(itemused);
@@ -347,9 +348,10 @@ SP[24]=MP.m.size+1;
 if(SP[23]<1) numoftar=powerlevel;
 else numoftar=1;
 showspellinfo();
-if((spellrange==0)&&(SP[23]<8)) SP[23]=5;
+if((spellrange==0)&&(SP[23]<8)) goto castonself;
 if(SP[23]==5)
 {
+castonself:
 target[0][0]=pos[charup][0]+fieldx; target[0][1]=pos[charup][1]+fieldy;
 targetnum=1; spellx=pos[charup][0]; spelly=pos[charup][1]; inspell33=TRUE; goto launch;
 }
@@ -458,7 +460,7 @@ if(PtInRect(point,&B)) key=0x0863;
 B.top=327+gVOffset; B.bottom=B.top+39;
 if(PtInRect(point,&B)) key=0x3120;
 if(key) { centerfield(spellx,spelly); drawspell(); goto gotkey; }
-else sound(142);
+else sound(143);
 }
 else if(PtInRect(point,&(*charmainbut)->contrlRect))
 {
@@ -514,11 +516,11 @@ getup0(); centerstage(0); return;
 }
 else { getup0(); return; }
 }
-else sound(142);
+else sound(143);
 }
-else sound(142);
+else sound(143);
 }
-else sound(142);
+else sound(143);
 break;
 case keyDown:
 key=gTheEvent.message;
@@ -547,7 +549,7 @@ compassnew=GetCCursor(147+numoftar-targetnum); SetCCursor(compassnew); DisposeCC
 if(last_cast_flag_515==1) C[charup].spellpoints+=SP[10]; updatecharshort(charup,0); delay(5);
 combatupdate2(charup); showspellinfo(); updatespell(TRUE); drawspell();
 }
-else sound(142);
+else sound(143);
 break;
 case 0x452b: case 0x183d:
 B.top=395+gVOffset; B.bottom=B.top+10; B.left=603+gHOffset; B.right=B.left+31;
@@ -561,7 +563,7 @@ compassnew=GetCCursor(147+numoftar-targetnum); SetCCursor(compassnew); DisposeCC
 C[charup].spellpoints-=SP[10]; updatecharshort(charup,0);
 combatupdate2(charup); showspellinfo(); updatespell(TRUE); drawspell();
 }
-else sound(142);
+else sound(143);
 break;
 case 0x0061:
 B.top=327+gVOffset; B.bottom=B.top+18; B.left=417+gHOffset; B.right=B.left+49;
@@ -656,7 +658,7 @@ updatespell(1); drawspell(); upbutton(TRUE); goto getnewtarget;
 }
 if((((temptarget<9)&&(!SP[24]))||((SP[24])&&(temptarget>109)))&&(targetnum<numoftar))
 {
-if(SP[27]==9) missileset(dx,dy);
+if(SP[27]==9) { dx=spellx-pos[charup][0]; dy=spelly-pos[charup][1]; missileset(dx,dy); }
 if(!SP[24]) { target[targetnum][0]=temptarget; target[targetnum][1]=1; }
 else
 {
@@ -680,7 +682,7 @@ TR.bottom=TR.top+32; TR.right=TR.left+32;
 }
 else if(targetnum<numoftar)
 {
-if(SP[27]==9) missileset(dx,dy);
+if(SP[27]==9) { dx=spellx-pos[charup][0]; dy=spelly-pos[charup][1]; missileset(dx,dy); }
 sound(145); target[targetnum][0]=temptarget; target[targetnum][1]=2;
 targetnum++; updatespell(1);
 size=0;
@@ -786,7 +788,7 @@ if(point.h<pos[charup][0]*32) deltax--;
 if(point.h>pos[charup][0]*32+32) deltax++;
 }
 key=0;
-if(Q[lightthresh]<9)
+if((Q[lightthresh]<9)&&(Q[lightthresh]>-1))
 {
 if((pos[charup][0]+deltax+fieldx<3)||(pos[charup][1]+deltay+fieldy<3)||
 (pos[charup][0]+deltax+fieldx>86)||(pos[charup][1]+deltay+fieldy>86))
@@ -814,6 +816,10 @@ flag_3f8a=1;
 }
 getup(FALSE); return;
 }
+else
+{
+if(C[charup].condition[25]>0) { C[charup].condition[25]=0; poss=0; }
+}
 }
 }
 moveforward:
@@ -822,9 +828,11 @@ checkforenemy(0); checkforenemy(1);
 loopposs:
 if(((poss)||(C[charup].condition[25]))&&(hit>-1))
 {
-if((pass++>20)||(C[charup].movement<0)) { checkforenemy(0); C[charup].guarding=TRUE; getup(FALSE); return; }
+if((pass++>20)||(C[charup].movement<1)) { deltax=deltay=0; checkforenemy(0); C[charup].guarding=TRUE; getup(FALSE); return; }
 else { deltax=-2+Rand(3); deltay=-2+Rand(3); }
 }
+if(deltax<0) C[charup].iconset=1;
+else if(deltax>0) C[charup].iconset=0;
 hit=abs(field[pos[charup][0]+deltax+fieldx][pos[charup][1]+deltay+fieldy]);
 cost=getmovecost(hit);
 if(hit<111)
@@ -842,9 +850,9 @@ if((SP[27]==9)&&(SP[26]==9)&&(C[charup].toggle))
 {
 if(checkforenemy(1))
 {
-if(poss) { toweap(charup); G=movelook; goto noweapon; }
-if(autoswitchmelee) goto gomelee;
-SetPort(look); ForeColor(blackColor); BackColor(whiteColor); warn(39); key=1; return;
+if(poss) { if(C[charup].handtohand<8) toweap(charup); G=movelook; goto noweapon; }
+if(autoswitchmelee) { key=1; goto gomelee; }
+SetPort(look); ForeColor(blackColor); BackColor(whiteColor); warn(39); return;
 }
 }
 }
@@ -869,6 +877,7 @@ if((hit>9)&&(!M[hit-10].m.traiter)) { M[hit-10].m.traiter++; numenemy++; }
 goto attackfriendhere;
 }
 }
+canundo=0;
 deltax=deltay=0;
 if(hit<10)
 {
@@ -926,12 +935,13 @@ if((poss)||(C[charup].condition[25])) delay(delayspeed/2);
 /* *** END CHANGES *** */
 if(C[charup].stamina<1) { C[charup].movement=C[charup].attacks=0; return; }
 }
-else { if(checkforenemy(2)) { getup(FALSE); return; } }
+else { deltax=deltay=0; if(checkforenemy(2)) { getup(FALSE); return; } }
 combatupdate(charup);
 if((pos[charup][0]<2)||(pos[charup][0]>(screensize?12:7))||(pos[charup][1]<2)||(pos[charup][1]>(screensize?10:7)))
 centerfield(pos[charup][0],pos[charup][1]);
 if((C[charup].movement-cost<0)||((deltax==0)&&(deltay==0)))
 {
+deltax=deltay=0;
 if((poss)||(C[charup].condition[25])) goto loopposs;
 sound(-130);
 }

@@ -42,7 +42,7 @@ void warn(short str)
 	warning = GetNewDialog(140, 0L, (WindowPtr)-1L);
 	SetPort(warning);
 	BackPixPat(backpat);
-	TextFont(font);
+	TextFont(defaultfont);
 	SetCCursor(mouse);
 	ForeColor(yellowColor);
 	MoveWindow(warning, leftshift + 31, topshift + 41, 0);

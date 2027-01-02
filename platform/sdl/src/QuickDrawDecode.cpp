@@ -93,18 +93,26 @@ void unpack_packbits_row(const uint8_t* src, size_t src_len, uint8_t* dst, size_
     }
 }
 
-uint32_t sample_indexed_row(const uint8_t* row, int x, int pixel_size, const std::vector<uint32_t>& pal) {
+uint32_t sample_indexed_row(const uint8_t* row, size_t row_bytes, int x, int pixel_size, const std::vector<uint32_t>& pal) {
+    if (x < 0) return 0x000000FFu;
     uint32_t idx = 0;
     if (pixel_size == 8) {
+        if (static_cast<size_t>(x) >= row_bytes) return 0x000000FFu;
         idx = row[x];
     } else if (pixel_size == 4) {
-        uint8_t b = row[x >> 1];
+        size_t bi = static_cast<size_t>(x >> 1);
+        if (bi >= row_bytes) return 0x000000FFu;
+        uint8_t b = row[bi];
         idx = (x & 1) ? (b & 0x0Fu) : (b >> 4);
     } else if (pixel_size == 2) {
-        uint8_t b = row[x >> 2];
+        size_t bi = static_cast<size_t>(x >> 2);
+        if (bi >= row_bytes) return 0x000000FFu;
+        uint8_t b = row[bi];
         idx = (b >> (6 - 2 * (x & 3))) & 0x03u;
     } else if (pixel_size == 1) {
-        uint8_t b = row[x >> 3];
+        size_t bi = static_cast<size_t>(x >> 3);
+        if (bi >= row_bytes) return 0x000000FFu;
+        uint8_t b = row[bi];
         idx = (b >> (7 - (x & 7))) & 0x01u;
     }
     return (idx < pal.size()) ? pal[idx] : 0x000000FFu;
@@ -235,7 +243,7 @@ void decode_pict_bits(ByteReader& r, ImageRGBA& canvas, const Rect& pic_frame,
             if (packed_len > r.remaining()) packed_len = r.remaining();
             const uint8_t* psrc = r.ptr();
             r.skip(packed_len);
-            std::fill(row_buf.begin(), row_buf.end(), 0);
+            std::fill(row_buf.begin(), row_buf.end(), uint8_t{0});
             int wsize = (is_direct && pixel_size == 16 && pack_type == 3) ? 2 : 1;
             unpack_packbits_row(psrc, packed_len, row_buf.data(), unpacked_row_len, wsize);
         } else {
@@ -252,7 +260,7 @@ void decode_pict_bits(ByteReader& r, ImageRGBA& canvas, const Rect& pic_frame,
                     col = sample_direct_row(row_buf.data(), x, bw, pixel_size, cmp_count, cmp_size);
                 }
             } else {
-                col = sample_indexed_row(row_buf.data(), x, pixel_size, pal);
+                col = sample_indexed_row(row_buf.data(), row_buf.size(), x, pixel_size, pal);
             }
             tmp.set(x, y, col);
         }
@@ -483,31 +491,29 @@ bool DecodeCIcon(const uint8_t* data, size_t size, DecodedCIcon& out) {
                                   : nullptr;
         for (int x = 0; x < w; x++) {
             bool opaque = true;
-            if (mrow) {
+            if (mrow && static_cast<size_t>(x >> 3) < mask_row_bytes) {
                 opaque = ((mrow[x >> 3] >> (7 - (x & 7))) & 1) != 0;
             }
             if (!opaque) {
                 out.color.set(x, y, 0x00000000u);
             } else {
-                uint32_t c = sample_indexed_row(prow, x, pixel_size, pal);
+                uint32_t c = sample_indexed_row(prow, pm_row_bytes, x, pixel_size, pal);
                 out.color.set(x, y, c | 0x000000FFu);
             }
         }
     }
 
-    if (bw_bytes > 0 && bwh > 0) {
+    /* Decode raw 1-bit iconBMap (independent of iconMask; white=0, black=1).
+     * When bw_row_bytes==0 (e.g. non-area spell cicn 10210..10214), leave all white. */
+    out.bw.resize(w, h, 0xFFFFFFFFu);
+    if (bw_bytes > 0 && bwh > 0 && bw_row_bytes > 0) {
         out.has_bw = true;
-        out.bw.resize(w, h, 0x00000000u);
         for (int y = 0; y < std::min(h, bwh); y++) {
             const uint8_t* brow = bw_data.data() + static_cast<size_t>(y) * bw_row_bytes;
-            const uint8_t* mrow = (mask_row_bytes > 0 && y < mh)
-                                      ? (mask_data.data() + static_cast<size_t>(y) * mask_row_bytes)
-                                      : nullptr;
             for (int x = 0; x < w; x++) {
-                bool opaque = !mrow || (((mrow[x >> 3] >> (7 - (x & 7))) & 1) != 0);
-                if (!opaque) continue;
-                bool black = ((brow[x >> 3] >> (7 - (x & 7))) & 1) != 0;
-                out.bw.set(x, y, black ? 0x000000FFu : 0xFFFFFFFFu);
+                if (static_cast<size_t>(x >> 3) >= bw_row_bytes) break;
+                bool is_black = ((brow[x >> 3] >> (7 - (x & 7))) & 1) != 0;
+                out.bw.set(x, y, is_black ? 0x000000FFu : 0xFFFFFFFFu);
             }
         }
     }
@@ -551,7 +557,7 @@ bool DecodePixPat(const uint8_t* data, size_t size, ImageRGBA& out) {
         if (roff + row_bytes > size) break;
         const uint8_t* row = data + roff;
         for (int x = 0; x < w; x++) {
-            out.set(x, y, sample_indexed_row(row, x, pixel_size, pal) | 0x000000FFu);
+            out.set(x, y, sample_indexed_row(row, row_bytes, x, pixel_size, pal) | 0x000000FFu);
         }
     }
     return true;
@@ -597,7 +603,7 @@ bool DecodeCursor(const uint8_t* data, size_t size, DecodedCursor& out) {
                 if (!m && !b) {
                     out.image.set(x, y, 0x00000000u);
                 } else {
-                    uint32_t c = sample_indexed_row(row, x, pixel_size, pal);
+                    uint32_t c = sample_indexed_row(row, row_bytes, x, pixel_size, pal);
                     out.image.set(x, y, c | 0x000000FFu);
                 }
             }

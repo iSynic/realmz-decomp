@@ -74,6 +74,11 @@ short openshop(short mode)
 			itemRect.left += 720;
 			itemRect.right += 720;
 			pict(217, itemRect);
+			itemRect.top = 460;
+			itemRect.bottom = itemRect.top + gVOffset;
+			itemRect.left = 0;
+			itemRect.right = 800;
+			pict(218, itemRect);
 		}
 	}
 	if (!soundoff) sound(30005);
@@ -107,6 +112,7 @@ short openshop(short mode)
 		change(0, 0);
 		gCurCtrl = ctrl_217e;
 		change(0, 0);
-		quickinfo(cl, 0, c[cl].items[0].id, 0);
+		quickinfo(cl, 0, c[cl].items[0].id, 1);
 	}
+	return 0;
 }

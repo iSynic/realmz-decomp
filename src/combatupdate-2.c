@@ -37,6 +37,7 @@ void combatupdate(short body)
 	if (temp < tempmax) ForeColor(whiteColor);
 	else ForeColor(yellowColor);
 	MoveTo(169, 366 + gVOffset);
+	if (temp < 0) temp = 0;
 	string(temp);
 
 	box.top = 329 + gVOffset;
@@ -152,7 +153,7 @@ void combatupdate2(short body)
 				{
 					if (c[body].items[t].id == item.itemid) break;
 				}
-				if ((c[body].items[t].charge) && (!inspell))
+				if ((t < c[body].numitems) && (c[body].items[t].charge) && (!inspell))
 				{
 					buttonrect = (*combatitem)->contrlRect;
 					upbutton(TRUE);
@@ -309,7 +310,7 @@ void combatupdate2(short body)
 			{
 				if (c[body].items[t].id == temp) break;
 			}
-			if (c[body].items[t].charge < 0) DrawString("\p--");
+			if (!temp || t >= c[body].numitems || c[body].items[t].charge < 0) DrawString("\p--");
 			else string(c[body].items[t].charge);
 		}
 		else DrawString("\p--");

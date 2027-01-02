@@ -358,12 +358,15 @@ short shopchoice(short key)
 		if ((!theshop_num[shopselection + gshopitem + curControlValue - 1]) && (!ischar_s) && (cr == -1))
 			gshopitem = 0;
 
-		if (point.h < 300)
-			quickinfo(cl, itemidx - 1, c[cl].items[itemidx - 1].id, 1);
-		else if (cr > -1)
-			quickinfo(cr, itemidx - 1, c[cr].items[itemidx - 1].id, 1);
-		else
-			quickinfo(-1, -1, theshop_id[shopselection + gshopitem + curControlValue - 1], 1);
+		if (gshopitem)
+		{
+			if (point.h < 300)
+				quickinfo(cl, itemidx - 1, c[cl].items[itemidx - 1].id, 1);
+			else if (cr > -1)
+				quickinfo(cr, itemidx - 1, c[cr].items[itemidx - 1].id, 1);
+			else
+				quickinfo(-1, -1, theshop_id[shopselection + gshopitem + curControlValue - 1], 1);
+		}
 
 		if ((gshopitem) && (!ischar_s))
 		{

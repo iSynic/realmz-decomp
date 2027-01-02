@@ -46,6 +46,7 @@ short modify(short mode)
 	fclose(fp);
 	warn(20);
 	updatemain(TRUE, -1);
+	return 0;
 }
 
 /****************************** cancast (0xA007015E, 188B) *****************************/

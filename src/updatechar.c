@@ -25,6 +25,7 @@ char who, mode;
 	rect.bottom = rect.top + 50;
 	switch (mode) {
 		case 2:
+			rect.left -= 60;
 			EraseRect(&rect);
 			return;
 		case 5:
@@ -80,7 +81,14 @@ char who, mode;
 			case 10: DrawString("\p5   1"); break;
 			case 11: MoveTo(596 + hshift, ydist); DrawString("\p11  2"); break;
 			case 12: DrawString("\p6   1"); break;
-			default: DrawString("\p>   6"); break;
+			case 13: DrawString("\p13  2"); break;
+			case 14: DrawString("\p7   1"); break;
+			case 15: DrawString("\p15  2"); break;
+			case 16: DrawString("\p8   1"); break;
+			case 17: DrawString("\p17  2"); break;
+			case 18: DrawString("\p9   1"); break;
+			case 19: DrawString("\p19  2"); break;
+			default: DrawString("\p>  10"); break;
 		}
 	} else {
 		/* Changed in 3.3: x=604/593, smaller font for >999 SP, whiteColor for damaged SP */

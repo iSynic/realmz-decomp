@@ -135,11 +135,8 @@ short quickinfo(short char_idx, short item_slot, short item_id, short win_kind)
 	}
 
 	savedinbooty = inbooty;
-	if (*(short *)((char *)&item + 0x22) != 0) {
-		if (!ident_flag)
-			temp = getselection(*(short *)((char *)&item + 0x22));
-		else
-			getselection(*(short *)((char *)&item + 0x04));
+	if (*(short *)((char *)&item + 0x22) != 0 && !ident_flag) {
+		temp = getselection(*(short *)((char *)&item + 0x22));
 		inbooty = TRUE;
 		pict(218, bar_r);
 		textbox(temp + 2, *(short *)((char *)&item + 0x22) - temp + 1, 0, 1, text_r);

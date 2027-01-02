@@ -521,9 +521,10 @@ void WM_BlitFromGlobalImage(const ImageRGBA& src, const Rect& src_r, const Rect&
 
             uint32_t sc = src.get(sx, sy);
             if (RGBA_A(sc) == 0) continue;
-            if (base_mode == 36 /* transparent */ && sc == bg_col) continue;
-            if (base_mode == 1 /* srcOr */ && sc == 0xFFFFFFFFu) continue;
-            if (base_mode == 1 && sc == 0x000000FFu) sc = fg_col;
+            if (base_mode == 36 /* transparent */ && (sc & 0xFFFFFF00u) == (bg_col & 0xFFFFFF00u)) continue;
+            if (base_mode == 1 /* srcOr */ && (sc & 0xFFFFFF00u) == 0xFFFFFF00u) continue;
+            if (base_mode == 1 && (sc & 0xFFFFFF00u) == 0x00000000u) sc = fg_col;
+            sc |= 0x000000FFu;
 
             for (auto it = g_windows.rbegin(); it != g_windows.rend(); ++it) {
                 auto& win = *it;
@@ -697,9 +698,11 @@ void DisposeWindow(WindowPtr theWindow) {
         DisposeHandle(reinterpret_cast<Handle>(ctl->handle));
     }
     for (auto& it : win->items) {
-        if (!it->control && it->item_handle) {
+        if (it->item_handle) {
             g_ditem_map.erase(it->item_handle);
-            DisposeHandle(it->item_handle);
+            if (!it->control) {
+                DisposeHandle(it->item_handle);
+            }
         }
     }
     bool was_visible = win->visible;
@@ -764,8 +767,8 @@ void SizeWindow(WindowPtr theWindow, short w, short h, Boolean) {
     auto win = find_win(theWindow);
     if (!win || !win->surface) return;
     QD_ResizePort(theWindow, w, h, RGBColorToRGBA(win->bg_color));
-    win->surface->bounds.right = static_cast<short>(win->surface->bounds.left + w);
-    win->surface->bounds.bottom = static_cast<short>(win->surface->bounds.top + h);
+    win->surface->bounds.right = static_cast<short>(win->surface->bounds.left + win->surface->image.width);
+    win->surface->bounds.bottom = static_cast<short>(win->surface->bounds.top + win->surface->image.height);
     WM_MarkDirty();
 }
 
@@ -790,7 +793,7 @@ short FindWindow(Point thePoint, WindowPtr* theWindow) {
     }
     WindowPtr w = WM_WindowAtPoint(thePoint);
     if (theWindow) *theWindow = w;
-    return w ? inContent : inDesk;
+    return static_cast<short>(w ? inContent : inDesk);
 }
 
 } // extern "C"

@@ -116,7 +116,7 @@ void run_test_script_steps() {
     }
 }
 
-static const std::unordered_map<SDL_Keycode, uint8_t> kMacVK = {
+static const std::unordered_map<SDL_Keycode, int> kMacVK = {
     {SDLK_A, 0x00}, {SDLK_S, 0x01}, {SDLK_D, 0x02}, {SDLK_F, 0x03},
     {SDLK_H, 0x04}, {SDLK_G, 0x05}, {SDLK_Z, 0x06}, {SDLK_X, 0x07},
     {SDLK_C, 0x08}, {SDLK_V, 0x09}, {SDLK_B, 0x0B}, {SDLK_Q, 0x0C},
@@ -146,7 +146,7 @@ static const std::unordered_map<SDL_Keycode, uint8_t> kMacVK = {
 uint32_t mac_key_message(SDL_Keycode key, SDL_Keymod mod) {
     uint8_t vk = 0;
     auto it = kMacVK.find(key);
-    if (it != kMacVK.end()) vk = it->second;
+    if (it != kMacVK.end()) vk = static_cast<uint8_t>(it->second);
 
     uint8_t ch = 0;
     bool shift = (mod & SDL_KMOD_SHIFT) != 0;
@@ -276,7 +276,7 @@ void handle_sdl_event(SDL_Event& e) {
                 }
                 if (!Menu_IsTracking()) {
                     EventRecord ev{};
-                    ev.what = (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN) ? mouseDown : mouseUp;
+                    ev.what = static_cast<short>((e.type == SDL_EVENT_MOUSE_BUTTON_DOWN) ? mouseDown : mouseUp);
                     ev.when = static_cast<long>(TickCount());
                     ev.where = g_mouse_global;
                     ev.modifiers = static_cast<short>(g_modifiers);
@@ -401,13 +401,17 @@ void FlushEvents(short, short) {
     g_queue.clear();
 }
 
-Boolean GetNextEvent(short, EventRecord* theEvent) {
+Boolean GetNextEvent(short mask, EventRecord* theEvent) {
     Event_PumpSDL(0);
     WM_Present();
-    if (!g_queue.empty()) {
-        if (theEvent) *theEvent = g_queue.front();
-        g_queue.pop_front();
-        return TRUE;
+    uint16_t umask = static_cast<uint16_t>(mask);
+    for (auto it = g_queue.begin(); it != g_queue.end(); ++it) {
+        if (mask == everyEvent ||
+            (it->what >= 0 && it->what < 16 && ((umask & (1u << it->what)) != 0))) {
+            if (theEvent) *theEvent = *it;
+            g_queue.erase(it);
+            return TRUE;
+        }
     }
     if (theEvent) {
         theEvent->what = nullEvent;

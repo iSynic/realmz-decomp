@@ -159,6 +159,8 @@ backup:
 		defaultfont = 3;
 	TextFont(defaultfont);
 	if (oldfont != defaultfont) {
+		BackPixPat(base);
+		EraseRect(&preferwindow->portRect);
 		DrawDialog(preferwindow);
 		GetDItem(preferwindow, 34, &litemType, &litemHandle, &litemRect);
 		DialogStr(34, (StringPtr)"\p");

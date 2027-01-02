@@ -54,7 +54,7 @@ void textbox(short cls, short index, short click, short different, Rect newrect)
 	TESetText(tempstr, 255, messagetext);
 	TESetSelect(0, 1, messagetext);
 	EraseRect(&userect);
-	if (!different) userect.bottom = 333;
+	if (!different) userect.bottom = 333 + gVOffset;
 	TEDelete(messagetext);
 	if (!different) userect.bottom = 448 + gVOffset;
 	TEUpdate(&userect, messagetext);

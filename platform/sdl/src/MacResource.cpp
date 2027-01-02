@@ -1,7 +1,9 @@
 #include "PlatformInternal.hpp"
+#include "ToolboxState.hpp"
 
 #include <SDL3/SDL_filesystem.h>
 #include <algorithm>
+#include <cstddef>
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
@@ -25,6 +27,7 @@ struct ResEntry {
 struct ResFile {
     short refnum = 0;
     std::string host_path;
+    std::string mac_path;
     bool writable = false;
     bool dirty = false;
     std::vector<std::shared_ptr<ResEntry>> entries;
@@ -240,9 +243,6 @@ std::vector<uint8_t> serialize_resource_fork(const std::vector<std::shared_ptr<R
  */
 constexpr size_t kPrfnDiskSize = 320;
 
-static void bswap16_inplace(uint8_t* p) { std::swap(p[0], p[1]); }
-static void bswap32_inplace(uint8_t* p) { std::swap(p[0], p[3]); std::swap(p[1], p[2]); }
-
 /* Decode big-endian PRFN #128 disk bytes into host-endian 320-byte PrefRecord33 memory
  * (stage_c_sources.py normalizes `long serial` -> `SInt32 serial` on all platforms, incl. LP64!) */
 std::vector<uint8_t> decode_prfn_for_host(const std::vector<uint8_t>& raw) {
@@ -357,7 +357,8 @@ Handle ensure_entry_handle(const std::shared_ptr<ResEntry>& e) {
 }
 
 void write_res_file(const std::shared_ptr<ResFile>& f) {
-    if (!f || !f->writable || !f->dirty) return;
+    if (!f || !f->dirty) return;
+    /* Always sync modified handle bytes back to e->raw so in-memory reads stay coherent */
     for (auto& e : f->entries) {
         if (e->modified && e->handle && Mem_IsValidHandle(e->handle)) {
             size_t sz = Mem_GetHandleSize(e->handle);
@@ -370,12 +371,22 @@ void write_res_file(const std::shared_ptr<ResFile>& f) {
             e->modified = false;
         }
     }
-    auto bytes = serialize_resource_fork(f->entries);
-    VFS_WriteWholeFile(f->host_path, bytes.data(), bytes.size());
+    if (!f->writable && !f->mac_path.empty()) {
+        /* Copy-on-write into user_root for files opened via OpenResFile (never mutate data_root) */
+        std::string cow_path = VFS_ResolveResourceWritePath(f->mac_path, false);
+        if (!cow_path.empty()) {
+            f->host_path = cow_path;
+            f->writable = true;
+        }
+    }
+    if (f->writable && !f->host_path.empty()) {
+        auto bytes = serialize_resource_fork(f->entries);
+        VFS_WriteWholeFile(f->host_path, bytes.data(), bytes.size());
+    }
     f->dirty = false;
 }
 
-short open_res_file_host(const std::string& host_path, bool writable) {
+short open_res_file_host(const std::string& host_path, bool writable, const std::string& mac_path = {}) {
     if (host_path.empty()) {
         g_res_err = fnfErr;
         return -1;
@@ -389,6 +400,7 @@ short open_res_file_host(const std::string& host_path, bool writable) {
     auto f = std::make_shared<ResFile>();
     f->refnum = g_next_refnum++;
     f->host_path = host_path;
+    f->mac_path = mac_path;
     f->writable = writable;
     if (!parse_resource_fork(bytes, f->entries)) {
         g_res_err = resFNotFound;
@@ -397,6 +409,7 @@ short open_res_file_host(const std::string& host_path, bool writable) {
     g_files.insert(g_files.begin(), f);
     g_search_start = 0;
     g_res_err = noErr;
+    QD_ClearResourceCaches();
     std::fprintf(stderr, "[ResMgr] Opened ref=%d (%zu resources): %s\n",
                  f->refnum, f->entries.size(), host_path.c_str());
     return f->refnum;
@@ -447,6 +460,17 @@ void ResMgr_Init() {
 void ResMgr_FlushAllWritable() {
     for (const auto& f : g_files) {
         write_res_file(f);
+    }
+}
+
+void ResMgr_OnHandleDisposed(Handle h) {
+    if (!h) return;
+    for (const auto& f : g_files) {
+        auto e = f->find_by_handle(h);
+        if (e) {
+            e->handle = nullptr;
+            e->modified = false;
+        }
     }
 }
 
@@ -558,16 +582,32 @@ short OpenResFile(ConstStr255Param fileName) {
         g_res_err = fnfErr;
         return -1;
     }
-    /* Files inside user dir are writable; data dir files are read-only */
-    return open_res_file_host(host, false);
+    /* Pass mac_path so OpenResFile files copy-on-write to user_root if modified */
+    return open_res_file_host(host, false, name);
 }
 
 void CloseResFile(short refNum) {
-    for (auto it = g_files.begin(); it != g_files.end(); ++it) {
-        if ((*it)->refnum == refNum) {
-            write_res_file(*it);
-            g_files.erase(it);
-            if (g_search_start >= g_files.size()) g_search_start = 0;
+    for (size_t idx = 0; idx < g_files.size(); ++idx) {
+        if (g_files[idx]->refnum == refNum) {
+            auto f = g_files[idx];
+            write_res_file(f);
+            std::vector<Handle> to_dispose;
+            for (auto& e : f->entries) {
+                if (e->handle) {
+                    to_dispose.push_back(e->handle);
+                    e->handle = nullptr;
+                }
+            }
+            g_files.erase(g_files.begin() + static_cast<std::ptrdiff_t>(idx));
+            if (idx < g_search_start) {
+                --g_search_start;
+            } else if (idx == g_search_start || g_search_start >= g_files.size()) {
+                g_search_start = 0;
+            }
+            for (Handle h : to_dispose) {
+                if (Mem_IsValidHandle(h)) DisposeHandle(h);
+            }
+            QD_ClearResourceCaches();
             g_res_err = noErr;
             return;
         }

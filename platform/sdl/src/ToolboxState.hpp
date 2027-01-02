@@ -29,6 +29,7 @@ void QD_BlitRGBA(ImageRGBA& dst, const ImageRGBA& src, const Rect& src_r, const 
                  int mode, uint32_t fg_col, uint32_t bg_col);
 void QD_TilePixPat(ImageRGBA& dst, const ImageRGBA& pat, const Rect& r);
 void QD_OnHandleDisposed(Handle h);
+void QD_ClearResourceCaches();
 
 /* Port display settings (shared between WindowManager & MenuManager's Port menu) */
 enum class PortFilterMode {
@@ -87,8 +88,9 @@ bool Event_ShouldQuit();
 int Event_ConsumeMenuWheelY();
 int Event_ConsumeMenuNavKey();
 
-/* Resource Manager flush on quit */
+/* Resource Manager hooks */
 void ResMgr_FlushAllWritable();
+void ResMgr_OnHandleDisposed(Handle h);
 
 /* Sound & Music internal hooks */
 void Sound_Shutdown();

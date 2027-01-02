@@ -7,7 +7,7 @@ void showitemstats(short ident)
 	if ((!iteminfo33) || (!ident)) return;
 
 	if (item.pad1a[3]) {
-		loaditem_515(item.pad1a[3] + getselection(item.itemid));
+		loaditem_515(item.pad1a[3]);
 	}
 
 	MoveTo(iconrect33.left + 34, iconrect33.top + 30);

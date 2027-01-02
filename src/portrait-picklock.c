@@ -193,7 +193,7 @@ short picklock(short who, short type)
 {
 	GrafPtr oldPort;
 	Rect r1, temprect;
-	short delta, jump, temp2, one[6];
+	short delta, jump, temp2 = -1, one[6];
 	long start, limit;
 	register short temp, tumblers, chance, yellow, green;
 

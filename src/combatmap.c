@@ -133,7 +133,7 @@ void combatmap(void)
 				}
 			}
 			else if ((td.solid + td.boatblock + td.boatflag + td.secret + td.opaque) == 0 &&
-			         (td.boatblock + td_above.solid + td_above.boatblock + td_above.boatflag + td_above.secret) == 0)
+			         (td.secret + td_above.solid + td_above.boatblock + td_above.boatflag + td_above.opaque) == 0)
 			{
 				switch (td.extra[1])
 				{

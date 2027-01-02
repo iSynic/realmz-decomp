@@ -30,7 +30,7 @@ short attack(short chare, short mon)
 			reply = 1;
 	}
 	if (!reply) {
-		killmon = nummon_33;
+		killmon = numenemy;
 		return 0;
 	}
 
@@ -148,24 +148,24 @@ moveon:
 	if ((Rand(100) <= att) || ((mon > 9) && (monst.condition[1])) || ((mon < 9) && (c[mon].condition[1])))
 		success = 1;
 
-	/* Added in 3.3: weapon fumble / drop check */
+	/* Added in 3.3 / updated in 8.0.7: weapon fumble / drop check scales with character level */
 	if (allowfumble) {
-		templong = Rand(1000);
+		templong = Rand(1000 + 100 * c[chare].level);
 		if ((templong > 50) && (templong < 60) && (c[chare].armor[2])) {
 			for (fumble_idx_33 = 0; (fumble_idx_33 < c[chare].numitems) && (fumble_idx_33 < 30); fumble_idx_33++) {
 				if (c[chare].armor[2] == c[chare].items[fumble_idx_33].id) {
 					if (numdropped_33 >= 20) break;
 					fumbleditem = c[chare].items[fumble_idx_33].id;
 					if (unequip_check(chare, fumble_idx_33, 0)) {
-						sound(149);
-						sound(630);
+						sound(-10121);
+						sound(-10123);
 						dropped_items_33[numdropped_33++] = fumbleditem;
 						dropitem(chare, fumbleditem, fumble_idx_33, 1, FALSE);
 						c[chare].weaponnum = 0;
 						c[chare].armor[2] = 0;
-						warn(72);
+						warn(114);
 						success = 0;
-						combatupdate2(charup);
+						combatupdate2(chare);
 						break;
 					}
 				}
@@ -331,7 +331,7 @@ immune_fail:
 	}
 	ploticon3(129, (**campbut).contrlRect);
 	sound(141);
-	combatupdate2(charup);
+	combatupdate2(chare);
 	if (autocombat[chare]) {
 		theControl = autoctrl[chare];
 	}

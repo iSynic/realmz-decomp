@@ -35,8 +35,8 @@ void combat(short suprise, short mode)
 	BE_SwapBattleRec(&battle);
 #endif
 
-	if (battle.messagebefore) textbox(-1, battle.messagebefore, 0, 0, 0);
-	textbox(3, 53, 0, 0, 0);
+	if (battle.messagebefore) textbox(-1, battle.messagebefore, 0, 0, textrect);
+	textbox(3, 53, 0, 0, textrect);
 	incombat_s = combatround = 1;
 
 	for (t = 0; t <= charnum; t++) {
@@ -316,6 +316,7 @@ startmove:
 				       !monster[monsterup].condition[1]) {
 					scanning = false;
 					if (numenemy - killmon < 1) goto endmonturn;
+					if (monster[monsterup].target < -1) monster[monsterup].target = -1;
 					if (monster[monsterup].target == -1 ||
 					    (monster[monsterup].target < 9 && (!c[monster[monsterup].target].inbattle || monster[monsterup].traiter == c[monster[monsterup].target].traiter)) ||
 					    (monster[monsterup].target > 9 && (monster[monsterup].traiter == monster[monster[monsterup].target - 10].traiter || monster[monster[monsterup].target - 10].stamina < 1))) {
@@ -378,10 +379,10 @@ endmonturn:
 		}
 
 		/********** player auto-combat & event loop **********/
-		if ((combat_flag_auto || c[charup].condition[25]) && q[lightthresh] < 9) goto doaction;
+		if ((combat_flag_auto || c[charup].condition[25]) && q[lightthresh] < 9 && q[lightthresh] > -1) goto doaction;
 
 		/* Added in 3.3: per-character auto-combat toggle */
-		if (q[lightthresh] < 9 && autocombat[q[lightthresh]] &&
+		if (q[lightthresh] < 9 && q[lightthresh] > -1 && autocombat[q[lightthresh]] &&
 		    !c[q[lightthresh]].condition[0] && !c[q[lightthresh]].condition[26] &&
 		    c[q[lightthresh]].stamina > 0 && c[q[lightthresh]].inbattle) {
 			if (!Button()) {
@@ -426,7 +427,7 @@ endmonturn:
 						} else {
 							freemem = MaxMem(&grow);
 							suspended = 0;
-							updatemain(0, 1);
+							updatemain(1, 0);
 							combatupdate2(charup);
 							centerfield(pos[charup][0], pos[charup][1]);
 							updatecontrols();
@@ -451,7 +452,7 @@ endmonturn:
 							if (combat_abort) return;
 							break;
 						case inContent:
-							if (q[lightthresh] < 9) {
+							if (q[lightthresh] < 9 && q[lightthresh] > -1) {
 								SetPort(mainwin);
 								GlobalToLocal(&gTheEvent.where);
 								point = gTheEvent.where;
@@ -763,7 +764,7 @@ gotkey:
 							} else if (!c[charup].condition[1] && !c[charup].traiter && !c[charup].condition[29]) {
 								sound(664);
 								c[charup].attacks -= c[charup].attackbonus + c[charup].normattacks;
-								drawbody(charup, 0, 0);
+								drawbody(charup, 1, 0);
 								bodyfield(charup);
 								pos[charup][0] = prevx - fieldx;
 								pos[charup][1] = prevy - fieldy;
@@ -841,7 +842,7 @@ gotkey:
 						}
 					}
 
-					if (theControl && q[lightthresh] < 9) {
+					if (theControl && q[lightthresh] < 9 && q[lightthresh] > -1) {
 						if (killparty > charnum) partyloss(0);
 						combatchoice();
 						if (c[charup].attacks < 2) getup(0);

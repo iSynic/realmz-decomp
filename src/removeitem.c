@@ -47,7 +47,7 @@ char force;
 			break;
 		case 10:
 			if (c[character].armor[15]) {
-				if (play) warn(90);
+				if (play) warn(30);
 				return 0;
 			}
 			c[character].armor[10] = 0;

@@ -518,6 +518,7 @@ Boolean DialogSelect(const EventRecord* ev, DialogPtr* theDialog, short* itemHit
     if (theDialog) *theDialog = fw;
 
     if (ev->what == mouseDown) {
+        if (!win->surface) return FALSE;
         Point local = {
             static_cast<short>(ev->where.v - win->surface->bounds.top),
             static_cast<short>(ev->where.h - win->surface->bounds.left)
@@ -597,6 +598,7 @@ void ModalDialog(void* modalFilter, short* itemHit) {
             if (Menu_PointInBar(ev.where)) {
                 continue;
             }
+            if (!win->surface) continue;
             Point local = {
                 static_cast<short>(ev.where.v - win->surface->bounds.top),
                 static_cast<short>(ev.where.h - win->surface->bounds.left)
@@ -611,11 +613,15 @@ void ModalDialog(void* modalFilter, short* itemHit) {
                     break;
                 }
                 if (it->enabled) {
+                    if (it->control && it->control->handle && (*it->control->handle)->contrlHilite == 255) {
+                        break;
+                    }
                     if (it->control && it->control->proc_id == 16) {
                         TrackControl(it->control->handle, local, nullptr);
                     } else if (it->control && (it->type == DecodedDitlItem::BUTTON ||
                                                it->type == DecodedDitlItem::CHECKBOX ||
-                                               it->type == DecodedDitlItem::RADIO)) {
+                                               it->type == DecodedDitlItem::RADIO ||
+                                               it->type == DecodedDitlItem::RES_CTRL)) {
                         if (TrackControl(it->control->handle, local, nullptr) == 0) {
                             break; /* Released outside button -> do not trigger */
                         }

@@ -25,7 +25,7 @@ short actionpicker(void)
 	SetPort(gGeneration);
 	/* Added in 3.3: custom PixPat background */
 	BackPixPat(myPixPat);
-	TextFont(font);
+	TextFont(defaultfont);
 	ForeColor(blackColor);
 	BackColor(whiteColor);
 	MoveWindow(gGeneration, GlobalLeft + 407 + gHOffset, GlobalTop + 4, 0);

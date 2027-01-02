@@ -320,6 +320,7 @@ wait_ev:
 				GlobalToLocal(&point);
 				if (point.h > 279) goto wait_ev;
 				itemidx = (char)GetCtlValue(charitemsvert) + (char)((point.v - 11) / 40);
+				if (itemidx < 0 || itemidx >= characterl.numitems) goto wait_ev;
 				SetPort(gshop);
 				id = characterl.items[itemidx].id;
 				ident = characterl.items[itemidx].ident;

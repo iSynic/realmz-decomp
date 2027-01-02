@@ -206,14 +206,34 @@ void te_redraw(TextEditObj& te) {
             }
         }
     } else {
-        Rect draw_r = te.dest_rect;
-        draw_r.top += static_cast<short>(te.scroll_y);
-        draw_r.bottom = std::max(draw_r.bottom, r.bottom);
-        RGBColor frgb{};
-        GetForeColor(&frgb);
-        FontMgr_DrawWrapped(surf->image, draw_r, target ? target->txFont : 0,
-                            target ? target->txSize : 12, target ? target->txFace : 0,
-                            RGBColorToRGBA(frgb), te.just, te.text, false);
+        int vw = r.right - r.left;
+        int vh = r.bottom - r.top;
+        if (vw > 0 && vh > 0) {
+            /* Render into a view_rect-sized buffer so scrolled/overflowing text never bleeds outside viewRect */
+            ImageRGBA clipped(vw, vh, 0x00000000u);
+            Rect local_draw = {
+                static_cast<short>(te.dest_rect.top + te.scroll_y - r.top),
+                static_cast<short>(te.dest_rect.left - r.left),
+                static_cast<short>(std::max<int>(te.dest_rect.bottom + te.scroll_y, r.bottom) - r.top),
+                static_cast<short>(te.dest_rect.right - r.left)
+            };
+            RGBColor frgb{};
+            GetForeColor(&frgb);
+            FontMgr_DrawWrapped(clipped, local_draw, target ? target->txFont : 0,
+                                target ? target->txSize : 12, target ? target->txFace : 0,
+                                RGBColorToRGBA(frgb), te.just, te.text, false);
+            int vx0 = std::max<int>(0, r.left);
+            int vy0 = std::max<int>(0, r.top);
+            int vx1 = std::min<int>(surf->image.width, r.right);
+            int vy1 = std::min<int>(surf->image.height, r.bottom);
+            for (int dy = vy0; dy < vy1; dy++) {
+                int sy = dy - r.top;
+                for (int dx = vx0; dx < vx1; dx++) {
+                    uint32_t c = clipped.get(dx - r.left, sy);
+                    if (RGBA_A(c) != 0) surf->image.blend(dx, dy, c);
+                }
+            }
+        }
     }
 
     SetPort(saved);
@@ -245,7 +265,7 @@ TEHandle TEStylNew(const Rect* destRect, const Rect* viewRect) {
 }
 
 void TEDispose(TEHandle hTE) {
-    if (!hTE) return;
+    if (!hTE || !Mem_IsValidHandle(reinterpret_cast<Handle>(hTE))) return;
     if ((*hTE)->hText) DisposeHandle((*hTE)->hText);
     g_te_map.erase(hTE);
     DisposeHandle(reinterpret_cast<Handle>(hTE));
@@ -267,6 +287,7 @@ void TEDelete(TEHandle hTE) {
     if ((*hTE)->hText) {
         Mem_ReplaceHandleData((*hTE)->hText, txt.data(), txt.size());
     }
+    it->second->prerender_dirty = true;
 }
 
 void TESetText(const void* text, SInt32 length, TEHandle hTE) {
@@ -283,6 +304,7 @@ void TESetText(const void* text, SInt32 length, TEHandle hTE) {
     if ((*hTE)->hText) {
         Mem_ReplaceHandleData((*hTE)->hText, it->second->text.data(), it->second->text.size());
     }
+    it->second->prerender_dirty = true;
     /* Per Inside Macintosh: Text, TESetText updates the text buffer without drawing;
      * callers (e.g. textbox()) delete the Pascal length byte and call TEUpdate() next. */
 }
@@ -330,6 +352,9 @@ void TEStylInsert(const void* text, SInt32 length, StScrpHandle hSt, TEHandle hT
     (*hTE)->teLength = static_cast<short>(te.text.size());
     (*hTE)->nLines = static_cast<short>(std::count(te.text.begin(), te.text.end(), '\r') +
                                         std::count(te.text.begin(), te.text.end(), '\n') + 1);
+    if ((*hTE)->hText) {
+        Mem_ReplaceHandleData((*hTE)->hText, te.text.data(), te.text.size());
+    }
     te_redraw(te);
 }
 

@@ -360,7 +360,7 @@ short HandleMenuChoice(void)
 			if (!loadsavedgame()) {
 				DialogStr(2, "\p");
 				DialogStr(3, "\p");
-				return;
+				return 0;
 			}
 		playsaved:
 			EnableItem(gScenario, 0);
@@ -633,7 +633,7 @@ short HandleMenuChoice(void)
 			updatecontrols();
 			centerpict();
 			timeclick(0, FALSE);
-			if (revertgame) return;
+			if (revertgame) return 0;
 		} else { /* Changed in 3.3: Scenario Journal reader (Data MD) */
 			SetCCursor(sword);
 			if (!reducesound) sound(647);
@@ -800,7 +800,7 @@ short HandleMenuChoice(void)
 			if (FrontWindow() != background) {
 				SetPort(look);
 				warn(63);
-				return;
+				return 0;
 			}
 			if (theItem > 5) {
 				GetItem(gGame, theItem, tempstr);
@@ -809,7 +809,7 @@ short HandleMenuChoice(void)
 			}
 			if (!checkreg_515()) {
 				warn(138);
-				return;
+				return 0;
 			}
 			if (selectscenario(filename, TRUE)) {
 				CheckItem(gGame, currentscenario, FALSE);
@@ -820,5 +820,5 @@ short HandleMenuChoice(void)
 		}
 		break;
 	}
-	return;
+	return 0;
 }

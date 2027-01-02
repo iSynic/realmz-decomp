@@ -60,13 +60,13 @@ short resolvespell(void)
 	/* Added in 6.1.2: special 68 clears party fatigue */
 	if (special == 68) {
 		fat = 1;
-		updatefat(1, 0, 0);
+		updatefat(1, 0, 1);
 		return 0;
 	}
 
 	/* Added in 3.3: special 48 identifies all items of targeted party members */
 	if (special == 48) {
-		sound(spellinfo[22] + 600);
+		sound(647);
 		for (i = 0; i <= charnum; i++) {
 			if (track[i]) {
 				for (tt = 0; tt <= c[i].numitems; tt++) {
@@ -78,7 +78,7 @@ short resolvespell(void)
 
 	if (spellinfo[23] == 7) {
 		if (special == 50) {
-			sound(spellinfo[22] + 600);
+			sound(601);
 			if (powerlevel * 30 > partycondition[0]) {
 				partycondition[0] = powerlevel * 30 - 1;
 				if (thePort == mainwin || thePort == look) {
@@ -140,14 +140,14 @@ short resolvespell(void)
 							}
 							break;
 						case 10:
-							c[i].staminamax += Rand(4);
+							c[i].staminamax += Rand(8);
 							break;
 						case 11:
-							if (c[i].spellpointsmax > 0) c[i].spellpointsmax += Rand(4);
+							if (c[i].spellpointsmax > 0) c[i].spellpointsmax += Rand(20);
 							break;
 					}
 				} else {
-					warn(111);
+					warn(79);
 				}
 			}
 		}
@@ -180,7 +180,7 @@ short resolvespell(void)
 				sound(658);
 				spelleffect(charup, 0);
 				sound(631);
-				warn(112);
+				warn(123);
 				c[charup].stamina = -10;
 				killbody(charup, 0);
 			}

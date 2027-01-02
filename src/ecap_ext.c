@@ -209,8 +209,8 @@ void ecap_op_misc(short op_val, short i)
 			}
 			centerpict();
 			if (indung) {
-				curdoor.x = (char)(dungx + partyx);
-				curdoor.y = (char)(dungy + partyy);
+				curdoor.x = (char)dungx;
+				curdoor.y = (char)dungy;
 			} else {
 				curdoor.x = (char)(lookx + partyx);
 				curdoor.y = (char)(looky + partyy);

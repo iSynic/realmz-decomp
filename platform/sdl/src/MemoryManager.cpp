@@ -132,18 +132,19 @@ Handle NewHandleClear(Size byteCount) {
 
 Ptr NewPtr(Size byteCount) {
     Ptr p = static_cast<Ptr>(std::malloc(byteCount > 0 ? static_cast<size_t>(byteCount) : 1));
-    g_mem_err = p ? noErr : memFullErr;
+    g_mem_err = static_cast<OSErr>(p ? noErr : memFullErr);
     return p;
 }
 
 Ptr NewPtrClear(Size byteCount) {
     Ptr p = static_cast<Ptr>(std::calloc(1, byteCount > 0 ? static_cast<size_t>(byteCount) : 1));
-    g_mem_err = p ? noErr : memFullErr;
+    g_mem_err = static_cast<OSErr>(p ? noErr : memFullErr);
     return p;
 }
 
 void DisposeHandle(Handle h) {
     if (!h) return;
+    ResMgr_OnHandleDisposed(h);
     QD_OnHandleDisposed(h);
     Sound_OnHandleDisposed(h);
     Menu_OnHandleDisposed(h);

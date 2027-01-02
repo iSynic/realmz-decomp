@@ -261,6 +261,8 @@ over:
 			goto update;
 		}
 		if (itemHit == 88) {
+			where.h = 80;
+			where.v = 80;
 			SFGetFile(where, tempstr, 0L, -1, types, 0L, &SFReplyRecord);
 			if (!SFReplyRecord.good) goto over;
 			GetFInfo(SFReplyRecord.fName, SFReplyRecord.vRefNum, &fileinfo);

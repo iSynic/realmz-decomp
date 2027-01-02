@@ -71,6 +71,7 @@ pascal void scrollitems(ControlHandle dummycontrol, short theCode)
 		break;
 
 	case inDownButton:
+		charge = 0;
 		rect.top = 16;
 		rect.bottom = 386;
 		if ((curControlValue < maxControlValue) || (skip == TRUE))
@@ -132,6 +133,7 @@ pascal void scrollitems(ControlHandle dummycontrol, short theCode)
 		break;
 
 	case inUpButton:
+		charge = 0;
 		rect.top = 6;
 		rect.bottom = 368;
 		if ((curControlValue > minControlValue) || (skip == TRUE))
@@ -164,6 +166,7 @@ pascal void scrollitems(ControlHandle dummycontrol, short theCode)
 				identified = characterl.items[curControlValue].ident;
 				charge = characterl.items[curControlValue].charge;
 				shopequip = characterl.items[curControlValue].equip;
+				isshop = 0;
 			}
 			plotitem(tempid, isshop);
 			if (tempid) showcharge2(charge, identified);

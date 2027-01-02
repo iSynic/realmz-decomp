@@ -57,7 +57,7 @@ selectagain:
 	SetPort(spellwindow);
 	/* Added in 3.3: background PixPat and EraseRect */
 	BackPixPat(gBackPixPat);
-	TextFont(font);
+	TextFont(defaultfont);
 	MoveWindow(spellwindow, winx_a4c8 + (screensize ? 469 : 350), winy_a4c6, false);
 	ShowWindow(spellwindow);
 	EraseRect(&thePort->portRect);
@@ -153,7 +153,7 @@ redraw_all:
 		/* Dual-res: DLOG 1169 (800x600) vs DLOG 169 (640x480) */
 		if (!spellhelp) spellhelp = GetNewDialog(screensize ? 1169 : 169, 0L, (WindowPtr)-1L);
 		SetPort(spellhelp);
-		TextFont(font);
+		TextFont(defaultfont);
 		BackPixPat(gBackPixPat);
 		ForeColor(yellowColor);
 		GetIndString(tempstr, -(castlevel + tempcaste * 1000), castnum + 1);

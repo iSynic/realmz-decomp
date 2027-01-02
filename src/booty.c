@@ -223,10 +223,10 @@ short mode;
 
 				totalexp += MON[t].staminamax * inc + baseexp + MON[t].pad64[1];
 			}
+			for (tt = 0; tt < 40; tt++) MON[t].condition[tt] = 0;
+			MON[t].traiter = 0;
+			MON[t].stamina = 0;
 		}
-		for (tt = 0; tt < 40; tt++) MON[t].condition[tt] = 0;
-		MON[t].traiter = 0;
-		MON[t].stamina = 0;
 	}
 
 	if (nummon) {
@@ -459,7 +459,7 @@ update2:
 		Rect below;
 		below = ic;
 		below.top = ic.bottom;
-		below.bottom = 460;
+		below.bottom = 460 + gVOffset;
 		if (below.top < below.bottom) EraseRect(&below);
 	}
 	BackPixPat(whitepat);
@@ -824,6 +824,8 @@ iteminfoupdate:
 				hoverelem = 0;
 			}
 			ploticon3(133, (**uparrow).contrlRect);
+			BackColor(whiteColor);
+			BackPixPat(whitepat);
 			scroll_r.top = 0;
 			scroll_r.bottom = 425;
 			sound(141);
@@ -838,7 +840,7 @@ iteminfoupdate:
 						ic.bottom = 57;
 						ic.left = 50 * t + 16;
 						ic.right = ic.left + 32;
-						iconhand = GetCIcon(item.icon);
+						iconhand = GetCIcon(lookupicon(item.icon, (temp < 0) ? 1 : ident_flag));
 						if (temp < 0) {
 							magicrect.top = 17;
 							magicrect.left = 50 * t + 8;
@@ -915,6 +917,8 @@ forceident:
 			scroll_r.bottom = 445;
 			sound(141);
 			ploticon3(133, (**downarrow).contrlRect);
+			BackColor(whiteColor);
+			BackPixPat(whitepat);
 			while ((bootyitemindex * bcols < numtreasure - bpage) && (StillDown())) {
 				bootyitemindex++;
 				for (t = 0; t < 4; t++) ScrollRect(&scroll_r, 0, -15, 0L);
@@ -922,7 +926,7 @@ forceident:
 					temp = list[bootyitemindex * bcols + t + bcols * 6];
 					if (temp) {
 						loaditem(abs(temp));
-						iconhand = GetCIcon(item.icon);
+						iconhand = GetCIcon(lookupicon(item.icon, (temp < 0) ? 1 : ident_flag));
 						ic.top = 385;
 						ic.bottom = 417;
 						ic.left = 50 * t + 16;
@@ -1038,6 +1042,9 @@ forceident:
 							ic.bottom = ic.top + 48;
 							temprect = ic;
 							InsetRect(&temprect, 10, 10);
+							tempcolor.red = Rand(32760) * 2;
+							tempcolor.blue = Rand(32760) * 2;
+							tempcolor.green = Rand(32760) * 2;
 							for (t = 0; t < 24; t++) {
 								RGBForeColor(&tempcolor);
 								InsetRect(&ic, 1, 1);
@@ -1046,6 +1053,9 @@ forceident:
 								FrameOval(&temprect);
 								PenMode(0);
 								FrameOval(&ic);
+#ifdef REALMZ_SDL_BUILD
+								if ((t & 1) == 0) delay(1);
+#endif
 								PenMode(2);
 								tempcolor.red = Rand(32760) * 2;
 								tempcolor.blue = Rand(32760) * 2;
@@ -1054,9 +1064,6 @@ forceident:
 								PenMode(0);
 								ForeColor(whiteColor);
 								FrameOval(&ic);
-#ifdef REALMZ_SDL_BUILD
-								if ((t & 1) == 0) delay(1);
-#endif
 							}
 							PenSize(2, 2);
 							/* Realmz Castle Tier 1: erase full sparkle footprint and redraw 3x3 neighborhood */

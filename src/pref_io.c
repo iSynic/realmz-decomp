@@ -51,6 +51,8 @@ short openpref(short mode)
 	if (!mode) {
 		FSMakeFSSpec(vol_ref, dir_ID, pref_file_name, &pref_FSSpec);
 		file_ref_num = FSpOpenResFile(&pref_FSSpec, fsCurPerm);
+	} else if (mode == 3) {
+		FSMakeFSSpec(vol_ref, dir_ID, pref_file_name, &pref_FSSpec);
 	} else if (mode == 6) {
 		FSMakeFSSpec(vol_ref, dir_ID, pref_file_name, &pref_FSSpec);
 		FSpDelete(&pref_FSSpec);

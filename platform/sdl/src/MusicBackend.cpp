@@ -178,7 +178,7 @@ bool convert_madg_to_xm(const std::vector<uint8_t>& in, std::vector<uint8_t>& ou
         uint32_t sz = static_cast<uint32_t>(smp_pcm[i].size());
         uint32_t lb = samples[i].loop_beg;
         uint32_t ll = samples[i].loop_len;
-        bool has_loop = (ll > 2 && lb + ll <= sz);
+        bool has_loop = (ll > 2 && lb <= sz && ll <= sz - lb);
         if (!has_loop) { lb = 0; ll = 0; }
 
         /* Convert 4-bit ProTracker finetune (0..7, 8..15 -> -8..-1) to XM -128..127 */

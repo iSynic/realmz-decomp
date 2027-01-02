@@ -111,6 +111,10 @@ short hit_test_scrollbar(const ControlObj& ctl, Point pt) {
 
 void update_scrollbar_from_thumb(ControlObj& ctl, Point pt) {
     ControlRecord& cr = **ctl.handle;
+    if (cr.contrlMax <= cr.contrlMin) {
+        cr.contrlValue = cr.contrlMin;
+        return;
+    }
     const Rect& r = cr.contrlRect;
     int w = r.right - r.left, h = r.bottom - r.top;
     bool vertical = (h >= w);
@@ -119,6 +123,23 @@ void update_scrollbar_from_thumb(ControlObj& ctl, Point pt) {
     int pos = (vertical ? (pt.v - (r.top + btn + btn / 2)) : (pt.h - (r.left + btn + btn / 2)));
     float frac = std::clamp(static_cast<float>(pos) / static_cast<float>(track), 0.0f, 1.0f);
     cr.contrlValue = static_cast<short>(cr.contrlMin + std::lround(frac * (cr.contrlMax - cr.contrlMin)));
+}
+
+bool control_has_visual(const ControlObj& ctl) {
+    if (!ctl.handle || !(*ctl.handle)->contrlVis) return false;
+    int base_proc = ctl.proc_id & 0xFFF7;
+    if (ctl.proc_id == 16) return true;
+    if (base_proc == 1 || base_proc == 2) return true;
+    if (base_proc == 0 && !ctl.title.empty()) return true;
+    return false;
+}
+
+void erase_control_rect(WindowObj* owner, const Rect& r) {
+    if (!owner || !owner->surface) return;
+    GrafPtr saved = thePort;
+    SetPort(reinterpret_cast<GrafPtr>(&owner->rec));
+    EraseRect(&r);
+    SetPort(saved);
 }
 
 } // namespace
@@ -260,7 +281,9 @@ short FindControl(Point thePoint, WindowPtr theWindow, ControlHandle* theControl
     auto win = find_win(theWindow);
     if (!win) return 0;
 
-    for (auto it = win->controls.rbegin(); it != win->controls.rend(); ++it) {
+    /* Classic Mac Control Manager FindControl returns the earliest-created matching control
+     * (e.g. booty.c creates Drop/Identify buttons CNTL 178..189 before full-roster charb). */
+    for (auto it = win->controls.begin(); it != win->controls.end(); ++it) {
         const auto& ctl = *it;
         if (!ctl->handle) continue;
         const ControlRecord& cr = **ctl->handle;
@@ -346,7 +369,7 @@ short TrackControl(ControlHandle theControl, Point thePoint, void* actionProc) {
     }
     if (!PtInRect(endPt, &cr.contrlRect)) return 0;
     int bp = ctl.proc_id & 0xFFF7;
-    return (bp == 1 || bp == 2) ? inCheckBox : inButton;
+    return static_cast<short>((bp == 1 || bp == 2) ? inCheckBox : inButton);
 }
 
 void DrawControls(WindowPtr theWindow) {
@@ -371,23 +394,48 @@ void ShowControl(ControlHandle h) {
 void HideControl(ControlHandle h) {
     auto it = g_ctl_map.find(h);
     if (it == g_ctl_map.end()) return;
+    bool had_visual = control_has_visual(*it->second);
     (*h)->contrlVis = 0;
+    if (had_visual) {
+        erase_control_rect(it->second->owner, (*h)->contrlRect);
+    }
     WM_MarkDirty();
 }
 
 void MoveControl(ControlHandle h, short left, short top) {
     if (!h) return;
+    Rect old_r = (*h)->contrlRect;
+    if (old_r.left == left && old_r.top == top) return;
+    auto it = g_ctl_map.find(h);
+    bool has_visual = (it != g_ctl_map.end() && control_has_visual(*it->second) &&
+                       it->second->owner && it->second->owner->surface);
+    if (has_visual) {
+        erase_control_rect(it->second->owner, old_r);
+    }
     Rect& r = (*h)->contrlRect;
     short w = r.right - r.left, ht = r.bottom - r.top;
     r = {top, left, static_cast<short>(top + ht), static_cast<short>(left + w)};
+    if (has_visual) {
+        draw_control(it->second->owner->surface->image, *it->second);
+    }
     WM_MarkDirty();
 }
 
 void SizeControl(ControlHandle h, short w, short ht) {
     if (!h) return;
+    Rect old_r = (*h)->contrlRect;
+    auto it = g_ctl_map.find(h);
+    bool has_visual = (it != g_ctl_map.end() && control_has_visual(*it->second) &&
+                       it->second->owner && it->second->owner->surface);
+    if (has_visual) {
+        erase_control_rect(it->second->owner, old_r);
+    }
     Rect& r = (*h)->contrlRect;
     r.right = static_cast<short>(r.left + w);
     r.bottom = static_cast<short>(r.top + ht);
+    if (has_visual) {
+        draw_control(it->second->owner->surface->image, *it->second);
+    }
     WM_MarkDirty();
 }
 
@@ -395,7 +443,9 @@ short GetCtlValue(ControlHandle h) { return h ? (*h)->contrlValue : 0; }
 
 void SetCtlValue(ControlHandle h, short v) {
     if (!h) return;
-    (*h)->contrlValue = std::clamp(v, (*h)->contrlMin, (*h)->contrlMax);
+    short lo = (*h)->contrlMin;
+    short hi = (*h)->contrlMax;
+    (*h)->contrlValue = (lo <= hi) ? std::clamp(v, lo, hi) : lo;
     auto it = g_ctl_map.find(h);
     if (it != g_ctl_map.end() && it->second->owner && it->second->owner->surface) {
         draw_control(it->second->owner->surface->image, *it->second);
@@ -409,6 +459,11 @@ short GetCtlMax(ControlHandle h) { return h ? (*h)->contrlMax : 0; }
 void SetCtlMax(ControlHandle h, short m) {
     if (!h) return;
     (*h)->contrlMax = m;
+    if ((*h)->contrlMax < (*h)->contrlMin) {
+        (*h)->contrlValue = (*h)->contrlMin;
+    } else if ((*h)->contrlValue > m) {
+        (*h)->contrlValue = m;
+    }
     auto it = g_ctl_map.find(h);
     if (it != g_ctl_map.end() && it->second->owner && it->second->owner->surface) {
         draw_control(it->second->owner->surface->image, *it->second);

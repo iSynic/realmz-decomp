@@ -4,7 +4,7 @@
 /* Rolls a d100 attribute check against 4x the character's effective stat (case 5 removed in 4.1.2) */
 short checkstat(short stat, short who)
 {
-	short val;
+	short val = 0;
 
 	switch (stat)
 	{

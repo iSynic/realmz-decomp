@@ -395,7 +395,7 @@ short direction(dx, dy)
 float dx;
 float dy;
 {
-	char dir;
+	char dir = 0;
 
 	if (dx > 0 && dy < 0) dir = 1;
 	if (dx > 0 && dy == 0) dir = 2;

@@ -34,6 +34,7 @@ short items(void)
 	for (t = 0; t <= numchannel; t++) quiet(t);
 	templong = MaxMem(&grow);
 	initems = TRUE;
+	cleanage = 0;
 
 	if (!incombat_w) music(-2, 6);
 	for (loop = 1; loop < 8; loop++) track[loop] = 0;
@@ -198,6 +199,7 @@ backup:
 					loc_temp = showcondition(charselectnew, charselectnew, 1, 0, charselectnew);
 					SetPort(charstat);
 					upbutton(FALSE);
+					theControl = itemctrl_c4;
 					updateitems(loc_temp, loc_temp);
 					if (loc_temp > -1) updatecharinfo();
 					break;
@@ -219,6 +221,7 @@ backup:
 				if (hide) {
 					templong = MaxMem(&grow);
 					hide = FALSE;
+					theControl = itemctrl_c4;
 					updateitems(0, 10);
 					FlushEvents(everyEvent, 0);
 					goto backup;
@@ -420,6 +423,7 @@ backup:
 				if (c[charselectnew].items[itemselectnew + incr_w].charge > 0) usecharge = TRUE;
 
 				if (abs(item.type) == 23 || item.sp1 == -23) {
+					needdungeonupdate = TRUE;
 					if (incombat_w && item.sp1 != -23) {
 						SetPort(itemswindow);
 						warn(52);

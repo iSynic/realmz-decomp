@@ -48,6 +48,7 @@ struct DecodedPictCache {
 std::unordered_map<const void*, std::shared_ptr<PortSurface>> g_port_surfaces;
 std::unordered_map<const void*, std::shared_ptr<PortSurface>> g_pixmap_surfaces;
 std::unordered_map<const void*, std::shared_ptr<CIconEntry>> g_cicon_by_ptr;
+std::unordered_map<const void*, std::shared_ptr<CIconEntry>> g_cicon_bw_by_ptr;
 std::unordered_map<CIconHandle, std::shared_ptr<CIconEntry>> g_cicon_by_handle;
 std::unordered_map<PixPatHandle, std::shared_ptr<PixPatEntry>> g_ppat_map;
 std::unordered_map<PicHandle, std::shared_ptr<DecodedPictCache>> g_pict_cache;
@@ -340,14 +341,31 @@ void QD_UpdateCursorScale(int scale) {
     }
 }
 
+void QD_ClearResourceCaches() {
+    g_menu_cicon_cache.clear();
+}
+
 void QD_OnHandleDisposed(Handle h) {
     if (!h) return;
     g_pict_cache.erase(reinterpret_cast<PicHandle>(h));
-    g_ppat_map.erase(reinterpret_cast<PixPatHandle>(h));
+    PixPatHandle pph = reinterpret_cast<PixPatHandle>(h);
+    if (g_ppat_map.erase(pph) > 0) {
+        for (auto& [port, ex] : g_port_extra) {
+            if (ex.bk_ppat == pph) ex.bk_ppat = nullptr;
+            if (ex.pn_ppat == pph) ex.pn_ppat = nullptr;
+        }
+    }
     auto cit = g_cicon_by_handle.find(reinterpret_cast<CIconHandle>(h));
     if (cit != g_cicon_by_handle.end()) {
-        if (*h) g_cicon_by_ptr.erase(*h);
+        if (*h) {
+            auto* ci = reinterpret_cast<CIcon*>(*h);
+            g_cicon_by_ptr.erase(ci);
+            g_cicon_bw_by_ptr.erase(&ci->iconBMap);
+        }
         g_cicon_by_handle.erase(cit);
+    }
+    if (*h) {
+        g_pixmap_surfaces.erase(*h);
     }
 }
 
@@ -404,8 +422,10 @@ void QD_BlitRGBA(ImageRGBA& dst, const ImageRGBA& src, const Rect& src_r, const 
                         static_cast<uint8_t>((sb * RGBA_B(dc) + (255 - sb) * RGBA_B(fg_col)) / 255), 255));
                 }
             } else if (base_mode == srcXor /* 2 */) {
+                /* Classic Mac QuickDraw srcXor: white (0xFFFFFF) is 0-ink (unchanged),
+                 * black (0x000000) is 1-ink (inverts dst); self-inverse on 2nd blit. */
                 uint32_t dc = dst.get(dx, dy);
-                dst.set(dx, dy, ((dc ^ sc) & 0xFFFFFF00u) | 0x000000FFu);
+                dst.set(dx, dy, ((dc ^ (~sc)) & 0xFFFFFF00u) | 0x000000FFu);
             } else if (base_mode == adMin /* 39 */) {
                 uint32_t dc = dst.get(dx, dy);
                 dst.set(dx, dy, MakeRGBA(
@@ -558,6 +578,7 @@ void LineTo(short h, short v) {
         for (int py = 0; py < ph; py++) {
             for (int px = 0; px < pw; px++) {
                 int gx = x0 + px, gy = y0 + py;
+                if (!surf->image.in_bounds(gx, gy)) continue;
                 if (thePort->pnMode == srcXor || thePort->pnMode == patXor) {
                     uint32_t cur = surf->image.get(gx, gy);
                     surf->image.set(gx, gy, ((~cur) & 0xFFFFFF00u) | 0x000000FFu);
@@ -638,6 +659,10 @@ PixPatHandle GetPixPat(short patID) {
 void DisposPixPat(PixPatHandle pp) {
     if (!pp) return;
     g_ppat_map.erase(pp);
+    for (auto& [port, ex] : g_port_extra) {
+        if (ex.bk_ppat == pp) ex.bk_ppat = nullptr;
+        if (ex.pn_ppat == pp) ex.pn_ppat = nullptr;
+    }
     DisposeHandle(reinterpret_cast<Handle>(pp));
 }
 
@@ -696,6 +721,7 @@ CIconHandle GetCIcon(short iconID) {
 
     g_cicon_by_handle[h] = entry;
     g_cicon_by_ptr[*h] = entry;
+    g_cicon_bw_by_ptr[&(*h)->iconBMap] = entry;
     return h;
 }
 
@@ -714,7 +740,10 @@ void PlotCIcon(const Rect* theRect, CIconHandle theIcon) {
 
 void DisposeCIcon(CIconHandle theIcon) {
     if (!theIcon) return;
-    if (*theIcon) g_cicon_by_ptr.erase(*theIcon);
+    if (*theIcon) {
+        g_cicon_by_ptr.erase(*theIcon);
+        g_cicon_bw_by_ptr.erase(&(*theIcon)->iconBMap);
+    }
     g_cicon_by_handle.erase(theIcon);
     DisposeHandle(reinterpret_cast<Handle>(theIcon));
 }
@@ -757,6 +786,7 @@ void FrameRect(const Rect* r) {
     if (x0 >= x1 || y0 >= y1) return;
     uint32_t fg = current_fg_rgba(thePort);
     bool is_xor = (thePort->pnMode == srcXor || thePort->pnMode == patXor);
+    const ImageRGBA* ppat = (thePort->pnMode == patCopy) ? QD_GetPixPatImage(extra_for(thePort).pn_ppat) : nullptr;
     int pw = std::max<int>(1, thePort->pnSize.h);
     int ph = std::max<int>(1, thePort->pnSize.v);
     auto plot = [&](int x, int y) {
@@ -764,6 +794,8 @@ void FrameRect(const Rect* r) {
         if (is_xor) {
             uint32_t cur = surf->image.get(x, y);
             surf->image.set(x, y, ((~cur) & 0xFFFFFF00u) | 0x000000FFu);
+        } else if (ppat && ppat->width > 0 && ppat->height > 0) {
+            surf->image.set(x, y, ppat->get(x % ppat->width, y % ppat->height));
         } else {
             surf->image.set(x, y, fg);
         }
@@ -836,31 +868,77 @@ void FrameOval(const Rect* r) {
     mark_dirty_if_window(surf);
 }
 
-void ScrollRect(const Rect* r, short dh, short dv, RgnHandle) {
+void ScrollRect(const Rect* r, short dh, short dv, RgnHandle updateRgn) {
     if (!r || !thePort) return;
     auto* surf = QD_FindPortSurface(thePort);
     if (!surf) return;
-    int w = r->right - r->left;
-    int h = r->bottom - r->top;
-    if (w <= 0 || h <= 0) return;
+    Rect cr = {
+        static_cast<short>(std::max<int>(0, r->top)),
+        static_cast<short>(std::max<int>(0, r->left)),
+        static_cast<short>(std::min<int>(surf->image.height, r->bottom)),
+        static_cast<short>(std::min<int>(surf->image.width, r->right))
+    };
+    int w = cr.right - cr.left;
+    int h = cr.bottom - cr.top;
+    if (w <= 0 || h <= 0) {
+        if (updateRgn) (*updateRgn)->rgnBBox = {0, 0, 0, 0};
+        return;
+    }
 
     ImageRGBA copy(w, h, current_bg_rgba(thePort));
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
-            copy.set(x, y, surf->image.get(r->left + x, r->top + y));
+            copy.set(x, y, surf->image.get(cr.left + x, cr.top + y));
         }
     }
-    EraseRect(r);
+    EraseRect(&cr);
     for (int y = 0; y < h; y++) {
         int dy = y + dv;
         if (dy < 0 || dy >= h) continue;
         for (int x = 0; x < w; x++) {
             int dx = x + dh;
             if (dx < 0 || dx >= w) continue;
-            surf->image.set(r->left + dx, r->top + dy, copy.get(x, y));
+            surf->image.set(cr.left + dx, cr.top + dy, copy.get(x, y));
         }
     }
+    if (updateRgn) {
+        (*updateRgn)->rgnBBox = cr;
+    }
     mark_dirty_if_window(surf);
+}
+
+static bool encode_image_to_1bit_bitmap(const ImageRGBA& src, const Rect& src_r,
+                                        BitMap* dst, const Rect& dst_r) {
+    if (!dst || !dst->baseAddr || (dst->rowBytes & 0x8000) != 0 || dst->rowBytes <= 0) return false;
+    int bw = dst->bounds.right - dst->bounds.left;
+    int bh = dst->bounds.bottom - dst->bounds.top;
+    if (bw <= 0 || bh <= 0 || bw > 2048 || bh > 2048) return false;
+    int sw = src_r.right - src_r.left;
+    int sh = src_r.bottom - src_r.top;
+    int dw = dst_r.right - dst_r.left;
+    int dh = dst_r.bottom - dst_r.top;
+    if (sw <= 0 || sh <= 0 || dw <= 0 || dh <= 0) return true;
+
+    auto* bytes = reinterpret_cast<uint8_t*>(dst->baseAddr);
+    for (int y = 0; y < dh; y++) {
+        int dy = (dst_r.top + y) - dst->bounds.top;
+        if (dy < 0 || dy >= bh) continue;
+        int sy = src_r.top + (y * sh) / dh;
+        if (sy < 0 || sy >= src.height) continue;
+        uint8_t* row = bytes + static_cast<size_t>(dy) * dst->rowBytes;
+        for (int x = 0; x < dw; x++) {
+            int dx = (dst_r.left + x) - dst->bounds.left;
+            if (dx < 0 || dx >= bw || (dx >> 3) >= dst->rowBytes) continue;
+            int sx = src_r.left + (x * sw) / dw;
+            if (sx < 0 || sx >= src.width) continue;
+            uint32_t sc = src.get(sx, sy);
+            bool is_on = (RGBA_A(sc) != 0 && RGBA_R(sc) < 128 && RGBA_G(sc) < 128 && RGBA_B(sc) < 128);
+            uint8_t bit = static_cast<uint8_t>(0x80u >> (dx & 7));
+            if (is_on) row[dx >> 3] |= bit;
+            else row[dx >> 3] &= static_cast<uint8_t>(~bit);
+        }
+    }
+    return true;
 }
 
 static bool decode_1bit_bitmap_to_image(const void* bits_ptr, ImageRGBA& out) {
@@ -901,6 +979,8 @@ void CopyBits(const void* srcBits, const void* dstBits, const Rect* srcRect, con
         src_img = &owned_src;
     } else if (auto cit = g_cicon_by_ptr.find(srcBits); cit != g_cicon_by_ptr.end()) {
         src_img = &cit->second->decoded.color;
+    } else if (auto bit = g_cicon_bw_by_ptr.find(srcBits); bit != g_cicon_bw_by_ptr.end()) {
+        src_img = &bit->second->decoded.bw;
     } else if (PortSurface* ps = QD_FindPortSurface(srcBits)) {
         if (!dst_is_screen && QD_FindPortSurface(dstBits) == ps) {
             owned_src = ps->image;
@@ -921,7 +1001,11 @@ void CopyBits(const void* srcBits, const void* dstBits, const Rect* srcRect, con
     }
 
     PortSurface* dst = QD_FindPortSurface(dstBits);
-    if (!dst) return;
+    if (!dst) {
+        /* Raw 1-bit Classic Mac BitMap destination (e.g. gmaps / bm288 spell AoE mask) */
+        encode_image_to_1bit_bitmap(*src_img, sr, static_cast<BitMap*>(const_cast<void*>(dstBits)), dr);
+        return;
+    }
 
     QD_BlitRGBA(dst->image, *src_img, sr, dr, mode, fg, bg);
     mark_dirty_if_window(dst);
@@ -1034,7 +1118,13 @@ void SetGWorld(CGrafPtr port, GDHandle) {
 void DisposeGWorld(GWorldPtr gw) {
     if (!gw) return;
     if (gw->portPixMap) {
-        if (*gw->portPixMap) g_pixmap_surfaces.erase(*gw->portPixMap);
+        if (*gw->portPixMap) {
+            if ((*gw->portPixMap)->pmTable) {
+                DisposeHandle(reinterpret_cast<Handle>((*gw->portPixMap)->pmTable));
+                (*gw->portPixMap)->pmTable = nullptr;
+            }
+            g_pixmap_surfaces.erase(*gw->portPixMap);
+        }
         DisposeHandle(reinterpret_cast<Handle>(gw->portPixMap));
     }
     QD_UnregisterPort(reinterpret_cast<GrafPtr>(gw));

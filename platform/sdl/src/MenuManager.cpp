@@ -36,6 +36,8 @@ short g_hilited_menu_id = 0;
 std::shared_ptr<MenuObj> g_popup_menu;
 Rect g_popup_rect = {0, 0, 0, 0};
 int g_popup_hover = -1;
+int g_popup_scroll_y = 0;
+int g_popup_max_scroll = 0;
 
 constexpr int kMenuBarH = 20;
 constexpr int kItemH = 18;
@@ -215,6 +217,15 @@ struct MenuLayout {
     bool scrollable = false;
 };
 
+std::string format_menu_shortcut(char key_equiv) {
+    char ch = static_cast<char>(std::toupper(static_cast<unsigned char>(key_equiv)));
+#ifdef __APPLE__
+    return std::string("Cmd+") + ch;
+#else
+    return std::string("Ctrl+") + ch;
+#endif
+}
+
 MenuLayout compute_menu_layout(const DecodedMenu& m, int left, int top, int screen_w, int screen_h) {
     int max_w = 110;
     int total_h = 4;
@@ -222,7 +233,9 @@ MenuLayout compute_menu_layout(const DecodedMenu& m, int left, int top, int scre
         total_h += item_row_height(it);
         int w = 24 + FontMgr_MeasureString(0, 12, 0, it.name) + 16;
         if (it.icon_id > 0) w += 24;
-        if (it.key_equiv && it.key_equiv != kSubmenuCmd) w += 42;
+        if (it.key_equiv && it.key_equiv != kSubmenuCmd) {
+            w += FontMgr_MeasureString(1, 11, 0, format_menu_shortcut(it.key_equiv)) + 18;
+        }
         if (it.key_equiv == kSubmenuCmd) w += 18;
         if (w > max_w) max_w = w;
     }
@@ -374,8 +387,7 @@ void draw_menu_popup(ImageRGBA& dst, const DecodedMenu& m, const Rect& r, int ho
             int ar = std::max(3, S(3.5f));
             for (int d = 0; d <= ar; d++) dst.vline(ax + d, ay - (ar - d), ay + (ar - d), fg);
         } else if (it.key_equiv) {
-            char sc[16];
-            std::snprintf(sc, sizeof(sc), "^%c", std::toupper(static_cast<unsigned char>(it.key_equiv)));
+            std::string sc = format_menu_shortcut(it.key_equiv);
             int sw = FontMgr_MeasureStringHiDPI(1, 11.0f * s, 0, sc);
             FontMgr_DrawStringHiDPI(dst, static_cast<float>(rr - sw - S(8.0f)),
                                     static_cast<float>(ly + rh - 5) * s, 1, 11.0f * s, 0, fg, sc);
@@ -471,7 +483,8 @@ void Menu_RenderOverlay(ImageRGBA& screen, float dpi_scale) {
     }
 
     if (g_popup_menu) {
-        draw_menu_popup(screen, g_popup_menu->data, g_popup_rect, g_popup_hover, s);
+        draw_menu_popup(screen, g_popup_menu->data, g_popup_rect, g_popup_hover, s,
+                        g_popup_scroll_y, g_popup_max_scroll);
     }
 }
 
@@ -726,6 +739,7 @@ MenuHandle GetMenu(short resourceID) {
 } // extern "C"
 
 void Menu_OnHandleDisposed(Handle h) {
+    g_mbars.erase(h);
     MenuHandle mh = reinterpret_cast<MenuHandle>(h);
     auto it = g_menus_by_handle.find(mh);
     if (it == g_menus_by_handle.end()) return;
@@ -766,7 +780,13 @@ void InsertMenu(MenuHandle theMenu, short beforeID) {
         for (const auto& m : g_cur_mbar->menus) {
             if (m->data.menu_id == it->second->data.menu_id) return;
         }
-        g_cur_mbar->menus.push_back(it->second);
+        if (beforeID > 0) {
+            auto pos = std::find_if(g_cur_mbar->menus.begin(), g_cur_mbar->menus.end(),
+                [beforeID](const std::shared_ptr<MenuObj>& m) { return m->data.menu_id == beforeID; });
+            g_cur_mbar->menus.insert(pos, it->second);
+        } else {
+            g_cur_mbar->menus.push_back(it->second);
+        }
         WM_MarkDirty();
     }
 }
@@ -900,24 +920,70 @@ SInt32 PopUpMenuSelect(MenuHandle menu, short top, short left, short) {
     WM_GetLogicalSize(sw, sh);
 
     g_popup_menu = it->second;
-    g_popup_rect = compute_menu_rect(g_popup_menu->data, left, top, sw, sh);
+    MenuLayout lay = compute_menu_layout(g_popup_menu->data, left, top, sw, sh);
+    g_popup_rect = lay.rect;
+    g_popup_scroll_y = 0;
+    g_popup_max_scroll = lay.max_scroll;
     g_popup_hover = -1;
+    Event_ConsumeMenuWheelY();
+    Event_ConsumeMenuNavKey();
     WM_MarkDirty();
     WM_Present(true);
 
     bool was_down = Event_IsButtonDown();
+    uint64_t last_auto_scroll_ms = 0;
     long chosen = 0;
     while (!Event_ShouldQuit()) {
         Event_PumpSDL(8);
         Point pt = Event_GetGlobalMouse();
         bool down = Event_IsButtonDown();
-        int hover = hit_test_menu_items(g_popup_menu->data, g_popup_rect, pt);
+
+        int nav_key = Event_ConsumeMenuNavKey();
+        if (nav_key == 5) { /* Escape closes popup */
+            chosen = 0;
+            break;
+        }
+        int wheel_y = Event_ConsumeMenuWheelY();
+        int scroll_delta = 0;
+        if (wheel_y != 0) scroll_delta -= wheel_y * kItemH * 3;
+        if (nav_key == 1) scroll_delta -= kItemH;
+        else if (nav_key == 2) scroll_delta += kItemH;
+        else if (nav_key == 3) scroll_delta -= kItemH * 10;
+        else if (nav_key == 4) scroll_delta += kItemH * 10;
+        if (scroll_delta != 0 && g_popup_max_scroll > 0) {
+            int next_sy = std::clamp(g_popup_scroll_y + scroll_delta, 0, g_popup_max_scroll);
+            if (next_sy != g_popup_scroll_y) {
+                g_popup_scroll_y = next_sy;
+                WM_MarkDirty();
+            }
+        }
+
+        int hover = hit_test_menu_items(g_popup_menu->data, g_popup_rect, pt,
+                                        g_popup_scroll_y, g_popup_max_scroll);
         if (hover != g_popup_hover) {
             g_popup_hover = hover;
             WM_MarkDirty();
         }
+        if ((hover == -2 || hover == -3) && g_popup_max_scroll > 0) {
+            uint64_t now_ms = SDL_GetTicks();
+            if (now_ms - last_auto_scroll_ms >= 50) {
+                int next_sy = std::clamp(g_popup_scroll_y + (hover == -3 ? kItemH : -kItemH), 0, g_popup_max_scroll);
+                if (next_sy != g_popup_scroll_y) {
+                    g_popup_scroll_y = next_sy;
+                    WM_MarkDirty();
+                }
+                last_auto_scroll_ms = now_ms;
+            }
+        }
         WM_Present();
         if (was_down && !down) {
+            if ((g_popup_hover == -2 || g_popup_hover == -3) && g_popup_max_scroll > 0) {
+                int step = (g_popup_hover == -3 ? 3 : -3) * kItemH;
+                g_popup_scroll_y = std::clamp(g_popup_scroll_y + step, 0, g_popup_max_scroll);
+                WM_MarkDirty();
+                was_down = down;
+                continue;
+            }
             if (g_popup_hover >= 0 && g_popup_hover < static_cast<int>(g_popup_menu->data.items.size())) {
                 const auto& item = g_popup_menu->data.items[g_popup_hover];
                 if (item.enabled && (item.name.empty() || item.name[0] != '-')) {
@@ -931,6 +997,8 @@ SInt32 PopUpMenuSelect(MenuHandle menu, short top, short left, short) {
 
     g_popup_menu.reset();
     g_popup_hover = -1;
+    g_popup_scroll_y = 0;
+    g_popup_max_scroll = 0;
     WM_MarkDirty();
     WM_Present(true);
     return chosen;

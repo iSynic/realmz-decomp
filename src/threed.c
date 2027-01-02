@@ -125,7 +125,7 @@ move:
 
 	if (bringbacktag) goto bringback;
 
-	if (!skiptime) sound(10118);
+	if (!skiptime) sound(130);
 
 	for (;;) {
 	startover:

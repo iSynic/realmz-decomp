@@ -5,8 +5,8 @@ void spellanim(tnum, who)
 char tnum;
 unsigned char who;
 {
-	char newhit;
-	short t, targetx, targety;
+	short newhit;
+	short t, targetx, targety, penwidth;
 	short times = 128;
 	Rect orig, dest, oldorig, store, test, copyrect;
 	float deltx, delty, stepx, stepy, partx, party;
@@ -27,7 +27,7 @@ unsigned char who;
 	SetPort(mainwin);
 	ForeColor(blackColor);
 
-	if (spellinfo[27] != 9) ploticon3(11992 + spellinfo[19] * 8, spellrect);
+	if (spellinfo[27] != 9) ploticon3(11992 + spellinfo[19] * 8, spell);
 	times = 128 + delayspeed;
 
 	if ((showcast) && (spellinfo[23] != 6) && (spellinfo[27] != 9) && (tnum > 1))
@@ -99,6 +99,8 @@ bypass:
 		deltx = dest.left - orig.left;
 		delty = dest.top - orig.top;
 
+		if (times < 1) times = 1;
+
 		stepx = deltx / times;
 		stepy = delty / times;
 
@@ -109,6 +111,84 @@ bypass:
 			CopyBits(&thePort->portBits, *gstorePixels, &orig, &store, 0, 0L);
 
 		oldorig = orig;
+
+		/* Added in 8.0.7: laser beam and expanding/closing ring effects (spelllook1 20..24) */
+		switch (spellinfo[19]) {
+		case 20:
+			PenMode(2);
+			for (penwidth = -4; penwidth < 4; penwidth++) {
+				PenSize(abs(penwidth), abs(penwidth));
+				MoveTo(orig.left + 16, orig.top + 16);
+				LineTo(dest.left + 16, dest.top + 16);
+				MoveTo(orig.left + 16, orig.top + 16);
+				delay(1);
+				LineTo(dest.left + 16, dest.top + 16);
+			}
+			PenSize(1, 1);
+			PenMode(0);
+			goto doneanim;
+		case 21:
+			PenMode(2);
+			for (penwidth = -4; penwidth < 4; penwidth++) {
+				dest.left += Rand(10) - 5;
+				dest.top += Rand(10) - 5;
+				PenSize(abs(penwidth), abs(penwidth));
+				MoveTo(orig.left + 16, orig.top + 16);
+				LineTo(dest.left + 16, dest.top + 16);
+				MoveTo(orig.left + 16, orig.top + 16);
+				delay(1);
+				LineTo(dest.left + 16, dest.top + 16);
+			}
+			PenSize(1, 1);
+			PenMode(0);
+			goto doneanim;
+		case 22:
+			PenMode(2);
+			PenSize(4, 4);
+			oldorig = dest;
+			InsetRect(&dest, 12, 12);
+			for (t = 0; t < 8; t++) {
+				FrameOval(&dest);
+				delay(1);
+				FrameOval(&dest);
+				InsetRect(&dest, -4, -4);
+			}
+			PenSize(1, 1);
+			PenMode(0);
+			goto doneanim;
+		case 23:
+			PenMode(2);
+			PenSize(4, 4);
+			oldorig = dest;
+			InsetRect(&dest, -32, -32);
+			for (t = 0; t < 8; t++) {
+				FrameOval(&dest);
+				delay(1);
+				FrameOval(&dest);
+				InsetRect(&dest, 4, 4);
+			}
+			PenSize(1, 1);
+			PenMode(0);
+			goto doneanim;
+		case 24:
+			PenMode(2);
+			PenSize(4, 4);
+			oldorig = dest;
+			InsetRect(&dest, -32, -32);
+			for (t = 0; t < 8; t++) {
+				FrameOval(&dest);
+				InsetRect(&dest, 32 - 8 * t, 32 - 8 * t);
+				FrameOval(&dest);
+				delay(1);
+				FrameOval(&dest);
+				InsetRect(&dest, -32 + 8 * t, -32 + 8 * t);
+				FrameOval(&dest);
+				InsetRect(&dest, 4, 4);
+			}
+			PenSize(1, 1);
+			PenMode(0);
+			goto doneanim;
+		}
 
 		for (t = 0; t < times; t++) {
 			newhit = abs(field[fieldx + (orig.left + 16) / 32][fieldy + (orig.top + 16) / 32]);
@@ -127,6 +207,7 @@ bypass:
 			}
 
 			if (spellinfo[23] == 6) {
+				if (q[lightthresh] > -1) track[q[lightthresh]] = 0;
 				if ((newhit <= 109) && (newhit != q[lightthresh])) {
 					if (!track[newhit]) {
 						track[newhit] = 1;
@@ -166,12 +247,13 @@ bypass:
 returncalc:
 			if (SectRect(&orig, &copyrect, &test)) {
 				CopyBits(&look->portBits, *gstorePixels, &orig, &store, 0, 0L);
-				fastplot(spellinfo[19], orig, 36, 0);
+				fastplot(200 + spellinfo[19], orig, 36, 0);
 			}
 pushon:
 			oldorig = orig;
 		}
 
+doneanim:
 		if (SectRect(&oldorig, &copyrect, &test))
 			CopyBits(*gstorePixels, &look->portBits, &store, &oldorig, 0, 0L);
 

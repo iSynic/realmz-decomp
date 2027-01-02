@@ -7,7 +7,7 @@ short showcondition(short start, short stop, short type, short showonly, short w
 {
 	short t, tt, itemHit, index = 0;
 	short startvalue = 0;
-	short markresult;
+	short markresult, curse_base;
 	MenuHandle popup;
 	Boolean update = FALSE;
 	Boolean canequip = TRUE;
@@ -55,9 +55,14 @@ short showcondition(short start, short stop, short type, short showonly, short w
 					if ((!item.pad1a[3]) || (c[tt].items[t].equip)) {
 						GetIndString(tempstr, tempselection + c[tt].items[t].ident,
 							item.itemid - tempselection + 1);
+						if (c[tt].items[t].ident && tempstr[0] == 0) {
+							GetIndString(tempstr, tempselection,
+								item.itemid - tempselection + 1);
+						}
 					} else {
-						GetIndString(tempstr, tempselection + c[tt].items[t].ident,
-							item.pad1a[3] + 1);
+						curse_base = getselection(item.pad1a[3]);
+						GetIndString(tempstr, curse_base + c[tt].items[t].ident,
+							item.pad1a[3] - curse_base + 1);
 					}
 					AppendMenu(popup, tempstr);
 					if (c[tt].items[t].equip) SetItemMark(popup, index, 19);

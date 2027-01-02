@@ -59,8 +59,8 @@ short spelllist(short who, short special)
 				if (c[who].items[fumble_loop].id == temp) {
 					if (numdropped_33 >= 20) break;
 					if (removeitem(who, fumble_loop, 0, 0)) {
-						sound(651);
-						sound(651);
+						sound(-10121);
+						sound(-10123);
 						dropped_items_33[numdropped_33++] = temp;
 						dropitem(who, temp, fumble_loop, 1, TRUE);
 						c[who].weaponnum = 0;
@@ -71,9 +71,9 @@ short spelllist(short who, short special)
 			}
 		} else if ((who > 9) && (monster33[who - 10].weapon)) {
 			monster33[who - 10].weapon = 0;
-			sound(651);
-			sound(651);
-			sound(651);
+			sound(-10121);
+			sound(-10123);
+			sound(655);
 		}
 	}
 
@@ -97,7 +97,7 @@ short spelllist(short who, short special)
 		}
 	}
 
-	if ((special == 64) && (!c[who].condition[26]) && ((c[who].stamina < -9) || (c[who].condition[25]))) {
+	if ((special == 64) && (who < 9) && (!c[who].condition[26]) && ((c[who].stamina < -9) || (c[who].condition[25]))) {
 		c[who].condition[25] = 0;
 		c[who].stamina = -9;
 		c[who].spec[2] -= 2;
@@ -137,7 +137,7 @@ short spelllist(short who, short special)
 		}
 	}
 
-	if (special == 62) {
+	if ((special == 62) && (who < 9)) {
 		c[who].condition[3] = 0;
 		for (t = 0; t < c[who].numitems; t++) {
 			loaditem_515(c[who].items[t].id);
@@ -164,7 +164,10 @@ short spelllist(short who, short special)
 		}
 		do {
 			fseek(fp, Rand(200) * (long)sizeof(MonsterRecord), 0);
-			fread(&monster33[who - 10], sizeof(MonsterRecord), 1, fp);
+			if (fread(&monster33[who - 10], sizeof(MonsterRecord), 1, fp) != 1) {
+				monster33[who - 10].hd = 0;
+				continue;
+			}
 		} while ((savedmon.size != monster33[who - 10].size) || (!monster33[who - 10].hd) || (monster33[who - 10].cansum != 1));
 		fclose(fp);
 #ifdef REALMZ_SDL_BUILD
@@ -260,7 +263,7 @@ short spelllist(short who, short special)
 							monster33[loop1].dx = 1;
 						temp = monster33[loop1].spellpoints / 10;
 						monster33[loop1].spellpoints += randrange(-temp, temp);
-						if (monster33[loop1].magres < 99)
+						if ((monster33[loop1].magres < 99) && (monster33[loop1].magres > 9))
 							monster33[loop1].magres += 3 * howhard;
 						for (loop2 = 0; loop2 < 6; loop2++)
 							monster33[loop1].save[loop2] += 7 * howhard;
@@ -295,7 +298,7 @@ short spelllist(short who, short special)
 	}
 
 	/* Turn Undead spell effect (90) */
-	if (special == 90) {
+	if ((special == 90) && (who > 9)) {
 		turn_bonus = c[charup].level * 3 + powerlevel * 5;
 		if ((monster33[who - 10].type[1] || monster33[who - 10].type[2]) &&
 			monster33[who - 10].traiter &&
@@ -376,7 +379,7 @@ short spelllist(short who, short special)
 		}
 	}
 
-	if ((special == 26) && (c[who].stamina < -9)) {
+	if ((special == 26) && (who < 9) && (c[who].stamina < -9)) {
 		c[who].condition[25] = -1;
 		c[who].stamina = c[who].staminamax / 4;
 		updatechar(who, 3);

@@ -15,8 +15,6 @@ short spelltargets(short tnum, short who, short mode, short bypass)
 		spellsize = powerlevel;
 	if (spellinfo[23] == 3)
 		spellsize = spellinfo[24];
-	if (spellinfo[25] == 58)
-		spellsize = spellinfo[24] + 8199;
 	if (spellinfo[6])
 		spellsize += rotate;
 
@@ -37,9 +35,9 @@ short spelltargets(short tnum, short who, short mode, short bypass)
 				((short *)&spellfield[t])[3] = ((short *)&spellfield[t])[1] + 7;
 				((short *)&spellfield[t])[2] = ((short *)&spellfield[t])[0] + 7;
 				((short *)&spellfield[t])[4] = 1000 * castcaste + 100 * castlevel + castnum + 1101;
-				spellfield[t].active = randrange(spellinfo[16], spellinfo[17]);
+				spellfield[t].active = randrange(spellinfo[15], spellinfo[16]);
 				for (tt = 0; tt < powerlevel; tt++)
-					spellfield[t].active += randrange(spellinfo[18], spellinfo[19]);
+					spellfield[t].active += randrange(spellinfo[17], spellinfo[18]);
 				spellfield[t].icon = spellinfo[2];
 				centerfield(screensize ? 7 : 5, screensize ? 6 : 5);
 				goto passout;
@@ -61,6 +59,23 @@ passout:
 		}
 	}
 
+	/* Added in 8.0.7: support type 9/10/12 spells for monster macros */
+	if (spellinfo[23] == 9) {
+		for (t = 0; t <= charnum; t++)
+			if ((!c[t].traiter) && (c[t].inbattle)) track[t] = TRUE;
+		for (t = 0; t < nummon; t++)
+			if ((!monster[t].traiter) && (monster[t].stamina > 0)) track[t + 10] = TRUE;
+	} else if (spellinfo[23] == 10) {
+		for (t = 0; t <= charnum; t++)
+			if ((c[t].traiter) && (c[t].inbattle)) track[t] = TRUE;
+		for (t = 0; t < nummon; t++)
+			if ((monster[t].traiter) && (monster[t].stamina > 0)) track[t + 10] = TRUE;
+	} else if (spellinfo[23] == 12) {
+		for (t = 0; t <= charnum; t++)
+			if (c[t].inbattle) track[t] = TRUE;
+		for (t = 0; t < nummon; t++)
+			if (monster[t].stamina > 0) track[t + 10] = TRUE;
+	} else {
 	for (tt = 0; tt < 7; tt++) {
 		for (t = 0; t < 7; t++) {
 			if (area_data[spellsize - 1][tt][t]) {
@@ -84,6 +99,7 @@ passout:
 				}
 			}
 		}
+	}
 	}
 
 	if (mode) {
@@ -112,7 +128,7 @@ passout:
 			hit = miss;
 			miss = tempval;
 		}
-		for (t = 0; t < 60; t++)
+		for (t = 0; t < 110; t++)
 			track[t] = 0;
 		return (hit - miss);
 	}

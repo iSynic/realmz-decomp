@@ -9,7 +9,7 @@ void showspecial(void)
 
 	dlg = GetNewDialog(160, 0L, (WindowPtr)-1L);
 	SetPort(dlg);
-	TextFont(font);
+	TextFont(defaultfont);
 	gCurrent = dlg;
 	BackPixPat(backpat);
 	ForeColor(yellowColor);
