@@ -706,7 +706,8 @@ backup:
 				             c[charselectnew].items[itemselectnew + incr_w].ident,
 				             c[charselectnew].items[itemselectnew + incr_w].charge,
 				             c[charselectnew].items[itemselectnew + incr_w].equip);
-				BackPixPat(gBackPat);
+				SetPort(itemswindow);
+				BackPixPat(whitepat);
 				DrawDialog(charstat);
 				goto backup;
 			}

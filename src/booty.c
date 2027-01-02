@@ -280,7 +280,7 @@ skip_combat_booty:
 	bootywindow = GetNewCWindow(130, 0L, (WindowPtr)-1L);
 	if (!screensize) SizeWindow(bootywindow, 640, 460, FALSE);
 	SetPort(bootywindow);
-	BackPixPat(myPixPat);
+	BackPixPat(whitepat);
 	TextFont(font);
 	MoveWindow(bootywindow, GlobalLeft, GlobalTop, 0);
 	ShowWindow(bootywindow);
@@ -334,7 +334,7 @@ skip_combat_booty:
 
 update2:
 	SetPort(bootywindow);
-	BackPixPat(myPixPat);
+	BackPixPat(whitepat);
 	for (t = 0; t < 7; t++) {
 		for (tt = 0; tt < bcols; tt++) {
 			temp = list[bootyitemindex * bcols + t * bcols + tt];
@@ -371,7 +371,7 @@ update2:
 
 	if (make) {
 		SetPort(bootywindow);
-		BackPixPat(myPixPat);
+		BackPixPat(whitepat);
 		charb = NewControl(bootywindow, &ic, (StringPtr)"\p", 1, 0, 0, 0, 0, 0L);
 		updatechar(0, 4);
 		ic.top = 0;
@@ -388,7 +388,7 @@ update2:
 			ForeColor(blackColor);
 			BackColor(whiteColor);
 			SetPort(bootywindow);
-			BackPixPat(myPixPat);
+			BackPixPat(whitepat);
 			if (t < charnum)
 				CopyBits(&bootywindow->portBits, &bootywindow->portBits, &ic, &temprect, 0, 0L);
 			ic.top += 50;
@@ -590,7 +590,7 @@ update2:
 						ForeColor(blackColor);
 						BackColor(whiteColor);
 						SetPort(bootywindow);
-						BackPixPat(myPixPat);
+						BackPixPat(whitepat);
 						if (t < charnum)
 							CopyBits(&bootywindow->portBits, &bootywindow->portBits, &ic, &temprect, 0, 0L);
 						ic.top += 50;
@@ -643,7 +643,7 @@ update2:
 						CopyBits(&bootywindow->portBits, *gbuff2, &magicrect, &backrect, 0, 0L);
 						if (question(16)) {
 							SetPort(bootywindow);
-							BackPixPat(myPixPat);
+							BackPixPat(whitepat);
 							ForeColor(blackColor);
 							BackColor(whiteColor);
 							CopyBits(*gbuff2, &bootywindow->portBits, &backrect, &magicrect, 0, 0L);
@@ -772,7 +772,7 @@ update2:
 			do_equip();
 iteminfoupdate:
 			SetPort(bootywindow);
-			BackPixPat(myPixPat);
+			BackPixPat(whitepat);
 			ForeColor(blackColor);
 			BackColor(whiteColor);
 			CopyBits(*gbuff2, &bootywindow->portBits, &backrect, &magicrect, 0, 0L);
@@ -1038,7 +1038,7 @@ forceident:
 							clearrect.bottom = srow * 60 + 79;
 							if (clearrect.bottom > 420) clearrect.bottom = 420;
 							SetPort(bootywindow);
-							BackPixPat(myPixPat);
+							BackPixPat(whitepat);
 							EraseRect(&clearrect);
 							r0 = (srow > 0) ? (srow - 1) : 0;
 							r1 = (srow < 6) ? (srow + 1) : 6;
