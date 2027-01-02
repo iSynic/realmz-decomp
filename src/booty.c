@@ -46,6 +46,190 @@ short g_booty_ident_flag = 0;
 #define bootyitemindex g_booty_itemindex
 #define ident_flag g_booty_ident_flag
 
+/* Draw default 8.0.7 booty message panel (PICT 198, 320x110) */
+static void draw_booty_msg(Rect msgbox, Rect msgrect, short numtreasure)
+{
+	short msg;
+
+	SetPort(bootywindow);
+	pict(198, msgbox);
+	ForeColor(yellowColor);
+	if (!messageafter) {
+		msg = 71;
+		if ((numtreasure) || (moneypool[0]) || (moneypool[1]) || (moneypool[2]))
+			msg = 35;
+		if ((totalexp) && (msg == 35))
+			msg = 36;
+		else if (totalexp)
+			msg = 34;
+		textbox(3, msg, 0, 1, msgrect);
+	} else {
+		textbox(-1, -messageafter, 0, 1, msgrect);
+	}
+	BackPixPat(whitepat);
+}
+
+/* Draw Realmz 8.0.7 booty item hover card (PICT 206, 320x110) + usability cursor */
+static void draw_booty_hover(short element, short listval, short didfum, Rect msgbox, Rect msgrect)
+{
+	short tempidflag, saved_icon, selbase, val;
+	Rect iconr;
+	char special[256];
+
+	if (screensize)
+		quickinfo(-1, element, listval, 2);
+
+	SetPort(bootywindow);
+	pict(206, msgbox);
+	loaditem(abs(listval));
+
+	tempidflag = ident_flag ? 1 : 0;
+	if (didfum && element < didfum)
+		tempidflag = 1;
+
+	saved_icon = item.icon;
+	if (item.pad1a[3])
+		loaditem(item.pad1a[3]);
+	item.icon = saved_icon;
+
+	TextFont(defaultfont);
+	TextSize(12);
+	TextFace(0);
+	TextMode(srcOr);
+	RGBBackColor(&greycolor);
+	RGBForeColor(&cyancolor);
+
+	selbase = getselection(item.itemid);
+	GetIndString(tempstr, selbase + tempidflag, item.itemid - selbase + 1);
+	if (tempidflag && tempstr[0] == 0)
+		GetIndString(tempstr, selbase, item.itemid - selbase + 1);
+	MoveTo(330 + gHOffset, msgrect.top - 12);
+	DrawString(tempstr);
+
+	val = ITEM_VSSMALL;
+	if (val) {
+		MoveTo(381 + gHOffset, msgrect.top + 49);
+		val += item.damage + ITEM_HEAT + ITEM_COLD + ITEM_ELEC
+			+ ITEM_VSUNDEAD + ITEM_VSDD + ITEM_VSEVIL;
+		string(val);
+	}
+
+	MoveTo(381 + gHOffset, msgrect.top + 66);
+	string(item.pad1a[0] + item.pad60[0] * item.pad1a[2]);
+
+	MoveTo(505 + gHOffset, msgrect.top + 49);
+	if (tempidflag)
+		string(item.ac);
+	else
+		DrawString((StringPtr)"\p?");
+
+	if (item.nohands) {
+		MoveTo(505 + gHOffset, msgrect.top + 66);
+		string(item.nohands);
+	}
+
+	MoveTo(603 + gHOffset, msgrect.top + 49);
+	if (tempidflag)
+		string(item.damage);
+	else
+		DrawString((StringPtr)"\p?");
+
+	MoveTo(603 + gHOffset, msgrect.top + 66);
+	val = item.pad1a[2];
+	if (val < 0) val = 0;
+	if (tempidflag)
+		string(val);
+	else
+		DrawString((StringPtr)"\p?");
+
+	if (charselectnew >= 0 && charselectnew <= charnum) {
+		if (canuseitem(-1, c[charselectnew].race, c[charselectnew].caste))
+			SetCCursor(sword);
+		else
+			SetCCursor(stop);
+	}
+
+	RGBForeColor(&cyancolor);
+	MoveTo(372 + gHOffset, msgrect.top + 13);
+	if (tempidflag) {
+		if (item.sp1 == 122) {
+			switch (item.sp2) {
+			case 1: DrawString((StringPtr)"\pGives An Extra 1/2 Attack"); break;
+			case 2: DrawString((StringPtr)"\pGives An Extra Attack"); break;
+			case 3: DrawString((StringPtr)"\pGives An Extra 1 1/2 Attacks"); break;
+			case 4: DrawString((StringPtr)"\pGives An Extra 2 Attacks"); break;
+			}
+		} else if (item.sp1 == 121) {
+			DrawString((StringPtr)"\pDouble Magical TOHIT In Combat.");
+		} else if (item.sp1 == 120) {
+			DrawString((StringPtr)"\pThis weapon ALWAYS hits in combat.");
+		} else if (item.sp1 > 19) {
+			GetIndString(tempstr, 134, item.sp1 - 19);
+			DrawString(tempstr);
+		} else if (item.sp2 > 1100) {
+			loadspell2(item.sp2);
+			strcpy(special, "Stores Spell: ");
+			GetIndString(tempstr, 1000 * (castcaste + 1) + castlevel, castnum + 1);
+			PtoCstr(tempstr);
+			if (strlen((char *)tempstr)) {
+				strcat(special, (char *)tempstr);
+				CtoPstr(special);
+				DrawString((StringPtr)special);
+			}
+		} else if (ITEM_HEAT + ITEM_COLD + ITEM_ELEC + ITEM_VSUNDEAD + ITEM_VSDD + ITEM_VSEVIL) {
+			DrawString((StringPtr)"\pThis weapon does special damage.");
+		} else if (item.sp3 < 0) {
+			special[0] = '\0';
+			if (item.sp5 > 0) strcpy(special, "+");
+			NumToString(item.sp5, tempstr);
+			PtoCstr(tempstr);
+			strcat(special, (char *)tempstr);
+			GetIndString(tempstr, 132, abs(item.sp3));
+			PtoCstr(tempstr);
+			strcat(special, (char *)tempstr);
+			CtoPstr(special);
+			DrawString((StringPtr)special);
+		} else if ((item.sp3 > 0) && (item.sp3 < 16)) {
+			special[0] = '\0';
+			if (item.sp5 > 0) strcpy(special, "+");
+			NumToString(item.sp5, tempstr);
+			PtoCstr(tempstr);
+			strcat(special, (char *)tempstr);
+			strcat(special, " to ");
+			GetIndString(tempstr, 1201, item.sp3);
+			PtoCstr(tempstr);
+			strcat(special, (char *)tempstr);
+			CtoPstr(special);
+			DrawString((StringPtr)special);
+		} else if ((item.sp4 > 0) && (item.sp4 < 16)) {
+			special[0] = '\0';
+			if (item.sp5 > 0) strcpy(special, "+");
+			NumToString(item.sp5, tempstr);
+			PtoCstr(tempstr);
+			strcat(special, (char *)tempstr);
+			strcat(special, " to ");
+			GetIndString(tempstr, 1201, item.sp4);
+			PtoCstr(tempstr);
+			strcat(special, (char *)tempstr);
+			CtoPstr(special);
+			DrawString((StringPtr)special);
+		}
+	} else {
+		DrawString((StringPtr)"\pSpecials are unknown.");
+	}
+
+	iconr.top = msgrect.top + 1;
+	iconr.bottom = iconr.top + 32;
+	iconr.left = 330 + gHOffset;
+	iconr.right = iconr.left + 32;
+	iconhand = GetCIcon(lookupicon(item.icon, tempidflag));
+	if (iconhand) {
+		PlotCIcon(&iconr, iconhand);
+		DisposCIcon(iconhand);
+	}
+	BackPixPat(whitepat);
+}
+
 void booty(mode)
 short mode;
 {
@@ -58,10 +242,12 @@ short mode;
 	long shareamount;
 	char make = 1;
 	char dropped_flag = 0;
+	short didfum = 0;
 	char stacked = 0;
-	Rect selrect, scroll_r, ic, temprect, moneyicon;
+	Rect selrect, scroll_r, ic, temprect, moneyicon, vp_rect;
 	Rect hoverrect, itemsarea, msgrect, msgbox;
-	ControlHandle charb, downarrow, uparrow, done, detect, swapb, shareb, poolb;
+	ControlHandle charb = 0L, downarrow = 0L, uparrow = 0L, done = 0L, detect = 0L;
+	ControlHandle swapb = 0L, shareb = 0L, poolb = 0L;
 	ControlHandle one = 0L, two = 0L, three = 0L, four = 0L, five = 0L, six = 0L;
 	ControlHandle identhan[6];
 	short leftindex, downindex;
@@ -70,7 +256,7 @@ short mode;
 	Rect magicrect;
 	unsigned char detectavial;
 	short t, tt, baseexp, inc;
-	short bcols, bpage, srow, r0, r1, c0, c1, rr, cc, sidx;
+	short bcols, bpage, srow, r0, r1, c0, c1, rr, cc, sidx, id_flag;
 	Rect clearrect, cellrect;
 	Boolean identflag = 0;
 
@@ -160,7 +346,10 @@ short mode;
 		list[listindex++] = -dropped_items_33[t];
 		dropped_items_33[t] = 0;
 	}
-	if (numdropped_33) dropped_flag = 1;
+	if (numdropped_33) {
+		didfum = numdropped_33;
+		dropped_flag = 1;
+	}
 	numdropped_33 = 0;
 
 	if ((mode) && (mode != 5)) {
@@ -333,19 +522,23 @@ skip_combat_booty:
 	SetRect(&itemsarea, 7, 10, (screensize ? 300 : 310) + gHOffset, 425);
 
 update2:
+	hoverelem = 0;
+	SetCCursor(sword);
 	SetPort(bootywindow);
 	BackPixPat(whitepat);
 	for (t = 0; t < 7; t++) {
 		for (tt = 0; tt < bcols; tt++) {
-			temp = list[bootyitemindex * bcols + t * bcols + tt];
+			sidx = bootyitemindex * bcols + t * bcols + tt;
+			temp = list[sidx];
 			if (temp) {
 				loaditem(abs(temp));
-				iconhand = GetCIcon(lookupicon(item.icon, (temp < 0) ? 1 : ident_flag));
+				id_flag = (ident_flag || (didfum && sidx < didfum)) ? 1 : 0;
+				iconhand = GetCIcon(lookupicon(item.icon, id_flag));
 				ic.top = t * 60 + 25;
 				ic.left = tt * 50 + 16;
 				ic.right = ic.left + 32;
 				ic.bottom = ic.top + 32;
-				if (list[bootyitemindex * bcols + t * bcols + tt] < 0) {
+				if (temp < 0) {
 					magicrect.top = t * 60 + 17;
 					magicrect.left = tt * 50 + 8;
 					magicrect.right = magicrect.left + 48;
@@ -406,42 +599,48 @@ update2:
 	RGBForeColor(&cyancolor);
 	for (t = 0; t <= charnum; t++) updatebooty(t);
 
+	/* Realmz 8.0.7 right-panel layout: marble fill to y=300, 320x110 PICT 198/206 box, buttons at y=410..460 */
 	ic.left = 320 + gHOffset;
 	ic.right = 640 + gHOffset;
 	ic.top = 50 * (charnum + 1);
-	ic.bottom = ic.top + 84;
-	msgbox = ic;
-	pict(182, ic);
-	ForeColor(yellowColor);
+	ic.bottom = 300;
+	if (ic.top < ic.bottom) {
+		BackPixPat(base);
+		EraseRect(&ic);
+		BackPixPat(whitepat);
+	}
 
-	ic.top += 9;
-	ic.left += 10;
-	ic.right -= 10;
+	ic.top = 300;
+	ic.bottom = 410;
+	msgbox = ic;
+
+	ic.top += 33;
+	ic.left += 9;
+	ic.right -= 9;
 	ic.bottom -= 8;
 	msgrect = ic;
 
-	if (!messageafter) {
-		temp = 71;
-		if ((numtreasure) || (moneypool[0]) || (moneypool[1]) || (moneypool[2])) temp = 35;
-		if ((totalexp) && (temp == 35)) temp = 36;
-		else if (totalexp) temp = 34;
-		textbox(3, temp, 0, 1, ic);
-	} else {
-		textbox(-1, -messageafter, 0, 1, ic);
-	}
-
-	ic.bottom += 8;
-	ic.right += 10;
+	draw_booty_msg(msgbox, msgrect, numtreasure);
 
 	if (shareamount) {
 		TextSize(12);
 		TextFont(font);
-		ic.top = ic.bottom;
-		ic.bottom = ic.top + 26;
-		ic.left -= 10;
-		pict(169, ic);
+		TextFace(bold);
+		TextMode(srcOr);
+		ForeColor(yellowColor);
+		vp_rect.top = 439;
+		vp_rect.bottom = 460;
+		vp_rect.left = 0;
+		vp_rect.right = 320;
+		pict(169, vp_rect);
+		if (screensize) {
+			vp_rect.left = vp_rect.right;
+			vp_rect.right += gHOffset;
+			BackPixPat(whitepat);
+			EraseRect(&vp_rect);
+		}
 		totalexp = 0;
-		MoveTo(584 + gHOffset, ic.top + 17);
+		MoveTo(250, 439 + 16);
 		NumToString(shareamount, tempstr);
 		DrawString(tempstr);
 	}
@@ -449,8 +648,8 @@ update2:
 	scroll_r.left = 8;
 	scroll_r.right = 312 + gHOffset;
 
-	ic.top = ic.bottom;
-	ic.bottom = ic.top + 50;
+	ic.top = 410;
+	ic.bottom = 460;
 	ic.left = 320 + gHOffset;
 	ic.right = 640 + gHOffset;
 	BackPixPat(base);
@@ -502,8 +701,8 @@ update2:
 
 	for (t = 0; t <= charnum; t++) {
 		if ((c[t].spellpoints > 4) && cancast(t, 1) && c[t].candetect) {
-			ic.left += 70;
-			ic.right += 50;
+			ic.left = 590 + gHOffset;
+			ic.right = 640 + gHOffset;
 			if (make) detect = NewControl(bootywindow, &ic, (StringPtr)"\p", 1, 0, 0, 0, 0, 0L);
 			pict(139, ic);
 			detectavial = t + 1;
@@ -530,7 +729,7 @@ update2:
 		SystemTask();
 		a = GetNextEvent(everyEvent, &gTheEvent);
 
-		/* Added in 3.3: mouseover item hover preview */
+		/* Realmz 8.0.7 mouseover item hover card (PICT 206) + oval highlight */
 		GetMouse(&point);
 		if (!PtInRect(point, &itemsarea)) {
 			if (hoverelem) {
@@ -538,37 +737,40 @@ update2:
 				FrameOval(&hoverrect);
 				PenMode(patCopy);
 				hoverelem = 0;
-				pict(182, msgbox);
-				if (!messageafter) {
-					temp = 71;
-					if ((numtreasure) || (moneypool[0]) || (moneypool[1]) || (moneypool[2])) temp = 35;
-					if ((totalexp) && (temp == 35)) temp = 36;
-					else if (totalexp) temp = 34;
-					textbox(3, temp, 0, 1, msgrect);
-				} else {
-					textbox(-1, -messageafter, 0, 1, msgrect);
-				}
+				SetCCursor(sword);
+				draw_booty_msg(msgbox, msgrect, numtreasure);
 			}
 		} else {
-			RGBForeColor(&yellowcolor_33);
-			leftindex = point.h / 50;
-			downindex = (point.v / 62) + bootyitemindex;
-			if (leftindex < bcols) {
+			leftindex = (point.h - 10) / 50;
+			srow = (point.v - 10) / 60;
+			if (leftindex >= 0 && leftindex < bcols && srow >= 0 && srow < 7) {
+				downindex = srow + bootyitemindex;
 				element = leftindex + downindex * bcols;
-				if ((list[element]) && (hoverelem != element + 1)) {
-					if (hoverelem) {
+				if (list[element]) {
+					if (hoverelem != element + 1) {
+						RGBForeColor(&yellowcolor_33);
+						if (hoverelem) {
+							PenMode(patXor);
+							FrameOval(&hoverrect);
+						}
+						hoverelem = element + 1;
+						hoverrect.top = srow * 60 + 17;
+						hoverrect.left = leftindex * 50 + 8;
+						hoverrect.right = hoverrect.left + 48;
+						hoverrect.bottom = hoverrect.top + 48;
 						PenMode(patXor);
 						FrameOval(&hoverrect);
+						PenMode(patCopy);
+						draw_booty_hover(element, list[element], didfum, msgbox, msgrect);
 					}
-					hoverelem = element + 1;
-					hoverrect.top = (downindex - bootyitemindex) * 60 + 17;
-					hoverrect.left = leftindex * 50 + 8;
-					hoverrect.right = hoverrect.left + 48;
-					hoverrect.bottom = hoverrect.top + 48;
+				} else if (hoverelem) {
+					RGBForeColor(&yellowcolor_33);
 					PenMode(patXor);
 					FrameOval(&hoverrect);
 					PenMode(patCopy);
-					quickinfo(-1, element, list[element], 2);
+					hoverelem = 0;
+					SetCCursor(sword);
+					draw_booty_msg(msgbox, msgrect, numtreasure);
 				}
 			}
 		}
@@ -694,6 +896,7 @@ update2:
 			}
 
 			DisposeWindow(bootywindow);
+			SetCCursor(sword);
 			inbooty = 0;
 			moneypool[0] = moneypool[1] = moneypool[2] = 0;
 			needupdate = 1;
@@ -816,12 +1019,14 @@ iteminfoupdate:
 			ploticon3(134, (**shareb).contrlRect);
 		}
 
-		if (gCurCtrl == uparrow) {
+		if (uparrow && gCurCtrl == uparrow) {
 			if (hoverelem) {
 				PenMode(patXor);
 				FrameOval(&hoverrect);
 				PenMode(patCopy);
 				hoverelem = 0;
+				SetCCursor(sword);
+				draw_booty_msg(msgbox, msgrect, numtreasure);
 			}
 			ploticon3(133, (**uparrow).contrlRect);
 			BackColor(whiteColor);
@@ -833,14 +1038,16 @@ iteminfoupdate:
 				bootyitemindex--;
 				for (t = 0; t < 4; t++) ScrollRect(&scroll_r, 0, 15, 0L);
 				for (t = 0; t < bcols; t++) {
-					temp = list[bootyitemindex * bcols + t];
+					sidx = bootyitemindex * bcols + t;
+					temp = list[sidx];
 					if (temp) {
 						loaditem(abs(temp));
 						ic.top = 25;
 						ic.bottom = 57;
 						ic.left = 50 * t + 16;
 						ic.right = ic.left + 32;
-						iconhand = GetCIcon(lookupicon(item.icon, (temp < 0) ? 1 : ident_flag));
+						id_flag = (ident_flag || (didfum && sidx < didfum)) ? 1 : 0;
+						iconhand = GetCIcon(lookupicon(item.icon, id_flag));
 						if (temp < 0) {
 							magicrect.top = 17;
 							magicrect.left = 50 * t + 8;
@@ -858,8 +1065,16 @@ iteminfoupdate:
 			ploticon3(134, (**uparrow).contrlRect);
 		}
 
-		if ((gCurCtrl == detect) && (detectavial)) {
+		if (detect && (gCurCtrl == detect) && (detectavial)) {
 forceident:
+			if (hoverelem) {
+				PenMode(patXor);
+				FrameOval(&hoverrect);
+				PenMode(patCopy);
+				hoverelem = 0;
+				SetCCursor(sword);
+				draw_booty_msg(msgbox, msgrect, numtreasure);
+			}
 			if (!identflag)
 				flashmessage((char *)"\pDiscovering magical items.", 350, 312, 60, 6001);
 			else
@@ -877,12 +1092,15 @@ forceident:
 				select[detectavial - 1] = 1;
 			}
 			listindex = 0;
+			BackPixPat(whitepat);
 			for (t = 0; t < 7; t++) {
 				for (tt = 0; tt < bcols; tt++) {
-					temp = list[bootyitemindex * bcols + t * bcols + tt];
+					sidx = bootyitemindex * bcols + t * bcols + tt;
+					temp = list[sidx];
 					if (temp) {
 						loaditem(abs(temp));
-						iconhand = GetCIcon(lookupicon(item.icon, ident_flag));
+						id_flag = (ident_flag || (didfum && sidx < didfum)) ? 1 : 0;
+						iconhand = GetCIcon(lookupicon(item.icon, id_flag));
 						ic.top = t * 60 + 25;
 						ic.left = tt * 50 + 16;
 						ic.right = ic.left + 32;
@@ -906,15 +1124,17 @@ forceident:
 			identflag = 0;
 		}
 
-		if ((gCurCtrl == downarrow) && (numtreasure > bpage)) {
+		if (downarrow && (gCurCtrl == downarrow) && (numtreasure > bpage)) {
 			if (hoverelem) {
 				PenMode(patXor);
 				FrameOval(&hoverrect);
 				PenMode(patCopy);
 				hoverelem = 0;
+				SetCCursor(sword);
+				draw_booty_msg(msgbox, msgrect, numtreasure);
 			}
 			scroll_r.top = 15;
-			scroll_r.bottom = 445;
+			scroll_r.bottom = 438;
 			sound(141);
 			ploticon3(133, (**downarrow).contrlRect);
 			BackColor(whiteColor);
@@ -923,10 +1143,12 @@ forceident:
 				bootyitemindex++;
 				for (t = 0; t < 4; t++) ScrollRect(&scroll_r, 0, -15, 0L);
 				for (t = 0; t < bcols; t++) {
-					temp = list[bootyitemindex * bcols + t + bcols * 6];
+					sidx = bootyitemindex * bcols + t + bcols * 6;
+					temp = list[sidx];
 					if (temp) {
 						loaditem(abs(temp));
-						iconhand = GetCIcon(lookupicon(item.icon, (temp < 0) ? 1 : ident_flag));
+						id_flag = (ident_flag || (didfum && sidx < didfum)) ? 1 : 0;
+						iconhand = GetCIcon(lookupicon(item.icon, id_flag));
 						ic.top = 385;
 						ic.bottom = 417;
 						ic.left = 50 * t + 16;
@@ -966,10 +1188,11 @@ forceident:
 			continue;
 		}
 
-		if (charselectnew > -1) {
-			leftindex = point.h / 50;
-			downindex = (point.v / 62) + bootyitemindex;
-			if (leftindex < bcols) {
+		if (charselectnew > -1 && !gCurCtrl && PtInRect(point, &itemsarea)) {
+			leftindex = (point.h - 10) / 50;
+			srow = (point.v - 10) / 60;
+			if (leftindex >= 0 && leftindex < bcols && srow >= 0 && srow < 7) {
+				downindex = srow + bootyitemindex;
 				element = leftindex + downindex * bcols;
 				if (list[element]) {
 					itemid = abs(list[element]);
@@ -986,7 +1209,8 @@ forceident:
 							BackColor(whiteColor);
 							CopyBits(&bootywindow->portBits, *gbuff2, &magicrect, &backrect, 0, 0L);
 							sound(30005);
-							showiteminfo(itemid, (ident_flag || (list[element] < 0)) ? 1 : 0, item.pad1a[2], 0);
+							id_flag = (ident_flag || (didfum && element < didfum)) ? 1 : 0;
+							showiteminfo(itemid, id_flag, item.pad1a[2], 0);
 							goto iteminfoupdate;
 						}
 						if (twixt(itemid, 800, 802)) {
@@ -1020,7 +1244,7 @@ forceident:
 									c[charselectnew].items[c[charselectnew].numitems].charge = item.pad1a[2];
 									c[charselectnew].items[c[charselectnew].numitems].equip = 0;
 									c[charselectnew].items[c[charselectnew].numitems].ident = 0;
-									if ((abs(item.type) == 24) || (ident_flag) || (list[element] < 0))
+									if ((abs(item.type) == 24) || (ident_flag) || (didfum && element < didfum))
 										c[charselectnew].items[c[charselectnew].numitems].ident = 1;
 									c[charselectnew].numitems++;
 								}
@@ -1036,7 +1260,7 @@ forceident:
 							}
 							list[element] = 0;
 							PenSize(4, 4);
-							ic.top = (downindex - bootyitemindex) * 60 + 17;
+							ic.top = srow * 60 + 17;
 							ic.left = leftindex * 50 + 8;
 							ic.right = ic.left + 48;
 							ic.bottom = ic.top + 48;
@@ -1067,7 +1291,6 @@ forceident:
 							}
 							PenSize(2, 2);
 							/* Realmz Castle Tier 1: erase full sparkle footprint and redraw 3x3 neighborhood */
-							srow = downindex - bootyitemindex;
 							clearrect.left = leftindex * 50 - 6;
 							if (clearrect.left < 0) clearrect.left = 0;
 							clearrect.right = leftindex * 50 + 70;
@@ -1092,7 +1315,8 @@ forceident:
 										cellrect.right = cellrect.left + 32;
 										cellrect.bottom = cellrect.top + 32;
 										loaditem(abs(list[sidx]));
-										iconhand = GetCIcon(lookupicon(item.icon, (list[sidx] < 0) ? 1 : ident_flag));
+										id_flag = (ident_flag || (didfum && sidx < didfum)) ? 1 : 0;
+										iconhand = GetCIcon(lookupicon(item.icon, id_flag));
 										if (list[sidx] < 0 && showmagic) {
 											magicrect.top = rr * 60 + 17;
 											magicrect.left = cc * 50 + 8;
@@ -1108,6 +1332,8 @@ forceident:
 								}
 							}
 							hoverelem = 0;
+							SetCCursor(sword);
+							draw_booty_msg(msgbox, msgrect, numtreasure);
 							sound(6002);
 						} else {
 							warn(43);

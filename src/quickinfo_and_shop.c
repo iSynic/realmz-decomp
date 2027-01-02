@@ -85,12 +85,12 @@ short quickinfo(short char_idx, short item_slot, short item_id, short win_kind)
 	RGBColor savedFore, savedBack;
 	Rect text_r, bar_r;
 	short saved_id;
-	char ident_flag;
+	char showcurse;
 	char savedinbooty;
 	short val;
 
 	if (!screensize) return 0;
-	ident_flag = 0;
+	showcurse = 0;
 	GetPort(&savedPort);
 	GetForeColor(&savedFore);
 	GetBackColor(&savedBack);
@@ -124,61 +124,83 @@ short quickinfo(short char_idx, short item_slot, short item_id, short win_kind)
 	bar_r.bottom = bar_r.top + gVOffset;
 
 	if (char_idx == -1) {
-		loaditem(item_id);
-		ident_flag = 1;
+		if (!item_id) {
+			pict(218, bar_r);
+			SetPort(savedPort);
+			BackPixPat(whitepat);
+			RGBBackColor(&savedBack);
+			RGBForeColor(&savedFore);
+			return 0;
+		}
+		loaditem(abs(item_id));
+		showcurse = 0;
 	} else {
+		if (!c[char_idx].items[item_slot].id) {
+			pict(218, bar_r);
+			SetPort(savedPort);
+			BackPixPat(whitepat);
+			RGBBackColor(&savedBack);
+			RGBForeColor(&savedFore);
+			return 0;
+		}
 		loaditem(c[char_idx].items[item_slot].id);
-		if (c[char_idx].items[item_slot].ident)
-			ident_flag = 1;
+		if (c[char_idx].items[item_slot].equip)
+			showcurse = 1;
 		else
-			ident_flag = 0;
+			showcurse = 0;
 	}
 
 	savedinbooty = inbooty;
-	if (*(short *)((char *)&item + 0x22) != 0 && !ident_flag) {
-		temp = getselection(*(short *)((char *)&item + 0x22));
+	if (item.pad1a[3] != 0 && !showcurse) {
+		temp = getselection(item.pad1a[3]);
 		inbooty = TRUE;
 		pict(218, bar_r);
-		textbox(temp + 2, *(short *)((char *)&item + 0x22) - temp + 1, 0, 1, text_r);
+		textbox(temp + 2, item.pad1a[3] - temp + 1, 0, 1, text_r);
 		inbooty = savedinbooty;
+		loaditem(item.pad1a[3]);
 	} else {
-		getselection(*(short *)((char *)&item + 0x04));
+		getselection(item.itemid);
 		inbooty = TRUE;
 		pict(218, bar_r);
-		textbox(tempselection + 2, *(short *)((char *)&item + 0x04) - tempselection + 1, 0, 1, text_r);
+		textbox(tempselection + 2, item.itemid - tempselection + 1, 0, 1, text_r);
 		inbooty = savedinbooty;
 	}
 
+	TextFont(font);
+	TextSize(16);
+	ForeColor(yellowColor);
+	TextMode(srcOr);
+
 	MoveTo(300, 484);
-	stringnozeronoplus(*(short *)((char *)&item + 0x48));
+	stringnozeronoplus(ITEM_VSSMALL);
 	MoveTo(332, 484);
-	stringnozeronoplus(*(short *)((char *)&item + 0x4A));
+	stringnozeronoplus(ITEM_VSLARGE);
 
 	MoveTo(310, 513);
-	val = *(short *)((char *)&item + 0x16)
-		+ *(short *)((char *)&item + 0x4C)
-		+ *(short *)((char *)&item + 0x52)
-		+ *(short *)((char *)&item + 0x4E)
-		+ *(short *)((char *)&item + 0x50)
-		+ *(short *)((char *)&item + 0x54)
-		+ *(short *)((char *)&item + 0x56);
+	val = item.damage
+		+ ITEM_HEAT
+		+ ITEM_VSUNDEAD
+		+ ITEM_COLD
+		+ ITEM_ELEC
+		+ ITEM_VSDD
+		+ ITEM_VSEVIL;
 	temp = val;
 	stringnozero(temp);
 
 	MoveTo(310, 539);
-	temp = *(short *)((char *)&item + 0x12);
+	temp = item.ac;
 	stringnozero(temp);
 
 	MoveTo(510, 484);
-	temp = *(short *)((char *)&item + 0x10);
+	temp = item.movement;
 	stringnozero(temp);
 
 	MoveTo(510, 513);
-	temp = *(short *)((char *)&item + 0x14);
+	temp = item.magres;
 	stringnozero(temp);
 
 	MoveTo(510, 539);
-	temp = *(short *)((char *)&item + 0x18);
+	temp = item.spellpoints;
 	stringnozero(temp);
 
 	SetPort(savedPort);
