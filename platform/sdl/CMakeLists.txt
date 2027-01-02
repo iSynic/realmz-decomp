@@ -194,6 +194,7 @@ target_link_libraries(Realmz PRIVATE
 )
 
 if(WIN32)
+    target_sources(Realmz PRIVATE assets/Realmz.rc)
     target_link_libraries(Realmz PRIVATE dbghelp)
     if(MSVC)
         target_compile_options(Realmz PRIVATE $<$<NOT:$<CONFIG:Release>>:/Zi>)

@@ -401,8 +401,8 @@ def build_archives(app_rsrc: bytes, gem_rsrc: bytes, base_dir: Path, readme_utf8
 
         # Top-level folder
         add_sit_folder_open(top_name)
-        # Application binary: APPL / RLMZ, kHasBundle (0x2000)
-        emit_file((), "Realmz 8.0.7", b"APPL", b"RLMZ", 0x2000, b"", app_rsrc)
+        # Application binary: APPL / RLMZ, kHasBundle | kHasCustomIcon (0x2400) -> icns -16455 Lightning Sword
+        emit_file((), "Realmz 8.0.7", b"APPL", b"RLMZ", 0x2400, b"", app_rsrc)
         # Read Me & LICENSE
         emit_file((), "Read Me", b"TEXT", b"ttxt", 0, readme_mac, b"", plain_text_utf8=readme_utf8)
         emit_file((), "LICENSE", b"TEXT", b"ttxt", 0, license_mac, b"", plain_text_utf8=license_utf8)

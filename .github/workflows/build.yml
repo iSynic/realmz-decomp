@@ -108,6 +108,7 @@ jobs:
           mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
           cp build/sdl/bin/Realmz "$APP/Contents/MacOS/Realmz"
           chmod +x "$APP/Contents/MacOS/Realmz"
+          cp platform/sdl/assets/Realmz.icns "$APP/Contents/Resources/Realmz.icns"
           cp build/sdl/bin/Realmz_807_68k_resources.rsrc "$APP/Contents/Resources/"
           cp build/sdl/bin/Realmz_Update_Gem_8.rsrc "$APP/Contents/Resources/"
           cp build/sdl/bin/LICENSE "$APP/Contents/Resources/"
@@ -125,6 +126,8 @@ jobs:
             <key>CFBundleDevelopmentRegion</key>
             <string>en</string>
             <key>CFBundleExecutable</key>
+            <string>Realmz</string>
+            <key>CFBundleIconFile</key>
             <string>Realmz</string>
             <key>CFBundleIdentifier</key>
             <string>com.fantasoft.realmz807</string>

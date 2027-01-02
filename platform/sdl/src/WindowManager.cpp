@@ -1,4 +1,5 @@
 #include "WindowManagerInternal.h"
+#include "AppIconData.hpp"
 
 #include <SDL3/SDL.h>
 #include <algorithm>
@@ -305,6 +306,12 @@ void WM_Init() {
     if (!g_sdl_win) {
         std::fprintf(stderr, "[WM] SDL_CreateWindow failed: %s\n", SDL_GetError());
         return;
+    }
+    if (SDL_Surface* icon = SDL_CreateSurfaceFrom(
+            kAppIconWidth, kAppIconHeight, SDL_PIXELFORMAT_RGBA32,
+            const_cast<uint8_t*>(kAppIconRGBA), kAppIconWidth * 4)) {
+        SDL_SetWindowIcon(g_sdl_win, icon);
+        SDL_DestroySurface(icon);
     }
     if (!Platform_IsHeadless() && rect_visible_on_any_display(g_win_x, g_win_y, init_w, init_h)) {
         SDL_SetWindowPosition(g_sdl_win, g_win_x, g_win_y);
