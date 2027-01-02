@@ -723,6 +723,22 @@ MenuHandle GetMenu(short resourceID) {
     return m ? m->handle : nullptr;
 }
 
+} // extern "C"
+
+void Menu_OnHandleDisposed(Handle h) {
+    MenuHandle mh = reinterpret_cast<MenuHandle>(h);
+    auto it = g_menus_by_handle.find(mh);
+    if (it == g_menus_by_handle.end()) return;
+    auto obj = it->second;
+    g_menus_by_handle.erase(it);
+    for (auto rit = g_menus_by_res_id.begin(); rit != g_menus_by_res_id.end(); ) {
+        if (rit->second == obj) rit = g_menus_by_res_id.erase(rit);
+        else ++rit;
+    }
+}
+
+extern "C" {
+
 MenuHandle GetMHandle(short menuID) {
     if (g_cur_mbar) {
         for (const auto& m : g_cur_mbar->menus) {

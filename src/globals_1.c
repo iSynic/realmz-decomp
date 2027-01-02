@@ -91,12 +91,12 @@ char currentlog;
 HB_custom_mon_T *custom_mon_ptr;
 RGBColor cyancolor;
 short damage;
-short defaultfont;
+short defaultfont = 1601;
 short duration;
 char editon;
 char filename[256];
 HB_filename_33_T *filename_33_ptr;
-short font;
+short font = 1602;
 FILE *fp;
 FILE *fp2;
 /* PP4 gChan removed */

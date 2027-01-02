@@ -93,4 +93,5 @@ void ResMgr_FlushAllWritable();
 /* Sound & Music internal hooks */
 void Sound_Shutdown();
 void Sound_OnHandleDisposed(Handle h);
+void Menu_OnHandleDisposed(Handle h);
 void Music_Shutdown();

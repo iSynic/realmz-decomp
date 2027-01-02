@@ -4,9 +4,9 @@
 void tickcheck(void)
 {
 	if (!look) return;
-	/* Added in 3.3: reset font if invalid */
-	if ((font != 1601) && (font != 3))
-		font = 3;
+	/* Added in 3.3: reset defaultfont if invalid */
+	if ((defaultfont != 1601) && (defaultfont != 3))
+		defaultfont = 3;
 	if (TickCount() > oldflametick + 10) {
 		SetPort(mainwin);
 		oldflametick = TickCount();

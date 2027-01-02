@@ -7,7 +7,7 @@ Rect r1, r2;
 	register short moneytop, goldleft, gemleft, jewleft;
 
 	SetPort(bootywindow);
-	TextFont(1601);
+	TextFont(1602);
 	TextSize(10);
 	TextFace(bold);
 	pict(163, r1);
@@ -382,7 +382,7 @@ update2:
 		TextSize(15);
 
 		for (t = 0; t <= charnum; t++) {
-			updatepictbox(t, 1, 0);
+			updatepictbox(t, 0, 1);
 			temprect.top += 50;
 			temprect.bottom += 50;
 			ForeColor(blackColor);
@@ -453,7 +453,16 @@ update2:
 	ic.bottom = ic.top + 50;
 	ic.left = 320 + gHOffset;
 	ic.right = 640 + gHOffset;
+	BackPixPat(base);
 	EraseRect(&ic);
+	{
+		Rect below;
+		below = ic;
+		below.top = ic.bottom;
+		below.bottom = 460;
+		if (below.top < below.bottom) EraseRect(&below);
+	}
+	BackPixPat(whitepat);
 	ic.right = 370 + gHOffset;
 	if (make) done = NewControl(bootywindow, &ic, (StringPtr)"\p", 1, 0, 0, 0, 0, 0L);
 	pict(168, ic);
@@ -526,9 +535,10 @@ update2:
 		if (!PtInRect(point, &itemsarea)) {
 			if (hoverelem) {
 				PenMode(patXor);
-				FrameRect(&hoverrect);
+				FrameOval(&hoverrect);
+				PenMode(patCopy);
 				hoverelem = 0;
-				pict(198, msgbox);
+				pict(182, msgbox);
 				if (!messageafter) {
 					temp = 71;
 					if ((numtreasure) || (moneypool[0]) || (moneypool[1]) || (moneypool[2])) temp = 35;
@@ -548,7 +558,7 @@ update2:
 				if ((list[element]) && (hoverelem != element + 1)) {
 					if (hoverelem) {
 						PenMode(patXor);
-						FrameRect(&hoverrect);
+						FrameOval(&hoverrect);
 					}
 					hoverelem = element + 1;
 					hoverrect.top = (downindex - bootyitemindex) * 60 + 17;
@@ -556,7 +566,8 @@ update2:
 					hoverrect.right = hoverrect.left + 48;
 					hoverrect.bottom = hoverrect.top + 48;
 					PenMode(patXor);
-					FrameRect(&hoverrect);
+					FrameOval(&hoverrect);
+					PenMode(patCopy);
 					quickinfo(-1, element, list[element], 2);
 				}
 			}
@@ -584,7 +595,7 @@ update2:
 					temprect = ic;
 					TextSize(15);
 					for (t = 0; t <= charnum; t++) {
-						updatepictbox(t, 1, 0);
+						updatepictbox(t, 0, 1);
 						temprect.top += 50;
 						temprect.bottom += 50;
 						ForeColor(blackColor);
@@ -806,6 +817,12 @@ iteminfoupdate:
 		}
 
 		if (gCurCtrl == uparrow) {
+			if (hoverelem) {
+				PenMode(patXor);
+				FrameOval(&hoverrect);
+				PenMode(patCopy);
+				hoverelem = 0;
+			}
 			ploticon3(133, (**uparrow).contrlRect);
 			scroll_r.top = 0;
 			scroll_r.bottom = 425;
@@ -888,6 +905,12 @@ forceident:
 		}
 
 		if ((gCurCtrl == downarrow) && (numtreasure > bpage)) {
+			if (hoverelem) {
+				PenMode(patXor);
+				FrameOval(&hoverrect);
+				PenMode(patCopy);
+				hoverelem = 0;
+			}
 			scroll_r.top = 15;
 			scroll_r.bottom = 445;
 			sound(141);
@@ -1001,6 +1024,12 @@ forceident:
 								movecalc(charselectnew);
 								updatebooty(charselectnew);
 							}
+							if (hoverelem) {
+								PenMode(patXor);
+								FrameOval(&hoverrect);
+								PenMode(patCopy);
+								hoverelem = 0;
+							}
 							list[element] = 0;
 							PenSize(4, 4);
 							ic.top = (downindex - bootyitemindex) * 60 + 17;
@@ -1025,6 +1054,9 @@ forceident:
 								PenMode(0);
 								ForeColor(whiteColor);
 								FrameOval(&ic);
+#ifdef REALMZ_SDL_BUILD
+								if ((t & 1) == 0) delay(1);
+#endif
 							}
 							PenSize(2, 2);
 							/* Realmz Castle Tier 1: erase full sparkle footprint and redraw 3x3 neighborhood */

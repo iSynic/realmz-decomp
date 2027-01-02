@@ -75,6 +75,7 @@ void ToolBoxInit(void)
 		ansi_gama_setup();
 
 	GetPort(&savedPortGlobal);
+	font = 1602;
 	monsterset = 1;
 	updatedir = 1;
 	viewtype = 1;

@@ -753,16 +753,32 @@ void FrameRect(const Rect* r) {
     if (!r || !thePort) return;
     auto* surf = QD_FindPortSurface(thePort);
     if (!surf) return;
+    int x0 = r->left, y0 = r->top, x1 = r->right, y1 = r->bottom;
+    if (x0 >= x1 || y0 >= y1) return;
     uint32_t fg = current_fg_rgba(thePort);
+    bool is_xor = (thePort->pnMode == srcXor || thePort->pnMode == patXor);
     int pw = std::max<int>(1, thePort->pnSize.h);
     int ph = std::max<int>(1, thePort->pnSize.v);
-    for (int i = 0; i < ph; i++) {
-        surf->image.hline(r->left, r->right - 1, r->top + i, fg);
-        surf->image.hline(r->left, r->right - 1, r->bottom - 1 - i, fg);
-    }
-    for (int i = 0; i < pw; i++) {
-        surf->image.vline(r->left + i, r->top, r->bottom - 1, fg);
-        surf->image.vline(r->right - 1 - i, r->top, r->bottom - 1, fg);
+    auto plot = [&](int x, int y) {
+        if (x < 0 || x >= surf->image.width || y < 0 || y >= surf->image.height) return;
+        if (is_xor) {
+            uint32_t cur = surf->image.get(x, y);
+            surf->image.set(x, y, ((~cur) & 0xFFFFFF00u) | 0x000000FFu);
+        } else {
+            surf->image.set(x, y, fg);
+        }
+    };
+    int top_end = std::min(y1, y0 + ph);
+    int bot_start = std::max(top_end, y1 - ph);
+    int left_end = std::min(x1, x0 + pw);
+    int right_start = std::max(left_end, x1 - pw);
+    for (int y = y0; y < top_end; y++)
+        for (int x = x0; x < x1; x++) plot(x, y);
+    for (int y = bot_start; y < y1; y++)
+        for (int x = x0; x < x1; x++) plot(x, y);
+    for (int y = top_end; y < bot_start; y++) {
+        for (int x = x0; x < left_end; x++) plot(x, y);
+        for (int x = right_start; x < x1; x++) plot(x, y);
     }
     mark_dirty_if_window(surf);
 }
@@ -771,23 +787,50 @@ void FrameOval(const Rect* r) {
     if (!r || !thePort) return;
     auto* surf = QD_FindPortSurface(thePort);
     if (!surf) return;
-    double cx = (r->left + r->right - 1) * 0.5;
-    double cy = (r->top + r->bottom - 1) * 0.5;
-    double rx = (r->right - r->left) * 0.5;
-    double ry = (r->bottom - r->top) * 0.5;
-    if (rx <= 0.5 || ry <= 0.5) return;
+    int w = r->right - r->left;
+    int h = r->bottom - r->top;
+    if (w <= 0 || h <= 0) return;
+
+    double rx = w * 0.5;
+    double ry = h * 0.5;
+    double cx = r->left + rx;
+    double cy = r->top + ry;
+    int pw = std::max<int>(1, thePort->pnSize.h);
+    int ph = std::max<int>(1, thePort->pnSize.v);
+    double irx = rx - pw;
+    double iry = ry - ph;
+    bool has_inner = (irx > 0.0 && iry > 0.0);
 
     uint32_t fg = current_fg_rgba(thePort);
-    int steps = std::max(32, static_cast<int>(std::ceil(6.283185 * std::max(rx, ry) * 1.5)));
-    for (int i = 0; i < steps; i++) {
-        double a = (6.28318530718 * i) / steps;
-        int x = static_cast<int>(std::lround(cx + rx * std::cos(a)));
-        int y = static_cast<int>(std::lround(cy + ry * std::sin(a)));
-        if (thePort->pnMode == srcXor) {
-            uint32_t cur = surf->image.get(x, y);
-            surf->image.set(x, y, ((~cur) & 0xFFFFFF00u) | 0x000000FFu);
-        } else {
-            surf->image.set(x, y, fg);
+    bool is_xor = (thePort->pnMode == srcXor || thePort->pnMode == patXor);
+
+    int y0 = std::max<int>(0, r->top);
+    int y1 = std::min<int>(surf->image.height, r->bottom);
+    int x0 = std::max<int>(0, r->left);
+    int x1 = std::min<int>(surf->image.width, r->right);
+    double inv_rx2 = 1.0 / (rx * rx);
+    double inv_ry2 = 1.0 / (ry * ry);
+    double inv_irx2 = has_inner ? (1.0 / (irx * irx)) : 0.0;
+    double inv_iry2 = has_inner ? (1.0 / (iry * iry)) : 0.0;
+
+    for (int y = y0; y < y1; y++) {
+        double dy = (y + 0.5) - cy;
+        double dy2 = dy * dy;
+        double oy = dy2 * inv_ry2;
+        double iy = has_inner ? (dy2 * inv_iry2) : 2.0;
+        for (int x = x0; x < x1; x++) {
+            double dx = (x + 0.5) - cx;
+            double dx2 = dx * dx;
+            if (dx2 * inv_rx2 + oy <= 1.0) {
+                if (!has_inner || (dx2 * inv_irx2 + iy >= 1.0)) {
+                    if (is_xor) {
+                        uint32_t cur = surf->image.get(x, y);
+                        surf->image.set(x, y, ((~cur) & 0xFFFFFF00u) | 0x000000FFu);
+                    } else {
+                        surf->image.set(x, y, fg);
+                    }
+                }
+            }
         }
     }
     mark_dirty_if_window(surf);

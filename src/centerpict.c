@@ -81,7 +81,7 @@ static CIconHandle GetCachedCIcon(short id, Rect *initRect)
 
 void updatemusic(void)
 {
-	if (inboat) {
+	if (incamp) {
 		music(-2, 9);
 		return;
 	}
