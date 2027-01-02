@@ -1,6 +1,7 @@
 name: Build Realmz 8.0.7 (Native SDL3 + 68k C89 Check)
 
 on:
+  workflow_dispatch:
   push:
     branches: [main, realmz-8.0.7-68k, feat/sdl-port]
   pull_request:
