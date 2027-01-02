@@ -28,8 +28,7 @@ short castspell(void)
 	for (t = 0; t < 110; t++) track[t] = 0;
 	for (t = 0; t <= cast_count_a49b; t++) quiet(t);
 	MaxMem(&templong);
-	templong = cast_count_a49b;
-	in_func(templong);
+	in_func();
 
 	if (incombat_s) charselectnew = charup;
 	powerlevel = 1;

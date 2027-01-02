@@ -23,7 +23,7 @@ void savegame(short mode)
 	if (inshop) savelog(1, "");
 	saveback();
 	choice = fileprep(mode);
-	centerpict(0);
+	centerpict();
 	if (!choice) return;
 
 	strcpy(hold, ":Save:Game ");
@@ -415,26 +415,34 @@ short order(void)
 {
 	CharRecord tempc[6];
 	short i, j;
+	Boolean valid = TRUE;
 
 	textmsg(3, 33, 0, 0);
-	getorder(charnum + 1, 1, 1);
-	for (i = 0; i <= charnum; i++) {
-		tempc[i] = c[i];
-		for (j = 0; j < 10; j++) {
-			charrects[i][j].top = charrects[i][j].left = charrects[i][j].bottom = charrects[i][j].right = 0;
-			quickspells[i][j].caste = 0;
-			quickspells[i][j].level = 0;
-			quickspells[i][j].num = 0;
-			quickspells[i][j].power = 0;
-		}
+	if (getorder(charnum + 1, 1, 1) <= 0)
+		valid = FALSE;
+	for (i = 0; valid && i <= charnum; i++) {
+		if (orderlist[i] < 1 || orderlist[i] > charnum + 1)
+			valid = FALSE;
 	}
-	for (i = 0; i <= charnum; i++) {
-		c[orderlist[i] - 1] = tempc[i];
-		for (j = 0; j < 10; j++) {
-			quickspells[orderlist[i] - 1][j].caste = tempc[i].quickspell_515[j][0];
-			quickspells[orderlist[i] - 1][j].level = tempc[i].quickspell_515[j][1];
-			quickspells[orderlist[i] - 1][j].num = tempc[i].quickspell_515[j][2];
-			quickspells[orderlist[i] - 1][j].power = tempc[i].quickspell_515[j][3];
+	if (valid) {
+		for (i = 0; i <= charnum; i++) {
+			tempc[i] = c[i];
+			for (j = 0; j < 10; j++) {
+				charrects[i][j].top = charrects[i][j].left = charrects[i][j].bottom = charrects[i][j].right = 0;
+				quickspells[i][j].caste = 0;
+				quickspells[i][j].level = 0;
+				quickspells[i][j].num = 0;
+				quickspells[i][j].power = 0;
+			}
+		}
+		for (i = 0; i <= charnum; i++) {
+			c[orderlist[i] - 1] = tempc[i];
+			for (j = 0; j < 10; j++) {
+				quickspells[orderlist[i] - 1][j].caste = tempc[i].quickspell_515[j][0];
+				quickspells[orderlist[i] - 1][j].level = tempc[i].quickspell_515[j][1];
+				quickspells[orderlist[i] - 1][j].num = tempc[i].quickspell_515[j][2];
+				quickspells[orderlist[i] - 1][j].power = tempc[i].quickspell_515[j][3];
+			}
 		}
 	}
 	SetPort(mainwin);

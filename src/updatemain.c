@@ -22,7 +22,7 @@ char b;
 	}
 	if (!incombat33)
 	{
-		if (!a) centerpict_2(0);
+		if (!a) centerpict_2();
 		updatefat(1, 0, 0);
 		r.top = 320 + gVOffset;
 		r.bottom = 459 + gVOffset;
@@ -48,7 +48,7 @@ char b;
 		DrawPicture(gMainPic, &r);
 		updatetorch();
 		tickcheck();
-		updatecontrols(charselectnew);
+		updatecontrols();
 		timeclick(0, FALSE);
 		if (revertgame) return;
 	}

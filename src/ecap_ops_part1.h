@@ -72,7 +72,7 @@ battledone:
 						return 1;
 					}
 					if (extracode[1] == 1) {
-						if (ap_stack_flag) pushonstack(curdoor, idx);
+						if (ap_stack_flag) pushonstack(infodoor, idx);
 						loaddoor2(extracode[2]);
 						goto run_ops;
 					} else if (extracode[1] == 2) {
@@ -422,30 +422,30 @@ do_teleport:
 				loadextracode(i);
 				if (checkforitem(extracode[0], FALSE, -1)) {
 					if (extracode[1] == 0) {
-						if (ap_stack_flag) pushonstack(curdoor, idx);
+						if (ap_stack_flag) pushonstack(infodoor, idx);
 						loaddoor2(extracode[3]);
 						goto run_ops;
 					} else if (extracode[1] == 1) {
 						i = extracode[3];
-						if (ap_stack_flag) pushonstack(curdoor, idx);
+						if (ap_stack_flag) pushonstack(infodoor, idx);
 						goto do_enc1;
 					} else if (extracode[1] == 2) {
 						i = extracode[3];
-						if (ap_stack_flag) pushonstack(curdoor, idx);
+						if (ap_stack_flag) pushonstack(infodoor, idx);
 						goto do_enc2;
 					}
 				} else if (!extracode[2]) {
 					if (extracode[1] == 0) {
-						if (ap_stack_flag) pushonstack(curdoor, idx);
+						if (ap_stack_flag) pushonstack(infodoor, idx);
 						loaddoor2(extracode[4]);
 						goto run_ops;
 					} else if (extracode[1] == 1) {
 						i = extracode[4];
-						if (ap_stack_flag) pushonstack(curdoor, idx);
+						if (ap_stack_flag) pushonstack(infodoor, idx);
 						goto do_enc1;
 					} else if (extracode[1] == 2) {
 						i = extracode[4];
-						if (ap_stack_flag) pushonstack(curdoor, idx);
+						if (ap_stack_flag) pushonstack(infodoor, idx);
 						goto do_enc2;
 					}
 				} else if (extracode[2] == 2) {
@@ -495,11 +495,13 @@ do_teleport:
 				indung = 0;
 				loadland(templong, 0);
 				saved_x = (char)extracode[1];
-				((RandLevelFull *)&randlevel)->percent[saved_x] = extracode[2];
-				if (extracode[3] > -1)
-					((RandLevelFull *)&randlevel)->battlerange[saved_x][0] = extracode[3];
-				if (extracode[4] > -1)
-					((RandLevelFull *)&randlevel)->battlerange[saved_x][1] = extracode[4];
+				if (saved_x >= 0 && saved_x < 20) {
+					((RandLevelFull *)&randlevel)->percent[saved_x] = extracode[2];
+					if (extracode[3] > -1)
+						((RandLevelFull *)&randlevel)->battlerange[saved_x][0] = extracode[3];
+					if (extracode[4] > -1)
+						((RandLevelFull *)&randlevel)->battlerange[saved_x][1] = extracode[4];
+				}
 				saveland(templong);
 				indung = save_dung;
 				if (!save_dung) loadland(landlevel, 0);
@@ -549,13 +551,16 @@ do_teleport:
 				break;
 
 			case 29:
-				map_known[abs(i)] = 1;
-				CheckItem(maps_menu, abs(i) + 4, TRUE);
-				setspellsmenu();
-				if (i > -1)
-					flashmessage((char *)"\pYou gain a map, to view the map use Maps/Notes in the Menu.", 30, 355, 0, 30005);
-				else
-					showmap(abs(i));
+				temp_v = abs(i);
+				if (temp_v >= 0 && temp_v < 20) {
+					map_known[temp_v] = 1;
+					setspellsmenu();
+					CheckItem(maps_menu, temp_v + 4, TRUE);
+					if (i > -1)
+						flashmessage((char *)"\pYou gain a map, to view the map use Maps/Notes in the Menu.", 30, 355, 0, 30005);
+					else
+						showmap(temp_v);
+				}
 				break;
 
 			case 30:
@@ -596,30 +601,42 @@ do_teleport:
 				break;
 
 			case 31:
-				getchoice(0, 0, sub_flag);
+				sub_flag = 0;
+				temp2_v = getchoice(0, 0, sub_flag);
 				loadextracode(i);
+				if (temp2_v <= 0) break;
+				temp2_v = -1;
 				for (r = 0; r <= charnum; r++) {
-					if (track[r]) track[0] = (char)r;
+					if (track[r]) {
+						track[0] = (char)r;
+						temp2_v = r;
+					}
 				}
-				reply = 0;
+				if (temp2_v < 0) break;
+				temp2_v = -1;
 				if (extracode[2]) {
 					temp_v = Rand(25) - extracode[1];
 					switch (extracode[0]) {
-						case 0: if (temp_v < c[track[0]].st) reply = 1; break;
-						case 1: if (temp_v < c[track[0]].in) reply = 1; break;
-						case 2: if (temp_v < c[track[0]].wi) reply = 1; break;
-						case 3: if (temp_v < c[track[0]].de) reply = 1; break;
-						case 4: if (temp_v < c[track[0]].co) reply = 1; break;
-						case 6: if (temp_v < c[track[0]].ch) reply = 1; break;
+						case 0: temp2_v = (temp_v < c[track[0]].st) ? 1 : 0; break;
+						case 1: temp2_v = (temp_v < c[track[0]].in) ? 1 : 0; break;
+						case 2: temp2_v = (temp_v < c[track[0]].wi) ? 1 : 0; break;
+						case 3: temp2_v = (temp_v < c[track[0]].de) ? 1 : 0; break;
+						case 4: temp2_v = (temp_v < c[track[0]].co) ? 1 : 0; break;
+						case 6: temp2_v = (temp_v < c[track[0]].ch) ? 1 : 0; break;
 					}
 				} else {
-					if (Rand(100) <= extracode[1] + c[track[0]].spec[extracode[0]])
-						reply = 1;
+					temp2_v = 0;
+					if (extracode[0] >= 0 && extracode[0] < 15 &&
+					    Rand(100) <= extracode[1] + c[track[0]].spec[extracode[0]])
+						temp2_v = 1;
 				}
-				if (ap_stack_flag) pushonstack(curdoor, idx);
-				if (reply) loaddoor2(extracode[3]);
-				else loaddoor2(extracode[4]);
-				idx = -1;
+				if (temp2_v >= 0) {
+					reply = (char)temp2_v;
+					if (ap_stack_flag) pushonstack(infodoor, idx);
+					if (reply) loaddoor2(extracode[3]);
+					else loaddoor2(extracode[4]);
+					idx = -1;
+				}
 				break;
 
 			case 32:
@@ -721,16 +738,16 @@ do_load_door:
 				temp_v = partycondition[extracode[3]];
 				if (((reply == 2) && !temp_v) || ((reply == 1) && temp_v)) {
 					if (extracode[1] == 1) {
-						if (ap_stack_flag) pushonstack(curdoor, idx);
+						if (ap_stack_flag) pushonstack(infodoor, idx);
 						loaddoor2(extracode[2]);
 						goto run_ops;
 					} else if (extracode[1] == 2) {
 						i = extracode[2];
-						if (ap_stack_flag) pushonstack(curdoor, idx);
+						if (ap_stack_flag) pushonstack(infodoor, idx);
 						goto do_enc1;
 					} else if (extracode[1] == 3) {
 						i = extracode[2];
-						if (ap_stack_flag) pushonstack(curdoor, idx);
+						if (ap_stack_flag) pushonstack(infodoor, idx);
 						goto do_enc2_save;
 					}
 					idx = 8;
@@ -795,7 +812,7 @@ do_load_door:
 				loadextracode(i);
 				quest_val = quest_flag[extracode[0]];
 				if ((extracode[1] == 2) || ((extracode[1] == 1) && quest_val) || ((!extracode[1]) && !quest_val)) {
-					if (ap_stack_flag) pushonstack(curdoor, idx);
+					if (ap_stack_flag) pushonstack(infodoor, idx);
 					goto do_branch;
 				}
 				break;
@@ -896,9 +913,13 @@ do_load_door:
 
 			case 52:
 				loadextracode(i);
-				for (r = 0; r < 6; r++) track[r] = 0;
+				temp2_v = 0;
+				for (r = 0; r < 6; r++) {
+					if (track[r]) temp2_v |= (1 << r);
+					track[r] = 0;
+				}
 				for (r = 0; r <= charnum; r++) {
-					if (((extracode[2] == 1) && (c[r].stamina > 0)) || (extracode[2] == 0) || ((extracode[2] == 2) && track[r])) {
+					if (((extracode[2] == 1) && (c[r].stamina > 0)) || (extracode[2] == 0) || ((extracode[2] == 2) && (temp2_v & (1 << r)))) {
 						switch (extracode[0]) {
 							case 0:
 								if (c[r].movementmax < extracode[1]) track[r] = 1;
@@ -940,9 +961,13 @@ do_load_door:
 
 			case 53:
 				loadextracode(i);
-				for (r = 0; r < 6; r++) track[r] = 0;
+				temp2_v = 0;
+				for (r = 0; r < 6; r++) {
+					if (track[r]) temp2_v |= (1 << r);
+					track[r] = 0;
+				}
 				for (r = 0; r <= charnum; r++) {
-					if (((extracode[2] == 1) && (c[r].stamina > 0)) || (extracode[2] == 0) || ((extracode[2] == 2) && track[r])) {
+					if (((extracode[2] == 1) && (c[r].stamina > 0)) || (extracode[2] == 0) || ((extracode[2] == 2) && (temp2_v & (1 << r)))) {
 						if (c[r].caste == extracode[0]) track[r] = 1;
 						if ((extracode[1] == 1) && ((c[r].caste == 1) || (c[r].caste == 3) || (c[r].caste == 4)))
 							track[r] = 1;
@@ -984,19 +1009,19 @@ do_load_door:
 					for (r = 0; r <= charnum; r++)
 						if (track[r]) reply = 1;
 				} else if (extracode[0] >= 1 && extracode[0] <= 6) {
-					if (track[0]) reply = 1;
+					if (track[extracode[0] - 1]) reply = 1;
 				} else {
 					for (r = 0; r <= charnum; r++)
 						if (track[r]) reply++;
 					reply = (reply == abs(extracode[0])) ? 1 : 0;
 				}
 				if (reply) {
-					if (ap_stack_flag) pushonstack(curdoor, idx);
+					if (ap_stack_flag) pushonstack(infodoor, idx);
 					loaddoor2(extracode[3]);
 					idx = -1;
 				} else {
 					if (extracode[1] == 1) {
-						if (ap_stack_flag) pushonstack(curdoor, idx);
+						if (ap_stack_flag) pushonstack(infodoor, idx);
 						loaddoor2(extracode[4]);
 						idx = -1;
 					} else if (extracode[1] == 2) {
@@ -1048,7 +1073,7 @@ do_load_door:
 						moveparty(-1);
 						return 1;
 					}
-					if (ap_stack_flag) pushonstack(curdoor, idx);
+					if (ap_stack_flag) pushonstack(infodoor, idx);
 					loaddoor2(flee_door);
 					idx = -1;
 				}
@@ -1110,12 +1135,12 @@ do_load_door:
 				loadextracode(i);
 				if ((((short *)tyme)[7] <= extracode[0] || extracode[0] == -1) &&
 				    (((short *)tyme)[2] <= extracode[1] || extracode[1] == -1)) {
-					if (ap_stack_flag) pushonstack(curdoor, idx);
+					if (ap_stack_flag) pushonstack(infodoor, idx);
 					loaddoor2(extracode[3]);
 					idx = -1;
 					goto run_ops;
 				} else {
-					if (ap_stack_flag) pushonstack(curdoor, idx);
+					if (ap_stack_flag) pushonstack(infodoor, idx);
 					loaddoor2(extracode[4]);
 					idx = -1;
 					goto run_ops;

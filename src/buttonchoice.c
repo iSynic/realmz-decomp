@@ -63,7 +63,7 @@ short buttonchoice(short skipin)
 					temp = hit - 1000;
 					if (temp > 999) temp = hit - 2000;
 					if (temp > 999) temp -= 1000;
-					if (temp > 402 || temp < 0) temp = tile_base_515[land_type_515];
+					if (temp > 200 || temp < 0) temp = tile_base_515[land_type_515];
 					fieldx = partyx + lookx;
 					fieldy = partyy + looky;
 					moveparty(1);
@@ -91,7 +91,7 @@ askboat:
 									inboat = 1;
 									moveparty(1);
 									field[partyx + lookx][partyy + looky] = 60;
-									centerpict(0);
+									centerpict();
 								}
 							}
 						} else {
@@ -447,7 +447,7 @@ godooritem:
 			if (!inspell33) {
 				ploticon3(129, (**castbut).contrlRect);
 				castspell();
-				centerpict(0);
+				centerpict();
 			}
 		} else {
 			ploticon3(129, (**castbut).contrlRect);

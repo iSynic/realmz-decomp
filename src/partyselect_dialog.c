@@ -432,7 +432,7 @@ charerror:
 					sound(663);
 					addcharlist(c[newcharpick].name, c[newcharpick].level);
 					ForeColor(yellowColor);
-					savecharacter(newcharpick, 0);
+					savecharacter(newcharpick);
 					DialogStr(61 + charnum, "\p");
 					if (c[newcharpick].stamina < 1 || c[newcharpick].condition[25]) killparty--;
 					for (i = newcharpick; i < charnum; i++) c[i] = c[i + 1];

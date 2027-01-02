@@ -770,7 +770,7 @@ short HandleMenuChoice(void)
 			} else if (!question(10)) {
 				return (0);
 			}
-			for (t = 0; t <= charnum; t++) savecharacter(t, 0);
+			for (t = 0; t <= charnum; t++) savecharacter(t);
 			/* Added in 6.1.2: run scenario Global end-game script if present */
 			for (t = 0; t < 30; t++) globalmacro[t] = 0;
 			getfilename("Global");

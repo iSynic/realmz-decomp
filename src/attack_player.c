@@ -218,21 +218,21 @@ moveon:
 				if ((ITEM_HEAT) && (!monst.immune[1])) {
 					specdamage = Rand(ITEM_HEAT);
 					if (monst.condition[11]) specdamage /= 2;
-					if (savevs(1, chare)) specdamage /= 2;
+					if (savevs(1, mon)) specdamage /= 2;
 					specialdam += specdamage;
 					if (specdamage) showresults(mon, -19, chare);
 				}
 				if ((ITEM_COLD) && (!monst.immune[2])) {
 					specdamage = Rand(ITEM_COLD);
 					if (monst.condition[12]) specdamage /= 2;
-					if (savevs(2, chare)) specdamage /= 2;
+					if (savevs(2, mon)) specdamage /= 2;
 					specialdam += specdamage;
 					if (specdamage) showresults(mon, -20, chare);
 				}
 				if ((ITEM_ELEC) && (!monst.immune[3])) {
 					specdamage = Rand(ITEM_ELEC);
 					if (monst.condition[13]) specdamage /= 2;
-					if (savevs(3, chare)) specdamage /= 2;
+					if (savevs(3, mon)) specdamage /= 2;
 					specialdam += specdamage;
 					if (specdamage) showresults(mon, -21, chare);
 				}

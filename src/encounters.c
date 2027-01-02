@@ -180,7 +180,7 @@ tryagain:
 				DrawMenuBar();
 				goto out;
 			} else if (!strcmp(gotword, "change land")) {
-			if (indung) return 0;
+			if (indung) goto out;
 			saveland(landlevel);
 			drawstr("\pLand level: X: Y: ID/Bit:", 20, 40, -1, 6000);
 			getword();
@@ -331,11 +331,12 @@ tryagain:
 			makepath("Data MD");
 			fp = fopen(filename, "rb");
 			fseek(fp, temp * sizeof(MonsterRecord33), SEEK_SET);
-			fread(&temp_mon, sizeof(MonsterRecord33), 1, fp);
-			fclose(fp);
+			if (fread(&temp_mon, sizeof(MonsterRecord33), 1, fp) == 1) {
 #ifdef REALMZ_SDL_BUILD
-			BE_SwapMonsterRec(&temp_mon);
+				BE_SwapMonsterRec(&temp_mon);
 #endif
+			}
+			fclose(fp);
 			if (heldover < 20) {
 				heldover++;
 				temp_mon.stamina = temp_mon.staminamax = temp_mon.hd * 6 + temp_mon.bonus;
@@ -398,7 +399,7 @@ tryagain:
 			}
 
 			if (thief.sound[1] && spellinfo2.special == 70) {
-				knockchance = thief.sound[1] * powerlevel;
+				knockchance = (powerlevel < 1) ? 0 : (short)(thief.sound[1] * powerlevel);
 				if (thief.type[9]) {
 					textbox(3, 55, TRUE, 0, textrect);
 					thief.type[9] = thief.type[1] = 0;

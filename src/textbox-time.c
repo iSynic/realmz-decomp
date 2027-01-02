@@ -119,6 +119,7 @@ char checkforrandom;
 	Point test;
 	char s[20];
 	Boolean tag = FALSE;
+	Boolean resuming_day = FALSE;
 #ifdef REALMZ_SDL_BUILD
 	TimeEnc204 dt_tmp;
 typedef struct MacTm18 {
@@ -181,6 +182,7 @@ typedef struct MacTm18 {
 					tmptr->tm_yday++;
 					tmptr->tm_hour = 0;
 					timeindex = -1;
+					resuming_day = FALSE;
 
 					/* Added in 5.1.5: daily character aging & age-group transition */
 					for (t = 0; t <= charnum; t++) {
@@ -192,11 +194,12 @@ typedef struct MacTm18 {
 							in_func();
 							show_age_group_dialog(t, c[t].agegroup, (temp < 0) ? 1 : 0);
 							updatemain(1, -1);
-							centerpict(0);
+							centerpict();
 							updatecontrols();
 						}
 					}
 
+				continueday:
 					if ((fp = fopen(":Data Files:CTD3", "r+b")) == NULL) scratch(201);
 					fseek(fp, (timeindex + 1) * sizeof(dotime204), SEEK_SET);
 					doday = FALSE;
@@ -229,7 +232,7 @@ typedef struct MacTm18 {
 									if (dotime204.recx > -1) {
 										if (test.h != dotime204.recx) doday = FALSE;
 									}
-									if (dotime204.recx > -1) {
+									if (dotime204.recy > -1) {
 										if (test.v != dotime204.recy) doday = FALSE;
 									}
 									if (doday) break;
@@ -252,7 +255,7 @@ ctd3_done:
 					fclose(fp);
 				}
 
-				if (!tag) {
+				if (!tag && !resuming_day) {
 					for (t = 0; t <= charnum; t++) {
 						if (c[t].stamina < c[t].staminamax) {
 							chunk = c[t].level / 3;
@@ -333,7 +336,10 @@ ctd3_done:
 
 	if (doday) {
 		newland(0L, 0L, 1, dotime204.door, 0);
-		return (0);
+		if (revertgame) return (0);
+		resuming_day = TRUE;
+		timeloop = 0;
+		goto continueday;
 	}
 
 	if ((!tag) && (checkforrandom)) {

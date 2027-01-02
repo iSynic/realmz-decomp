@@ -33,7 +33,7 @@ extern OSErr GetVInfo_glue(); /* GetVInfo_glue.c */
 extern OSErr GetVol_glue(); /* GetVol_glue.c */
 extern OSErr HandToHand_glue(); /* HandToHand_glue.c */
 extern void HandleEvent(); /* centercursor.c */
-extern short HandleMenuChoice(); /* handlemenuchoice.c */
+extern short HandleMenuChoice(void); /* handlemenuchoice.c */
 extern void HideMenuBar(); /* showlogo.c */
 extern void MainLoop(); /* centercursor.c */
 extern void MenuInit(); /* menuinit.c */
@@ -64,11 +64,7 @@ extern short attack2(); /* attack.c */
 extern void beast(); /* beast.c */
 extern void bodycount(); /* bodycount.c */
 extern short bodyfield(); /* bodyfield.c */
-#ifdef DEFINING_BODYGROUND
 extern short bodyground(); /* bodyground.c */
-#else
-extern short bodyground(short who, ...); /* bodyground.c */
-#endif
 extern void booty(); /* booty.c */
 extern void buildmonster(); /* buildmonster.c */
 extern short buttonchoice(); /* buttonchoice.c */
@@ -80,7 +76,7 @@ extern short castspell(); /* castspell.c */
 extern void centercursor(); /* centercursor.c */
 extern void centerfield(); /* centerfield.c */
 extern void centeronwho(); /* centeronwho.c */
-extern void centerpict(); /* centerpict.c */
+extern void centerpict(void); /* centerpict.c */
 extern void change(); /* change.c */
 extern void checkcomputer(); /* checkcomputer.c */
 extern short checkdelay(); /* combatinfo.c */
@@ -219,7 +215,7 @@ extern void poolmoney(); /* pool.c */
 extern void preferences(); /* preferences.c */
 extern void printstat(); /* orderform.c */
 extern void quiet(); /* quiet.c */
-extern void quitgame(); /* quitgame.c */
+extern void quitgame(void); /* quitgame.c */
 extern short randrange(); /* misc_helpers.c */
 extern void realmz_main(); /* centercursor.c */
 extern void reduce(); /* reduce.c */
@@ -229,7 +225,7 @@ extern short resist(); /* resist.c */
 extern short resolvespell(); /* resolvespell.c */
 extern short restoreback(); /* backbuffer.c */
 extern void save_0b38(); /* save-direction-order.c */
-extern short saveback(); /* backbuffer.c */
+extern short saveback(void); /* backbuffer.c */
 extern void savechar(); /* files.c */
 extern void savedoor2(); /* flashrange-loaddoor.c */
 extern void savegame(); /* save-direction-order.c */
@@ -280,7 +276,7 @@ extern short temple(); /* temple.c */
 #ifdef DEFINING_TEXTBOX
 extern void textbox(); /* textbox-time.c */
 #else
-extern void textbox(short a, short b, ...); /* textbox-time.c */
+extern void textbox(short cls, short index, short click, short different, Rect newrect); /* textbox-time.c */
 #endif
 extern short thiefenc(); /* thief_encounter.c */
 extern short threed(); /* threed.c */
@@ -298,7 +294,7 @@ extern void updatechar(); /* updatechar.c */
 extern void updatecharinfo(); /* updatecharinfo.c */
 extern void updatecharshort(); /* updatecharshort.c */
 extern void updatecompass(); /* MacrocosmMain.c */
-extern void updatecontrols(); /* updatecontrols.c */
+extern void updatecontrols(void); /* updatecontrols.c */
 extern void updatefat(); /* updatefat.c */
 extern void updateitems(); /* updateitems.c */
 extern void updatelight(); /* updatelight.c */
@@ -308,7 +304,7 @@ extern void updatemonstermenu(); /* menuinit.c */
 extern void updatenpcmenu(); /* bodycount.c */
 extern void updatepartyselect(); /* updatepartyselect.c */
 extern void updatepictbox(); /* updatepictbox.c */
-extern void updateport(); /* ploticon.c */
+extern void updateport(void); /* ploticon.c */
 extern void updateprep(); /* misc_helpers.c */
 extern void updatespec(); /* updatespec.c */
 extern void updatespell(); /* updatespell.c */
@@ -353,7 +349,6 @@ extern short yesno(); /* question.c */
 #define checksolid twixt
 #define combaterrors combaterror
 #define confirm yesno
-#define countaoe showtargets_10
 #define dispose_handle_idx quiet
 #define do_enc_macro(a, b, c, d) newland((a), (b), (c), (d), 0)
 #define do_equip swap

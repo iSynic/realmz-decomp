@@ -34,10 +34,10 @@ void reduce(void)
 		}
 		if (partycondition[0] / 30 != (partycondition[0] + 1) / 30) {
 			loaddark(partycondition[0] / 30 + 1);
-			centerpict(0);
+			centerpict();
 		} else if (tag) {
 			loaddark(0);
-			centerpict(0);
+			centerpict();
 			updatetorch();
 		}
 	}

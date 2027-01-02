@@ -27,6 +27,7 @@ short newland(long px, long py, short mode, short flag, short flag2)
 
 	fastspell_515 = 0;
 	last_cast_flag_515 = 0;
+	memoryspell = 0;
 	/* Realmz 7.1.2: initialize nested encounter stack */
 	stackindex = 0;
 
@@ -105,7 +106,8 @@ run_one_op:
 
 	if (!mode && !encountflag) {
 		curdoor.pct = -1;
-		doorlist[curdoor_idx].pct = -1;
+		if (curdoor_idx >= 0 && curdoor_idx < 100)
+			doorlist[curdoor_idx].pct = -1;
 	}
 
 finish_enc:
@@ -139,7 +141,8 @@ updatepostion:
 		if (keep_pos) {
 			curdoor.x = saved_x;
 			curdoor.y = saved_y;
-			doorlist[curdoor_idx] = curdoor;
+			if (curdoor_idx >= 0 && curdoor_idx < 100)
+				doorlist[curdoor_idx] = curdoor;
 		}
 		partyx = partyy = deltax = deltay = 0;
 		centerpict();

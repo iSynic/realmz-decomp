@@ -118,6 +118,7 @@ void showmap(short mapnumber)
 				DrawPicture(picture, &itemRect);
 			}
 		} else {
+			if (themap.iconsize <= 0) themap.iconsize = 32;
 			mtemp = 320 / themap.iconsize;
 			if (mtemp * themap.iconsize < 320) mtemp++;
 			if (!indung) saveland(landlevel);
@@ -161,7 +162,7 @@ void showmap(short mapnumber)
 
 			for (t = 0; t < 10; t++) {
 				if (themap.icon[t][0]) {
-					if (!themap.iconsize) themap.iconsize = 32;
+					if (themap.iconsize <= 0) themap.iconsize = 32;
 					mtemp = themap.icon[t][2];
 					temprect.top = mtemp * themap.iconsize;
 					temprect.bottom = temprect.top + themap.iconsize;
@@ -185,22 +186,24 @@ void showmap(short mapnumber)
 
 		point.h = partyx + lookx;
 		point.v = partyy + looky;
-		itemRect.left = themap.startx - 1;
-		itemRect.top = themap.starty - 1;
-		itemRect.right = itemRect.left + 320 / themap.iconsize + 1;
-		itemRect.bottom = itemRect.top + 320 / themap.iconsize + 1;
+		if (themap.iconsize > 0) {
+			itemRect.left = themap.startx - 1;
+			itemRect.top = themap.starty - 1;
+			itemRect.right = itemRect.left + 320 / themap.iconsize + 1;
+			itemRect.bottom = itemRect.top + 320 / themap.iconsize + 1;
 
-		if (themap.isdungeon == tempisdung) {
-			if (((themap.isdungeon) && (themap.level == dunglevel)) ||
-			    ((!themap.isdungeon) && (themap.level == landlevel))) {
-				if (PtInRect(point, &itemRect)) {
-					icon.left = (point.h - themap.startx) * themap.iconsize - 20;
-					icon.top = (point.v - themap.starty) * themap.iconsize - 24;
-					icon.right = icon.left + 64;
-					icon.bottom = icon.top + 64;
-					if (centeredmapcontent)
-						OffsetRect(&icon, maprect.left, maprect.top);
-					ploticon3(138, icon);
+			if (themap.isdungeon == tempisdung) {
+				if (((themap.isdungeon) && (themap.level == dunglevel)) ||
+				    ((!themap.isdungeon) && (themap.level == landlevel))) {
+					if (PtInRect(point, &itemRect)) {
+						icon.left = (point.h - themap.startx) * themap.iconsize - 20;
+						icon.top = (point.v - themap.starty) * themap.iconsize - 24;
+						icon.right = icon.left + 64;
+						icon.bottom = icon.top + 64;
+						if (centeredmapcontent)
+							OffsetRect(&icon, maprect.left, maprect.top);
+						ploticon3(138, icon);
+					}
 				}
 			}
 		}

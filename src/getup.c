@@ -83,7 +83,7 @@ getnew:
 			updatelight(loc_t, 0);
 			c[loc_t].beenattacked = FALSE;
 			for (loc_tt = 0; loc_tt < 61; loc_tt++) collide_skip[loc_tt] = 0;
-			if (c[loc_t].stamina > 0) collide(loc_t, FALSE, FALSE);
+			if (c[loc_t].stamina > 0) collide(loc_t, FALSE);
 			if (c[loc_t].bleeding) {
 				if (c[loc_t].stamina > -10) {
 					c[loc_t].stamina--;
@@ -150,7 +150,7 @@ getnew:
 			}
 
 			for (loc_tt = 0; loc_tt < 61; loc_tt++) collide_skip[loc_tt] = 0;
-			if (monster[loc_t].stamina > 0) collide(loc_t + 10, FALSE, FALSE);
+			if (monster[loc_t].stamina > 0) collide(loc_t + 10, FALSE);
 			monster[loc_t].beenattacked = FALSE;
 		}
 

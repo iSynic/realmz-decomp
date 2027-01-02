@@ -5,7 +5,7 @@ short combatsetup(short mode, short suprise, short combatmode)
 {
 	FILE *fp = NULL;
 	Boolean swi = 1;
-	short temp, lr, ud, start, stop, looplr, loopud;
+	short temp, lr, ud, start, stop, looplr, loopud, retry;
 	Rect goodrect;
 	short weapons[9][5][3] = {
 		0, 50, 10,   51, 60, 20,   61, 70, 71,   71, 95, 75,   96, 100, 24,
@@ -101,6 +101,7 @@ short combatsetup(short mode, short suprise, short combatmode)
 			c[t].weaponsound = 30 + c[t].gender * 8;
 		}
 
+		retry = 0;
 tryagain2:
 		for (loopud = start; loopud < stop; loopud++) {
 			for (looplr = start; looplr < stop; looplr++) {
@@ -127,7 +128,14 @@ tryagain2:
 		}
 		start--;
 		stop++;
-		goto tryagain2;
+		if (++retry < 90) goto tryagain2;
+		pos[t][0] = goodrect.left + t - fieldx;
+		pos[t][1] = goodrect.top - fieldy;
+		temp = field[pos[t][0] + fieldx][pos[t][1] + fieldy];
+		if (temp > 999) {
+			charunder[t] = temp;
+			field[pos[t][0] + fieldx][pos[t][1] + fieldy] = t;
+		}
 
 good2:
 		c[t].target = -1;
@@ -153,6 +161,7 @@ good2:
 			stop = 1;
 			size = monster33[nummon33].size;
 
+			retry = 0;
 tryagain3:
 			for (ud = start; ud < stop; ud++) {
 				for (lr = start; lr < stop; lr++) {
@@ -188,7 +197,9 @@ yep2:
 			}
 			start--;
 			stop++;
-			goto tryagain3;
+			if (++retry < 90) goto tryagain3;
+			monster33[nummon33].stamina = 0;
+			continue;
 
 good3:
 			nummon33++;
@@ -226,6 +237,7 @@ onemoretime:
 				stop = 1;
 				size = monster33[nummon33].size;
 
+				retry = 0;
 tryagain:
 				for (ud = start; ud < stop; ud++) {
 					for (lr = start; lr < stop; lr++) {
@@ -261,7 +273,9 @@ yep:
 				}
 				start--;
 				stop++;
-				goto tryagain;
+				if (++retry < 90) goto tryagain;
+				monster33[nummon33].stamina = 0;
+				goto skipmonster;
 
 good:
 				monster33[nummon33].up = monster33[nummon33].lr = 0;

@@ -112,9 +112,9 @@ void killbody(short mon, short defer_idx)
 				monster33[mon - 10].traiter = 0;
 			} else {
 				loaddoor2(deathq[defer_idx - 1].eventid);
-				if (deathq[defer_idx - 1].monnum)
-					deathq_mon = deathq[defer_idx - 1].monnum;
+				deathq_mon = deathq[defer_idx - 1].monnum;
 				newland(0L, 0L, -1, deathq[defer_idx - 1].eventid, -defer_idx);
+				deathq_mon = 0;
 			}
 			if (q[q_idx] != -1) combatupdate2(q[q_idx]);
 			for (t = 0; t < 8; t++) {

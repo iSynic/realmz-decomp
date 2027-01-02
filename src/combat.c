@@ -92,7 +92,7 @@ void combat(short suprise, short mode)
 				if (thePart == inMenuBar) {
 					freemem = MaxMem(&grow);
 					menuChoice = MenuSelect(gTheEvent.where);
-					HandleMenuChoice(0);
+					HandleMenuChoice();
 					if (combat_abort) return;
 				}
 			}
@@ -216,7 +216,7 @@ gotaoe:
 										target[0][0] = monpos[temp - 10][0] + fieldx;
 										target[0][1] = monpos[temp - 10][1] + fieldy;
 									}
-									t = countaoe(-1, 1);
+									t = spelltargets(0, -1, TRUE, 0);
 									if (t > bestscore) {
 										bestscore = t;
 										bestx = target[0][0];
@@ -237,6 +237,7 @@ gotaoe:
 						} else {
 							if (spellinfo[23] > 1 || range[111] > spellrange) goto alloutofrange;
 							targetnum = 0;
+							pass = 0;
 							while (targetsleft) {
 								while (++pass < 101) {
 									pick = Rand(10 + nummon) - 1;
@@ -307,6 +308,7 @@ domove:
 startmove:
 			{
 				short scanidx = 0;
+				short retries;
 				Boolean scanning;
 				short tx, ty;
 
@@ -315,14 +317,27 @@ startmove:
 				       monster[monsterup].attacknum < monster[monsterup].pad2a_0[6] + monster[monsterup].pad6_a5[0] &&
 				       !monster[monsterup].condition[1]) {
 					scanning = false;
+					scanidx = 0;
+					retries = 0;
 					if (numenemy - killmon < 1) goto endmonturn;
 					if (monster[monsterup].target < -1) monster[monsterup].target = -1;
 					if (monster[monsterup].target == -1 ||
+					    monster[monsterup].target == 9 ||
 					    (monster[monsterup].target < 9 && (!c[monster[monsterup].target].inbattle || monster[monsterup].traiter == c[monster[monsterup].target].traiter)) ||
-					    (monster[monsterup].target > 9 && (monster[monsterup].traiter == monster[monster[monsterup].target - 10].traiter || monster[monster[monsterup].target - 10].stamina < 1))) {
+					    (monster[monsterup].target > 9 && (monster[monsterup].target - 10 >= nummon || monster[monsterup].target - 10 >= 100 || monster[monsterup].traiter == monster[monster[monsterup].target - 10].traiter || monster[monster[monsterup].target - 10].stamina < 1))) {
 picktarget:
-						if (!scanning) temp = Rand(10 + nummon) - 1;
+						if (!scanning) {
+							if (++retries > 500) {
+								monster[monsterup].target = -1;
+								break;
+							}
+							temp = Rand(10 + nummon) - 1;
+						}
 checktarget:
+						if (temp >= 10 + nummon || temp >= 110) {
+							monster[monsterup].target = -1;
+							break;
+						}
 						if (temp > charnum && temp < 10) {
 							if (scanning) { monster[monsterup].target = (char)scanidx; temp = scanidx++; }
 							goto picktarget;
@@ -339,6 +354,11 @@ checktarget:
 gottarget:
 						monster[monsterup].target = temp;
 					}
+					if (monster[monsterup].target < 0 || monster[monsterup].target == 9 ||
+					    (monster[monsterup].target > 9 && (monster[monsterup].target - 10 >= nummon || monster[monsterup].target - 10 >= 100))) {
+						monster[monsterup].target = -1;
+						break;
+					}
 					if (monster[monsterup].target < 10) {
 						tx = pos[(short)monster[monsterup].target][0];
 						ty = pos[(short)monster[monsterup].target][1];
@@ -346,14 +366,16 @@ gottarget:
 						tx = monpos[(short)monster[monsterup].target - 10][0];
 						ty = monpos[(short)monster[monsterup].target - 10][1];
 					}
-					if (!cansee(monpos[monsterup][0], monpos[monsterup][1], tx, ty) && scanidx <= 109) {
-						monster[monsterup].target = (char)scanidx;
-						temp = scanidx++;
-						scanning = true;
-						if (scanidx > 110) monster[monsterup].target = -1;
-						goto checktarget;
+					if (!cansee(monpos[monsterup][0], monpos[monsterup][1], tx, ty)) {
+						if (scanidx < 10 + nummon && scanidx < 110) {
+							monster[monsterup].target = (char)scanidx;
+							temp = scanidx++;
+							scanning = true;
+							goto checktarget;
+						}
+						monster[monsterup].target = -1;
+						break;
 					}
-					if (monster[monsterup].target > 100) monster[monsterup].target = -1;
 					if (!movemonster()) {
 						checkforenemy(0);
 						if (monstercasting > 1 || !monster[monsterup].attacks[4][3] || monstercastblock) goto endmonturn;
@@ -448,7 +470,7 @@ endmonturn:
 						case inMenuBar:
 							freemem = MaxMem(&grow);
 							menuChoice = MenuSelect(gTheEvent.where);
-							HandleMenuChoice(0);
+							HandleMenuChoice();
 							if (combat_abort) return;
 							break;
 						case inContent:
@@ -540,7 +562,7 @@ dokey:
 					if (BitAnd(gTheEvent.modifiers, cmdKey)) {
 						menuChoice = MenuKey((char)BitAnd(gTheEvent.message, charCodeMask));
 						freemem = MaxMem(&grow);
-						HandleMenuChoice(0);
+						HandleMenuChoice();
 						if (combat_abort) return;
 					}
 					/* Added in 3.3: Option+keypad pans combat viewport */
@@ -652,14 +674,32 @@ gotkey:
 								buttonrect.bottom = buttonrect.top + 18;
 								buttonrect.right = buttonrect.left + 49;
 								downbutton(1);
-								delaywho = q[lightthresh];
-								for (ttt = lightthresh; ttt < 110; ttt++) {
-									q[ttt] = q[ttt + 1];
-									if ((q[ttt] < 9) && (q[ttt] > -1)) c[q[ttt]].position--;
+								temp = 0;
+								for (ttt = lightthresh + 1; ttt < 110; ttt++) {
+									if (q[ttt] > -1) {
+										if (q[ttt] < 9) {
+											if (c[q[ttt]].inbattle && !c[q[ttt]].condition[1]) {
+												temp = 1;
+												break;
+											}
+										} else if (q[ttt] > 9 && q[ttt] - 10 < nummon) {
+											if (monster[q[ttt] - 10].stamina > 0 && !monster[q[ttt] - 10].condition[1]) {
+												temp = 1;
+												break;
+											}
+										}
+									}
 								}
-								q[109] = delaywho;
-								c[delaywho].position = 109;
-								lightthresh--;
+								if (temp) {
+									delaywho = q[lightthresh];
+									for (ttt = lightthresh; ttt < 109; ttt++) {
+										q[ttt] = q[ttt + 1];
+										if ((q[ttt] < 9) && (q[ttt] > -1)) c[q[ttt]].position--;
+									}
+									q[109] = delaywho;
+									c[delaywho].position = 109;
+									lightthresh--;
+								}
 								getup(1);
 							} else {
 								warn(59);
@@ -758,7 +798,9 @@ gotkey:
 							buttonrect.bottom = buttonrect.top + 18;
 							buttonrect.right = buttonrect.left + 44;
 							downbutton(1);
-							if (!has_action) {
+							if (!has_action ||
+							    prevx < 0 || prevx >= 90 || prevy < 0 || prevy >= 90 ||
+							    (field[(short)prevx][(short)prevy] < 1000 && field[(short)prevx][(short)prevy] != charup)) {
 								warn(82);
 								upbutton(1);
 							} else if (!c[charup].condition[1] && !c[charup].traiter && !c[charup].condition[29]) {

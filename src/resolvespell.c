@@ -16,6 +16,8 @@ short resolvespell(void)
 	damage = 0;
 	adjdam = 0;
 	special = abs((unsigned char)spellinfo[25]);
+	/* FD-COMBAT-015: stock Tangle Weed encodes special 253; normalize to Entangled (special 3 -> condition[2]) */
+	if (special == 253) special = 3;
 	damagetype = abs(spellinfo[26]);
 	spellclass = spellinfo[27];
 	duration = randrange(spellinfo[15], spellinfo[16]);
@@ -91,7 +93,7 @@ short resolvespell(void)
 					updatetorch();
 				}
 				loaddark(powerlevel - 1);
-				if (FrontWindow() == look) centerpict(0);
+				if (FrontWindow() == look) centerpict();
 			}
 			inspell = 0;
 			if (thePort == mainwin && checkforitem(805, 0, -1)) upbutton(1);
@@ -291,7 +293,7 @@ doagain:
 							c[i].condition[special - 1] += duration;
 						}
 					}
-				} else if (special > 99) {
+				} else if (special > 100 && special <= 140) {
 					if (i > 9) monster[i - 10].condition[special - 101] = 0;
 					else {
 						c[i].condition[special - 101] = 0;

@@ -40,7 +40,7 @@ short CharacterGen(void)
 		ShowStats(0);
 	}
 	equip_start_items_515();
-	if (yesno(2)) savechar(-1, 0);
+	if (yesno(2)) savechar(-1);
 	else deletechar(characterl.name, 0);
 	SetPort(background);
 	BackColor(blackColor);

@@ -281,7 +281,7 @@ move:
 				compactheap();
 				menuChoice = MenuSelect(gTheEvent.where);
 			gomenu:
-				HandleMenuChoice(0);
+				HandleMenuChoice();
 				skiptime = TRUE;
 				SetPort(look);
 				ForeColor(blackColor);

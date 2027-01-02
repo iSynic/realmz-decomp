@@ -42,7 +42,14 @@ trynewweapon:
 		if (item.sp2 > 1100) {
 			loadspell2(item.sp2);
 			if (spellinfo[26] == 9) {
-				MON2[monsterup_33].weapon = monst.weapon = MON2[monsterup_33].items[0];
+				if (mon >= 10) {
+					if (MON2[mon - 10].items[0] == monst.weapon)
+						MON2[mon - 10].weapon = monst.weapon = 0;
+					else
+						MON2[mon - 10].weapon = monst.weapon = MON2[mon - 10].items[0];
+				} else {
+					monst.weapon = 0;
+				}
 				goto trynewweapon;
 			}
 		}
@@ -563,6 +570,8 @@ doit:
 				}
 			}
 		}
+
+		if (damage < 0) damage = 0;
 
 		if ((partycondition[2]) && (damage > 1) && (chare < 9)) {
 			damage -= 5;

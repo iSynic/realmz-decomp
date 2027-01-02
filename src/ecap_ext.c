@@ -330,10 +330,11 @@ void ecap_op_misc(short op_val, short i)
 					}
 				}
 				fseek(fp, (long)i * 0xD2, 0);
-				fread(&holdover[heldover], 0xD2, 1, fp);
+				if (fread(&holdover[heldover], 0xD2, 1, fp) == 1) {
 #ifdef REALMZ_SDL_BUILD
-				BE_SwapMonsterRec(&holdover[heldover]);
+					BE_SwapMonsterRec(&holdover[heldover]);
 #endif
+				}
 				fclose(fp);
 				holdover[heldover].stamina = holdover[heldover].bonus;
 				for (r = 0; r < (short)holdover[heldover].hd; r++) {
@@ -369,11 +370,12 @@ void ecap_op_misc(short op_val, short i)
 			templong = extracode[0];
 			indung = (char)extracode[2];
 			loadland(templong, 0);
-			saved_x = (char)extracode[1];
-			((RandLevelFull *)&randlevel)->percent[saved_x] += extracode[3];
+			saved_x = (extracode[1] >= 0 && extracode[1] < 20) ? (char)extracode[1] : (char)-1;
+			temp_v = extracode[3];
 			temp2_v = extracode[4];
 			loadextracode(i + 1);
 			if (saved_x >= 0 && saved_x < 20) {
+				((RandLevelFull *)&randlevel)->percent[saved_x] += temp_v;
 				if (temp2_v == 0) {
 					((RandLevelFull *)&randlevel)->randrect[saved_x].left = extracode[0];
 					((RandLevelFull *)&randlevel)->randrect[saved_x].right = extracode[1];
@@ -486,7 +488,7 @@ short ecap_op_combat(short op_val, short i, short flag2)
 	switch (op_val) {
 		case 122:
 			loadextracode(i);
-			if (!incombat_w || spell_active_flag || !allowfumble || !disarm_ok) return 0;
+			if (!incombat_w || spell_active_flag || !allowfumble || !disarm_ok || (q33[mon_turn_idx] >= 10)) return 0;
 			if (extracode[1]) sound(extracode[1]);
 			if (extracode[0]) {
 				itemRect.left = 0;

@@ -53,6 +53,6 @@ char forward;
 	/* Added in 3.3: record last movement delta */
 	lastdeltax = deltax;
 	lastdeltay = deltay;
-	centerpict(1);
+	centerpict();
 	SetPort(mainwin);
 }

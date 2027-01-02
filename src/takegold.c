@@ -8,7 +8,7 @@ short takegold(unsigned short gold, short type)
 	unsigned short maxgold[2];
 	unsigned short tempgold = gold;
 
-	if (gold < moneypool[type]) {
+	if ((long)gold <= moneypool[type]) {
 		moneypool[type] -= gold;
 		return (TRUE);
 	} else {
@@ -18,14 +18,14 @@ short takegold(unsigned short gold, short type)
 			maxgold[1] += c[t].money[1];
 		}
 
-		if (gold > maxgold[type] + moneypool[type]) {
+		if ((long)gold > (long)maxgold[type] + moneypool[type]) {
 			warn(50);
 			return (FALSE);
 		}
 
-		tempgold -= moneypool[type];
+		tempgold -= (unsigned short)moneypool[type];
 		moneypool[type] = 0;
-		do {
+		while (tempgold) {
 			if (c[charindex].money[type]) {
 				tempgold--;
 				c[charindex].money[type]--;
@@ -34,7 +34,7 @@ short takegold(unsigned short gold, short type)
 			charindex++;
 			if (charindex > charnum)
 				charindex = 0;
-		} while (tempgold);
+		}
 	}
 	return (TRUE);
 }

@@ -292,7 +292,7 @@ short load(void)
 			if (showing) flashmessage("\p", 10, 10, -1, 0);
 			warn(69);
 			if (background) return 0;
-			quitgame(0);
+			quitgame();
 		}
 	}
 

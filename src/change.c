@@ -10,7 +10,7 @@ void change(short play, short mode)
 	chr.top = 402;
 	chr.bottom = chr.top + 32;
 	SetPort(gshop);
-	updateport(cl, cr);
+	updateport();
 	updateshopwings(cl, cr);
 	characterl = c[cl];
 	if (cr != -1) characterr = c[cr];

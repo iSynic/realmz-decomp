@@ -33,7 +33,7 @@ void updatescenarioavail(void)
 				if (selectscenario((char *)tempstr, FALSE)) {
 					EnableItem(gGame, i);
 					GetItem(gGame, i, tempstr);
-					getversion(2, 0);
+					getversion(2);
 					PtoCstr(tempstr);
 					PtoCstr(versionstr);
 					strcat((char *)tempstr, " - ");

@@ -92,8 +92,10 @@ short moveicon(void)
 		if (item.pad1a[2] > 0) charge1 = item.pad1a[2];
 		else charge1 = 0;
 		item.pad1a[1] /= 2;
-		charge2 = item.pad1a[2] / charge2;
-		item.pad1a[1] = item.pad1a[1] * charge2;
+		if (charge2 > 0) {
+			charge2 = item.pad1a[2] / charge2;
+			item.pad1a[1] = item.pad1a[1] * charge2;
+		}
 		if (cr == -1) {
 			MoveTo(159 + gHOffset / 2, 427);
 			RGBForeColor(&greencolor);
